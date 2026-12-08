@@ -252,13 +252,15 @@ export default function ZoneEditPanel({
           </div>
           {hasFootprint ? (
             <>
-              <p className="text-xs text-gray-500">{tPanel("area.editHint")}</p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-ink-muted">
+                {tPanel("area.editHint")}
+              </p>
+              <p className="text-xs text-ink-muted">
                 {tPanel("area.redrawHint")}
               </p>
             </>
           ) : (
-            <p className="text-xs text-gray-500">{tPanel("area.noArea")}</p>
+            <p className="text-xs text-ink-muted">{tPanel("area.noArea")}</p>
           )}
         </div>
 

@@ -5,14 +5,14 @@ import CampaignSettingsLogo from "./CampaignSettingsLogo";
 
 /**
  * An async Server Component: its name comes from `getTranslations`, which
- * Storybook serves from the same catalogues (`.storybook/mocks`). White on
- * the sidebar's blue tile, as `sidenav.tsx` places it.
+ * Storybook serves from the same catalogues (`.storybook/mocks`). Parchment on
+ * the sidebar's rubric tile, as `sidenav.tsx` places it (SPEC-035).
  */
 const meta = {
   component: CampaignSettingsLogo,
   decorators: [
     (Story) => (
-      <div className="inline-flex rounded-md bg-blue-600 p-4">
+      <div className="inline-flex rounded-md bg-accent p-4 text-on-accent">
         <Story />
       </div>
     ),

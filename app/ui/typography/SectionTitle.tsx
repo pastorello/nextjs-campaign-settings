@@ -6,6 +6,7 @@ import clsx from "clsx";
  * font-bold`, one at `text-lg font-bold` with its own margin), a third,
  * unshared heading style alongside `PageTitle`'s Lusitana and the admin
  * form's now-removed bold-Inter `<h1>`. One declaration here instead.
+ * In Cinzel since SPEC-035, like `PageTitle`.
  */
 const SectionTitle = ({
   children,
@@ -14,7 +15,11 @@ const SectionTitle = ({
   children: React.ReactNode;
   className?: string;
 }) => {
-  return <h2 className={clsx("text-lg font-bold", className)}>{children}</h2>;
+  return (
+    <h2 className={clsx("font-display text-lg font-bold text-ink", className)}>
+      {children}
+    </h2>
+  );
 };
 
 export default SectionTitle;

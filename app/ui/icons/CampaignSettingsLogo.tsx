@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { lusitana } from "@/app/ui/fonts";
+import { displayFont } from "@/app/ui/fonts";
 import clsx from "clsx";
 
 export default async function CampaignSettingsLogo(props: {
@@ -11,13 +11,13 @@ export default async function CampaignSettingsLogo(props: {
   return (
     <div
       className={clsx(
-        `${lusitana.className} flex flex-row items-center space-x-4 leading-none text-white`,
+        `${displayFont.className} flex flex-row items-center space-x-4 leading-none`,
         {}
       )}
     >
       <div className="flex">
         <svg
-          className={clsx("fill-white -rotate-15", {
+          className={clsx("fill-current -rotate-15", {
             "w-10": size === "sm",
             "w-20": size === "md",
             "w-32": size === "lg",

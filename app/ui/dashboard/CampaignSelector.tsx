@@ -33,7 +33,7 @@ export default function CampaignSelector({
         aria-label={t("campaignSelector")}
         value={currentId ?? ""}
         disabled={isPending}
-        className="w-full rounded-md bg-gray-50 p-2 text-sm font-medium hover:bg-sky-100 hover:text-blue-600"
+        className="w-full rounded-md border border-rule-strong bg-surface-raised p-2 text-sm font-medium text-ink hover:text-accent"
         onChange={(event) => {
           const campaignId = Number(event.target.value);
           startTransition(async () => {

@@ -16,11 +16,11 @@ describe("getCSSClasses", () => {
 
   it("maps ButtonState.Active to each variant's selected look", () => {
     const cases: Array<[ButtonVariant, string]> = [
-      [ButtonVariant.primary, "bg-violet-700"],
-      [ButtonVariant.secondary, "bg-zinc-600 text-white"],
-      [ButtonVariant.danger, "bg-rose-700"],
-      [ButtonVariant.neutral, "text-sky-600"],
-      [ButtonVariant.ghostDanger, "bg-rose-700 text-white"],
+      [ButtonVariant.primary, "border-accent-strong bg-accent-strong"],
+      [ButtonVariant.secondary, "bg-accent text-on-accent"],
+      [ButtonVariant.danger, "bg-danger text-on-accent"],
+      [ButtonVariant.neutral, "border-accent text-accent"],
+      [ButtonVariant.ghostDanger, "bg-danger-strong text-on-accent"],
     ];
 
     for (const [variant, expected] of cases) {
@@ -49,7 +49,7 @@ describe("getCSSClasses", () => {
       ButtonState.Disabled
     );
     expect(stateClasses).toBe("");
-    expect(base).toContain("disabled:bg-stone-400");
+    expect(base).toContain("disabled:bg-surface-alt");
     expect(base).toContain("disabled:cursor-not-allowed");
   });
 
@@ -58,18 +58,18 @@ describe("getCSSClasses", () => {
       ButtonVariant.danger,
       ButtonSize.small
     );
-    expect(base).toContain("bg-rose-600");
+    expect(base).toContain("text-danger");
     expect(base).toContain("px-1 py-px text-sm");
     expect(sizeClasses).toBe("h-[32px]");
   });
 
   it("ghostDanger reads as secondary at rest and only turns danger-coloured on hover", () => {
     const { base } = getCSSClasses(ButtonVariant.ghostDanger, ButtonSize.small);
-    expect(base).toContain("bg-white");
-    expect(base).toContain("hover:bg-rose-600");
-    // Unlike `danger`, the resting background is not rose — only the
-    // `hover:`/`active:` classes carry the colour.
-    expect(base).not.toContain("text-white bg-rose-600");
+    expect(base).toContain("bg-surface-raised text-ink");
+    expect(base).toContain("hover:bg-danger");
+    // Unlike `danger`, the resting text is ink, not the danger colour —
+    // only the `hover:`/`active:` classes carry it.
+    expect(base).not.toMatch(/(^| )text-danger( |$)/);
   });
 
   it("falls back to primary / medium for unknown variant or size", () => {
@@ -77,7 +77,7 @@ describe("getCSSClasses", () => {
       "bogus" as ButtonVariant,
       "bogus" as ButtonSize
     );
-    expect(base).toContain("bg-violet-600");
+    expect(base).toContain("bg-accent text-on-accent");
     expect(sizeClasses).toBe("h-[40px]");
   });
 });

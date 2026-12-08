@@ -1,5 +1,6 @@
-import { lusitana } from "@/app/ui/fonts";
+import { displayFont } from "@/app/ui/fonts";
 import clsx from "clsx";
+import Ornament from "./Ornament";
 
 const PageTitle = ({
   children,
@@ -12,7 +13,14 @@ const PageTitle = ({
     <div
       className={clsx("flex w-full items-center justify-between", className)}
     >
-      <h1 className={`${lusitana.className} text-2xl`}>{children}</h1>
+      <div className="flex flex-col gap-2">
+        <h1
+          className={`${displayFont.className} text-3xl leading-tight font-bold text-ink`}
+        >
+          {children}
+        </h1>
+        <Ornament />
+      </div>
     </div>
   );
 };

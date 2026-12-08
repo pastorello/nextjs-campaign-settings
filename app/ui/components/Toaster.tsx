@@ -13,21 +13,25 @@ import { Toaster as Sonner } from "sonner";
  * it at app level would render toasts with empty colours. It also calls
  * `useTheme()` from next-themes, and there is no ThemeProvider.
  *
- * `richColors` is what gives success and error their own palettes without a
- * design system to inherit from. Their text, though, is darkened: Sonner's own
- * measures 4.25:1 (success) and 4.34:1 (error) on its backgrounds, under the
- * 4.5:1 AA floor (TD-155). Sonner sets that colour with a three-attribute
- * selector, which a single utility class cannot outrank — hence the `!`.
+ * Since SPEC-035 every toast is a parchment card; success and error differ by
+ * their text colour (`success`, `danger` tokens), both above 4.5:1 on
+ * `surface-raised`. `richColors` is off: it was the stand-in for a design
+ * system (TD-155). Sonner sets its colours with a three-attribute selector,
+ * which a single utility class cannot outrank — hence the `!`.
  */
 export default function Toaster() {
   return (
     <Sonner
       position="bottom-right"
-      richColors
       closeButton
       toastOptions={{
         duration: 5000,
-        classNames: { success: "text-green-800!", error: "text-red-800!" },
+        classNames: {
+          toast:
+            "border-rule-strong! bg-surface-raised! text-ink! font-text! text-base!",
+          success: "text-success!",
+          error: "text-danger!",
+        },
       }}
     />
   );

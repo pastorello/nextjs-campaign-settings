@@ -16,38 +16,38 @@ const getCSSClasses = (
   // own `outline: auto 1px` — so this is not a missing indicator, it is a thin
   // one that varies by browser and reads poorly on the app's dark surfaces.
   // 2px at an offset, in a fixed colour, is legible on both.
+  // SPEC-035 §5.4: every colour is a semantic token (ADR-0022). Cinzel for
+  // the label; the focus ring is `focus`, distinct from both reds.
   const baseClasses =
-    "flex rounded disabled:bg-stone-400 disabled:cursor-not-allowed " +
-    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500";
+    "flex rounded-md border font-display font-bold tracking-wide " +
+    "disabled:border-rule disabled:bg-surface-alt disabled:text-ink-muted disabled:cursor-not-allowed " +
+    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
-  // `selected` is the persistent "active/pressed" look for each variant. It
-  // mirrors the variant's hover colour so the current choice reads as engaged.
   const colorRules = {
-    // violet-600, not 500: axe measured white on violet-500 (#8e51ff) at
-    // 4.4:1 against the 4.5:1 WCAG AA needs for 14px text — it missed by a
-    // tenth, on every primary button in the app. violet-600 is ~5.9:1 (TD-15).
+    // Filled rubric red: the page's one main action.
     primary: {
-      base: "text-white bg-violet-600 hover:bg-violet-700 active:bg-violet-900",
-      selected: "bg-violet-700",
+      base: "border-accent bg-accent text-on-accent hover:border-accent-strong hover:bg-accent-strong active:bg-accent-strong",
+      selected: "border-accent-strong bg-accent-strong",
     },
+    // Rubric outline: a second action beside a primary one.
     secondary: {
-      base: "text-black bg-white hover:bg-zinc-600 hover:text-white active:bg-black active:text-white",
-      selected: "bg-zinc-600 text-white",
+      base: "border-accent bg-surface-raised text-accent hover:bg-accent hover:text-on-accent active:bg-accent-strong active:text-on-accent",
+      selected: "bg-accent text-on-accent",
     },
+    // Destructive, never filled at rest (SPEC-035 §5.1): told apart from
+    // `primary` by form as well as by its lighter red.
     danger: {
-      base: "text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-900",
-      selected: "bg-rose-700",
+      base: "border-danger bg-surface-raised text-danger hover:bg-danger hover:text-on-accent active:bg-danger-strong active:text-on-accent",
+      selected: "bg-danger text-on-accent",
     },
+    // Ink outline: a quiet control (toolbar, pagination, toggles).
     neutral: {
-      base: "text-black bg-white hover:text-sky-600 active:text-sky-700",
-      selected: "text-sky-600",
+      base: "border-rule-strong bg-surface-raised text-ink hover:border-accent hover:text-accent active:text-accent-strong",
+      selected: "border-accent text-accent",
     },
-    // Same resting look as `secondary`; only the hover/active colour differs,
-    // so a row of these reads as quiet until the destructive one is actually
-    // interacted with (TD-118).
     ghostDanger: {
-      base: "text-black bg-white hover:bg-rose-600 hover:text-white active:bg-rose-900 active:text-white",
-      selected: "bg-rose-700 text-white",
+      base: "border-rule-strong bg-surface-raised text-ink hover:border-danger hover:bg-danger hover:text-on-accent active:bg-danger-strong active:text-on-accent",
+      selected: "bg-danger-strong text-on-accent",
     },
   };
 

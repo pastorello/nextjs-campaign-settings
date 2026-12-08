@@ -63,7 +63,7 @@ const Select = ({
       {isValidString(label) && <FormLabel label={label} />}
       <Listbox value={value} onChange={onChange} multiple={multiple === true}>
         <div className="relative">
-          <ListboxButton className="flex w-full rounded-md border focus:ring-indigo-500">
+          <ListboxButton className="flex w-full rounded-md border border-rule-strong bg-surface-raised text-ink focus:outline-2 focus:outline-offset-1 focus:outline-focus">
             <div className="flex h-[32px] flex-1 items-center truncate px-[5px]">
               {getDefaultLabel()}
             </div>
@@ -71,15 +71,15 @@ const Select = ({
               <Icon iconType={IconType.chevronDown} />
             </div>
           </ListboxButton>
-          <ListboxOptions className="absolute z-10 m-1 mt-1 max-h-60 w-full min-w-38 overflow-auto rounded-md bg-gray-300 p-[3px]">
+          <ListboxOptions className="absolute z-10 m-1 mt-1 max-h-60 w-full min-w-38 overflow-auto rounded-md border border-rule-strong bg-surface-raised p-[3px] text-ink">
             {sortSelectOptions(options).map((item) => (
               <ListboxOption
                 key={item.value}
                 value={item.value}
                 className={clsx(
-                  "relative cursor-default py-2 pr-9 pl-3 select-none data-focus:bg-white",
+                  "relative cursor-default py-2 pr-9 pl-3 select-none data-focus:bg-surface-alt",
                   {
-                    "bg-blue-500":
+                    "bg-accent text-on-accent":
                       multiple === true &&
                       isValidDataArray(value) &&
                       value.some(

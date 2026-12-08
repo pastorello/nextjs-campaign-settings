@@ -6,7 +6,8 @@ import SectionTitle from "./SectionTitle";
 
 /**
  * The two headings every page shares (TD-116): `PageTitle` is the page's one
- * `h1`, in Lusitana; `SectionTitle` is an in-page `h2`.
+ * `h1`, in Cinzel with the `Ornament` under it (SPEC-035); `SectionTitle` is
+ * an in-page `h2`.
  */
 const meta = {
   component: PageTitle,

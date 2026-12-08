@@ -39,7 +39,7 @@ export const ListPage = async ({
         <div className="w-full sm:w-auto sm:flex-1">
           <Search placeholder={searchPlaceholder} />
         </div>
-        <div className="flex shrink-0" role="status">
+        <div className="flex shrink-0 text-ink-muted" role="status">
           {t("count", {
             filtered: itemCount.filtered,
             total: itemCount.total,

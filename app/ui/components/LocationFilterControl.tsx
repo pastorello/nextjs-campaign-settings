@@ -72,7 +72,7 @@ export default function LocationFilterControl() {
         onChange={(e) =>
           setParams({ zoneId: e.target.value || null, poiId: null })
         }
-        className="rounded-md border border-gray-200 py-2 px-3 text-sm"
+        className="rounded-md border border-rule-strong bg-surface-raised py-2 px-3 text-ink focus:outline-2 focus:outline-offset-1 focus:outline-focus"
       >
         <option value={ALL_OPTION}>{t("common.filters.all")}</option>
         <option value={UNKNOWN_ZONE_PARAM}>
@@ -89,7 +89,7 @@ export default function LocationFilterControl() {
           aria-label={t("common.locationModal.poiLabel")}
           value={poiIdParam}
           onChange={(e) => setParams({ poiId: e.target.value || null })}
-          className="rounded-md border border-gray-200 py-2 px-3 text-sm"
+          className="rounded-md border border-rule-strong bg-surface-raised py-2 px-3 text-ink focus:outline-2 focus:outline-offset-1 focus:outline-focus"
         >
           <option value={ALL_OPTION}>{t("common.filters.all")}</option>
           {landmarks.map((landmark) => (

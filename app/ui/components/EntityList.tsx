@@ -194,13 +194,16 @@ export default async function EntityList(props: {
           </div>
         )}
         <div className="block min-w-full align-middle md:inline-block">
-          <div className="rounded-lg bg-gray-50 p-2 md:pt-0">
+          {/* SPEC-035 §5.4: a flat raised panel, not a featured `Card` (lists
+              stay flat), with the header in Cinzel over an accent rule and
+              zebra rows on `surface-alt`. */}
+          <div className="rounded-lg border border-rule bg-surface-raised p-2 md:pt-0">
             {isArrayEmpty(items) && <p>{t(config.emptyMessageKey)}</p>}
             <table
               data-testid="entity-list-table"
-              className="hidden min-w-full text-gray-900 md:table"
+              className="hidden min-w-full text-ink md:table"
             >
-              <thead className="rounded-lg text-left text-sm font-normal">
+              <thead className="border-b-2 border-accent text-left font-display text-[13px] font-medium uppercase tracking-[.08em] text-ink-muted">
                 <tr>
                   <th scope="col" className="px-4 py-5 font-medium sm:pl-6">
                     <SortableHeader
@@ -229,17 +232,17 @@ export default async function EntityList(props: {
                   ))}
                   <th
                     scope="col"
-                    className="relative py-5 pl-6 pr-3 justify-center flex"
+                    className="relative flex justify-center py-5 pl-6 pr-3 font-medium"
                   >
                     {t("common.table.actions")}
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white">
+              <tbody>
                 {items?.map((item) => (
                   <tr
                     key={item.id as number}
-                    className="w-full border-b py-3 text-sm last-of-type:border-none [&:first-child>td:first-child]:rounded-tl-lg [&:first-child>td:last-child]:rounded-tr-lg [&:last-child>td:first-child]:rounded-bl-lg [&:last-child>td:last-child]:rounded-br-lg"
+                    className="w-full border-b border-rule py-3 even:bg-surface-alt last-of-type:border-none"
                   >
                     <td className="whitespace-nowrap py-3 pl-6 pr-3">
                       <div className="flex items-center gap-3">
@@ -291,7 +294,7 @@ export default async function EntityList(props: {
               drift from what the table shows. */}
             <ul
               data-testid="entity-list-mobile"
-              className="divide-y divide-gray-200 md:hidden"
+              className="divide-y divide-rule md:hidden"
             >
               {items?.map((item) => (
                 <li
@@ -300,11 +303,11 @@ export default async function EntityList(props: {
                 >
                   {renderThumbnail(item)}
                   <div className="min-w-0 flex-1">
-                    <div className="truncate font-medium text-gray-900">
+                    <div className="truncate font-semibold text-ink">
                       {renderFieldValue(NAME_FIELD, item.name, t)}
                     </div>
                     {config.subtitleField && (
-                      <div className="truncate text-sm text-gray-500">
+                      <div className="truncate text-ink-muted">
                         {renderFieldValue(
                           config.subtitleField,
                           item[config.subtitleField],
@@ -315,7 +318,7 @@ export default async function EntityList(props: {
                     {config.columns.slice(0, 2).map((column) => (
                       <div
                         key={column.fieldKey}
-                        className="truncate text-sm text-gray-500"
+                        className="truncate text-ink-muted"
                       >
                         <span className="font-medium">
                           {t(column.labelKey)}:

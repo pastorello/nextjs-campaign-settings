@@ -161,6 +161,8 @@ _Fill in after the sections above are agreed._ Proposed slicing, one PR each, me
    **Found while building it (2026-12-08): the page ground cannot flip in T1.** Setting `body` to `surface` made 104 of 629 story tests fail axe's `color-contrast`, all on raw palette text that passes on white and not on parchment (`text-gray-500` measures 4.2:1 on `surface`; `text-blue-600` and `text-red-600` likewise). Fixing them is the rollout itself, so T1 ships the tokens, primitives and sidebar on the white ground, and **the last rollout PR sets `body` to `surface`/`ink`** once the allow-list is empty, at which point every page's text is already on tokens. Primitives that bring their own surface (`Modal`, inputs, the toast, the sidebar) are parchment from T1; five raw greys and reds that sat on those surfaces were moved to tokens in T1 for the same reason.
 
 2. **Lists.** `ListPage`, `EntityList`, `EntityLibrary`, `Pagination`, `SortableHeader`, `AdminListHeader`: every list page changes at once.
+
+   **Done 2026-12-08.** The table is a flat raised panel with a Cinzel header over a 2px accent rule and `surface-alt` zebra rows; a header's filter select resets to the text face, since it is a control. The pieces a list page is made of moved with it: `search.tsx`, `LocationFilterControl`, `RecordThumbnail`'s placeholder and `skeletons.tsx`. `EntityLibrary`, `ListPage`, `AdminListHeader` and `SortableHeader` held no raw palette class; the two headers' item count is now `ink-muted`.
 3. **5e records:** spells, magic items, NPCs, deities, factions, treasures.
 4. **Daggerheart records:** the `app/ui/dh*` folders.
 5. **Campaigns and encounters.**

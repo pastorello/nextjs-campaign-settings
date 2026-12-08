@@ -83,3 +83,4 @@ reused, so nothing that cites SPEC-001 in an older document points at a differen
 feature.
 | 033 | [Export and import the setting](./033-export.md) | Agreed 2026-10-15 | 5 |
 | 034 | [Lighthouse (Core Web Vitals) checks in CI](./034-lighthouse-in-ci.md) | Agreed 2026-10-15 | 5 |
+| 035 | [A design system: "Pergamena e inchiostro"](./035-design-system.md) | Draft 2026-12-08 | 5 |

@@ -20,7 +20,7 @@ Every page of the app reads as one illuminated tome — parchment, ink and rubri
 ## 3. Non-goals
 
 - **No dark mode.** The direction is a light parchment theme. TD-115 already removed the stray `dark:` classes; this spec does not start a dark theme. The tokens make one possible later; that would be its own spec.
-- **No per-system recolouring.** 5e, PF2 and Daggerheart share one palette. The active system is shown by the sidebar switch and page labels, not by changing the accent colour. _(Open question 1 below.)_
+- **No per-system recolouring.** 5e, PF2 and Daggerheart share one palette. The active system is shown by the sidebar switch and page labels, not by changing the accent colour. _(Decided by the DM, 2026-12-08: one accent for every system.)_
 - **No illustration pipeline.** Portraits and record images stay what ADR-0017 makes them; empty states get an ornament, not commissioned art.
 - **No change to layout logic or the metadata layer.** Field order, list columns and filters stay where `pagesConfig.ts` puts them. This is a visual pass.
 - **No rulebook prose in mock-ups, stories or fixtures** (`docs/domain/licensing.md` §6).
@@ -164,5 +164,5 @@ _Fill in after the sections above are agreed._ Proposed slicing, one PR each, me
 
 ## 10. Open questions for the DM
 
-1. **One accent for every system, or one per system?** This spec says one (§3). The alternative is a second accent per system (e.g. Daggerheart's own colour) on the same parchment, which costs three sets of contrast checks and a token switch per system route.
+1. ~~One accent for every system, or one per system?~~ **Answered 2026-12-08: one accent (rubric red) for every system.** A per-system accent stays possible later as new values for the same tokens (ADR-0022).
 2. **Sidebar brand:** the canvas says "Hellshgaz / Cronache del mondo". Is the world's name the right title for the app shell, or should it stay the app's name?

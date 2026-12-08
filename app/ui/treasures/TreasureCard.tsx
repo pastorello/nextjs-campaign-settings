@@ -5,6 +5,7 @@ import {
 } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
+import Card from "../containers/Card";
 import Icon from "../components/Icon";
 import IconType from "../buttons/BaseButton/IconType";
 import RecordThumbnail from "../components/RecordThumbnail";
@@ -19,7 +20,7 @@ const TreasureCard = (props: { cardItem: Treasure }) => {
 
   return (
     <Disclosure>
-      <div className="my-2 w-full gap-x-4 rounded-xl bg-slate-800 p-4 text-sm text-white outline outline-offset-1 outline-white/10">
+      <Card compact className="my-2 w-full gap-x-4 text-sm">
         {/* Beside the button, not inside it: the thumbnail's alt text
             would otherwise join the button's accessible name. */}
         <div className="mb-2 flex w-full items-start gap-3">
@@ -30,7 +31,7 @@ const TreasureCard = (props: { cardItem: Treasure }) => {
           />
           <DisclosureButton className="flex min-w-0 flex-1 group">
             <div className="flex-1 text-left">
-              <h3 className="text-xl">
+              <h3 className="font-display text-xl font-bold">
                 {pageMetaFields[TreasureMetaField.name].getDatum(
                   props.cardItem[TreasureMetaField.name]
                 )}
@@ -44,7 +45,7 @@ const TreasureCard = (props: { cardItem: Treasure }) => {
                   t
                 )}
               </div>
-              <div className="text-gray-400">
+              <div className="text-ink-muted">
                 {resolveFieldValue(
                   pageMetaFields[TreasureMetaField.value],
                   props.cardItem[TreasureMetaField.value],
@@ -67,14 +68,14 @@ const TreasureCard = (props: { cardItem: Treasure }) => {
             </div>
           )}
           <div className="flex w-full p-2">
-            <div className="mb-1 p-3 text-base first-letter:float-left first-letter:mr-2 first-letter:text-5xl first-letter:font-bold">
+            <div className="mb-1 p-3 text-base first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-5xl first-letter:font-bold first-letter:text-accent">
               {pageMetaFields.description.getDatum(
                 props.cardItem.description ?? ""
               )}
             </div>
           </div>
         </DisclosurePanel>
-      </div>
+      </Card>
     </Disclosure>
   );
 };

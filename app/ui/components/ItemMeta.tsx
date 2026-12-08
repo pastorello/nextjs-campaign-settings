@@ -6,13 +6,13 @@ interface ItemMetaProps {
   value: ReactNode;
 }
 
-// Only ever rendered on a dark card (`bg-slate-800`), where gray-400 is 5.6:1.
-// TD-155 darkened it to gray-600 after measuring it on a white story canvas,
-// which made the real cards fail at 1.9:1; TD-157 put it back.
+// Rendered on a record card's `surface-raised` panel (SPEC-035 T3): the label
+// is the muted one, as a `<dt>` would be, and the value reads in plain ink.
+// Until T3 the cards were dark and the value was the grey (TD-155, TD-157).
 const ItemMeta = ({ label, value }: ItemMetaProps) => (
   <div className="flex">
-    <div className="w-[110px]">{label}:</div>
-    <div className="flex-1 text-gray-400">{value}</div>
+    <div className="w-[110px] text-ink-muted">{label}:</div>
+    <div className="flex-1">{value}</div>
   </div>
 );
 

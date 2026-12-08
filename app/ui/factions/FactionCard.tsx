@@ -9,6 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import pageMetaFields from "@/app/lib/config/pageMetaFields";
+import Card from "../containers/Card";
 import Icon from "../components/Icon";
 import IconType from "../buttons/BaseButton/IconType";
 import RecordThumbnail from "../components/RecordThumbnail";
@@ -29,7 +30,7 @@ const FactionCard = (props: {
 
   return (
     <Disclosure>
-      <div className="my-2 w-full gap-x-4 rounded-xl bg-slate-800 p-4 text-sm text-white outline outline-offset-1 outline-white/10">
+      <Card compact className="my-2 w-full gap-x-4 text-sm">
         {/* Beside the button, not inside it: the thumbnail's alt text
             would otherwise join the button's accessible name. */}
         <div className="mb-2 flex w-full items-start gap-3">
@@ -40,7 +41,9 @@ const FactionCard = (props: {
           />
           <DisclosureButton className="flex min-w-0 flex-1 group">
             <div className="flex-1 text-left">
-              <h3 className="text-xl">{props.cardItem.name}</h3>
+              <h3 className="font-display text-xl font-bold">
+                {props.cardItem.name}
+              </h3>
             </div>
             <div className="flex h-10 w-10 items-center justify-center">
               <Icon
@@ -60,15 +63,15 @@ const FactionCard = (props: {
             </div>
           )}
           <div className="flex w-full flex-col p-2">
-            <div className="mb-1 p-3 text-base first-letter:float-left first-letter:mr-2 first-letter:text-5xl first-letter:font-bold">
+            <div className="mb-1 p-3 text-base first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-5xl first-letter:font-bold first-letter:text-accent">
               {pageMetaFields.description.getDatum(
                 props.cardItem.description ?? ""
               )}
             </div>
             <div className="p-3">
-              <h4 className="mb-2 text-lg">{t("rosterTitle")}</h4>
+              <h4 className="mb-2 font-display text-lg">{t("rosterTitle")}</h4>
               {props.roster.length === 0 ? (
-                <p className="text-gray-400">{t("emptyRoster")}</p>
+                <p className="text-ink-muted">{t("emptyRoster")}</p>
               ) : (
                 <ul className="list-disc pl-5">
                   {props.roster.map((member) => (
@@ -78,7 +81,7 @@ const FactionCard = (props: {
                           system,
                           `/npc?query=${encodeURIComponent(member.name)}`
                         )}
-                        className="text-blue-400 hover:underline"
+                        className="text-accent hover:underline"
                       >
                         {member.name}
                       </Link>
@@ -89,7 +92,9 @@ const FactionCard = (props: {
             </div>
             {props.communities && props.communities.length > 0 && (
               <div className="p-3">
-                <h4 className="mb-2 text-lg">{tCommunities("world.title")}</h4>
+                <h4 className="mb-2 font-display text-lg">
+                  {tCommunities("world.title")}
+                </h4>
                 <ul className="list-disc pl-5">
                   {props.communities.map((community) => (
                     <li key={community.id}>
@@ -98,7 +103,7 @@ const FactionCard = (props: {
                           system,
                           `/communities?query=${encodeURIComponent(community.name)}&view=cards`
                         )}
-                        className="text-blue-400 hover:underline"
+                        className="text-accent hover:underline"
                       >
                         {community.name}
                       </Link>
@@ -109,7 +114,7 @@ const FactionCard = (props: {
             )}
           </div>
         </DisclosurePanel>
-      </div>
+      </Card>
     </Disclosure>
   );
 };

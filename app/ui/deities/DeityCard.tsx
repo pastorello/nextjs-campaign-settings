@@ -38,9 +38,14 @@ const DeityCard = (props: {
       .join(", ") || t("common.location.unknown");
   return (
     <Disclosure>
+      {/* `Card`'s surface, but not `Card` itself: the frame's width and
+          colour would fight `Card`'s own border class for the same
+          properties. The colour is the deity's magic colour — campaign
+          content, not chrome — so it stays a palette class, declared in
+          `magicColors` rather than here (SPEC-035 T3). */}
       <div
         className={clsx(
-          `my-2 w-full rounded-xl bg-slate-800 text-sm text-white outline outline-offset-1`,
+          "my-2 w-full rounded-lg bg-surface-raised text-sm text-ink",
           `border-8 ${getOptionColorClass(
             magicColors,
             props.cardItem[DeityMetaField.color]
@@ -60,7 +65,7 @@ const DeityCard = (props: {
               className={clsx(
                 "w-[50px] items-center flex justify-center rounded-full text-2xl",
                 {
-                  "bg-white p-2 text-black":
+                  "bg-ink p-2 text-surface-raised":
                     props.cardItem[DeityMetaField.deityRank] ===
                     DeityRank.Divinità,
                 }
@@ -70,12 +75,12 @@ const DeityCard = (props: {
             </div>
             <div className="flex-1">
               <div>
-                <div className="text-xl">
+                <div className="font-display text-xl font-bold">
                   {pageMetaFields[DeityMetaField.name].getDatum?.(
                     props.cardItem[DeityMetaField.name]
                   )}
                   {", "}
-                  <span className="text-sm text-gray-400">
+                  <span className="font-text text-sm font-normal text-ink-muted">
                     {pageMetaFields[DeityMetaField.deityTitle].getDatum?.(
                       props.cardItem[DeityMetaField.deityTitle]
                     )}
@@ -130,7 +135,7 @@ const DeityCard = (props: {
           </DisclosureButton>
         </div>
         <DisclosurePanel>
-          <hr className="my-2" />
+          <hr className="my-2 border-rule" />
           {props.cardItem.image && (
             <div className="flex justify-center p-2">
               <RecordDisplayImage

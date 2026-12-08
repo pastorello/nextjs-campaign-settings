@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
+import Card from "../containers/Card";
 import Icon from "../components/Icon";
 import IconType from "../buttons/BaseButton/IconType";
 import RecordThumbnail from "../components/RecordThumbnail";
@@ -40,7 +41,7 @@ const NpcCard = (props: {
 
   return (
     <Disclosure>
-      <div className="my-2 w-full gap-x-4 rounded-xl bg-slate-800 p-4 text-sm text-white outline outline-offset-1 outline-white/10">
+      <Card compact className="my-2 w-full gap-x-4 text-sm">
         <div className="mb-2 flex w-full flex-wrap items-center gap-x-4 gap-y-1 md:flex-nowrap">
           {/* Beside the button, not inside it: the thumbnail's alt text
               would otherwise join the button's accessible name. */}
@@ -51,17 +52,17 @@ const NpcCard = (props: {
           />
           <DisclosureButton className="flex min-w-0 flex-1 flex-col gap-1 text-left md:flex-row">
             <div className="text-left md:w-48 md:shrink-0">
-              <h3 className="text-xl">
+              <h3 className="font-display text-xl font-bold">
                 {pageMetaFields[NpcMetaField.name].getDatum(
                   props.cardItem[NpcMetaField.name]
                 )}
               </h3>
-              <p>
+              <p className="text-ink-muted">
                 {pageMetaFields[NpcMetaField.title].getDatum(
                   props.cardItem[NpcMetaField.title]
                 )}
               </p>
-              <p>
+              <p className="text-ink-muted">
                 {pageMetaFields[NpcMetaField.position].getDatum(
                   props.cardItem[NpcMetaField.position]
                 )}
@@ -72,7 +73,7 @@ const NpcCard = (props: {
                 600px, then 360px, here and flex-1 on the name — the name was
                 squeezed until "Aldric Valmonte" and its subtitle wrapped over
                 four lines. Stacked below `md` (TD-114). */}
-            <div className="min-w-0 flex-1 text-gray-400 text-left">
+            <div className="min-w-0 flex-1 text-left italic text-ink-muted">
               {pageMetaFields[NpcMetaField.appearance].getDatum(
                 props.cardItem[NpcMetaField.appearance]
               )}
@@ -90,7 +91,7 @@ const NpcCard = (props: {
                   system,
                   `/factions?query=${encodeURIComponent(faction.label)}`
                 )}
-                className="text-blue-300 hover:underline"
+                className="text-accent hover:underline"
               >
                 {faction.label}
               </Link>
@@ -147,14 +148,14 @@ const NpcCard = (props: {
             )}
           </div>
           <div className="flex w-full p-2">
-            <div className="mb-1 p-3 text-base first-letter:float-left first-letter:mr-2 first-letter:text-5xl first-letter:font-bold">
+            <div className="mb-1 p-3 text-base first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-5xl first-letter:font-bold first-letter:text-accent">
               {pageMetaFields.description.getDatum(
                 props.cardItem.description ?? ""
               )}
             </div>
           </div>
         </DisclosurePanel>
-      </div>
+      </Card>
     </Disclosure>
   );
 };

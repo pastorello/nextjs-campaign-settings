@@ -37,7 +37,7 @@ export default function AdminListHeader({
         <Search placeholder={searchPlaceholder} />
       </div>
       <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:flex-nowrap sm:justify-end">
-        <div className="flex shrink-0" role="status">
+        <div className="flex shrink-0 text-ink-muted" role="status">
           {countText}
         </div>
         <div className="flex shrink-0 items-center gap-2">

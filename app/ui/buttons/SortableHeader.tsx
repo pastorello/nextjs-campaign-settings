@@ -124,7 +124,18 @@ const SortableHeader = ({
 
   return (
     <div className="flex items-center gap-2">
-      <div className="flex-1">{LabelComponent}</div>
+      {/* The table header sets Cinzel, uppercase and tracked (SPEC-035
+          §5.2); a filter is a control, not a label, so it reads in the
+          text face like every other input. */}
+      <div
+        className={
+          isFiltrable === true
+            ? "flex-1 font-text text-base normal-case tracking-normal text-ink"
+            : "flex-1"
+        }
+      >
+        {LabelComponent}
+      </div>
       {isSortable === true && (
         <div className="w-[30px] shrink-0">
           <SortButton

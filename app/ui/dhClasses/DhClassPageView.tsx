@@ -8,7 +8,7 @@ import renderRichText from "@/app/lib/utils/data/renderRichText";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link } from "@/i18n/navigation";
-import { lusitana } from "@/app/ui/fonts";
+import { displayFont } from "@/app/ui/fonts";
 import DhDomainCardsByLevel from "../dhDomainCards/DhDomainCardsByLevel";
 import DhSubclassOnClassPage from "./DhSubclassOnClassPage";
 
@@ -24,7 +24,7 @@ function Section({
 }) {
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
-      <h2 id={id} className={`${lusitana.className} text-xl`}>
+      <h2 id={id} className={`${displayFont.className} text-xl`}>
         {title}
       </h2>
       {children}
@@ -54,7 +54,7 @@ export default function DhClassPageView({
   return (
     <div className="flex w-full flex-col gap-8">
       <header className="flex flex-col gap-3">
-        <h1 className={`${lusitana.className} text-2xl`}>{dhClass.name}</h1>
+        <h1 className={`${displayFont.className} text-2xl`}>{dhClass.name}</h1>
         <p className="text-sm text-gray-700">
           {t("daggerheart.fields.origin.label")}:{" "}
           {resolveFieldValue(

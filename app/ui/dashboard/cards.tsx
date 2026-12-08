@@ -7,7 +7,7 @@ import {
   FlagIcon,
 } from "@heroicons/react/24/outline";
 import { getTranslations } from "next-intl/server";
-import { lusitana } from "@/app/ui/fonts";
+import { displayFont } from "@/app/ui/fonts";
 import { Link } from "@/i18n/navigation";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
@@ -117,7 +117,7 @@ export function Card({
         <h2 className="ml-2 text-sm font-medium">{title}</h2>
       </div>
       <p
-        className={`${lusitana.className}
+        className={`${displayFont.className}
           truncate rounded-xl bg-white px-4 py-8 text-center text-2xl`}
       >
         {value}

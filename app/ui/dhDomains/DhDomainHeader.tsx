@@ -6,7 +6,7 @@ import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import DhDomainMetaField from "@/app/lib/definitions/enums/daggerheart/DhDomainMetaField";
 import DhDomain from "@/app/lib/definitions/interfaces/daggerheart/DhDomain";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
-import { lusitana } from "@/app/ui/fonts";
+import { displayFont } from "@/app/ui/fonts";
 import RecordDisplayImage from "../components/RecordDisplayImage";
 
 /**
@@ -25,7 +25,7 @@ export default function DhDomainHeader({ domain }: { domain: DhDomain }) {
       )}
     >
       <div className={clsx("px-4 py-3", colour.bandClass)}>
-        <h1 className={`${lusitana.className} text-2xl`}>{domain.name}</h1>
+        <h1 className={`${displayFont.className} text-2xl`}>{domain.name}</h1>
         <p className="text-sm">
           {t("daggerheart.fields.origin.label")}:{" "}
           {resolveFieldValue(

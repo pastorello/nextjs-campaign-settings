@@ -4,7 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 
 import Toaster from "../app/ui/components/Toaster";
 import { ReadOnlyViewProvider } from "../app/ui/dashboard/ReadOnlyView";
-import { inter } from "../app/ui/fonts";
+import { displayFont, textFont } from "../app/ui/fonts";
 import {
   STORY_TIME_ZONE,
   setStoryLocale,
@@ -94,7 +94,10 @@ const preview: Preview = {
           timeZone={STORY_TIME_ZONE}
         >
           <ReadOnlyViewProvider readOnly={globals.viewer === "player"}>
-            <div className={`${inter.className} antialiased`} lang={locale}>
+            <div
+              className={`${textFont.className} ${textFont.variable} ${displayFont.variable} antialiased`}
+              lang={locale}
+            >
               <Story />
             </div>
             {/* Keyed by story: React would otherwise keep one Toaster, and

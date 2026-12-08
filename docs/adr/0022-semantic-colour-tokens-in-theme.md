@@ -1,6 +1,6 @@
 # ADR-0022: Semantic colour tokens in Tailwind's `@theme`, enforced by a ratcheting lint rule
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-08
 - **Deciders:** Maintainer (DM)
 - **Related:** [SPEC-035](../specs/035-design-system.md), [ADR-0021](./0021-storybook-for-ui-components.md), TD-112, TD-115, CLAUDE.md rule 8

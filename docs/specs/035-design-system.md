@@ -1,6 +1,6 @@
 # SPEC-035: A design system — "Pergamena e inchiostro"
 
-- **Status:** Draft
+- **Status:** Agreed 2026-12-08
 - **Date:** 2026-12-08
 - **Phase:** 5 (`docs/ROADMAP.md`, "A design system")
 - **Related:** [ADR-0022](../adr/0022-semantic-colour-tokens-in-theme.md), [ADR-0021](../adr/0021-storybook-for-ui-components.md), [ADR-0006](../adr/0006-bilingual-ui.md), TD-112, TD-115, TD-118, CLAUDE.md rule 8
@@ -165,4 +165,4 @@ _Fill in after the sections above are agreed._ Proposed slicing, one PR each, me
 ## 10. Open questions for the DM
 
 1. ~~One accent for every system, or one per system?~~ **Answered 2026-12-08: one accent (rubric red) for every system.** A per-system accent stays possible later as new values for the same tokens (ADR-0022).
-2. **Sidebar brand:** the canvas says "Hellshgaz / Cronache del mondo". Is the world's name the right title for the app shell, or should it stay the app's name?
+2. ~~Sidebar brand?~~ **Answered 2026-12-08: "Campaign Settings" for now**, the app's name, not the world's. The canvas's "Hellshgaz / Cronache del mondo" is not carried into code.

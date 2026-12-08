@@ -549,6 +549,26 @@ test("the attach-character dialog has no accessibility violations", async ({
     );
     await expect(typeSelect).toBeVisible();
 
+    // Scan a settled dialog, as the grid configuration panel above does:
+    // `Modal`'s panel fades in through framer-motion, and a scan that races
+    // the fade measures text through a still-translucent panel — the
+    // "Annulla" button read 4.43:1 that way on a CI run (PR #445), well
+    // under what the same colours give on the opaque panel.
+    await typeSelect.evaluate(
+      (select) =>
+        new Promise<void>((resolve) => {
+          const settled = () => {
+            for (let el: Element | null = select; el; el = el.parentElement) {
+              if (getComputedStyle(el).opacity !== "1") return false;
+            }
+            return true;
+          };
+          const poll = () =>
+            settled() ? resolve() : requestAnimationFrame(poll);
+          poll();
+        })
+    );
+
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .include('[role="dialog"]')

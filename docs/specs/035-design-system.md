@@ -163,6 +163,7 @@ _Fill in after the sections above are agreed._ Proposed slicing, one PR each, me
 2. **Lists.** `ListPage`, `EntityList`, `EntityLibrary`, `Pagination`, `SortableHeader`, `AdminListHeader`: every list page changes at once.
 
    **Done 2026-12-08.** The table is a flat raised panel with a Cinzel header over a 2px accent rule and `surface-alt` zebra rows; a header's filter select resets to the text face, since it is a control. The pieces a list page is made of moved with it: `search.tsx`, `LocationFilterControl`, `RecordThumbnail`'s placeholder and `skeletons.tsx`. `EntityLibrary`, `ListPage`, `AdminListHeader` and `SortableHeader` held no raw palette class; the two headers' item count is now `ink-muted`.
+
 3. **5e records:** spells, magic items, NPCs, deities, factions, treasures.
 4. **Daggerheart records:** the `app/ui/dh*` folders.
 5. **Campaigns and encounters.**

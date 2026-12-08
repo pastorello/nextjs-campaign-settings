@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
 import { routing } from "@/i18n/routing";
-import { inter } from "../ui/fonts";
+import { displayFont, textFont } from "../ui/fonts";
 import Toaster from "../ui/components/Toaster";
 
 import "@/app/ui/global.css";
@@ -36,7 +36,9 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
-      <body className={`${inter.className} antialiased`}>
+      <body
+        className={`${textFont.className} ${textFont.variable} ${displayFont.variable} antialiased`}
+      >
         <NextIntlClientProvider>
           {children}
           {/* Mounted once, at the root: every page can raise a toast (TD-10). */}

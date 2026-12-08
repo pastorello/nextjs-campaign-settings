@@ -7,7 +7,7 @@ import requestDmAccount from "@/app/lib/data/accounts/requestDmAccount";
 import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
 import { notifyError } from "@/app/lib/notifications/notify";
 import { Link } from "@/i18n/navigation";
-import { lusitana } from "@/app/ui/fonts";
+import { displayFont } from "@/app/ui/fonts";
 import BaseButton from "@/app/ui/buttons/BaseButton";
 import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
@@ -53,7 +53,7 @@ export default function SignUpForm() {
         aria-labelledby="sign-up-done"
         className="space-y-3 rounded-lg bg-gray-50 px-6 pb-4 pt-8"
       >
-        <h1 id="sign-up-done" className={`${lusitana.className} text-2xl`}>
+        <h1 id="sign-up-done" className={`${displayFont.className} text-2xl`}>
           {t("doneTitle")}
         </h1>
         <p className="text-sm text-gray-700">{t("doneBody")}</p>
@@ -73,7 +73,7 @@ export default function SignUpForm() {
         void submit();
       }}
     >
-      <h1 id="sign-up-title" className={`${lusitana.className} text-2xl`}>
+      <h1 id="sign-up-title" className={`${displayFont.className} text-2xl`}>
         {t("title")}
       </h1>
       <p className="text-sm text-gray-700">{t("intro")}</p>

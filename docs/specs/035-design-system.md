@@ -50,11 +50,13 @@ Declared once, as Tailwind v4 `@theme` variables in `app/ui/global.css` (ADR-002
 | `--color-ink`            | `#2B2118` | Body text, headings                                       |
 | `--color-ink-muted`      | `#5E4E3A` | Labels, secondary text, `<dt>`                            |
 | `--color-accent`         | `#7A1F1F` | Rubric red: primary action, links, table header rule      |
+| `--color-accent-strong`  | `#5C1515` | Hover and pressed state of `accent` (added in T1)         |
 | `--color-on-accent`      | `#FBF6E9` | Text on an accent fill                                    |
 | `--color-ornament`       | `#7A5C14` | Gilt: eyebrow labels, level pills, ornaments, tags        |
 | `--color-rule`           | `#CDBB94` | Decorative borders and dividers only (not controls)       |
 | `--color-rule-strong`    | `#8C7A5B` | Borders that identify a control (inputs, outline buttons) |
 | `--color-danger`         | `#A8321C` | Destructive actions, error text                           |
+| `--color-danger-strong`  | `#7F2414` | Hover and pressed state of `danger` (added in T1)         |
 | `--color-success`        | `#2F5D4A` | Success toasts and states                                 |
 | `--color-focus`          | `#1F4E79` | Focus ring                                                |
 
@@ -155,12 +157,15 @@ None. No `PageMeta` changes; the metadata layer does not hold styling.
 _Fill in after the sections above are agreed._ Proposed slicing, one PR each, merged before the next (AGENT_WORKFLOW "One PR per task"):
 
 1. **Foundations.** Tokens in `@theme`, fonts, `Ornament`, `Card`, `Tag`, the lint rule with its allow-list, Storybook "Foundations". Restyle `BaseButton`, `PageTitle`/`SectionTitle`, form inputs, `Modal`, `Toaster`, `SideNav`.
+
+   **Found while building it (2026-12-08): the page ground cannot flip in T1.** Setting `body` to `surface` made 104 of 629 story tests fail axe's `color-contrast`, all on raw palette text that passes on white and not on parchment (`text-gray-500` measures 4.2:1 on `surface`; `text-blue-600` and `text-red-600` likewise). Fixing them is the rollout itself, so T1 ships the tokens, primitives and sidebar on the white ground, and **the last rollout PR sets `body` to `surface`/`ink`** once the allow-list is empty, at which point every page's text is already on tokens. Primitives that bring their own surface (`Modal`, inputs, the toast, the sidebar) are parchment from T1; five raw greys and reds that sat on those surfaces were moved to tokens in T1 for the same reason.
+
 2. **Lists.** `ListPage`, `EntityList`, `EntityLibrary`, `Pagination`, `SortableHeader`, `AdminListHeader`: every list page changes at once.
 3. **5e records:** spells, magic items, NPCs, deities, factions, treasures.
 4. **Daggerheart records:** the `app/ui/dh*` folders.
 5. **Campaigns and encounters.**
 6. **Map:** `app/modules/maps/**` and `app/ui/geography/`.
-7. **Auth and accounts**, then delete the allow-list.
+7. **Auth and accounts**, then delete the allow-list and set the page ground (`body`) to `surface`/`ink` in `global.css`.
 
 ## 10. Open questions for the DM
 

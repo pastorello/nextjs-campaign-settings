@@ -43,9 +43,9 @@ const Modal = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/30"
+            className="fixed inset-0 bg-ink/40"
           />
-          <DialogBackdrop className="fixed inset-0 bg-black/30" />
+          <DialogBackdrop className="fixed inset-0 bg-ink/40" />
           <div className="fixed inset-0 w-screen overflow-y-auto p-4">
             <div className="flex min-h-full items-center justify-center">
               <DialogPanel
@@ -53,10 +53,10 @@ const Modal = ({
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="space-y-4 bg-white p-12"
+                className="space-y-4 rounded-lg border border-rule bg-surface-raised p-12 text-ink"
               >
                 {isValidString(title) && (
-                  <DialogTitle className="text-lg font-bold">
+                  <DialogTitle className="font-display text-xl font-bold">
                     {title}
                   </DialogTitle>
                 )}

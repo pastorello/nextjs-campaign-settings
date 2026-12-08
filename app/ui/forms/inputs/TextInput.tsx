@@ -40,7 +40,7 @@ const TextInput = ({
       <div className="relative">
         <Input
           placeholder={isValidString(placeholder) ? placeholder : ""}
-          className="flex h-[32px] w-full items-center truncate rounded-md border px-[5px] focus:ring-indigo-500"
+          className="flex h-[32px] w-full items-center truncate rounded-md border border-rule-strong bg-surface-raised px-[5px] text-ink placeholder:text-ink-muted focus:outline-2 focus:outline-offset-1 focus:outline-focus"
           name="label"
           type={inputType}
           autoComplete={autoComplete}
@@ -50,7 +50,7 @@ const TextInput = ({
         {isValidString(icon) && (
           <Icon
             iconType={icon}
-            className="absolute top-0 right-0 flex h-full items-center pr-3 text-gray-400"
+            className="absolute top-0 right-0 flex h-full items-center pr-3 text-ink-muted"
           />
         )}
       </div>

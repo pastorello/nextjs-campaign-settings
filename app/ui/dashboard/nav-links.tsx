@@ -251,9 +251,9 @@ export default function NavLinks({ player = false }: { player?: boolean }) {
       <div
         key={link.key}
         className={clsx(
-          "flex shrink-0 rounded-md bg-gray-50 p-3 text-sm font-medium hover:bg-sky-100 hover:text-blue-600 md:w-full md:flex-none md:justify-start md:p-2 md:px-3",
+          "flex shrink-0 rounded-md border border-transparent p-3 text-base font-medium text-ink hover:bg-surface-raised hover:text-accent md:w-full md:flex-none md:justify-start md:p-2 md:px-3",
           {
-            "bg-sky-100 text-blue-600":
+            "border-rule bg-surface-raised text-accent":
               pathname === href || pathname === adminHref,
           }
         )}
@@ -316,7 +316,7 @@ export default function NavLinks({ player = false }: { player?: boolean }) {
             >
               <p
                 id={labelId}
-                className="hidden items-center gap-2 px-3 pt-2 text-xs font-semibold text-gray-600 uppercase md:flex"
+                className="hidden items-center gap-2 px-3 pt-2 font-display text-xs font-bold tracking-widest text-ink-muted uppercase md:flex"
               >
                 <GroupIcon className="w-5" aria-hidden="true" />
                 {t(entry.key)}
@@ -328,11 +328,11 @@ export default function NavLinks({ player = false }: { player?: boolean }) {
       </div>
       {/* A static "more this way" cue (TD-114) rather than a scroll-position
           -tracking one: the page has no explicit background, so this fades
-          against the same white the body already renders on, at rest or
+          against the sidebar's own parchment, at rest or
           mid-scroll alike. `md:hidden` — the row never scrolls at `md` and up. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent md:hidden"
+        className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-surface-sunken to-transparent md:hidden"
       />
     </div>
   );

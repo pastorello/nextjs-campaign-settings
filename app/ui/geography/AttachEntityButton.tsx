@@ -171,7 +171,7 @@ export default function AttachEntityButton({
           )}
           <button
             onClick={reset}
-            className="self-end text-sm text-gray-500 hover:underline"
+            className="self-end text-sm text-ink-muted hover:underline"
           >
             {tForm("cancel")}
           </button>

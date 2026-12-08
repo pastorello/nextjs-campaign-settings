@@ -43,7 +43,7 @@ export default function SystemSwitcher() {
         aria-label={t("gameSystem")}
         aria-describedby={compatible ? COMPATIBILITY_ID : undefined}
         value={system}
-        className="w-full rounded-md bg-gray-50 p-2 text-sm font-medium hover:bg-sky-100 hover:text-blue-600"
+        className="w-full rounded-md border border-rule-strong bg-surface-raised p-2 text-sm font-medium text-ink hover:text-accent"
         onChange={(event) => {
           const target = GAME_SYSTEMS.find((s) => s === event.target.value);
           if (!target) return;
@@ -59,7 +59,7 @@ export default function SystemSwitcher() {
         ))}
       </select>
       {compatible && (
-        <p id={COMPATIBILITY_ID} className="mt-1 px-2 text-xs text-gray-600">
+        <p id={COMPATIBILITY_ID} className="mt-1 px-2 text-xs text-ink-muted">
           {tCompatibility(system)}
         </p>
       )}

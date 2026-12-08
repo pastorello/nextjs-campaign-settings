@@ -33,10 +33,10 @@ const TextareaInput = ({
               value={String(value ?? "")}
               placeholder={isValidString(placeholder) ? placeholder : ""}
               className={clsx(
-                "flex w-full resize-none! items-center rounded-md border px-[5px] focus:ring-indigo-500",
+                "flex w-full resize-none! items-center rounded-md border border-rule-strong bg-surface-raised px-[5px] text-ink placeholder:text-ink-muted focus:outline-2 focus:outline-offset-1 focus:outline-focus",
                 tall ? "h-[280px]" : "h-[150px]",
                 {
-                  "bg-blue-100": focus,
+                  "bg-surface-alt": focus,
                   shadow: hover,
                 }
               )}

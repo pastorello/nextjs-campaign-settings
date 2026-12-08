@@ -24,7 +24,7 @@ export default function LocaleSwitcher() {
     <select
       aria-label={t("language")}
       value={locale}
-      className="w-full rounded-md bg-gray-50 p-2 text-sm font-medium hover:bg-sky-100 hover:text-blue-600"
+      className="w-full rounded-md border border-rule-strong bg-surface-raised p-2 text-sm font-medium text-ink hover:text-accent"
       onChange={(event) => {
         router.replace(
           { pathname, query: Object.fromEntries(searchParams) },

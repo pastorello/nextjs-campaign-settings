@@ -244,7 +244,7 @@ describe("NavLinks", () => {
     render(<NavLinks />);
 
     expect(screen.getByText("spells").closest("div.rounded-md")).toHaveClass(
-      "bg-sky-100"
+      "bg-surface-raised"
     );
   });
 });

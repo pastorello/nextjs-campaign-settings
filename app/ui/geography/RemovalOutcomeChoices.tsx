@@ -89,7 +89,7 @@ export default function RemovalOutcomeChoices({
                 htmlFor={id}
                 className={clsx(
                   "block text-sm font-medium",
-                  option.isDestructive ? "text-red-600" : "text-gray-800"
+                  option.isDestructive ? "text-danger" : "text-ink"
                 )}
               >
                 {option.label}

@@ -24,17 +24,20 @@ const CheckboxInput = ({ label, value, onChange }: CheckboxInputProps) => {
         <Checkbox checked={value === true} onChange={onChange} as={Fragment}>
           {({ checked, disabled }) => (
             <span
-              className={clsx("block size-4 rounded border", {
-                "bg-white": !checked,
-                "bg-blue-500": checked && !disabled,
-                "bg-gray-500": checked && disabled,
-                "cursor-not-allowed opacity-50": disabled,
-              })}
+              className={clsx(
+                "block size-4 rounded border border-rule-strong",
+                {
+                  "bg-surface-raised": !checked,
+                  "border-accent bg-accent": checked && !disabled,
+                  "bg-ink-muted": checked && disabled,
+                  "cursor-not-allowed opacity-50": disabled,
+                }
+              )}
             >
               <Icon
                 iconType={IconType.checked}
                 size={ButtonSize.small}
-                className={clsx("stroke-white", {
+                className={clsx("stroke-on-accent", {
                   "opacity-100": checked,
                   "opacity-0": !checked,
                 })}

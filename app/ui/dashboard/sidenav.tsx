@@ -15,12 +15,12 @@ export default async function SideNav({ viewer }: { viewer: Viewer }) {
   const isPlayer = viewer.kind === "player";
 
   return (
-    <div className="flex h-full flex-col py-4 px-2 md:overflow-y-auto">
+    <div className="flex h-full flex-col border-rule bg-surface-sunken py-4 px-2 md:overflow-y-auto md:border-r">
       <Link
-        className="mb-2 flex h-26 items-end justify-start rounded-md bg-blue-600 p-4 py-4"
+        className="mb-2 flex h-26 items-end justify-start rounded-md bg-accent p-4 py-4"
         href="/"
       >
-        <div className="text-white w-40">
+        <div className="text-on-accent w-40">
           <CampaignSettingsLogo />
         </div>
       </Link>
@@ -29,7 +29,7 @@ export default async function SideNav({ viewer }: { viewer: Viewer }) {
         className="flex grow flex-row justify-between space-x-2 md:flex-col md:space-x-0 md:space-y-2"
       >
         <NavLinks player={isPlayer} />
-        <div className="hidden h-auto w-full grow rounded-md bg-gray-50 md:block"></div>
+        <div className="hidden h-auto w-full grow md:block"></div>
         {viewer.kind === "dm" ? (
           <SystemSwitcher />
         ) : (

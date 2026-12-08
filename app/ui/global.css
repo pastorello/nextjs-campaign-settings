@@ -19,6 +19,33 @@
 }
 
 @theme {
+  /* SPEC-035 §5.1 — "Pergamena e inchiostro". Semantic tokens, per ADR-0022:
+     components use these utilities (`bg-surface`, `text-ink-muted`,
+     `border-rule-strong`, …), never a raw palette class. Contrast of every
+     pair is tabled in the spec; `rule` is decoration only (1.75:1), and a
+     control's boundary uses `rule-strong` (≥3:1). */
+  --color-surface: #f4ecd8;
+  --color-surface-raised: #fbf6e9;
+  --color-surface-sunken: #e9ddc0;
+  --color-surface-alt: #f1e7cf;
+  --color-ink: #2b2118;
+  --color-ink-muted: #5e4e3a;
+  --color-accent: #7a1f1f;
+  --color-accent-strong: #5c1515;
+  --color-on-accent: #fbf6e9;
+  --color-ornament: #7a5c14;
+  --color-rule: #cdbb94;
+  --color-rule-strong: #8c7a5b;
+  --color-danger: #a8321c;
+  --color-danger-strong: #7f2414;
+  --color-success: #2f5d4a;
+  --color-focus: #1f4e79;
+
+  /* SPEC-035 §5.2. The variables are set by `next/font` (app/ui/fonts.ts)
+     on <body>. */
+  --font-display: var(--font-cinzel), "Cinzel", Georgia, serif;
+  --font-text: var(--font-eb-garamond), "EB Garamond", Georgia, serif;
+
   /* tailwind.config.ts's `theme.extend.colors.blue` (TD-112) is deliberately
      NOT carried forward. Those three overrides (`#2589FE`/`#0070F3`/`#2F6FEB`)
      were never actually applied in the app's history — the whole reason

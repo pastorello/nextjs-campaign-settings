@@ -60,9 +60,14 @@ vi.mock("next-intl", () => ({
 }));
 
 vi.mock("next/font/google", () => ({
-  Inter: () => ({ className: "inter", style: { fontFamily: "Inter" } }),
-  Lusitana: () => ({
-    className: "lusitana",
-    style: { fontFamily: "Lusitana" },
+  Cinzel: () => ({
+    className: "cinzel",
+    variable: "font-cinzel",
+    style: { fontFamily: "Cinzel" },
+  }),
+  EB_Garamond: () => ({
+    className: "eb-garamond",
+    variable: "font-eb-garamond",
+    style: { fontFamily: "EB Garamond" },
   }),
 }));

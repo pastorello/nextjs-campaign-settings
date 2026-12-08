@@ -1,6 +1,8 @@
 import next from "eslint-config-next/core-web-vitals";
 import tseslint from "typescript-eslint";
 import prettier from "eslint-config-prettier";
+import { rawPaletteRule } from "./eslint/rawPaletteClasses.mjs";
+import { RAW_PALETTE_ALLOW_LIST } from "./eslint/rawPaletteAllowList.mjs";
 import storybook from "eslint-plugin-storybook";
 
 export default tseslint.config(
@@ -106,6 +108,17 @@ export default tseslint.config(
     rules: {
       "@typescript-eslint/unbound-method": "off",
     },
+  },
+
+  // SPEC-035 §5.5 / ADR-0022: no raw Tailwind palette classes. A ratchet:
+  // files not yet moved onto the semantic tokens are listed in
+  // `eslint/rawPaletteAllowList.mjs`, each rollout PR removes its own, and the
+  // list only shrinks. Vendored map code is out of scope (CLAUDE.md, "unused
+  // is not dead").
+  {
+    files: ["app/**/*.{ts,tsx}", ".storybook/**/*.{ts,tsx}"],
+    ignores: [...RAW_PALETTE_ALLOW_LIST, "app/modules/maps/components/ui/**"],
+    rules: { "no-restricted-syntax": rawPaletteRule },
   },
 
   // CSF rules for `*.stories.tsx` and `.storybook/main.ts` (ADR-0021): a story

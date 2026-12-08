@@ -202,13 +202,13 @@ export default function ImageInput({
               </>
             )}
           </div>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-ink-muted">
             {isUploading
               ? t("common.fields.image.uploading")
               : t("common.fields.image.dropHint")}
           </p>
           {error !== null && (
-            <p role="alert" className="text-sm text-red-600">
+            <p role="alert" className="text-sm text-danger">
               {t(`common.fieldErrors.${error}`)}
             </p>
           )}

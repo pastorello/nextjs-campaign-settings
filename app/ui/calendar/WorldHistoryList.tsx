@@ -80,7 +80,7 @@ export default function WorldHistoryList({
       displaySystem={displaySystem}
       itemKey={(event) => event.id}
       itemAttributes={() => ({
-        className: "rounded-md border p-4",
+        className: "rounded-md border border-rule bg-surface-raised p-4",
         testId: "world-history-event",
       })}
       addLabel={t("calendar.history.list.addButton")}
@@ -108,7 +108,7 @@ export default function WorldHistoryList({
                     {index > 0 && ", "}
                     <Link
                       href={dashboardPath(system, href(row))}
-                      className="text-blue-600 underline"
+                      className="text-accent underline"
                     >
                       {row.name}
                     </Link>

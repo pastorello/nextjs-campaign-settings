@@ -92,8 +92,11 @@ export default function DateSystemsPanel({ systems }: DateSystemsPanelProps) {
   function row(system: DateSystem) {
     if (editingId === system.id) {
       return (
-        <li key={system.id} className="rounded-md border p-3">
-          <h3 className="mb-2 text-sm font-semibold">
+        <li
+          key={system.id}
+          className="rounded-md border border-rule bg-surface-raised p-3"
+        >
+          <h3 className="mb-2 font-display text-sm font-semibold">
             {t("calendar.systems.form.editTitle", { name: system.name })}
           </h3>
           <DateSystemForm
@@ -108,43 +111,43 @@ export default function DateSystemsPanel({ systems }: DateSystemsPanelProps) {
     return (
       <li
         key={system.id}
-        className="flex flex-wrap items-start justify-between gap-2 rounded-md border px-3 py-2 text-sm"
+        className="flex flex-wrap items-start justify-between gap-2 rounded-md border border-rule bg-surface-raised px-3 py-2 text-sm"
       >
         <div className="flex-1">
           <p>
             <span className="font-medium">{system.name}</span>
             {system.isUniversal && (
-              <span className="ml-2 rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-700">
+              <span className="ml-2 rounded bg-surface-alt px-1.5 py-0.5 text-xs text-ink-muted">
                 {t("calendar.systems.universalBadge")}
               </span>
             )}
             {system.isDefault && (
-              <span className="ml-2 rounded bg-sky-100 px-1.5 py-0.5 text-xs text-sky-900">
+              <span className="ml-2 rounded border border-ornament px-1.5 py-0.5 text-xs text-ornament">
                 {t("calendar.systems.defaultBadge")}
               </span>
             )}
           </p>
           {system.isUniversal ? (
             <>
-              <p className="text-gray-600">
+              <p className="text-ink-muted">
                 {t("calendar.systems.universalYearLabel", {
                   afterLabel: system.afterLabel,
                   afterAbbrev: system.afterAbbrev,
                 })}
               </p>
-              <p className="text-gray-600">
+              <p className="text-ink-muted">
                 {t("calendar.systems.universalNote")}
               </p>
             </>
           ) : (
             <>
-              <p className="text-gray-600">
+              <p className="text-ink-muted">
                 {t("calendar.systems.anchor", {
                   event: system.anchorEvent ?? "",
                   year: system.anchorYear,
                 })}
               </p>
-              <p className="text-gray-600">
+              <p className="text-ink-muted">
                 {t("calendar.systems.yearLabels", {
                   afterLabel: system.afterLabel,
                   afterAbbrev: system.afterAbbrev,
@@ -193,12 +196,12 @@ export default function DateSystemsPanel({ systems }: DateSystemsPanelProps) {
       </ul>
 
       {others.length === 0 && (
-        <p className="text-sm text-gray-600">{t("calendar.systems.empty")}</p>
+        <p className="text-sm text-ink-muted">{t("calendar.systems.empty")}</p>
       )}
 
       {isAdding ? (
-        <div className="rounded-md border p-3">
-          <h3 className="mb-2 text-sm font-semibold">
+        <div className="rounded-md border border-rule bg-surface-raised p-3">
+          <h3 className="mb-2 font-display text-sm font-semibold">
             {t("calendar.systems.form.createTitle")}
           </h3>
           <DateSystemForm

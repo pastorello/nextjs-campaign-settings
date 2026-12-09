@@ -33,7 +33,7 @@ export default function FormErrorSummary({
   return (
     <div
       role="alert"
-      className="rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800"
+      className="rounded-md border border-danger bg-surface-raised p-3 text-sm text-danger"
     >
       <p className="font-medium">{t("common.formErrors.title")}</p>
       <ul className="mt-1 list-inside list-disc">

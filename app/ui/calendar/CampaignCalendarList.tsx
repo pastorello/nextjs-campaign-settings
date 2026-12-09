@@ -36,14 +36,14 @@ interface CampaignCalendarListProps {
 }
 
 const ITEM_CLASS: Record<EventTiming | "none", string> = {
-  past: "rounded-md border border-gray-200 bg-gray-50 p-4 text-gray-600",
-  current: "rounded-md border-2 border-blue-600 bg-sky-50 p-4",
-  upcoming: "rounded-md border p-4",
-  none: "rounded-md border p-4",
+  past: "rounded-md border border-rule bg-surface-alt p-4 text-ink-muted",
+  current: "rounded-md border-2 border-accent bg-surface-raised p-4",
+  upcoming: "rounded-md border border-rule bg-surface-raised p-4",
+  none: "rounded-md border border-rule bg-surface-raised p-4",
 };
 
 const HISTORY_CLASS =
-  "rounded-md border border-dashed border-amber-400 bg-amber-50 p-4";
+  "rounded-md border border-dashed border-event-history bg-event-history/10 p-4";
 
 /**
  * A campaign's calendar as a chronological list (SPEC-014 §5.5/§5.6, T6):
@@ -136,7 +136,7 @@ export default function CampaignCalendarList({
               {": "}
               <Link
                 href={dashboardPath(system, `/adventure/${item.adventure.id}`)}
-                className="text-blue-600 underline"
+                className="text-accent underline"
               >
                 {item.adventure.name}
               </Link>

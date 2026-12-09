@@ -90,9 +90,9 @@ export default function RecordLinkPicker({
           type="search"
           autoComplete="off"
           onChange={(event) => void runSearch(event.target.value)}
-          className="w-full rounded-md border px-2 py-1"
+          className="w-full rounded-md border border-rule-strong bg-surface-raised px-2 py-1 text-ink focus:outline-2 focus:outline-offset-1 focus:outline-focus"
         />
-        <div aria-live="polite" className="text-sm text-gray-600">
+        <div aria-live="polite" className="text-sm text-ink-muted">
           {search.status === "idle" && t("prompt")}
           {search.status === "loading" && t("searching")}
           {search.status === "error" && t("error")}
@@ -114,7 +114,7 @@ export default function RecordLinkPicker({
                   <button
                     type="button"
                     onClick={() => onChoose({ domain, id: item.id })}
-                    className="w-full rounded px-2 py-1 text-left hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    className="w-full rounded px-2 py-1 text-left hover:bg-surface-alt focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                   >
                     {item.name}
                   </button>

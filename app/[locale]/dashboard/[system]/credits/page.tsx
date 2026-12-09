@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title") };
 }
 
-const linkClassName = "text-blue-600 underline hover:text-blue-700";
+const linkClassName = "text-accent underline hover:text-accent-strong";
 
 /**
  * The credits view: the attribution the SRD 5.2.1's licence asks for wherever
@@ -26,14 +26,14 @@ export default async function CreditsPage() {
     <div className="w-full">
       <PageTitle className="mb-6">{t("title")}</PageTitle>
       <section aria-labelledby="credits-srd" className="max-w-2xl">
-        <h2 id="credits-srd" className="mb-2 text-lg font-semibold">
+        <h2
+          id="credits-srd"
+          className="mb-2 font-display text-lg font-semibold"
+        >
           {t("srd.heading")}
         </h2>
-        <p className="mb-4 text-gray-700">{t("srd.usedFor")}</p>
-        <blockquote
-          lang="en"
-          className="border-l-4 border-gray-300 pl-4 text-gray-800"
-        >
+        <p className="mb-4 text-ink-muted">{t("srd.usedFor")}</p>
+        <blockquote lang="en" className="border-l-4 border-rule pl-4 text-ink">
           <p>
             {t.rich("srd.statement", {
               source: (chunks) => (

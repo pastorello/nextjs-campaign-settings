@@ -58,12 +58,12 @@ export default function CampaignMonthGrid({
       itemStyle={(item) =>
         item.kind === "campaign"
           ? {
-              className: "bg-blue-100 text-blue-900",
+              className: "bg-event-campaign/15 text-event-campaign",
               testId: "campaign-grid-event",
             }
           : {
               className:
-                "border border-dashed border-amber-500 bg-amber-50 text-amber-900",
+                "border border-dashed border-event-history bg-event-history/15 text-event-history",
               testId: "calendar-history-grid-event",
               label: t("worldHistory"),
             }

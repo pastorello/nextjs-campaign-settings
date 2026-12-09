@@ -18,7 +18,7 @@ import WorldDate from "./WorldDate";
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 
 const CONTROL_CLASS =
-  "h-[32px] w-full rounded-md border px-[5px] text-sm focus:ring-indigo-500 aria-invalid:border-red-500";
+  "h-[32px] w-full rounded-md border border-rule-strong bg-surface-raised px-[5px] text-sm text-ink focus:outline-2 focus:outline-offset-1 focus:outline-focus aria-invalid:border-danger";
 
 interface WorldDateInputProps {
   /** The field's label, resolved from its `PageMeta.labelKey` by the form. */
@@ -108,7 +108,7 @@ export default function WorldDateInput({
     const message = parsed.errors[field];
     if (!message) return null;
     return (
-      <p id={errorId(field)} className="mt-1 text-sm text-red-600">
+      <p id={errorId(field)} className="mt-1 text-sm text-danger">
         {t(`common.fieldErrors.${message.key}`, message.values)}
       </p>
     );
@@ -116,15 +116,15 @@ export default function WorldDateInput({
 
   return (
     <fieldset
-      className="rounded-md border border-gray-200 p-3"
+      className="rounded-md border border-rule p-3"
       aria-describedby={error === undefined ? undefined : `${id}-error`}
     >
-      <legend className="px-1 text-sm font-medium text-gray-900">
+      <legend className="px-1 font-display text-sm font-medium text-ink">
         {legend}
       </legend>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <div className="col-span-2 sm:col-span-5">
-          <label htmlFor={`${id}-system`} className="text-sm text-gray-700">
+          <label htmlFor={`${id}-system`} className="text-sm text-ink">
             {t("calendar.input.system")}
           </label>
           <select
@@ -141,7 +141,7 @@ export default function WorldDateInput({
           </select>
         </div>
         <div>
-          <label htmlFor={`${id}-year`} className="text-sm text-gray-700">
+          <label htmlFor={`${id}-year`} className="text-sm text-ink">
             {t("calendar.input.year")}
           </label>
           <input
@@ -158,7 +158,7 @@ export default function WorldDateInput({
           {errorText("year")}
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor={`${id}-month`} className="text-sm text-gray-700">
+          <label htmlFor={`${id}-month`} className="text-sm text-ink">
             {t("calendar.input.month")}
           </label>
           <select
@@ -180,7 +180,7 @@ export default function WorldDateInput({
           </select>
         </div>
         <div>
-          <label htmlFor={`${id}-day`} className="text-sm text-gray-700">
+          <label htmlFor={`${id}-day`} className="text-sm text-ink">
             {t("calendar.input.day")}
           </label>
           <input
@@ -199,7 +199,7 @@ export default function WorldDateInput({
           {errorText("day")}
         </div>
         <div>
-          <label htmlFor={`${id}-hour`} className="text-sm text-gray-700">
+          <label htmlFor={`${id}-hour`} className="text-sm text-ink">
             {t("calendar.input.hour")}
           </label>
           <select
@@ -229,7 +229,7 @@ export default function WorldDateInput({
         </div>
       </div>
       {/* Always mounted, so a screen reader announces the date as it forms. */}
-      <p className="mt-2 text-sm text-gray-600" aria-live="polite">
+      <p className="mt-2 text-sm text-ink-muted" aria-live="polite">
         {parsed.universalDay !== null && (
           <>
             {t("calendar.input.preview")}{" "}
@@ -242,7 +242,7 @@ export default function WorldDateInput({
         )}
       </p>
       {error !== undefined && (
-        <p id={`${id}-error`} className="mt-2 text-sm text-red-600">
+        <p id={`${id}-error`} className="mt-2 text-sm text-danger">
           {error}
         </p>
       )}

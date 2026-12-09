@@ -33,10 +33,10 @@ export default function Error({
 
   return (
     <main className="flex h-full flex-col items-center justify-center gap-2">
-      <h2 className="text-center text-lg font-medium">
+      <h2 className="text-center font-display text-lg font-medium">
         {isUnreachable ? t("unreachableTitle") : t("genericTitle")}
       </h2>
-      <p className="max-w-md text-center text-sm text-gray-500">
+      <p className="max-w-md text-center text-sm text-ink-muted">
         {isUnreachable ? t("unreachableBody") : t("genericBody")}
       </p>
       {/* TD-117: was a hand-rolled blue-500 button, the same TD-112-broken

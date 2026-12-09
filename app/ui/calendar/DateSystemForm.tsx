@@ -144,7 +144,7 @@ export default function DateSystemForm({
             {anchorChanged && (
               <p
                 role="status"
-                className="mt-1 rounded-md bg-amber-50 p-2 text-sm text-amber-900"
+                className="mt-1 rounded-md border border-ornament bg-surface-alt p-2 text-sm text-ink"
               >
                 {t("calendar.systems.form.anchorWarning")}
               </p>
@@ -158,8 +158,8 @@ export default function DateSystemForm({
         {!isUniversal && textInput(DateSystemMetaField.beforeLabel)}
         {!isUniversal && textInput(DateSystemMetaField.beforeAbbrev)}
       </div>
-      <fieldset className="rounded-md border border-gray-200 p-3">
-        <legend className="px-1 text-sm font-medium text-gray-900">
+      <fieldset className="rounded-md border border-rule p-3">
+        <legend className="px-1 font-display text-sm font-medium text-ink">
           {label(DateSystemMetaField.monthNames)}
         </legend>
         <div className="grid gap-2 sm:grid-cols-3">
@@ -179,8 +179,8 @@ export default function DateSystemForm({
           ))}
         </div>
       </fieldset>
-      <fieldset className="rounded-md border border-gray-200 p-3">
-        <legend className="px-1 text-sm font-medium text-gray-900">
+      <fieldset className="rounded-md border border-rule p-3">
+        <legend className="px-1 font-display text-sm font-medium text-ink">
           {label(DateSystemMetaField.weekdayNames)}
         </legend>
         <div className="grid gap-2 sm:grid-cols-4">

@@ -109,7 +109,7 @@ function DomainGroup({
           <li key={item.id}>
             <Link
               href={recordHref(system, domain, item)}
-              className="text-blue-600 hover:underline"
+              className="text-accent hover:underline"
             >
               {item.name}
             </Link>
@@ -122,7 +122,7 @@ function DomainGroup({
             system,
             `${listPath}?query=${encodeURIComponent(term)}`
           )}
-          className="mt-1 inline-block text-sm text-blue-600 hover:underline"
+          className="mt-1 inline-block text-sm text-accent hover:underline"
         >
           {t("seeAll", { count: group.total, domain: heading })}
         </Link>
@@ -155,7 +155,7 @@ export default function CrossEntitySearchResults({
   };
 
   if (!term) {
-    return <p className="text-gray-500">{t("prompt")}</p>;
+    return <p className="text-ink-muted">{t("prompt")}</p>;
   }
 
   const hasAnyMatch = DOMAIN_ORDER.some(
@@ -163,7 +163,7 @@ export default function CrossEntitySearchResults({
   );
 
   if (!hasAnyMatch) {
-    return <p className="text-gray-500">{t("noMatches", { term })}</p>;
+    return <p className="text-ink-muted">{t("noMatches", { term })}</p>;
   }
 
   return (

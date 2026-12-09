@@ -99,12 +99,12 @@ const RichTextInput = ({
         "aria-multiline": "true",
         ...(isValidString(label) ? { "aria-labelledby": labelId } : {}),
         class: clsx(
-          "overflow-y-auto px-[5px] py-1 focus:outline-none focus:bg-blue-100",
+          "overflow-y-auto px-[5px] py-1 focus:outline-none focus:bg-surface-alt",
           tall ? "h-[280px]" : "h-[150px]",
           "space-y-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5",
           "[&_h3]:text-base [&_h3]:font-semibold [&_h4]:text-sm [&_h4]:font-semibold [&_strong]:font-semibold",
-          "[&_a]:text-blue-700 [&_a]:underline",
-          "[&_p.is-editor-empty:first-child]:before:pointer-events-none [&_p.is-editor-empty:first-child]:before:float-left [&_p.is-editor-empty:first-child]:before:h-0 [&_p.is-editor-empty:first-child]:before:text-gray-400 [&_p.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]"
+          "[&_a]:text-accent [&_a]:underline",
+          "[&_p.is-editor-empty:first-child]:before:pointer-events-none [&_p.is-editor-empty:first-child]:before:float-left [&_p.is-editor-empty:first-child]:before:h-0 [&_p.is-editor-empty:first-child]:before:text-ink-muted [&_p.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]"
         ),
       },
     },
@@ -144,14 +144,11 @@ const RichTextInput = ({
   return (
     <div className="w-full">
       {isValidString(label) && (
-        <div
-          id={labelId}
-          className="mb-[10px] text-sm font-medium text-gray-900"
-        >
+        <div id={labelId} className="mb-[10px] text-sm font-medium text-ink">
           {label}
         </div>
       )}
-      <div className="rounded-md border hover:shadow">
+      <div className="rounded-md border border-rule-strong bg-surface-raised text-ink focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-focus">
         {editor !== null && (
           <RichTextToolbar
             editor={editor}

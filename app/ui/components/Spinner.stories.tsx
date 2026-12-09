@@ -22,4 +22,4 @@ export const Default: Story = {
 /** `size` is a fixed scale of Tailwind steps, not a pixel value (TD-132). */
 export const Small: Story = { args: { size: 40 } };
 
-export const OtherColour: Story = { args: { color: "bg-blue-500" } };
+export const OtherColour: Story = { args: { color: "bg-ornament" } };

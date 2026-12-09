@@ -96,6 +96,16 @@ const COLOURS = [
     use: "Daggerheart's scene milestone — 6.5 / 7.0 / 5.6",
   },
   {
+    token: "event-campaign",
+    swatch: "bg-event-campaign",
+    use: "A campaign's own event on a calendar, indigo ink — 8.3 / 9.0 / 7.2",
+  },
+  {
+    token: "event-history",
+    swatch: "bg-event-history",
+    use: "A world-history event on a calendar, umber, dashed — 6.7 / 7.3 / 5.9",
+  },
+  {
     token: "landmark-food-drink",
     swatch: "bg-landmark-food-drink",
     use: "A landmark's category on the map, burnt orange — 4.8 / 5.2 / 4.2",

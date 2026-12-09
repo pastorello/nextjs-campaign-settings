@@ -21,7 +21,7 @@ function ToolbarWithEditor({ onRequestLink }: { onRequestLink?: () => void }) {
   });
   if (!editor) return null;
   return (
-    <div className="w-[600px] rounded-md border border-gray-300">
+    <div className="w-[600px] rounded-md border border-rule-strong">
       <RichTextToolbar
         editor={editor}
         {...(onRequestLink && { onRequestLink })}

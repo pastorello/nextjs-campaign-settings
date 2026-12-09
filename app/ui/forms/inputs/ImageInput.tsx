@@ -128,7 +128,7 @@ export default function ImageInput({
       {isValidString(label) && (
         <label
           htmlFor={inputId}
-          className="mb-[10px] block text-sm font-medium text-gray-900"
+          className="mb-[10px] block text-sm font-medium text-ink"
         >
           {label}
         </label>
@@ -142,7 +142,7 @@ export default function ImageInput({
         onDragLeave={() => setIsDragOver(false)}
         onDrop={handleDrop}
         className={`flex items-center gap-3 rounded-md border border-dashed p-3 ${
-          isDragOver ? "border-blue-600 bg-sky-50" : "border-gray-300"
+          isDragOver ? "border-accent bg-surface-alt" : "border-rule-strong"
         }`}
       >
         {imageId !== null && (

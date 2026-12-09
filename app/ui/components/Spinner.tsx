@@ -21,7 +21,7 @@ type SpinnerSize = keyof typeof SIZE_CLASSES;
 
 const Spinner = ({
   size = 100,
-  color = "bg-green-500",
+  color = "bg-accent",
 }: {
   size?: SpinnerSize;
   color?: string;

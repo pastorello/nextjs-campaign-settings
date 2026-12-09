@@ -10,6 +10,7 @@ import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link } from "@/i18n/navigation";
+import Card from "../containers/Card";
 
 /**
  * The public class list (SPEC-021 T6): each class with its two domains and
@@ -35,20 +36,24 @@ export default function DhClassLibrary(props: {
   return (
     <div className="grid w-full grid-cols-1 gap-4 pt-5 md:grid-cols-2">
       {props.items.map((dhClass) => (
-        <article
+        <Card
+          as="article"
+          compact
           key={dhClass.id}
           aria-labelledby={`dh-class-${dhClass.id}`}
-          className="rounded-xl border border-gray-200 bg-white p-4 text-gray-900"
         >
-          <h2 id={`dh-class-${dhClass.id}`} className="text-xl font-bold">
+          <h2
+            id={`dh-class-${dhClass.id}`}
+            className="font-display text-xl font-bold"
+          >
             <Link
               href={dashboardPath(system, `/classes/${dhClass.id}`)}
-              className="underline-offset-2 hover:underline"
+              className="text-accent underline-offset-2 hover:underline"
             >
               {dhClass.name}
             </Link>
           </h2>
-          <p className="text-sm text-gray-700">
+          <p className="text-sm text-ink-muted">
             {t("dhClasses.classPage.domains")}:{" "}
             {domainName(DhClassMetaField.domainAId, dhClass.domainAId)} ·{" "}
             {domainName(DhClassMetaField.domainBId, dhClass.domainBId)}
@@ -58,7 +63,7 @@ export default function DhClassLibrary(props: {
               {pageMetaFields.description.getDatum(dhClass.description)}
             </div>
           )}
-        </article>
+        </Card>
       ))}
     </div>
   );

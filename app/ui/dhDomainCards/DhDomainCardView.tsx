@@ -46,7 +46,7 @@ export default function DhDomainCardView({
       aria-labelledby={headingId}
       data-testid="dh-domain-card-view"
       className={clsx(
-        "flex min-h-72 w-full flex-col overflow-hidden rounded-xl border-4 bg-white text-gray-900 shadow-md",
+        "flex min-h-72 w-full flex-col overflow-hidden rounded-lg border-4 bg-surface-raised text-ink",
         colour.borderClass
       )}
     >
@@ -65,12 +65,12 @@ export default function DhDomainCardView({
         </p>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <Heading id={headingId} className="text-lg font-bold">
+        <Heading id={headingId} className="font-display text-lg font-bold">
           {card.name}
         </Heading>
         <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
           <div className="flex gap-1">
-            <dt className="font-medium text-gray-600">
+            <dt className="font-medium text-ink-muted">
               {t("dhDomainCards.fields.cardType.label")}:
             </dt>
             <dd>
@@ -82,13 +82,13 @@ export default function DhDomainCardView({
             </dd>
           </div>
           <div className="flex gap-1">
-            <dt className="font-medium text-gray-600">
+            <dt className="font-medium text-ink-muted">
               {t("dhDomainCards.fields.recallCost.label")}:
             </dt>
             <dd>{card.recallCost}</dd>
           </div>
         </dl>
-        <div className="border-t border-gray-200 pt-2 text-sm">
+        <div className="border-t border-rule pt-2 text-sm">
           {pageMetaFields[DhDomainCardMetaField.featureText].getDatum(
             card.featureText
           )}

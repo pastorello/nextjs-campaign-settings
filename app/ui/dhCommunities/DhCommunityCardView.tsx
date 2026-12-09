@@ -41,20 +41,20 @@ export default function DhCommunityCardView({
       ]}
     >
       {community.adjectives && (
-        <p className="italic text-gray-700">{community.adjectives}</p>
+        <p className="italic text-ink-muted">{community.adjectives}</p>
       )}
       {(places.length > 0 || factions.length > 0) && (
         <dl className="flex flex-col gap-1">
           {places.length > 0 && (
             <div className="flex flex-wrap gap-x-2">
-              <dt className="font-medium text-gray-600">
+              <dt className="font-medium text-ink-muted">
                 {t("fields.placeIds.label")}:
               </dt>
               {places.map((place) => (
                 <dd key={place.id}>
                   <Link
                     href={dashboardPath(system, `/geography?place=${place.id}`)}
-                    className="text-blue-700 underline"
+                    className="text-accent underline"
                   >
                     {place.name}
                   </Link>
@@ -64,7 +64,7 @@ export default function DhCommunityCardView({
           )}
           {factions.length > 0 && (
             <div className="flex flex-wrap gap-x-2">
-              <dt className="font-medium text-gray-600">
+              <dt className="font-medium text-ink-muted">
                 {t("fields.factionIds.label")}:
               </dt>
               {factions.map((faction) => (
@@ -74,7 +74,7 @@ export default function DhCommunityCardView({
                       system,
                       `/factions?query=${encodeURIComponent(faction.name)}`
                     )}
-                    className="text-blue-700 underline"
+                    className="text-accent underline"
                   >
                     {faction.name}
                   </Link>

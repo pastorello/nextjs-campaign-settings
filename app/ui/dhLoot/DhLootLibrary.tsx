@@ -38,7 +38,7 @@ export default function DhLootLibrary(props: { items: DhLoot[] }) {
       ) : (
         <ul
           data-testid="dh-loot-rows"
-          className="divide-y divide-gray-200 rounded-lg bg-white"
+          className="divide-y divide-rule rounded-lg border border-rule bg-surface-raised"
         >
           {props.items.map((item) => (
             <li
@@ -46,7 +46,9 @@ export default function DhLootLibrary(props: { items: DhLoot[] }) {
               className="flex flex-wrap items-center gap-x-6 gap-y-1 px-4 py-3 text-sm"
             >
               <RecordThumbnail image={item.image} name={item.name} />
-              <span className="min-w-40 flex-1 font-semibold">{item.name}</span>
+              <span className="min-w-40 flex-1 font-display font-semibold">
+                {item.name}
+              </span>
               <span>{item.rollValue ?? "—"}</span>
               <span>{show(DhLootMetaField.kind, item.lootKind)}</span>
               <span>{show(DhLootMetaField.rarity, item.lootRarity)}</span>

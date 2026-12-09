@@ -55,7 +55,7 @@ export default function DhClassPageView({
     <div className="flex w-full flex-col gap-8">
       <header className="flex flex-col gap-3">
         <h1 className={`${displayFont.className} text-2xl`}>{dhClass.name}</h1>
-        <p className="text-sm text-gray-700">
+        <p className="text-sm text-ink-muted">
           {t("daggerheart.fields.origin.label")}:{" "}
           {resolveFieldValue(
             pageMetaFields[DhClassMetaField.origin],
@@ -67,7 +67,7 @@ export default function DhClassPageView({
           <div>{pageMetaFields.description.getDatum(dhClass.description)}</div>
         )}
         <dl className="grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
-          <dt className="font-medium text-gray-600">
+          <dt className="font-medium text-ink-muted">
             {t("dhClasses.classPage.domains")}
           </dt>
           <dd>
@@ -76,7 +76,7 @@ export default function DhClassPageView({
                 <li key={domain.id}>
                   <Link
                     href={dashboardPath(system, `/domains/${domain.id}`)}
-                    className="text-blue-600 hover:underline"
+                    className="text-accent hover:underline"
                   >
                     {domain.name}
                   </Link>
@@ -84,17 +84,17 @@ export default function DhClassPageView({
               ))}
             </ul>
           </dd>
-          <dt className="font-medium text-gray-600">
+          <dt className="font-medium text-ink-muted">
             {t("dhClasses.fields.startingEvasion.label")}
           </dt>
           <dd>{dhClass.startingEvasion}</dd>
-          <dt className="font-medium text-gray-600">
+          <dt className="font-medium text-ink-muted">
             {t("dhClasses.fields.startingHp.label")}
           </dt>
           <dd>{dhClass.startingHp}</dd>
           {dhClass.classItems && (
             <>
-              <dt className="font-medium text-gray-600">
+              <dt className="font-medium text-ink-muted">
                 {t("dhClasses.fields.classItems.label")}
               </dt>
               <dd>
@@ -121,7 +121,7 @@ export default function DhClassPageView({
       <Section id="hope-feature" title={t("dhClasses.hopeFeature.legend")}>
         <div>
           <h3 className="font-semibold">{dhClass.hopeFeatureName}</h3>
-          <p className="text-sm text-gray-700">
+          <p className="text-sm text-ink-muted">
             {t("dhClasses.hopeFeature.cost")}
           </p>
           <div className="text-sm">
@@ -134,7 +134,7 @@ export default function DhClassPageView({
 
       <Section id="subclasses" title={t("dhSubclasses.page.title")}>
         {subclasses.length === 0 ? (
-          <p className="text-gray-600">
+          <p className="text-ink-muted">
             {t("dhClasses.classPage.noSubclasses")}
           </p>
         ) : (

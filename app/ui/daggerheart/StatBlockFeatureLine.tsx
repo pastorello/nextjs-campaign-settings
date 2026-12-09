@@ -31,14 +31,14 @@ export default function StatBlockFeatureLine({
         {" – "}
         <span className="italic">{kindLabel}</span>
         {feature.fear && (
-          <span className="ml-2 rounded bg-purple-800 px-1.5 py-0.5 text-xs font-semibold text-white">
+          <span className="ml-2 rounded bg-accent px-1.5 py-0.5 text-xs font-semibold text-on-accent">
             {t("dhAdversaries.statBlock.fear")}
           </span>
         )}
       </p>
       <div>{renderRichText(feature.text)}</div>
       {feature.questions && (
-        <div className="mt-1 text-gray-700 italic">
+        <div className="mt-1 text-ink-muted italic">
           {renderRichText(feature.questions)}
         </div>
       )}

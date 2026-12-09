@@ -131,7 +131,7 @@ export default function DhClassForm({
                 {t("dhClasses.hopeFeature.legend")}
               </legend>
               {/* The cost is fixed, never stored (SPEC-021 §5.4). */}
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-ink-muted">
                 {t("dhClasses.hopeFeature.cost")}
               </p>
               <div className="flex w-full">
@@ -146,7 +146,7 @@ export default function DhClassForm({
                 <legend className="px-1 text-sm font-medium">
                   {t("dhClasses.firstFeature.legend")}
                 </legend>
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-ink-muted">
                   {t("dhClasses.firstFeature.hint")}
                 </p>
                 <BespokeFormErrorSummary

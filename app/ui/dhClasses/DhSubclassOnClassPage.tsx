@@ -8,6 +8,7 @@ import groupFeaturesByTier from "@/app/lib/utils/daggerheart/groupFeaturesByTier
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import subclassAnchor from "@/app/lib/utils/daggerheart/subclassAnchor";
+import Card from "../containers/Card";
 
 /**
  * One subclass on its class's page (SPEC-021 §5.4, T6): its name, spellcast
@@ -31,14 +32,11 @@ export default function DhSubclassOnClassPage({
   );
 
   return (
-    <section
-      aria-labelledby={headingId}
-      className="rounded-lg border border-gray-200 bg-white p-4"
-    >
-      <h3 id={headingId} className="scroll-mt-4 text-lg font-bold">
+    <Card as="section" compact aria-labelledby={headingId}>
+      <h3 id={headingId} className="scroll-mt-4 font-display text-lg font-bold">
         {subclass.name}
       </h3>
-      <p className="text-sm text-gray-700">
+      <p className="text-sm text-ink-muted">
         {t("dhSubclasses.fields.spellcastTrait.label")}:{" "}
         {resolveFieldValue(
           pageMetaFields[DhSubclassMetaField.spellcastTrait],
@@ -53,7 +51,7 @@ export default function DhSubclassOnClassPage({
       )}
       {tiers.map(([tier, features]) => (
         <div key={tier} className="mt-4">
-          <h4 className="font-semibold text-gray-800">
+          <h4 className="font-display font-semibold text-ink">
             {t(`dhSubclasses.tiers.${tier}`)}
           </h4>
           <ul className="mt-1 flex flex-col gap-2">
@@ -66,6 +64,6 @@ export default function DhSubclassOnClassPage({
           </ul>
         </div>
       ))}
-    </section>
+    </Card>
   );
 }

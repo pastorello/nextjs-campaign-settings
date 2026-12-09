@@ -20,7 +20,7 @@ export default function DhDomainHeader({ domain }: { domain: DhDomain }) {
   return (
     <header
       className={clsx(
-        "overflow-hidden rounded-xl border-4 bg-white text-gray-900",
+        "overflow-hidden rounded-lg border-4 bg-surface-raised text-ink",
         colour.borderClass
       )}
     >

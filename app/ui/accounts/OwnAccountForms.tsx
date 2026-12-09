@@ -80,13 +80,16 @@ export default function OwnAccountForms({
     <div className="max-w-lg space-y-8">
       <form
         aria-labelledby="own-account-name"
-        className="space-y-3"
+        className="space-y-3 rounded-lg border border-rule bg-surface-raised p-4"
         onSubmit={(event) => {
           event.preventDefault();
           void saveName();
         }}
       >
-        <h2 id="own-account-name" className="text-lg font-semibold">
+        <h2
+          id="own-account-name"
+          className="font-display text-lg font-semibold"
+        >
           {t("ownPage.nameSection")}
         </h2>
         <FormErrorSummary
@@ -99,10 +102,10 @@ export default function OwnAccountForms({
           autoComplete="name"
           onChange={(value) => setName(String(value ?? ""))}
         />
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-ink-muted">
           {t("ownPage.email")}: {email}
         </p>
-        <p className="text-xs text-gray-600">{t("ownPage.emailHint")}</p>
+        <p className="text-xs text-ink-muted">{t("ownPage.emailHint")}</p>
         <BaseButton
           type="submit"
           buttonState={savingName ? ButtonState.Loading : ButtonState.Default}
@@ -113,13 +116,16 @@ export default function OwnAccountForms({
 
       <form
         aria-labelledby="own-account-password"
-        className="space-y-3"
+        className="space-y-3 rounded-lg border border-rule bg-surface-raised p-4"
         onSubmit={(event) => {
           event.preventDefault();
           void savePassword();
         }}
       >
-        <h2 id="own-account-password" className="text-lg font-semibold">
+        <h2
+          id="own-account-password"
+          className="font-display text-lg font-semibold"
+        >
           {t("ownPage.passwordSection")}
         </h2>
         <FormErrorSummary
@@ -143,7 +149,7 @@ export default function OwnAccountForms({
           value={newPassword}
           onChange={(value) => setNewPassword(String(value ?? ""))}
         />
-        <p className="text-xs text-gray-600">{t("ownPage.passwordHint")}</p>
+        <p className="text-xs text-ink-muted">{t("ownPage.passwordHint")}</p>
         <BaseButton
           type="submit"
           buttonState={

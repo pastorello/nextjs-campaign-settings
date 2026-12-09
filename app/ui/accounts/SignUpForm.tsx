@@ -51,13 +51,13 @@ export default function SignUpForm() {
     return (
       <section
         aria-labelledby="sign-up-done"
-        className="space-y-3 rounded-lg bg-gray-50 px-6 pb-4 pt-8"
+        className="space-y-3 rounded-lg border border-rule bg-surface-raised px-6 pb-4 pt-8"
       >
         <h1 id="sign-up-done" className={`${displayFont.className} text-2xl`}>
           {t("doneTitle")}
         </h1>
-        <p className="text-sm text-gray-700">{t("doneBody")}</p>
-        <Link href="/login" className="text-sm text-blue-700 underline">
+        <p className="text-sm text-ink-muted">{t("doneBody")}</p>
+        <Link href="/login" className="text-sm text-accent underline">
           {t("backToLogin")}
         </Link>
       </section>
@@ -67,7 +67,7 @@ export default function SignUpForm() {
   return (
     <form
       aria-labelledby="sign-up-title"
-      className="space-y-3 rounded-lg bg-gray-50 px-6 pb-4 pt-8"
+      className="space-y-3 rounded-lg border border-rule bg-surface-raised px-6 pb-4 pt-8"
       onSubmit={(event) => {
         event.preventDefault();
         void submit();
@@ -76,7 +76,7 @@ export default function SignUpForm() {
       <h1 id="sign-up-title" className={`${displayFont.className} text-2xl`}>
         {t("title")}
       </h1>
-      <p className="text-sm text-gray-700">{t("intro")}</p>
+      <p className="text-sm text-ink-muted">{t("intro")}</p>
       <FormErrorSummary
         errors={errors}
         labels={{
@@ -105,7 +105,7 @@ export default function SignUpForm() {
         value={password}
         onChange={(value) => setPassword(String(value ?? ""))}
       />
-      <p className="text-xs text-gray-600">{t("passwordHint")}</p>
+      <p className="text-xs text-ink-muted">{t("passwordHint")}</p>
       <BaseButton
         type="submit"
         className="w-full"
@@ -113,7 +113,7 @@ export default function SignUpForm() {
       >
         {t("submit")}
       </BaseButton>
-      <Link href="/login" className="block text-sm text-blue-700 underline">
+      <Link href="/login" className="block text-sm text-accent underline">
         {t("backToLogin")}
       </Link>
     </form>

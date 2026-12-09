@@ -55,13 +55,13 @@ export default function NewAccountForm() {
   return (
     <form
       aria-labelledby="new-account"
-      className="max-w-lg space-y-3 rounded-lg border border-gray-200 p-4"
+      className="max-w-lg space-y-3 rounded-lg border border-rule bg-surface-raised p-4"
       onSubmit={(event) => {
         event.preventDefault();
         void create();
       }}
     >
-      <h2 id="new-account" className="text-lg font-semibold">
+      <h2 id="new-account" className="font-display text-lg font-semibold">
         {t("page.newTitle")}
       </h2>
       <FormErrorSummary
@@ -92,7 +92,7 @@ export default function NewAccountForm() {
         value={password}
         onChange={(value) => setPassword(String(value ?? ""))}
       />
-      <p className="text-xs text-gray-600">{t("page.firstPasswordHint")}</p>
+      <p className="text-xs text-ink-muted">{t("page.firstPasswordHint")}</p>
       <Select
         label={t("page.role")}
         value={role}

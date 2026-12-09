@@ -59,19 +59,22 @@ Declared once, as Tailwind v4 `@theme` variables in `app/ui/global.css` (ADR-002
 | `--color-danger-strong`  | `#7F2414` | Hover and pressed state of `danger` (added in T1)         |
 | `--color-success`        | `#2F5D4A` | Success toasts and states                                 |
 | `--color-focus`          | `#1F4E79` | Focus ring                                                |
+| `--color-fear`           | `#4A2A6A` | Daggerheart's Fear marker (added in T4)                   |
 
 **Contrast, measured 2026-12-08** (WCAG 2.x relative luminance), against `surface` / `surface-raised` / `surface-sunken`:
 
-| Foreground              | Ratios             | Requirement  |
-| ----------------------- | ------------------ | ------------ |
-| `ink`                   | 13.4 / 14.6 / 11.7 | 4.5:1 text   |
-| `ink-muted`             | 6.8 / 7.4 / 5.9    | 4.5:1 text   |
-| `accent`                | 8.7 / 9.5 / 7.6    | 4.5:1 text   |
-| `ornament`              | 5.3 / 5.8 / 4.6    | 4.5:1 text   |
-| `danger`                | 5.7 / 6.2 / 5.0    | 4.5:1 text   |
-| `success`               | 6.4 / 7.0 / 5.6    | 4.5:1 text   |
-| `rule-strong`           | 3.5 / 3.9 / 3.1    | 3:1 non-text |
-| `on-accent` on `accent` | 9.5                | 4.5:1 text   |
+| Foreground                 | Ratios             | Requirement  |
+| -------------------------- | ------------------ | ------------ |
+| `ink`                      | 13.4 / 14.6 / 11.7 | 4.5:1 text   |
+| `ink-muted`                | 6.8 / 7.4 / 5.9    | 4.5:1 text   |
+| `accent`                   | 8.7 / 9.5 / 7.6    | 4.5:1 text   |
+| `ornament`                 | 5.3 / 5.8 / 4.6    | 4.5:1 text   |
+| `danger`                   | 5.7 / 6.2 / 5.0    | 4.5:1 text   |
+| `success`                  | 6.4 / 7.0 / 5.6    | 4.5:1 text   |
+| `rule-strong`              | 3.5 / 3.9 / 3.1    | 3:1 non-text |
+| `on-accent` on `accent`    | 9.5                | 4.5:1 text   |
+| `fear`                     | 9.7 / 10.6 / 8.5   | 4.5:1 text   |
+| `surface-raised` on `fear` | 10.6               | 4.5:1 text   |
 
 `rule` (1.75:1 on `surface-raised`) is below the 3:1 non-text floor on purpose: it is decoration. **A control's boundary must use `rule-strong`.** The canvas drew inputs with `rule`; the implementation corrects that.
 
@@ -170,7 +173,7 @@ _Fill in after the sections above are agreed._ Proposed slicing, one PR each, me
 
 4. **Daggerheart records:** the `app/ui/dh*` folders.
 
-   **Done 2026-12-09.** The domain card, the ancestry and community cards (`HeritageCardView`) and the adversary and environment stat blocks (`StatBlockView`) sit on `surface-raised` with ink text; the heritage and stat-block bands, once slate and stone, are an ink band with parchment text and a Cinzel name, framed by a 2px ink rule. A domain's band and frame keep their colour: that is campaign content, so `dhDomainColours.ts` stays on the allow-list, and so does `DhDomainCardView.test.tsx`, which asserts those classes. The eight libraries' row lists are a ruled raised panel with Cinzel names; the class library and a class page's subclasses use `Card compact`. A stat block's number labels are Cinzel eyebrows in `ink-muted`, an adversary's Fear marker is a rubric chip, and links are `accent`. `app/ui/daggerheart/` moved with the `dh*` folders, since only they use it.
+   **Done 2026-12-09.** The domain card, the ancestry and community cards (`HeritageCardView`) and the adversary and environment stat blocks (`StatBlockView`) sit on `surface-raised` with ink text; the heritage and stat-block bands, once slate and stone, are an ink band with parchment text and a Cinzel name, framed by a 2px ink rule. A domain's band and frame keep their colour: that is campaign content, so `dhDomainColours.ts` stays on the allow-list, and so does `DhDomainCardView.test.tsx`, which asserts those classes. The eight libraries' row lists are a ruled raised panel with Cinzel names; the class library and a class page's subclasses use `Card compact`. A stat block's number labels are Cinzel eyebrows in `ink-muted`, an adversary's Fear marker is a chip in a new `fear` token, a deep violet the DM asked for (2026-12-09) so it is not mistaken for the rubric accent, and links are `accent`. `app/ui/daggerheart/` moved with the `dh*` folders, since only they use it.
 
 5. **Campaigns and encounters.**
 6. **Map:** `app/modules/maps/**` and `app/ui/geography/`.

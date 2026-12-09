@@ -31,7 +31,7 @@ export default function StatBlockFeatureLine({
         {" – "}
         <span className="italic">{kindLabel}</span>
         {feature.fear && (
-          <span className="ml-2 rounded bg-accent px-1.5 py-0.5 text-xs font-semibold text-on-accent">
+          <span className="ml-2 rounded bg-fear px-1.5 py-0.5 text-xs font-semibold text-surface-raised">
             {t("dhAdversaries.statBlock.fear")}
           </span>
         )}

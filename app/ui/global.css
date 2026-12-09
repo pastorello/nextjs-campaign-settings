@@ -40,6 +40,8 @@
   --color-danger-strong: #7f2414;
   --color-success: #2f5d4a;
   --color-focus: #1f4e79;
+  /* Daggerheart's Fear: game vocabulary, not a state (SPEC-035 T4). */
+  --color-fear: #4a2a6a;
 
   /* SPEC-035 §5.2. The variables are set by `next/font` (app/ui/fonts.ts)
      on <body>. */

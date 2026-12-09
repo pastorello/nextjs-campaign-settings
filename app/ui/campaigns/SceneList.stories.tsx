@@ -80,6 +80,20 @@ export const Daggerheart: Story = {
   },
 };
 
+/** A milestone scene shows its marker in the `milestone` token (SPEC-035 T5). */
+export const DaggerheartMilestone: Story = {
+  args: {
+    rulesSystem: "daggerheart",
+    adventureTier: 2,
+    scenes: scenes.map((scene, index) =>
+      index === 0 ? { ...scene, milestone: true } : scene
+    ),
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("Traguardo")).toBeVisible();
+  },
+};
+
 export const AwardScene: Story = {
   beforeEach: () => {
     mocked(setSceneAwarded).mockResolvedValue({ ok: true });

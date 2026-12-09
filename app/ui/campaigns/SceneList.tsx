@@ -204,7 +204,7 @@ export default function SceneList({
                       {rulesSystem === "daggerheart" ? (
                         <>
                           {scene.milestone && (
-                            <p className="mt-1 text-sm font-medium text-ornament">
+                            <p className="mt-1 text-sm font-medium text-milestone">
                               {t("scene.milestone")}
                             </p>
                           )}

@@ -60,6 +60,7 @@ Declared once, as Tailwind v4 `@theme` variables in `app/ui/global.css` (ADR-002
 | `--color-success`        | `#2F5D4A` | Success toasts and states                                 |
 | `--color-focus`          | `#1F4E79` | Focus ring                                                |
 | `--color-fear`           | `#4A2A6A` | Daggerheart's Fear marker (added in T4)                   |
+| `--color-milestone`      | `#1D5C63` | Daggerheart's scene milestone (added in T5)               |
 
 **Contrast, measured 2026-12-08** (WCAG 2.x relative luminance), against `surface` / `surface-raised` / `surface-sunken`:
 
@@ -75,6 +76,7 @@ Declared once, as Tailwind v4 `@theme` variables in `app/ui/global.css` (ADR-002
 | `on-accent` on `accent`    | 9.5                | 4.5:1 text   |
 | `fear`                     | 9.7 / 10.6 / 8.5   | 4.5:1 text   |
 | `surface-raised` on `fear` | 10.6               | 4.5:1 text   |
+| `milestone`                | 6.5 / 7.0 / 5.6    | 4.5:1 text   |
 
 `rule` (1.75:1 on `surface-raised`) is below the 3:1 non-text floor on purpose: it is decoration. **A control's boundary must use `rule-strong`.** The canvas drew inputs with `rule`; the implementation corrects that.
 
@@ -177,10 +179,11 @@ _Fill in after the sections above are agreed._ Proposed slicing, one PR each, me
 
 5. **Campaigns and encounters.**
 
-   **Done 2026-12-09.** `app/ui/campaigns/` and the campaign page and its calendar page. A campaign in the list, a scene, the adventure ladder's and the budget's panels, the players and archived lists sit on `surface-raised` with a `rule` border; a creature's or a loot row inside a scene keeps a bare `rule` border, and the inline add form's well is `surface-alt`. The ladder and budget tables take the list pages' header (Cinzel, `ink-muted`, 2px accent rule), the ladder its zebra rows. Names and headings are Cinzel, secondary text `ink-muted`, links `accent`; an encounter or a battle-point total over budget is `danger`. The amber notes (a creature counted differently or left out, the lower-tier suggestion) and a scene's kind chip are gilt `ornament`; the archived banner is a `surface-alt` box with an `ornament` border. A Daggerheart scene's milestone, purple before, is gilt `ornament` too, as advancement, like a spell's level; it is a game concept, so it is the place for a token of its own if the DM wants one. The campaign calendar's components (`app/ui/calendar/`) are not part of this slice, and no slice in this list names them yet.
+   **Done 2026-12-09.** `app/ui/campaigns/` and the campaign page and its calendar page. A campaign in the list, a scene, the adventure ladder's and the budget's panels, the players and archived lists sit on `surface-raised` with a `rule` border; a creature's or a loot row inside a scene keeps a bare `rule` border, and the inline add form's well is `surface-alt`. The ladder and budget tables take the list pages' header (Cinzel, `ink-muted`, 2px accent rule), the ladder its zebra rows. Names and headings are Cinzel, secondary text `ink-muted`, links `accent`; an encounter or a battle-point total over budget is `danger`. The amber notes (a creature counted differently or left out, the lower-tier suggestion) and a scene's kind chip are gilt `ornament`; the archived banner is a `surface-alt` box with an `ornament` border. A Daggerheart scene's milestone, purple before, has a token of its own, `milestone`, a deep verdigris the DM asked for (2026-12-09): it is game vocabulary, like Fear, and kept apart from the gilt of levels and tags and from Fear's violet.
 
 6. **Map:** `app/modules/maps/**` and `app/ui/geography/`.
-7. **Auth and accounts**, then delete the allow-list and set the page ground (`body`) to `surface`/`ink` in `global.css`.
+7. **Calendars, world pages and dashboard.** Added 2026-12-09 at the DM's request, since no slice named them: the calendar components (`app/ui/calendar/`), the world and world-calendar pages, the dashboard cards (`app/ui/dashboard/cards.tsx`), the credits, error and not-found pages, and the shared pieces still on the allow-list outside the map and accounts (`FormErrorSummary`, `BespokeFormErrorSummary`, `PageForm`, `ImageInput`, the rich-text input and toolbar, `RecordLinkPicker`, `RecordLinkTargetsProvider`, `AssignLocationModal`, `Spinner`, `CrossEntitySearchResults`).
+8. **Auth and accounts**, then delete the allow-list and set the page ground (`body`) to `surface`/`ink` in `global.css`.
 
 ## 10. Open questions for the DM
 

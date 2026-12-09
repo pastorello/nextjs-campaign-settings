@@ -110,15 +110,17 @@ export function Card({
   return (
     <Link
       href={dashboardPath(system, pathMap[type])}
-      className="block rounded-xl bg-gray-50 p-2 shadow-sm transition-colors hover:bg-gray-100"
+      className="block rounded-lg border border-rule bg-surface-sunken p-2 text-ink transition-colors hover:border-rule-strong hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
       <div className="flex p-4">
-        {Icon ? <Icon className="h-5 w-5 text-gray-700" /> : null}
-        <h2 className="ml-2 text-sm font-medium">{title}</h2>
+        {Icon ? <Icon className="h-5 w-5 text-ornament" /> : null}
+        <h2 className="ml-2 font-display text-sm font-medium tracking-[.08em] text-ink-muted uppercase">
+          {title}
+        </h2>
       </div>
       <p
         className={`${displayFont.className}
-          truncate rounded-xl bg-white px-4 py-8 text-center text-2xl`}
+          truncate rounded-md bg-surface-raised px-4 py-8 text-center text-2xl`}
       >
         {value}
       </p>

@@ -102,10 +102,10 @@ describe("ImageInput (SPEC-020 T3)", () => {
     const zone = screen.getByTestId("image-drop-zone");
 
     fireEvent.dragOver(zone);
-    expect(zone).toHaveClass("border-blue-600");
+    expect(zone).toHaveClass("border-accent");
 
     fireEvent.dragLeave(zone);
-    expect(zone).not.toHaveClass("border-blue-600");
+    expect(zone).not.toHaveClass("border-accent");
   });
 
   it("opens the file picker from the upload button", () => {

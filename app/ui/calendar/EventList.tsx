@@ -103,7 +103,7 @@ export default function EventList<Event extends ListedEvent>({
       </div>
 
       {isAdding && (
-        <div className="mb-6 rounded-md border p-4">
+        <div className="mb-6 rounded-md border border-rule bg-surface-alt p-4">
           {renderForm(undefined, () => setIsAdding(false))}
         </div>
       )}
@@ -113,7 +113,7 @@ export default function EventList<Event extends ListedEvent>({
       ) : (
         groupEventsByYearAndMonth(events).map((year) => (
           <section key={year.universalYear} className="mb-8">
-            <h2 className="mb-3 border-b pb-1 text-xl font-semibold">
+            <h2 className="mb-3 border-b border-rule pb-1 font-display text-xl font-semibold">
               {formatSystemYear(
                 systemYearFromUniversalYear(
                   year.universalYear,
@@ -124,7 +124,7 @@ export default function EventList<Event extends ListedEvent>({
             </h2>
             {year.months.map((month) => (
               <section key={month.monthIndex} className="mb-4">
-                <h3 className="mb-2 text-lg font-medium text-gray-700">
+                <h3 className="mb-2 font-display text-lg font-medium text-ink-muted">
                   {displaySystem.monthNames[month.monthIndex]}
                 </h3>
                 <ul className="space-y-3">

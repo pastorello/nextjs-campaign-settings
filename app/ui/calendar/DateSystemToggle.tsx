@@ -33,7 +33,7 @@ export default function DateSystemToggle({
     <select
       aria-label={t("label")}
       value={value}
-      className="rounded-md border border-gray-200 py-2 px-3 text-sm"
+      className="rounded-md border border-rule-strong bg-surface-raised py-2 px-3 text-sm text-ink focus:outline-2 focus:outline-offset-1 focus:outline-focus"
       onChange={(event) => {
         const systemId = Number(event.target.value);
         if (!systems.some((system) => system.id === systemId)) return;

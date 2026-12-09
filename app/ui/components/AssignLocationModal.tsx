@@ -166,7 +166,7 @@ function AssignLocationModalBody({
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-ink-muted">
         {t("currentLabel", { location: currentLocationLabel })}
       </p>
       <FormErrorSummary errors={errors} />
@@ -200,7 +200,7 @@ function AssignLocationModalBody({
         <button
           type="button"
           onClick={() => setIsCreatingPlace(true)}
-          className="text-sm text-blue-600 underline"
+          className="text-sm text-accent underline"
         >
           {t("createPlace")}
         </button>

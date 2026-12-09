@@ -42,7 +42,7 @@ export default function RecordLinkTargetsProvider({
       return (
         <Link
           href={recordHref(system, domain, { id, name })}
-          className="text-blue-600 hover:underline"
+          className="text-accent hover:underline"
         >
           {text}
         </Link>

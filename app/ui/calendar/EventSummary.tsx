@@ -19,7 +19,7 @@ interface EventSummaryProps {
 /** A small pill after an event's title. */
 export function EventBadge({ children }: { children: ReactNode }) {
   return (
-    <span className="ml-2 rounded-full border px-2 py-0.5 text-xs font-medium uppercase">
+    <span className="ml-2 rounded-full border border-ornament px-2 py-0.5 text-xs font-medium text-ornament uppercase">
       {children}
     </span>
   );
@@ -41,12 +41,12 @@ export default function EventSummary({
 
   return (
     <div>
-      <p className="text-lg font-semibold">
+      <p className="font-display text-lg font-semibold">
         {event.title}
         {event.repeatsYearly && <EventBadge>{t("yearly")}</EventBadge>}
         {badges}
       </p>
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-ink-muted">
         <WorldDate
           universalDay={event.startDay}
           hour={event.startHour}
@@ -64,7 +64,7 @@ export default function EventSummary({
         )}
       </p>
       {event.description && (
-        <div className="mt-1 text-sm text-gray-700">
+        <div className="mt-1 text-sm text-ink">
           {renderRichText(event.description)}
         </div>
       )}

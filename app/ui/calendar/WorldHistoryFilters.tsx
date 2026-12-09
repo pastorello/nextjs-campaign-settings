@@ -59,8 +59,8 @@ export default function WorldHistoryFilters({
   const isFiltered = FILTERS.some(({ param }) => query[param] !== null);
 
   return (
-    <fieldset className="mt-4 rounded-md border border-gray-200 p-3">
-      <legend className="px-1 text-sm font-medium text-gray-900">
+    <fieldset className="mt-4 rounded-md border border-rule p-3">
+      <legend className="px-1 font-display text-sm font-medium text-ink">
         {t("title")}
       </legend>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -77,7 +77,7 @@ export default function WorldHistoryFilters({
       {isFiltered && (
         <button
           type="button"
-          className="mt-2 text-sm text-blue-600 underline"
+          className="mt-2 text-sm text-accent underline"
           onClick={() =>
             apply({ place: ANY, npc: ANY, deity: ANY, faction: ANY })
           }

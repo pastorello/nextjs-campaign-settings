@@ -38,7 +38,8 @@ export default function WorldHistoryMonthGrid({
       displaySystem={displaySystem}
       itemKey={(event) => event.id}
       itemStyle={() => ({
-        className: "bg-sky-100 text-sky-900",
+        className:
+          "border border-dashed border-event-history bg-event-history/15 text-event-history",
         testId: "world-history-grid-event",
       })}
       renderForm={(event, close) => (

@@ -13,12 +13,12 @@ export default async function NotFound() {
 
   return (
     <main className="flex h-full flex-col items-center justify-center gap-2">
-      <FaceFrownIcon className="w-10 text-gray-400" />
-      <h2 className="text-xl font-semibold">{t("title")}</h2>
+      <FaceFrownIcon className="w-10 text-ink-muted" />
+      <h2 className="font-display text-xl font-semibold">{t("title")}</h2>
       <p>{t("description")}</p>
       <Link
         href={dashboardPath(DEFAULT_GAME_SYSTEM)}
-        className="mt-4 rounded-md bg-blue-500 px-4 py-2 text-sm text-white transition-colors hover:bg-blue-400"
+        className="mt-4 rounded-md bg-accent px-4 py-2 text-sm text-on-accent transition-colors hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
         {t("goBack")}
       </Link>

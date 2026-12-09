@@ -20,7 +20,7 @@ const meta = {
     displaySystem: human,
     itemKey: (event: CampaignEvent) => event.id,
     itemStyle: () => ({
-      className: "bg-blue-100 text-blue-900",
+      className: "bg-event-campaign/15 text-event-campaign",
       testId: "grid-event",
     }),
     renderForm: (event: CampaignEvent, close: () => void) => (

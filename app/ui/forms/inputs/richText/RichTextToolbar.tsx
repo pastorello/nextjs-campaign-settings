@@ -174,7 +174,7 @@ export default function RichTextToolbar({
       role="toolbar"
       aria-label={t("toolbar")}
       onKeyDown={onKeyDown}
-      className="flex flex-wrap gap-1 border-b border-gray-200 p-1"
+      className="flex flex-wrap gap-1 border-b border-rule p-1"
     >
       {actions.map((action, index) => (
         <button
@@ -195,10 +195,10 @@ export default function RichTextToolbar({
             if (action.enabled) action.run();
           }}
           className={clsx(
-            "rounded p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500",
+            "rounded p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
             action.active === true
-              ? "bg-indigo-100 text-indigo-800"
-              : "text-gray-700 hover:bg-gray-100",
+              ? "bg-accent text-on-accent"
+              : "text-ink hover:bg-surface-alt",
             !action.enabled && "cursor-not-allowed opacity-40"
           )}
         >

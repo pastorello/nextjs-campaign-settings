@@ -71,7 +71,7 @@ export default function CurrentDayForm({
 
   return (
     <section
-      className="mt-4 rounded-md border border-gray-200 p-3"
+      className="mt-4 rounded-md border border-rule bg-surface-raised p-3"
       data-testid="current-day"
     >
       <p className="mb-2 text-sm" data-testid="current-day-value">

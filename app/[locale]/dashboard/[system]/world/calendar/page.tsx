@@ -53,7 +53,7 @@ export default async function CalendarPage(
     <div className="max-w-4xl space-y-8">
       <div>
         <PageTitle className="mb-2">{t("systems.title")}</PageTitle>
-        <p className="text-sm text-gray-600">{t("systems.intro")}</p>
+        <p className="text-sm text-ink-muted">{t("systems.intro")}</p>
       </div>
 
       <section className="space-y-3">
@@ -62,7 +62,7 @@ export default async function CalendarPage(
 
       <section className="space-y-3">
         <SectionTitle>{t("moon.title")}</SectionTitle>
-        <p className="text-sm text-gray-600">{t("moon.description")}</p>
+        <p className="text-sm text-ink-muted">{t("moon.description")}</p>
         <p className="text-sm">
           {t("moon.current")}{" "}
           {settings.moonNewMoonDay === null ? (

@@ -61,6 +61,12 @@
   --color-landmark-tourism: #9e3c68;
   --color-landmark-emergency: #b4400f;
   --color-landmark-utilities: #3a3530;
+  /* A calendar event's kind (SPEC-035 T7): the campaign's own events and the
+     world's history, told apart on every calendar. Each ≥5.8:1 on the three
+     grounds and ≥4.7:1 on its own 15% tint. Not the accent (an action) and
+     not `focus`'s blue. */
+  --color-event-campaign: #33407a;
+  --color-event-history: #6e4a1f;
 
   /* SPEC-035 §5.2. The variables are set by `next/font` (app/ui/fonts.ts)
      on <body>. */

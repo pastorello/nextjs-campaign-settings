@@ -35,10 +35,10 @@ export default function UpcomingEvents({
 
   return (
     <section
-      className="mt-6 rounded-md border border-gray-200 p-4"
+      className="mt-6 rounded-md border border-rule bg-surface-raised p-4"
       data-testid="upcoming-events"
     >
-      <h2 className="mb-2 text-lg font-semibold">{t("title")}</h2>
+      <h2 className="mb-2 font-display text-lg font-semibold">{t("title")}</h2>
       <ul className="mb-2 space-y-1">
         {upcoming.map(({ event, startDay }) => (
           <li key={event.id} className="text-sm">
@@ -54,7 +54,7 @@ export default function UpcomingEvents({
       </ul>
       <Link
         href={dashboardPath(system, `/campaign/${campaignId}/calendar`)}
-        className="text-sm text-blue-600 underline"
+        className="text-sm text-accent underline"
       >
         {t("openCalendar")}
       </Link>

@@ -247,9 +247,9 @@ export default function MonthGrid<Event extends GridEvent>({
           }
         }}
         className={clsx(
-          "h-24 border border-gray-200 p-1 align-top focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600",
-          isToday && "bg-sky-50 ring-2 ring-inset ring-blue-600",
-          isPast && "bg-gray-50 text-gray-600"
+          "h-24 border border-rule p-1 align-top focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
+          isPast ? "bg-surface-alt text-ink-muted" : "bg-surface-raised",
+          isToday && "ring-2 ring-inset ring-accent"
         )}
         aria-current={isToday ? "date" : undefined}
         data-testid="month-grid-day"
@@ -300,7 +300,7 @@ export default function MonthGrid<Event extends GridEvent>({
                       tabIndex={isActive ? 0 : -1}
                       className={clsx(
                         itemClass,
-                        "hover:underline focus-visible:outline-2 focus-visible:outline-blue-600"
+                        "hover:underline focus-visible:outline-2 focus-visible:outline-focus"
                       )}
                       onClick={() => setEditing(event)}
                     >
@@ -328,7 +328,7 @@ export default function MonthGrid<Event extends GridEvent>({
       >
         <caption
           id={captionId}
-          className="mb-2 text-left text-xl font-semibold"
+          className="mb-2 text-left font-display text-xl font-semibold"
         >
           {caption}
         </caption>
@@ -339,7 +339,7 @@ export default function MonthGrid<Event extends GridEvent>({
                 key={weekday}
                 scope="col"
                 role="columnheader"
-                className="border border-gray-200 bg-gray-50 p-1 text-xs font-medium"
+                className="border border-rule bg-surface-alt p-1 font-display text-xs font-medium tracking-[.08em] text-ink-muted uppercase"
               >
                 {name}
               </th>
@@ -354,7 +354,7 @@ export default function MonthGrid<Event extends GridEvent>({
                   <td
                     key={`blank-${column}`}
                     role="gridcell"
-                    className="border border-gray-200 bg-gray-100"
+                    className="border border-rule bg-surface-sunken"
                   />
                 ) : (
                   dayCell(cell)

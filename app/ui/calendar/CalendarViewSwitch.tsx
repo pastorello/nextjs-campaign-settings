@@ -32,8 +32,8 @@ export default function CalendarViewSwitch({ view }: { view: CalendarView }) {
             className={clsx(
               "rounded-md border px-3 py-1 text-sm",
               isCurrent
-                ? "border-blue-600 bg-blue-600 text-white"
-                : "border-gray-300 bg-white text-gray-800 hover:bg-gray-100"
+                ? "border-accent bg-accent text-on-accent"
+                : "border-rule-strong bg-surface-raised text-ink hover:bg-surface-alt"
             )}
           >
             {t(option === "grid" ? "month" : "list")}

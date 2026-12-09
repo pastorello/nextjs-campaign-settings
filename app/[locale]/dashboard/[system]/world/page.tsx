@@ -39,7 +39,7 @@ export default async function WorldPage(
           {t("exists", { title: root.title })}{" "}
           <Link
             href={dashboardPath(system, "/geography")}
-            className="text-blue-600 underline"
+            className="text-accent underline"
           >
             {t("viewMapLink")}
           </Link>
@@ -53,7 +53,7 @@ export default async function WorldPage(
         <li>
           <Link
             href={dashboardPath(system, "/world/calendar")}
-            className="text-blue-600 underline"
+            className="text-accent underline"
           >
             {t("calendarLink")}
           </Link>
@@ -61,7 +61,7 @@ export default async function WorldPage(
         <li>
           <Link
             href={dashboardPath(system, "/world/history")}
-            className="text-blue-600 underline"
+            className="text-accent underline"
           >
             {t("historyLink")}
           </Link>

@@ -68,7 +68,7 @@ export default async function GeographyPage(
         <p className="mb-4">{t("noWorldYet")}</p>
         <Link
           href={dashboardPath(system, "/world")}
-          className="text-blue-600 underline"
+          className="text-accent underline"
         >
           {t("createWorldLink")}
         </Link>

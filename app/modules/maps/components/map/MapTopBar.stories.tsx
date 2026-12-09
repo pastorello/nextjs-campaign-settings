@@ -9,7 +9,7 @@ const meta = {
   args: { onCategoryClick: fn() },
   decorators: [
     (Story) => (
-      <div className="relative h-24 w-full bg-gray-300">
+      <div className="relative h-24 w-full bg-surface-sunken">
         <Story />
       </div>
     ),

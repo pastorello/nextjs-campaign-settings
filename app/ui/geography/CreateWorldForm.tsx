@@ -82,9 +82,7 @@ export default function CreateWorldForm() {
           placeholder={t("form.namePlaceholder")}
         />
         {fieldError === "title" && (
-          <p className="mt-1 text-sm text-red-600">
-            {t("errors.nameRequired")}
-          </p>
+          <p className="mt-1 text-sm text-danger">{t("errors.nameRequired")}</p>
         )}
       </div>
 
@@ -99,7 +97,7 @@ export default function CreateWorldForm() {
           />
         </Field>
         {fieldError === "map" && (
-          <p className="mt-1 text-sm text-red-600">{t("errors.mapRequired")}</p>
+          <p className="mt-1 text-sm text-danger">{t("errors.mapRequired")}</p>
         )}
       </div>
 

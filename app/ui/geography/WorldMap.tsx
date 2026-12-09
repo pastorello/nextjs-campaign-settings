@@ -588,7 +588,7 @@ function WorldMap({
         <button
           type="button"
           onClick={clearMarkers}
-          className="absolute top-4 right-4 z-[1000] flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-lg hover:bg-gray-50 transition-colors"
+          className="absolute top-4 right-4 z-[1000] flex items-center gap-2 rounded-lg bg-surface-raised px-3 py-2 text-sm font-medium text-ink border border-rule hover:bg-surface-alt transition-colors"
         >
           {tTemporaryMarkers("clear", { count: markers.length })}
         </button>

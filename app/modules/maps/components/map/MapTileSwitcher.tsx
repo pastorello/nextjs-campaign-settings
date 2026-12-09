@@ -59,7 +59,7 @@ export function MapTileSwitcher({
             : "opacity-0 translate-y-4 sm:translate-y-0 sm:-translate-x-4 pointer-events-none"
         }`}
       >
-        <div className="flex items-center gap-2 bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-1 border border-gray-200 dark:border-gray-700">
+        <div className="flex items-center gap-2 bg-surface-raised rounded-2xl shadow-xl p-1 border border-rule">
           {layerOptions.map((layer) => (
             <button
               key={layer.id}
@@ -67,8 +67,8 @@ export function MapTileSwitcher({
               disabled={!layer.provider}
               className={`flex flex-col items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl transition-all ${
                 selectedProviderId === layer.id
-                  ? "bg-blue-50 dark:bg-blue-900/30 ring-2 ring-blue-500 dark:ring-blue-400"
-                  : "hover:bg-gray-50 dark:hover:bg-gray-700"
+                  ? "bg-surface-alt ring-2 ring-focus"
+                  : "hover:bg-surface-alt"
               } ${!layer.provider ? "opacity-50 cursor-not-allowed" : ""}`}
               title={layer.label}
             >
@@ -81,7 +81,7 @@ export function MapTileSwitcher({
                   className="object-cover"
                 />
               </div>
-              <span className="text-[10px] sm:text-xs font-medium text-gray-700 dark:text-gray-300">
+              <span className="text-[10px] sm:text-xs font-medium text-ink">
                 {layer.label}
               </span>
             </button>
@@ -92,7 +92,7 @@ export function MapTileSwitcher({
       {/* Main Tile Button */}
       <div className="flex flex-col items-center gap-1">
         <button
-          className="overflow-hidden rounded-lg bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-all"
+          className="overflow-hidden rounded-lg bg-surface-raised shadow-lg hover:shadow-xl transition-all"
           aria-label="Tile layer options"
         >
           <div className="relative h-16 w-16 sm:h-18 sm:w-20">
@@ -104,7 +104,7 @@ export function MapTileSwitcher({
               className="object-cover"
             />
           </div>
-          <span className="block bg-white dark:bg-gray-800 px-2 py-1 text-[10px] sm:text-xs font-medium text-gray-700 dark:text-gray-300">
+          <span className="block bg-surface-raised px-2 py-1 text-[10px] sm:text-xs font-medium text-ink">
             {selectedLayer.label}
           </span>
         </button>

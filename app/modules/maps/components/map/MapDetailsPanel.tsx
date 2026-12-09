@@ -78,7 +78,7 @@ export function MapDetailsPanel({ country, onClose }: MapDetailsPanelProps) {
     <div className="flex flex-col h-full">
       {/* Header Image - Hidden on mobile */}
       {!isMobile && (
-        <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-blue-400 to-blue-600">
+        <div className="relative h-48 w-full overflow-hidden bg-ink">
           {/* Background landscape image */}
           <Image
             src="/vecteezy_village-and-mountains-landscape-illustration_11871677-1.jpg"
@@ -89,62 +89,56 @@ export function MapDetailsPanel({ country, onClose }: MapDetailsPanelProps) {
             priority
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent z-10" />
+          <div className="absolute inset-0 bg-ink/60 z-10" />
 
           {/* Country name overlay */}
           <div className="absolute bottom-4 left-6 right-6 z-20">
-            <h2 className="text-3xl font-bold text-white drop-shadow-lg">
+            <h2 className="font-display text-3xl font-bold text-surface-raised">
               {countryName}
             </h2>
             {countryCode && (
-              <p className="text-sm text-white/90 mt-1 drop-shadow">
-                {countryCode}
-              </p>
+              <p className="text-sm text-surface-raised mt-1">{countryCode}</p>
             )}
           </div>
         </div>
       )}
 
       {/* Content - Custom thin scrollbar */}
-      <div className="flex-1 overflow-y-auto bg-white dark:bg-gray-900 scrollbar-thin">
+      <div className="flex-1 overflow-y-auto bg-surface-raised scrollbar-thin">
         {/* Country Name - Only show on mobile since desktop has it in header */}
         {isMobile && (
-          <div className="px-6 py-4 border-b dark:border-gray-800">
-            <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">
-              {countryName}
-            </h2>
+          <div className="px-6 py-4 border-b">
+            <h2 className="text-2xl font-semibold text-ink">{countryName}</h2>
             {countryCode && (
-              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                {countryCode}
-              </p>
+              <p className="text-sm text-ink-muted mt-1">{countryCode}</p>
             )}
           </div>
         )}
 
         {/* Action Buttons */}
-        <div className="px-6 py-4 border-b dark:border-gray-800">
+        <div className="px-6 py-4 border-b">
           <div className="grid grid-cols-4 gap-2">
-            <button className="flex flex-col items-center gap-1.5 p-2 rounded-full bg-teal-600 hover:bg-teal-700 transition-colors">
-              <Navigation className="h-5 w-5 text-white" />
-              <span className="text-[10px] font-medium text-white leading-tight">
+            <button className="flex flex-col items-center gap-1.5 p-2 rounded-full bg-accent hover:bg-accent-strong transition-colors">
+              <Navigation className="h-5 w-5 text-on-accent" />
+              <span className="text-[10px] font-medium text-on-accent leading-tight">
                 Directions
               </span>
             </button>
-            <button className="flex flex-col items-center gap-1.5 p-2 rounded-full bg-blue-100 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">
-              <Bookmark className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-              <span className="text-[10px] font-medium text-gray-700 dark:text-gray-300 leading-tight">
+            <button className="flex flex-col items-center gap-1.5 p-2 rounded-full bg-surface-alt hover:bg-surface-sunken transition-colors">
+              <Bookmark className="h-5 w-5 text-accent" />
+              <span className="text-[10px] font-medium text-ink leading-tight">
                 Save
               </span>
             </button>
-            <button className="flex flex-col items-center gap-1.5 p-2 rounded-full bg-blue-100 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">
-              <MapPin className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-              <span className="text-[10px] font-medium text-gray-700 dark:text-gray-300 leading-tight">
+            <button className="flex flex-col items-center gap-1.5 p-2 rounded-full bg-surface-alt hover:bg-surface-sunken transition-colors">
+              <MapPin className="h-5 w-5 text-accent" />
+              <span className="text-[10px] font-medium text-ink leading-tight">
                 Nearby
               </span>
             </button>
-            <button className="flex flex-col items-center gap-1.5 p-2 rounded-full bg-blue-100 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">
-              <Share2 className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-              <span className="text-[10px] font-medium text-gray-700 dark:text-gray-300 leading-tight">
+            <button className="flex flex-col items-center gap-1.5 p-2 rounded-full bg-surface-alt hover:bg-surface-sunken transition-colors">
+              <Share2 className="h-5 w-5 text-accent" />
+              <span className="text-[10px] font-medium text-ink leading-tight">
                 Share
               </span>
             </button>
@@ -153,11 +147,9 @@ export function MapDetailsPanel({ country, onClose }: MapDetailsPanelProps) {
 
         {/* Quick Facts */}
         <div className="px-6 py-4">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
-            Quick facts
-          </h3>
+          <h3 className="text-lg font-semibold text-ink mb-3">Quick facts</h3>
           {countryInfo ? (
-            <div className="space-y-3 text-sm text-gray-700 dark:text-gray-300">
+            <div className="space-y-3 text-sm text-ink">
               <p>
                 {countryInfo.name?.official || countryName} is a country
                 {countryInfo.region && ` in ${countryInfo.region}`}
@@ -169,9 +161,7 @@ export function MapDetailsPanel({ country, onClose }: MapDetailsPanelProps) {
               <div className="grid grid-cols-2 gap-3 pt-2">
                 {countryInfo.population && (
                   <div>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
-                      Population
-                    </p>
+                    <p className="text-xs text-ink-muted">Population</p>
                     <p className="font-medium">
                       {countryInfo.population.toLocaleString()}
                     </p>
@@ -179,9 +169,7 @@ export function MapDetailsPanel({ country, onClose }: MapDetailsPanelProps) {
                 )}
                 {countryInfo.area && (
                   <div>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
-                      Area
-                    </p>
+                    <p className="text-xs text-ink-muted">Area</p>
                     <p className="font-medium">
                       {countryInfo.area.toLocaleString()} km²
                     </p>
@@ -189,17 +177,13 @@ export function MapDetailsPanel({ country, onClose }: MapDetailsPanelProps) {
                 )}
                 {countryInfo.capital?.[0] && (
                   <div>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
-                      Capital
-                    </p>
+                    <p className="text-xs text-ink-muted">Capital</p>
                     <p className="font-medium">{countryInfo.capital[0]}</p>
                   </div>
                 )}
                 {countryInfo.currencies && (
                   <div>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
-                      Currency
-                    </p>
+                    <p className="text-xs text-ink-muted">Currency</p>
                     <p className="font-medium">
                       {Object.values(countryInfo.currencies)[0]?.name}
                     </p>
@@ -209,9 +193,7 @@ export function MapDetailsPanel({ country, onClose }: MapDetailsPanelProps) {
 
               {countryInfo.languages && (
                 <div className="pt-2">
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">
-                    Languages
-                  </p>
+                  <p className="text-xs text-ink-muted mb-1">Languages</p>
                   <p className="font-medium">
                     {Object.values(countryInfo.languages).join(", ")}
                   </p>
@@ -220,19 +202,17 @@ export function MapDetailsPanel({ country, onClose }: MapDetailsPanelProps) {
             </div>
           ) : (
             <div className="animate-pulse space-y-2">
-              <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4" />
-              <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-full" />
-              <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-5/6" />
+              <div className="h-4 bg-surface-sunken rounded w-3/4" />
+              <div className="h-4 bg-surface-sunken rounded w-full" />
+              <div className="h-4 bg-surface-sunken rounded w-5/6" />
             </div>
           )}
         </div>
 
         {/* Photos Section */}
         {countryInfo?.flags?.svg && (
-          <div className="px-6 py-4 border-t dark:border-gray-800">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
-              Flag
-            </h3>
+          <div className="px-6 py-4 border-t">
+            <h3 className="text-lg font-semibold text-ink mb-3">Flag</h3>
             <div className="relative rounded-lg overflow-hidden shadow-md border h-40">
               <Image
                 src={countryInfo.flags.svg}
@@ -262,10 +242,10 @@ export function MapDetailsPanel({ country, onClose }: MapDetailsPanelProps) {
       >
         <Drawer.Portal>
           <Drawer.Content
-            className="fixed flex flex-col bg-white dark:bg-gray-900 rounded-t-[10px] bottom-0 left-0 right-0 h-full max-h-[97%] !z-[1100] shadow-[0_-10px_40px_rgba(0,0,0,0.2)]"
+            className="fixed flex flex-col bg-surface-raised rounded-t-[10px] bottom-0 left-0 right-0 h-full max-h-[97%] !z-[1100] shadow-[0_-10px_40px_rgba(0,0,0,0.2)]"
             aria-describedby={undefined}
           >
-            <div className="mx-auto mt-4 h-2 w-[100px] rounded-full bg-gray-300 dark:bg-gray-600" />
+            <div className="mx-auto mt-4 h-2 w-[100px] rounded-full bg-rule" />
             <div className="flex-1 overflow-hidden">
               <Drawer.Title className="sr-only">
                 {String(countryName)}
@@ -281,17 +261,17 @@ export function MapDetailsPanel({ country, onClose }: MapDetailsPanelProps) {
   // Desktop: Side Panel
   return (
     <div
-      className={`absolute top-0 left-0 h-full w-96 bg-white dark:bg-gray-900 shadow-2xl z-[1000] transform transition-transform duration-300 ${
+      className={`absolute top-0 left-0 h-full w-96 bg-surface-raised shadow-2xl z-[1000] transform transition-transform duration-300 ${
         country ? "translate-x-0" : "-translate-x-full"
       }`}
     >
       {/* Close Button */}
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/90 dark:bg-gray-800/90 hover:bg-white dark:hover:bg-gray-800 shadow-lg transition-colors"
+        className="absolute top-4 right-4 z-10 p-2 rounded-full bg-surface-raised/90 hover:bg-surface-raised shadow-lg transition-colors"
         aria-label="Close"
       >
-        <X className="h-5 w-5 text-gray-700 dark:text-gray-300" />
+        <X className="h-5 w-5 text-ink" />
       </button>
 
       {content}

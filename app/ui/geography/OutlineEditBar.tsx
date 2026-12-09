@@ -26,7 +26,7 @@ export default function OutlineEditBar({
     <div
       role="region"
       aria-label={title}
-      className="absolute left-1/2 top-3 z-[1000] flex max-w-[90%] -translate-x-1/2 flex-col gap-2 rounded-lg bg-white/95 p-3 text-sm text-gray-800 shadow-lg md:flex-row md:items-center"
+      className="absolute left-1/2 top-3 z-[1000] flex max-w-[90%] -translate-x-1/2 flex-col gap-2 rounded-lg bg-surface-raised/95 p-3 text-sm text-ink border border-rule md:flex-row md:items-center"
     >
       <p>
         <span className="font-semibold">{title}</span> — {t("hint")}

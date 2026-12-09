@@ -10,7 +10,7 @@ const meta = {
   // It is positioned over a map, so it needs a box to sit in.
   decorators: [
     (Story) => (
-      <div className="relative h-32 w-full bg-gray-200">
+      <div className="relative h-32 w-full bg-surface-sunken">
         <Story />
       </div>
     ),

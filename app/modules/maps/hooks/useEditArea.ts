@@ -221,7 +221,9 @@ export function useEditArea({
       };
 
       const outline = L.polygon(ring, {
-        color: "#2563eb",
+        // SPEC-035 §5.6 — token classes beat the SVG attributes Leaflet
+        // writes from its default `color`.
+        className: "stroke-accent fill-accent",
         weight: 2,
         dashArray: "6,4",
         fillOpacity: 0.12,
@@ -271,7 +273,7 @@ export function useEditArea({
           keyboard: true,
           icon: handleIcon(
             "area-edit-vertex",
-            '<div class="h-3.5 w-3.5 rounded-sm border-2 border-blue-600 bg-white shadow"></div>'
+            '<div class="h-3.5 w-3.5 rounded-sm border-2 border-accent bg-surface-raised shadow"></div>'
           ),
         }).addTo(map);
         layers.push(handle);
@@ -316,7 +318,7 @@ export function useEditArea({
           keyboard: true,
           icon: handleIcon(
             "area-edit-midpoint",
-            '<div class="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-blue-600 bg-white text-[10px] leading-none text-blue-700 shadow" aria-hidden="true">+</div>'
+            '<div class="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-accent bg-surface-raised text-[10px] leading-none text-accent shadow" aria-hidden="true">+</div>'
           ),
         }).addTo(map);
         layers.push(handle);
@@ -342,7 +344,7 @@ export function useEditArea({
         keyboard: true,
         icon: handleIcon(
           "area-edit-centre",
-          '<div class="h-3.5 w-3.5 rotate-45 border-2 border-emerald-600 bg-emerald-200 shadow"></div>'
+          '<div class="h-3.5 w-3.5 rotate-45 border-2 border-ornament bg-surface-raised shadow"></div>'
         ),
       }).addTo(map);
       layers.push(centreHandle);

@@ -28,7 +28,7 @@ const meta = {
   decorators: [
     (Story) => (
       <MapProvider>
-        <div className="relative h-96 w-full bg-gray-200">
+        <div className="relative h-96 w-full bg-surface-sunken">
           <Story />
         </div>
       </MapProvider>

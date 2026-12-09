@@ -92,11 +92,11 @@ class MapErrorBoundaryClass extends Component<
   override render() {
     if (this.state.hasError) {
       return (
-        <div className="flex items-center justify-center w-full h-full bg-zinc-100">
-          <div className="max-w-md p-8 bg-white rounded-lg shadow-lg text-center">
+        <div className="flex items-center justify-center w-full h-full bg-surface-alt">
+          <div className="max-w-md p-8 bg-surface-raised rounded-lg border border-rule text-center">
             <div className="mb-4">
               <svg
-                className="w-16 h-16 mx-auto text-red-500"
+                className="w-16 h-16 mx-auto text-danger"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -110,35 +110,35 @@ class MapErrorBoundaryClass extends Component<
               </svg>
             </div>
 
-            <h2 className="text-2xl font-bold text-zinc-900 mb-2">
+            <h2 className="text-2xl font-bold text-ink mb-2">
               {this.props.title}
             </h2>
 
-            <p className="text-zinc-600 mb-6">
+            <p className="text-ink-muted mb-6">
               {this.state.error?.message || this.props.defaultMessage}
             </p>
 
             <div className="space-y-3">
               <button
                 onClick={this.handleReset}
-                className="w-full px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors font-medium"
+                className="w-full px-4 py-2 bg-accent hover:bg-accent-strong text-on-accent rounded-lg transition-colors font-medium"
               >
                 {this.props.tryAgain}
               </button>
 
               <button
                 onClick={this.handleGoHome}
-                className="w-full px-4 py-2 bg-zinc-200 hover:bg-zinc-300 text-zinc-900 rounded-lg transition-colors font-medium"
+                className="w-full px-4 py-2 bg-surface-sunken hover:bg-rule text-ink rounded-lg transition-colors font-medium"
               >
                 {this.props.goHome}
               </button>
             </div>
 
             <details className="mt-6 text-left">
-              <summary className="cursor-pointer text-sm text-zinc-500 hover:text-zinc-700">
+              <summary className="cursor-pointer text-sm text-ink-muted hover:text-ink">
                 {this.props.technicalDetails}
               </summary>
-              <pre className="mt-2 p-3 bg-zinc-100 rounded text-xs overflow-auto text-zinc-800">
+              <pre className="mt-2 p-3 bg-surface-alt rounded text-xs overflow-auto text-ink">
                 {this.state.error?.stack || this.props.noStackTrace}
               </pre>
             </details>

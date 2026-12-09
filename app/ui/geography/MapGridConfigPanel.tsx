@@ -168,7 +168,7 @@ export default function MapGridConfigPanel({
           <Select
             value={scale}
             onChange={(event) => setScale(toInitialScale(event.target.value))}
-            className="flex h-[32px] w-full items-center rounded-md border bg-white px-[5px]"
+            className="flex h-[32px] w-full items-center rounded-md border bg-surface-raised px-[5px]"
           >
             {gridScales.map((option) => (
               <option key={option.value} value={option.value}>
@@ -177,7 +177,7 @@ export default function MapGridConfigPanel({
             ))}
           </Select>
         </Field>
-        <p className="text-sm text-gray-700">
+        <p className="text-sm text-ink">
           <span className="font-bold uppercase">
             {tPanel("derivedRows.label")}
           </span>{" "}

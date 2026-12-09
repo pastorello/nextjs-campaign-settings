@@ -204,7 +204,7 @@ export default function RemovePlaceDialog({
       size="small"
     >
       {isLoadingImpact ? (
-        <p className="text-sm text-gray-600">{t("loading")}</p>
+        <p className="text-sm text-ink-muted">{t("loading")}</p>
       ) : (
         impact !== null &&
         (offersChoice ? (
@@ -247,7 +247,7 @@ export default function RemovePlaceDialog({
             ]}
           />
         ) : (
-          <div className="space-y-2 text-sm text-gray-600">{deleteImpact}</div>
+          <div className="space-y-2 text-sm text-ink-muted">{deleteImpact}</div>
         ))
       )}
 

@@ -142,14 +142,14 @@ export default function PlaceEntityList({
 
   return (
     <section className="mb-3">
-      <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-500">
+      <h4 className="mb-1 font-display text-xs font-semibold uppercase tracking-[.08em] text-ink-muted">
         {t("entities")}
       </h4>
 
       {isLoading ? (
-        <p className="text-sm text-gray-500">{t("entitiesLoading")}</p>
+        <p className="text-sm text-ink-muted">{t("entitiesLoading")}</p>
       ) : entities.length === 0 ? (
-        <p className="text-sm text-gray-500">{t("entitiesEmpty")}</p>
+        <p className="text-sm text-ink-muted">{t("entitiesEmpty")}</p>
       ) : (
         // Scrolls within the popover so the actions below stay visible
         // however long the list gets (§5 edge cases).
@@ -161,9 +161,7 @@ export default function PlaceEntityList({
             >
               <span className="flex min-w-0 items-center gap-2">
                 <RecordThumbnail image={entity.image} name={entity.name} />
-                <span className="truncate text-sm text-gray-700">
-                  {entity.name}
-                </span>
+                <span className="truncate text-sm text-ink">{entity.name}</span>
               </span>
               {!readOnly && (
                 <button
@@ -171,7 +169,7 @@ export default function PlaceEntityList({
                   disabled={detachingKey === rowKey(entity)}
                   onClick={() => void handleDetach(entity)}
                   aria-label={t("detach", { name: entity.name })}
-                  className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded p-1 text-ink-muted hover:bg-surface-alt hover:text-danger disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>

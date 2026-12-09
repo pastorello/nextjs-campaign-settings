@@ -348,7 +348,7 @@ test("the map grid configuration panel has no accessibility violations", async (
   // every node in it — nondeterministically, depending on where the fade
   // had got to. Same lesson as the networkidle wait above.
   await page.waitForFunction(() => {
-    const panel = document.querySelector('[role="dialog"] .bg-white');
+    const panel = document.querySelector('[role="dialog"] .bg-surface-raised');
     return panel !== null && getComputedStyle(panel).opacity === "1";
   });
 

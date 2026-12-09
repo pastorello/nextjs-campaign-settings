@@ -101,7 +101,9 @@ export default function MapGridOverlay({
         }
 
         layer = L.polyline(lines, {
-          color: "#0f172a",
+          // SPEC-035 §5.6 — ink through its token class (beats the SVG
+          // attribute Leaflet writes from its default `color`).
+          className: "stroke-ink",
           weight: 1,
           opacity: 0.4,
           interactive: false,
@@ -133,7 +135,7 @@ export default function MapGridOverlay({
   const squareMeters = metersPerSquare(scale);
 
   return (
-    <div className="absolute bottom-24 sm:bottom-8 left-4 z-[1000] rounded-lg bg-white px-3 py-2 text-sm text-gray-700 shadow-lg">
+    <div className="absolute bottom-24 sm:bottom-8 left-4 z-[1000] rounded-lg bg-surface-raised px-3 py-2 text-sm text-ink border border-rule">
       <p>
         {t("squareEquals", { distance: formatMeters(squareMeters, locale) })}
       </p>

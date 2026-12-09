@@ -378,7 +378,7 @@ export function usePOIManager(
           icon: L.divIcon({
             className: "custom-poi-marker",
             html: `
-          <div class="w-8 h-8 flex items-center justify-center -rotate-45 shadow-[0_3px_8px_rgba(0,0,0,0.3)] border-3 border-white rounded-[50%_50%_50%_0] ${markerBgClass}">
+          <div class="w-8 h-8 flex items-center justify-center -rotate-45 ring-1 ring-ink/40 border-3 border-surface-raised rounded-[50%_50%_50%_0] ${markerBgClass}">
             <div class="rotate-45 text-sm" aria-hidden="true">📍</div>
           </div>
         `,

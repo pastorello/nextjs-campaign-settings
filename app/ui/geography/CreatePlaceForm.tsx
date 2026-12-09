@@ -85,11 +85,9 @@ export default function CreatePlaceForm({
   return (
     <section
       aria-label={tCreate("title")}
-      className="space-y-3 rounded-lg border border-gray-200 p-3"
+      className="space-y-3 rounded-lg border border-rule p-3"
     >
-      <h3 className="text-sm font-semibold text-gray-900">
-        {tCreate("title")}
-      </h3>
+      <h3 className="text-sm font-semibold text-ink">{tCreate("title")}</h3>
       <FormErrorSummary errors={errors} />
       <Select
         label={tCreate("kindLabel")}
@@ -117,7 +115,7 @@ export default function CreatePlaceForm({
           ...zones.map((zone) => ({ value: zone.id, label: zone.title })),
         ]}
       />
-      <p className="text-xs text-gray-600">{tCreate("unplacedNote")}</p>
+      <p className="text-xs text-ink-muted">{tCreate("unplacedNote")}</p>
       <div className="flex justify-end gap-2">
         <BaseButton variant={ButtonVariant.neutral} onClick={onCancel}>
           {tCreate("cancel")}

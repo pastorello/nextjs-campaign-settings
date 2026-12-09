@@ -13,7 +13,7 @@ export function MapThemeSwitcher() {
   // Prevent hydration mismatch
   if (!mounted) {
     return (
-      <button className="rounded-full bg-white p-2 shadow-lg">
+      <button className="rounded-full bg-surface-raised p-2 shadow-lg">
         <div className="h-5 w-5" />
       </button>
     );
@@ -22,16 +22,16 @@ export function MapThemeSwitcher() {
   return (
     <button
       onClick={toggleTheme}
-      className="rounded-full bg-white dark:bg-gray-800 p-2 shadow-lg hover:bg-gray-50 transition-colors"
+      className="rounded-full bg-surface-raised p-2 shadow-lg hover:bg-surface-alt transition-colors"
       title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       aria-label={
         theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
       }
     >
       {theme === "dark" ? (
-        <Sun className="h-5 w-5 text-gray-200" />
+        <Sun className="h-5 w-5 text-ink-muted" />
       ) : (
-        <Moon className="h-5 w-5 text-gray-600" />
+        <Moon className="h-5 w-5 text-ink-muted" />
       )}
     </button>
   );

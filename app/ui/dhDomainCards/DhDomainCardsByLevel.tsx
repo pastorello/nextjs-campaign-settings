@@ -26,7 +26,7 @@ export default function DhDomainCardsByLevel({
   const idPrefix = useId();
 
   if (cards.length === 0) {
-    return <p className="text-gray-600">{t("page.emptyMessage")}</p>;
+    return <p className="text-ink-muted">{t("page.emptyMessage")}</p>;
   }
 
   const LevelHeading = levelHeading;
@@ -41,7 +41,7 @@ export default function DhDomainCardsByLevel({
         <section key={level} aria-labelledby={`${idPrefix}-level-${level}`}>
           <LevelHeading
             id={`${idPrefix}-level-${level}`}
-            className="mb-3 text-lg font-semibold"
+            className="mb-3 font-display text-lg font-semibold"
           >
             {t("card.level", { level })}
           </LevelHeading>

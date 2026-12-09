@@ -85,6 +85,11 @@ const COLOURS = [
     use: "Success states — 6.4 / 7.0 / 5.6",
   },
   { token: "focus", swatch: "bg-focus", use: "Focus ring" },
+  {
+    token: "fear",
+    swatch: "bg-fear",
+    use: "Daggerheart's Fear marker — 9.7 / 10.6 / 8.5",
+  },
 ];
 
 export const Colours: Story = {

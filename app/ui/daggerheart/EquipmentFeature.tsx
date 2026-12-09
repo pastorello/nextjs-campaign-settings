@@ -13,7 +13,7 @@ export default function EquipmentFeature({
 }) {
   if (!name || !text) return null;
   return (
-    <section className="border-t border-gray-200 pt-2">
+    <section className="border-t border-rule pt-2">
       <p className="font-semibold">{name}</p>
       <div>{renderRichText(text)}</div>
     </section>

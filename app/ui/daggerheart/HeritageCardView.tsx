@@ -44,11 +44,14 @@ export default function HeritageCardView({
     <article
       aria-labelledby={headingId}
       data-testid={testId}
-      className="flex min-h-72 w-full flex-col overflow-hidden rounded-xl border-4 border-slate-700 bg-white text-gray-900 shadow-md"
+      className="flex min-h-72 w-full flex-col overflow-hidden rounded-lg border-2 border-ink bg-surface-raised text-ink"
     >
-      <div className="flex items-center gap-3 bg-slate-700 px-3 py-2 text-white">
+      <div className="flex items-center gap-3 bg-ink px-3 py-2 text-surface-raised">
         <RecordThumbnail image={image} name={imageAlt} />
-        <Heading id={headingId} className="min-w-0 flex-1 text-lg font-bold">
+        <Heading
+          id={headingId}
+          className="min-w-0 flex-1 font-display text-lg font-bold"
+        >
           {name}
         </Heading>
       </div>
@@ -57,7 +60,7 @@ export default function HeritageCardView({
         {features.map((feature, index) => (
           <section
             key={index}
-            className="border-t border-gray-200 pt-2 first:border-t-0 first:pt-0"
+            className="border-t border-rule pt-2 first:border-t-0 first:pt-0"
           >
             <p className="font-semibold">{feature.name}</p>
             <div>{feature.text}</div>

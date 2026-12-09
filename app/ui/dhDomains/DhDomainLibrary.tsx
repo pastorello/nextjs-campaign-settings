@@ -28,7 +28,7 @@ export default function DhDomainLibrary(props: { items: DhDomain[] }) {
             key={domain.id}
             aria-labelledby={`dh-domain-${domain.id}`}
             className={clsx(
-              "overflow-hidden rounded-xl border-4 bg-white text-gray-900",
+              "overflow-hidden rounded-lg border-4 bg-surface-raised text-ink",
               colour.borderClass
             )}
           >
@@ -43,7 +43,10 @@ export default function DhDomainLibrary(props: { items: DhDomain[] }) {
                 name={t("emblemAlt", { domain: domain.name })}
                 size="md"
               />
-              <h2 id={`dh-domain-${domain.id}`} className="text-xl font-bold">
+              <h2
+                id={`dh-domain-${domain.id}`}
+                className="font-display text-xl font-bold"
+              >
                 <Link
                   href={dashboardPath(system, `/domains/${domain.id}`)}
                   className="underline-offset-2 hover:underline"

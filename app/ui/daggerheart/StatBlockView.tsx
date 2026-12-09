@@ -35,12 +35,12 @@ export default function StatBlockView({
     <article
       aria-labelledby={headingId}
       data-testid={testId}
-      className="flex w-full flex-col overflow-hidden rounded-xl border-4 border-stone-800 bg-white text-gray-900 shadow-md"
+      className="flex w-full flex-col overflow-hidden rounded-lg border-2 border-ink bg-surface-raised text-ink"
     >
-      <div className="flex items-center gap-3 bg-stone-800 px-3 py-2 text-white">
+      <div className="flex items-center gap-3 bg-ink px-3 py-2 text-surface-raised">
         <RecordThumbnail image={image} name={imageAlt} />
         <div className="min-w-0 flex-1">
-          <Heading id={headingId} className="text-lg font-bold">
+          <Heading id={headingId} className="font-display text-lg font-bold">
             {name}
           </Heading>
           <p className="text-sm">{headerLine}</p>
@@ -61,7 +61,9 @@ export function StatBlockNumber({
 }) {
   return (
     <div className="flex flex-col">
-      <dt className="text-xs font-semibold text-gray-700 uppercase">{label}</dt>
+      <dt className="font-display text-xs font-semibold tracking-[.08em] text-ink-muted uppercase">
+        {label}
+      </dt>
       <dd className="text-base font-bold">{value}</dd>
     </div>
   );

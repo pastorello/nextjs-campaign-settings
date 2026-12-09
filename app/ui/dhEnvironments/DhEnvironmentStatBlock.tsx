@@ -58,7 +58,7 @@ export default function DhEnvironmentStatBlock({
           {environment.impulses}
         </p>
       )}
-      <dl className="flex flex-wrap gap-x-6 gap-y-2 border-y border-gray-200 py-2">
+      <dl className="flex flex-wrap gap-x-6 gap-y-2 border-y border-rule py-2">
         <StatBlockNumber
           label={t("daggerheart.fields.difficulty.label")}
           value={environment.difficulty}
@@ -77,7 +77,7 @@ export default function DhEnvironmentStatBlock({
                   system,
                   `/adversaries?query=${encodeURIComponent(adversary.name)}&view=cards`
                 )}
-                className="underline"
+                className="text-accent underline"
               >
                 {adversary.name}
               </Link>
@@ -97,7 +97,7 @@ export default function DhEnvironmentStatBlock({
               {index > 0 && ", "}
               <Link
                 href={dashboardPath(system, `/geography?place=${place.id}`)}
-                className="underline"
+                className="text-accent underline"
               >
                 {place.name}
               </Link>
@@ -106,7 +106,7 @@ export default function DhEnvironmentStatBlock({
         </p>
       )}
       {features.length > 0 && (
-        <section className="border-t border-gray-200 pt-2">
+        <section className="border-t border-rule pt-2">
           <p className="mb-1 font-semibold uppercase">
             {t("dhEnvironments.statBlock.features")}
           </p>

@@ -69,7 +69,7 @@ export default function DhAdversaryStatBlock({
           {renderRichText(adversary.motives)}
         </div>
       )}
-      <dl className="flex flex-wrap gap-x-6 gap-y-2 border-y border-gray-200 py-2">
+      <dl className="flex flex-wrap gap-x-6 gap-y-2 border-y border-rule py-2">
         <StatBlockNumber
           label={t("daggerheart.fields.difficulty.label")}
           value={adversary.difficulty}
@@ -114,7 +114,7 @@ export default function DhAdversaryStatBlock({
         </p>
       )}
       {features.length > 0 && (
-        <section className="border-t border-gray-200 pt-2">
+        <section className="border-t border-rule pt-2">
           <p className="mb-1 font-semibold uppercase">
             {t("dhAdversaries.statBlock.features")}
           </p>

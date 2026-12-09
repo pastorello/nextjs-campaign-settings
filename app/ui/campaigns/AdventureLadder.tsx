@@ -130,7 +130,7 @@ export default function AdventureLadder({
       </div>
 
       {isAdding && (
-        <div className="mb-6 rounded-md border p-4">
+        <div className="mb-6 rounded-lg border border-rule bg-surface-raised p-4">
           <AdventureForm
             campaignId={campaignId}
             nextPosition={adventures.length + 1}
@@ -145,8 +145,8 @@ export default function AdventureLadder({
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b">
+            <thead className="border-b-2 border-accent font-display text-[13px] uppercase tracking-[.08em] text-ink-muted">
+              <tr>
                 <th scope="col" className="px-3 py-2 font-medium">
                   {t("adventure.fields.position.label")}
                 </th>
@@ -174,7 +174,10 @@ export default function AdventureLadder({
                   awarded: 0,
                 };
                 return (
-                  <tr key={adventure.id} className="border-b last:border-none">
+                  <tr
+                    key={adventure.id}
+                    className="border-b border-rule even:bg-surface-alt last:border-none"
+                  >
                     <td className="px-3 py-3">{adventure.position}</td>
                     <td className="px-3 py-3">{adventure.targetLevel}</td>
                     <td className="px-3 py-3">
@@ -183,7 +186,7 @@ export default function AdventureLadder({
                           system,
                           `/adventure/${adventure.id}`
                         )}
-                        className="text-blue-600 underline"
+                        className="text-accent underline"
                       >
                         {adventure.title}
                       </Link>

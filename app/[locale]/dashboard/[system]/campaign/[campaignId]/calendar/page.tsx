@@ -103,7 +103,7 @@ export default async function CampaignCalendarPage(
     <>
       <Link
         href={dashboardPath(system, `/campaign/${campaign.id}`)}
-        className="mb-2 inline-block text-sm text-blue-600 underline"
+        className="mb-2 inline-block text-sm text-accent underline"
       >
         {t("backToCampaign")}
       </Link>

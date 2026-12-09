@@ -136,7 +136,7 @@ export default function SceneCreatureList({
   return (
     <div>
       <div className="mb-2 flex items-center justify-between">
-        <h4 className="text-sm font-semibold">
+        <h4 className="font-display text-sm font-semibold">
           {t("sceneCreature.list.title")}
         </h4>
         <BaseButton onClick={() => setIsAdding(true)} size={ButtonSize.small}>
@@ -145,7 +145,7 @@ export default function SceneCreatureList({
       </div>
 
       {isAdding && (
-        <div className="mb-3 rounded-md border p-3">
+        <div className="mb-3 rounded-md border border-rule bg-surface-alt p-3">
           <SceneCreatureForm
             sceneId={sceneId}
             nextPosition={creatures.length + 1}
@@ -159,14 +159,17 @@ export default function SceneCreatureList({
       )}
 
       {creatures.length === 0 ? (
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-ink-muted">
           {t("sceneCreature.list.emptyMessage")}
         </p>
       ) : (
         <ul className="space-y-2">
           {creatures.map((creature, index) =>
             editingId === creature.id ? (
-              <li key={creature.id} className="rounded-md border p-3">
+              <li
+                key={creature.id}
+                className="rounded-md border border-rule p-3"
+              >
                 <SceneCreatureForm
                   sceneId={sceneId}
                   nextPosition={creature.position}
@@ -181,21 +184,21 @@ export default function SceneCreatureList({
             ) : (
               <li
                 key={creature.id}
-                className="flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm"
+                className="flex items-center justify-between gap-2 rounded-md border border-rule px-3 py-2 text-sm"
               >
                 <div className="flex-1">
                   <span className="font-medium">{creature.name}</span>
-                  <span className="ml-2 text-gray-600">
+                  <span className="ml-2 text-ink-muted">
                     ×{creature.quantity}
                   </span>
                   {!isDaggerheart && creature.challengeRating && (
-                    <span className="ml-2 whitespace-nowrap text-gray-600">
+                    <span className="ml-2 whitespace-nowrap text-ink-muted">
                       {t("sceneCreature.list.challengeRating")}{" "}
                       {creature.challengeRating}
                     </span>
                   )}
                   {isDaggerheart ? (
-                    <span className="ml-2 text-gray-600">
+                    <span className="ml-2 text-ink-muted">
                       {t("sceneCreature.list.battlePoints")}:{" "}
                       {rowBattlePoints(
                         {
@@ -209,7 +212,7 @@ export default function SceneCreatureList({
                     </span>
                   ) : (
                     <>
-                      <span className="ml-2 text-gray-600">
+                      <span className="ml-2 text-ink-muted">
                         {t("sceneCreature.list.xpTotal")}:{" "}
                         {creature.xpEach === null
                           ? "—"
@@ -243,7 +246,7 @@ export default function SceneCreatureList({
                           aria-label={t("sceneCreature.list.statsLinkLabel", {
                             name: creature.name,
                           })}
-                          className="text-blue-600 hover:underline"
+                          className="text-accent hover:underline"
                         >
                           {t("sceneCreature.list.statsLink")}
                         </a>
@@ -257,7 +260,7 @@ export default function SceneCreatureList({
                           aria-label={t("sceneCreature.list.npcLinkLabel", {
                             name: npcName(creature.npcId) ?? creature.name,
                           })}
-                          className="text-blue-600 hover:underline"
+                          className="text-accent hover:underline"
                         >
                           {t("sceneCreature.list.npcLink")}
                         </Link>
@@ -386,12 +389,12 @@ function CountControls({ creature, adjustments }: CountControlsProps) {
         </>
       )}
       {excluded ? (
-        <span className="text-amber-800">
+        <span className="text-ornament">
           {t("sceneCreature.adjust.excluded")}
         </span>
       ) : (
         quantity !== creature.quantity && (
-          <span className="text-amber-800">
+          <span className="text-ornament">
             {t("sceneCreature.adjust.counted", {
               counted: quantity,
               stored: creature.quantity,

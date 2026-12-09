@@ -90,6 +90,11 @@ const COLOURS = [
     swatch: "bg-fear",
     use: "Daggerheart's Fear marker — 9.7 / 10.6 / 8.5",
   },
+  {
+    token: "milestone",
+    swatch: "bg-milestone",
+    use: "Daggerheart's scene milestone — 6.5 / 7.0 / 5.6",
+  },
 ];
 
 export const Colours: Story = {

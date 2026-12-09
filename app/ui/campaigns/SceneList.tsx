@@ -155,7 +155,7 @@ export default function SceneList({
       </div>
 
       {isAdding && (
-        <div className="mb-6 rounded-md border p-4">
+        <div className="mb-6 rounded-lg border border-rule bg-surface-raised p-4">
           <SceneForm
             rulesSystem={rulesSystem}
             adventureId={adventureId}
@@ -172,7 +172,10 @@ export default function SceneList({
       ) : (
         <ul className="space-y-4">
           {scenes.map((scene, index) => (
-            <li key={scene.id} className="rounded-md border p-4">
+            <li
+              key={scene.id}
+              className="rounded-lg border border-rule bg-surface-raised p-4"
+            >
               {editingId === scene.id ? (
                 <SceneForm
                   rulesSystem={rulesSystem}
@@ -187,21 +190,21 @@ export default function SceneList({
                 <>
                   <div className="mb-3 flex items-start justify-between gap-2">
                     <div>
-                      <span className="mr-2 rounded-full border px-2 py-0.5 text-xs font-medium uppercase">
+                      <span className="mr-2 rounded-full border border-ornament px-2 py-0.5 text-xs font-medium uppercase text-ornament">
                         {t(`scene.kinds.${scene.kind}`)}
                       </span>
-                      <h3 className="inline text-lg font-semibold">
+                      <h3 className="inline font-display text-lg font-semibold">
                         {scene.title}
                       </h3>
                       {scene.description && (
-                        <div className="mt-1 text-sm text-gray-700">
+                        <div className="mt-1 text-sm text-ink-muted">
                           {renderRichText(scene.description)}
                         </div>
                       )}
                       {rulesSystem === "daggerheart" ? (
                         <>
                           {scene.milestone && (
-                            <p className="mt-1 text-sm font-medium text-purple-800">
+                            <p className="mt-1 text-sm font-medium text-milestone">
                               {t("scene.milestone")}
                             </p>
                           )}
@@ -215,7 +218,7 @@ export default function SceneList({
                           )}
                         </>
                       ) : (
-                        <p className="mt-1 text-sm text-gray-600">
+                        <p className="mt-1 text-sm text-ink-muted">
                           {t("scene.fields.xpAward.label")}
                           {": "}
                           {scene.xpAward === null ? "—" : scene.xpAward}
@@ -256,13 +259,13 @@ export default function SceneList({
                               system,
                               `/geography?place=${scene.zoneId}`
                             )}
-                            className="text-blue-600 underline"
+                            className="text-accent underline"
                           >
                             {zoneName(zoneOptions, scene.zoneId) ??
                               t("scene.place.viewMap")}
                           </Link>
                         ) : (
-                          <span className="text-gray-600">
+                          <span className="text-ink-muted">
                             {t("scene.place.unassigned")}
                           </span>
                         )}
@@ -318,7 +321,7 @@ export default function SceneList({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 border-t pt-3 md:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 border-t border-rule pt-3 md:grid-cols-2">
                     <SceneCreatureList
                       rulesSystem={rulesSystem}
                       sceneId={scene.id}

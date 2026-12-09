@@ -59,10 +59,10 @@ export default function ArchivedCampaigns({
 
   return (
     <details className="mt-6" data-testid="archived-campaigns">
-      <summary className="cursor-pointer text-lg font-semibold">
+      <summary className="cursor-pointer font-display text-lg font-semibold">
         {t("title", { count: campaigns.length })}
       </summary>
-      <ul className="mt-2 divide-y divide-gray-100 rounded-md border border-gray-200">
+      <ul className="mt-2 divide-y divide-rule rounded-lg border border-rule bg-surface-raised">
         {campaigns.map((campaign) => (
           <li
             key={campaign.id}
@@ -71,11 +71,11 @@ export default function ArchivedCampaigns({
             <span>
               <Link
                 href={dashboardPath(system, `/campaign/${campaign.id}`)}
-                className="font-medium text-blue-700 underline"
+                className="font-medium text-accent underline"
               >
                 {campaign.title}
               </Link>{" "}
-              <span className="text-gray-600">
+              <span className="text-ink-muted">
                 {t("archivedOn", {
                   date: format.dateTime(campaign.archivedAt, {
                     dateStyle: "medium",

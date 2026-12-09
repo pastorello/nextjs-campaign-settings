@@ -117,14 +117,16 @@ export default function LootList({
   return (
     <div>
       <div className="mb-2 flex items-center justify-between">
-        <h4 className="text-sm font-semibold">{t("loot.list.title")}</h4>
+        <h4 className="font-display text-sm font-semibold">
+          {t("loot.list.title")}
+        </h4>
         <BaseButton onClick={() => setIsAdding(true)} size={ButtonSize.small}>
           {t("loot.list.addButton")}
         </BaseButton>
       </div>
 
       {isAdding && (
-        <div className="mb-3 rounded-md border p-3">
+        <div className="mb-3 rounded-md border border-rule bg-surface-alt p-3">
           <LootForm
             sceneId={sceneId}
             nextPosition={loot.length + 1}
@@ -140,12 +142,12 @@ export default function LootList({
       )}
 
       {loot.length === 0 ? (
-        <p className="text-sm text-gray-600">{t("loot.list.emptyMessage")}</p>
+        <p className="text-sm text-ink-muted">{t("loot.list.emptyMessage")}</p>
       ) : (
         <ul className="space-y-2">
           {loot.map((row, index) =>
             editingId === row.id ? (
-              <li key={row.id} className="rounded-md border p-3">
+              <li key={row.id} className="rounded-md border border-rule p-3">
                 <LootForm
                   sceneId={sceneId}
                   nextPosition={row.position}
@@ -162,36 +164,36 @@ export default function LootList({
             ) : (
               <li
                 key={row.id}
-                className="flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm"
+                className="flex items-center justify-between gap-2 rounded-md border border-rule px-3 py-2 text-sm"
               >
                 <div className="flex-1">
                   <span className="font-medium">{row.description}</span>
-                  <span className="ml-2 text-gray-600">×{row.quantity}</span>
+                  <span className="ml-2 text-ink-muted">×{row.quantity}</span>
                   {row.value !== null && (
-                    <span className="ml-2 text-gray-600">
+                    <span className="ml-2 text-ink-muted">
                       {toDisplayAmount(row.value, currencyUnit)}{" "}
                       {t(`adventure.currencyUnits.${currencyUnit}`)}
                     </span>
                   )}
                   {optionLabel(magicItemOptions, row.magicItemId) && (
-                    <span className="ml-2 text-gray-600">
+                    <span className="ml-2 text-ink-muted">
                       ({optionLabel(magicItemOptions, row.magicItemId)})
                     </span>
                   )}
                   {optionLabel(treasureOptions, row.treasureId) && (
-                    <span className="ml-2 text-gray-600">
+                    <span className="ml-2 text-ink-muted">
                       ({optionLabel(treasureOptions, row.treasureId)})
                     </span>
                   )}
                   {row.gold != null && (
-                    <span className="ml-2 text-gray-600">
+                    <span className="ml-2 text-ink-muted">
                       {formatGold(row.gold, (unit, count) =>
                         t(`daggerheart.gold.${unit}`, { count })
                       )}
                     </span>
                   )}
                   {equipmentLabel(row) && (
-                    <span className="ml-2 text-gray-600">
+                    <span className="ml-2 text-ink-muted">
                       ({equipmentLabel(row)})
                     </span>
                   )}

@@ -48,7 +48,7 @@ export default function PartySizeControl() {
           {t("adventure.partySize.reset")}
         </BaseButton>
       )}
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-ink-muted">
         {t("adventure.partySize.defaultHint", { count: defaultPartySize })}
       </p>
     </div>

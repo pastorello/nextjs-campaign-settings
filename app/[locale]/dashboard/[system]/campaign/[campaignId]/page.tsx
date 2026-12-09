@@ -89,7 +89,7 @@ export default async function CampaignPage({
           <p
             role="status"
             data-testid="archived-banner"
-            className="mb-4 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900"
+            className="mb-4 rounded-md border border-ornament bg-surface-alt p-3 text-sm text-ink"
           >
             {t("campaign.archive.banner")}
           </p>
@@ -104,7 +104,7 @@ export default async function CampaignPage({
         </div>
         <Link
           href={dashboardPath(system, `/campaign/${campaign.id}/calendar`)}
-          className="mt-4 inline-block text-blue-600 underline"
+          className="mt-4 inline-block text-accent underline"
         >
           {t("calendar.campaign.link")}
         </Link>

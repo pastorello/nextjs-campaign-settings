@@ -116,12 +116,12 @@ export default async function BudgetPanel({
     }));
 
   return (
-    <div className="mb-6 rounded-md border p-4">
+    <div className="mb-6 rounded-lg border border-rule bg-surface-raised p-4">
       <SectionTitle className="mb-3">{t("budget.title")}</SectionTitle>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-gray-600">
+            <tr className="border-b-2 border-accent text-left font-display text-[13px] uppercase tracking-[.08em] text-ink-muted">
               <th className="pr-4 py-1 font-medium">
                 {t("budget.columns.category")}
               </th>
@@ -142,7 +142,7 @@ export default async function BudgetPanel({
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.key} className="border-t">
+              <tr key={row.key} className="border-t border-rule">
                 <td className="py-1 pr-4">{row.label}</td>
                 <td className="py-1 pr-4">{row.target}</td>
                 <td className="py-1 pr-4">{row.assigned}</td>
@@ -155,13 +155,13 @@ export default async function BudgetPanel({
         </table>
       </div>
       {isDaggerheart ? (
-        <p className="mt-3 text-sm text-gray-600">
+        <p className="mt-3 text-sm text-ink-muted">
           {t("budget.milestones.title")}: {t("budget.milestones.planned")}{" "}
           {totals.milestones.planned} · {t("budget.milestones.reached")}{" "}
           {totals.milestones.reached}
         </p>
       ) : (
-        <p className="mt-3 text-sm text-gray-600">
+        <p className="mt-3 text-sm text-ink-muted">
           {t("budget.heroPoints")}: {totals.heroPoints}
         </p>
       )}

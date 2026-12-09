@@ -41,11 +41,11 @@ export default function CampaignHeader({ campaign }: CampaignHeaderProps) {
     <div>
       <PageTitle className="mb-2">{campaign.title}</PageTitle>
       {campaign.synopsis && (
-        <div className="mb-2 text-gray-700">
+        <div className="mb-2 text-ink-muted">
           {renderRichText(campaign.synopsis)}
         </div>
       )}
-      <p className="mb-4 text-sm text-gray-600">
+      <p className="mb-4 text-sm text-ink-muted">
         {t(campaignMeta[CampaignMetaField.partySize].labelKey ?? "")}:{" "}
         {campaign.partySize}
       </p>

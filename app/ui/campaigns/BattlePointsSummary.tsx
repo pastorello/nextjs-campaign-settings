@@ -41,8 +41,8 @@ export default function BattlePointsSummary({
     <div className="mt-1 space-y-0.5 text-sm">
       <p
         className={clsx("font-medium", {
-          "text-red-700": spent > budget,
-          "text-gray-700": spent <= budget,
+          "text-danger": spent > budget,
+          "text-ink-muted": spent <= budget,
         })}
       >
         {t("scene.battlePoints.summary", { spent, budget })}
@@ -50,7 +50,7 @@ export default function BattlePointsSummary({
           ` · ${t("scene.battlePoints.over", { points: spent - budget })}`}
       </p>
       {ticked.length > 0 && (
-        <p className="text-gray-600">
+        <p className="text-ink-muted">
           {ticked
             .map((adjustment) =>
               t(`daggerheart.battleAdjustments.${adjustment}`)
@@ -59,12 +59,12 @@ export default function BattlePointsSummary({
         </p>
       )}
       {unpriced > 0 && (
-        <p className="text-gray-600">
+        <p className="text-ink-muted">
           {t("scene.battlePoints.unpriced", { count: unpriced })}
         </p>
       )}
       {suggestsLowerTier(creatures, adventureTier, adjustments) && (
-        <p className="text-amber-800">
+        <p className="text-ornament">
           {t("scene.battlePoints.lowerTierSuggestion")}
         </p>
       )}

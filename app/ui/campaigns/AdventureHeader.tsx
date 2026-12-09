@@ -65,25 +65,25 @@ export default function AdventureHeader({
             ? "/campaign"
             : `/campaign/${adventure.campaignId}`
         )}
-        className="mb-2 inline-block text-sm text-blue-600 underline"
+        className="mb-2 inline-block text-sm text-accent underline"
       >
         {t("adventure.backToCampaign")}
       </Link>
       <PageTitle className="mb-2">{adventure.title}</PageTitle>
-      <p className="mb-2 text-sm text-gray-600">
+      <p className="mb-2 text-sm text-ink-muted">
         {t(adventureMeta[AdventureMetaField.targetLevel].labelKey ?? "")}:{" "}
         {adventure.targetLevel}
         {rulesSystem === "daggerheart" &&
           ` · ${t("adventure.tier", { tier: tierOfLevel(adventure.targetLevel) })}`}
       </p>
       {adventure.synopsis && (
-        <div className="mb-2 text-gray-700">
+        <div className="mb-2 text-ink-muted">
           {renderRichText(adventure.synopsis)}
         </div>
       )}
       {/* 5e's display unit; a Daggerheart adventure counts in handfuls. */}
       {rulesSystem === "dnd5e" && (
-        <p className="mb-4 text-sm text-gray-600">
+        <p className="mb-4 text-sm text-ink-muted">
           {t(adventureMeta[AdventureMetaField.currencyUnit].labelKey ?? "")}:{" "}
           {t(`adventure.currencyUnits.${currencyUnit}`)}
         </p>

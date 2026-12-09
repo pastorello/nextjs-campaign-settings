@@ -165,6 +165,9 @@ _Fill in after the sections above are agreed._ Proposed slicing, one PR each, me
    **Done 2026-12-08.** The table is a flat raised panel with a Cinzel header over a 2px accent rule and `surface-alt` zebra rows; a header's filter select resets to the text face, since it is a control. The pieces a list page is made of moved with it: `search.tsx`, `LocationFilterControl`, `RecordThumbnail`'s placeholder and `skeletons.tsx`. `EntityLibrary`, `ListPage`, `AdminListHeader` and `SortableHeader` held no raw palette class; the two headers' item count is now `ink-muted`.
 
 3. **5e records:** spells, magic items, NPCs, deities, factions, treasures.
+
+   **Done 2026-12-08.** The six record cards leave the dark slate panel for `Card` (raised parchment, rule border), with a new `compact` padding for cards that repeat down a library. Names are Cinzel, secondary lines `ink-muted`, an NPC's appearance is the italic epigraph, links are `accent`, a spell's level is a gilt numeral and the description's drop cap is rubric red. `ItemMeta` flips: its label is now the muted half, its value plain ink. `PlaceMapLink` moved here rather than with the map (T6), since it only sits on the NPC and deity cards. `DeityCard` keeps its magic-colour frame: that colour is campaign content, so `magicColors.ts` stays on the allow-list, and the card takes `Card`'s surface without `Card` itself, whose border class would fight the frame's.
+
 4. **Daggerheart records:** the `app/ui/dh*` folders.
 5. **Campaigns and encounters.**
 6. **Map:** `app/modules/maps/**` and `app/ui/geography/`.

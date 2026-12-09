@@ -6,6 +6,7 @@ import {
 import { useTranslations } from "next-intl";
 
 import Spell from "@/app/lib/definitions/interfaces/spells/Spell";
+import Card from "../containers/Card";
 import Icon from "../components/Icon";
 import IconType from "../buttons/BaseButton/IconType";
 import ItemMeta from "../components/ItemMeta";
@@ -19,9 +20,9 @@ const SpellCard = (props: { cardItem: Spell }) => {
 
   return (
     <Disclosure>
-      <div className="my-2 w-full gap-x-4 rounded-xl bg-slate-800 text-sm text-white outline outline-offset-1 outline-white/10">
+      <Card compact className="my-2 w-full gap-x-4 text-sm">
         <DisclosureButton className="mb-2 flex w-full group">
-          <div className="w-[50px] items-center text-3xl">
+          <div className="w-[50px] items-center font-display text-3xl text-ornament">
             {resolveFieldValue(
               pageMetaFields[SpellMetaField.level],
               props.cardItem[SpellMetaField.level],
@@ -30,7 +31,7 @@ const SpellCard = (props: { cardItem: Spell }) => {
             )}
           </div>
           <div className="flex-1">
-            <div className="text-xl">
+            <div className="font-display text-xl font-bold">
               {pageMetaFields[SpellMetaField.name].getDatum?.(
                 props.cardItem[SpellMetaField.name]
               )}{" "}
@@ -90,15 +91,15 @@ const SpellCard = (props: { cardItem: Spell }) => {
               />
             </div>
           </div>
-          <hr className="my-2" />
-          <div className="mb-1 p-3 text-base first-letter:float-left first-letter:mr-2 first-letter:text-5xl first-letter:font-bold">
+          <hr className="my-2 border-rule" />
+          <div className="mb-1 p-3 text-base first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-5xl first-letter:font-bold first-letter:text-accent">
             {pageMetaFields.description.getDatum(
               props.cardItem[SpellMetaField.description]
             )}
           </div>
           {isValidString(props.cardItem[SpellMetaField.upcast]) && (
             <div className="w-full px-3 pb-2 text-base">
-              <hr className="my-2" />
+              <hr className="my-2 border-rule" />
               <ItemMeta
                 label={t("spells.card.upcast")}
                 value={pageMetaFields[SpellMetaField.upcast].getDatum?.(
@@ -108,7 +109,7 @@ const SpellCard = (props: { cardItem: Spell }) => {
             </div>
           )}
         </DisclosurePanel>
-      </div>
+      </Card>
     </Disclosure>
   );
 };

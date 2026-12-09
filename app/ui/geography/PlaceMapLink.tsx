@@ -33,7 +33,7 @@ export default function PlaceMapLink({
       href={dashboardPath(system, `/geography?place=${zoneId}`)}
       aria-label={label}
       title={label}
-      className="inline-flex shrink-0 items-center text-blue-300 hover:text-blue-200"
+      className="inline-flex shrink-0 items-center text-accent hover:text-accent-strong"
     >
       <MapIcon className="h-4 w-4" aria-hidden="true" />
     </Link>

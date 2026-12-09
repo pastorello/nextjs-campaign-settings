@@ -45,3 +45,6 @@ export const Default: Story = {
 
 /** The double frame: one per page, for the record the page is about. */
 export const Featured: Story = { args: { featured: true } };
+
+/** Tighter padding, for a record card that repeats down a library page. */
+export const Compact: Story = { args: { compact: true } };

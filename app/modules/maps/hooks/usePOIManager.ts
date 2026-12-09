@@ -2,6 +2,10 @@
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
+import {
+  landmarkMapKey,
+  tagMapLayer,
+} from "@/app/modules/maps/lib/utils/selectedLayer";
 import { useLeafletMap } from "./useLeafletMap";
 import type {
   POI,
@@ -376,9 +380,11 @@ export function usePOIManager(
           // role="button" on the icon; `renderMarkers` names it.
           keyboard: true,
           icon: L.divIcon({
-            className: "custom-poi-marker",
+            // `group`: the selected state (SPEC-035 §5.6) is a class on
+            // this element, read by the pin inside.
+            className: "custom-poi-marker group",
             html: `
-          <div class="w-8 h-8 flex items-center justify-center -rotate-45 shadow-[0_3px_8px_rgba(0,0,0,0.3)] border-3 border-white rounded-[50%_50%_50%_0] ${markerBgClass}">
+          <div class="w-8 h-8 flex items-center justify-center -rotate-45 ring-1 ring-ink/40 group-[.is-selected]:outline-2 group-[.is-selected]:outline-offset-2 group-[.is-selected]:outline-accent border-3 border-surface-raised rounded-[50%_50%_50%_0] ${markerBgClass}">
             <div class="rotate-45 text-sm" aria-hidden="true">📍</div>
           </div>
         `,
@@ -387,6 +393,7 @@ export function usePOIManager(
             popupAnchor: [0, -32],
           }),
         }).addTo(map);
+        tagMapLayer(marker, landmarkMapKey(poi.id));
 
         // No `bindPopup` here (unlike before T7): clicking a landmark now
         // opens the place popover (`PlacePopover`, `renderMarkers`'s own

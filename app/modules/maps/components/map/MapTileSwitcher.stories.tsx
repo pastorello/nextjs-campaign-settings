@@ -9,7 +9,7 @@ const meta = {
   args: { selectedProviderId: "osm", onProviderChange: fn() },
   decorators: [
     (Story) => (
-      <div className="relative h-48 w-full bg-gray-300">
+      <div className="relative h-48 w-full bg-surface-sunken">
         <Story />
       </div>
     ),

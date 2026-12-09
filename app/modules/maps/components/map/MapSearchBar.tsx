@@ -187,14 +187,14 @@ export function MapSearchBar({
     <div className="search-container absolute left-0 right-0 sm:left-4 sm:right-auto top-3 z-[1001] px-4 sm:px-0">
       {/* Search Box - always visible */}
       <div
-        className={`flex items-center gap-2 bg-white dark:bg-gray-700/80 backdrop-blur px-4 py-2 sm:py-3.5 shadow-lg transition-all duration-50 ${
+        className={`flex items-center gap-2 bg-surface-raised backdrop-blur px-4 py-2 sm:py-3.5 shadow-lg transition-all duration-50 ${
           isExpanded ? "rounded-t-lg" : "rounded-full"
         } w-full sm:w-[360px]`}
       >
         {hasPOIPanel ? (
           <>
             {/* POI Panel Open Display */}
-            <span className="text-sm text-gray-800 dark:text-gray-200 font-semibold flex-1 truncate">
+            <span className="text-sm text-ink font-semibold flex-1 truncate">
               My Places
             </span>
             <button
@@ -203,7 +203,7 @@ export function MapSearchBar({
                 setSearchQuery("");
                 setIsExpanded(false);
               }}
-              className="h-5 w-5 flex-shrink-0 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
+              className="h-5 w-5 flex-shrink-0 text-ink-muted hover:text-ink transition-colors"
               aria-label="Close POI panel"
             >
               <svg
@@ -222,7 +222,7 @@ export function MapSearchBar({
         ) : hasSelection ? (
           <>
             {/* Selected Country Display */}
-            <span className="text-sm text-gray-800 dark:text-gray-200 font-semibold flex-1 truncate">
+            <span className="text-sm text-ink font-semibold flex-1 truncate">
               {selectedCountryName}
             </span>
             <button
@@ -231,7 +231,7 @@ export function MapSearchBar({
                 setSearchQuery("");
                 setIsExpanded(false);
               }}
-              className="h-5 w-5 flex-shrink-0 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
+              className="h-5 w-5 flex-shrink-0 text-ink-muted hover:text-ink transition-colors"
               aria-label="Clear selection"
             >
               <svg
@@ -258,7 +258,7 @@ export function MapSearchBar({
               onChange={(e) => setSearchQuery(e.target.value)}
               onFocus={() => setIsExpanded(true)}
               onKeyDown={handleKeyDown}
-              className="border-none bg-transparent text-base sm:text-sm text-gray-800 dark:text-gray-200 font-semibold outline-none placeholder:text-gray-500 dark:placeholder:text-gray-200 transition-all duration-300 w-full"
+              className="border-none bg-transparent text-base sm:text-sm text-ink font-semibold outline-none placeholder:text-ink-muted transition-all duration-300 w-full"
               aria-label="Search countries"
               aria-controls="search-results"
               aria-activedescendant={
@@ -267,17 +267,17 @@ export function MapSearchBar({
               autoComplete="off"
             />
             <Search
-              className="h-5 w-5 flex-shrink-0 text-gray-400 dark:text-gray-500"
+              className="h-5 w-5 flex-shrink-0 text-ink-muted"
               aria-hidden="true"
             />
           </>
         )}
-        <div className="ml-2 flex items-center gap-2 border-l border-gray-200 dark:border-gray-700 pl-3">
+        <div className="ml-2 flex items-center gap-2 border-l border-rule pl-3">
           {/* Desktop: Show locate button */}
           <button
             onClick={handleLocateMe}
             disabled={!isAvailable || isLocating}
-            className={`hidden sm:block text-blue-500 dark:text-blue-400 hover:text-blue-600 dark:hover:text-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 rounded transition-all ${
+            className={`hidden sm:block text-accent hover:text-accent focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-1 rounded transition-all ${
               isLocating ? "animate-pulse" : ""
             } disabled:opacity-50 disabled:cursor-not-allowed`}
             aria-label="Show current location"
@@ -299,7 +299,7 @@ export function MapSearchBar({
         ref={resultsRef}
         id="search-results"
         role="listbox"
-        className={`overflow-hidden bg-white dark:bg-gray-800 shadow-lg transition-all duration-300 ease-out ${
+        className={`overflow-hidden bg-surface-raised shadow-lg transition-all duration-300 ease-out ${
           isExpanded
             ? "max-h-[500px] opacity-100 rounded-b-lg"
             : "max-h-0 opacity-0"
@@ -309,7 +309,7 @@ export function MapSearchBar({
         <div className="overflow-y-auto max-h-[450px]">
           {loading && (
             <div
-              className="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400"
+              className="px-4 py-8 text-center text-sm text-ink-muted"
               role="status"
               aria-live="polite"
             >
@@ -319,7 +319,7 @@ export function MapSearchBar({
 
           {!loading && countries.length === 0 && searchQuery && (
             <div
-              className="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400"
+              className="px-4 py-8 text-center text-sm text-ink-muted"
               role="status"
               aria-live="polite"
             >
@@ -343,27 +343,27 @@ export function MapSearchBar({
                   onMouseEnter={() => setSelectedIndex(index)}
                   className={`flex w-full items-start gap-4 px-4 py-3 text-left transition-colors ${
                     selectedIndex === index
-                      ? "bg-blue-50 dark:bg-blue-900/30 border-l-2 border-blue-500 dark:border-blue-400"
-                      : "hover:bg-gray-50 dark:hover:bg-gray-700 border-l-2 border-transparent"
+                      ? "bg-surface-alt border-l-2 border-accent"
+                      : "hover:bg-surface-alt border-l-2 border-transparent"
                   }`}
                 >
                   <MapPin
-                    className="mt-0.5 h-5 w-5 flex-shrink-0 text-gray-400 dark:text-gray-500"
+                    className="mt-0.5 h-5 w-5 flex-shrink-0 text-ink-muted"
                     aria-hidden="true"
                   />
                   <div className="flex-1 min-w-0">
-                    <div className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                    <div className="text-sm font-medium text-ink">
                       {country.name}
                     </div>
                     {country.nameLong !== country.name && (
-                      <div className="text-sm text-gray-500 dark:text-gray-400 truncate">
+                      <div className="text-sm text-ink-muted truncate">
                         {country.nameLong}
                       </div>
                     )}
                   </div>
                   {selectedIndex === index && (
                     <ChevronRight
-                      className="h-5 w-5 text-blue-500 dark:text-blue-400 flex-shrink-0"
+                      className="h-5 w-5 text-accent flex-shrink-0"
                       aria-hidden="true"
                     />
                   )}
@@ -374,28 +374,28 @@ export function MapSearchBar({
 
           {/* Locate Me Button */}
           {!loading && countries.length > 0 && (
-            <div className="border-t border-gray-200 dark:border-gray-700 mt-2">
+            <div className="border-t border-rule mt-2">
               <button
                 onClick={handleLocateMe}
                 disabled={!isAvailable || isLocating}
-                className={`flex w-full items-center gap-3 px-4 py-3 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors group disabled:opacity-50 disabled:cursor-not-allowed ${
+                className={`flex w-full items-center gap-3 px-4 py-3 hover:bg-surface-alt transition-colors group disabled:opacity-50 disabled:cursor-not-allowed ${
                   isLocating ? "animate-pulse" : ""
                 }`}
               >
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/50 group-hover:bg-blue-200 dark:group-hover:bg-blue-900/70 transition-colors">
-                  <Locate className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-alt group-hover:bg-surface-sunken transition-colors">
+                  <Locate className="h-4 w-4 text-accent" />
                 </div>
                 <div className="flex-1 text-left">
-                  <div className="text-sm font-medium text-blue-600 dark:text-blue-400">
+                  <div className="text-sm font-medium text-accent">
                     {isLocating ? "Locating..." : "Locate Me"}
                   </div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400">
+                  <div className="text-xs text-ink-muted">
                     {isLocating
                       ? "Finding your location..."
                       : "Find my current location"}
                   </div>
                 </div>
-                <ChevronRight className="h-5 w-5 text-blue-400 dark:text-blue-500" />
+                <ChevronRight className="h-5 w-5 text-accent" />
               </button>
             </div>
           )}
@@ -404,9 +404,9 @@ export function MapSearchBar({
 
       {/* Map Tools Panel - Visible when search is expanded */}
       {isExpanded && (
-        <div className="mt-2 bg-white dark:bg-gray-800 rounded-2xl shadow-lg transition-all duration-300">
+        <div className="mt-2 bg-surface-raised rounded-2xl shadow-lg transition-all duration-300">
           <div className="px-3 py-3.5">
-            <div className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
+            <div className="text-xs font-semibold text-ink-muted uppercase tracking-wide mb-2">
               Map Tools
             </div>
             <div className="grid grid-cols-4 gap-1">
@@ -415,10 +415,10 @@ export function MapSearchBar({
                   onMeasurementClick?.();
                   setIsExpanded(false);
                 }}
-                className="flex flex-col items-center gap-1 px-2 py-2 rounded-2xl bg-stone-200 dark:bg-gray-700 hover:bg-stone-300 dark:hover:bg-gray-600 transition-colors"
+                className="flex flex-col items-center gap-1 px-2 py-2 rounded-2xl bg-surface-sunken hover:bg-rule transition-colors"
               >
-                <Ruler className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                <span className="text-[10px] font-medium text-gray-700 dark:text-gray-300 text-center leading-tight">
+                <Ruler className="h-4 w-4 text-accent" />
+                <span className="text-[10px] font-medium text-ink text-center leading-tight">
                   Measure
                 </span>
               </button>
@@ -428,24 +428,24 @@ export function MapSearchBar({
                   onPOIClick?.();
                   setIsExpanded(false);
                 }}
-                className="flex flex-col items-center gap-1 px-2 py-2 rounded-2xl bg-stone-200 dark:bg-gray-700 hover:bg-stone-300 dark:hover:bg-gray-600 transition-colors"
+                className="flex flex-col items-center gap-1 px-2 py-2 rounded-2xl bg-surface-sunken hover:bg-rule transition-colors"
               >
-                <MapPin className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-                <span className="text-[10px] font-medium text-gray-700 dark:text-gray-300 text-center leading-tight">
+                <MapPin className="h-4 w-4 text-accent" />
+                <span className="text-[10px] font-medium text-ink text-center leading-tight">
                   My Places
                 </span>
               </button>
 
-              <button className="flex flex-col items-center gap-1 px-2 py-2 rounded-2xl bg-stone-200 dark:bg-gray-700 hover:bg-stone-300 dark:hover:bg-gray-600 transition-colors opacity-50 cursor-not-allowed">
-                <PencilRuler className="h-4 w-4 text-purple-600 dark:text-purple-400" />
-                <span className="text-[10px] font-medium text-gray-700 dark:text-gray-300 text-center leading-tight">
+              <button className="flex flex-col items-center gap-1 px-2 py-2 rounded-2xl bg-surface-sunken hover:bg-rule transition-colors opacity-50 cursor-not-allowed">
+                <PencilRuler className="h-4 w-4 text-ink-muted" />
+                <span className="text-[10px] font-medium text-ink text-center leading-tight">
                   Draw
                 </span>
               </button>
 
-              <button className="flex flex-col items-center gap-1 px-2 py-2 rounded-2xl bg-stone-200 dark:bg-gray-700 hover:bg-stone-300 dark:hover:bg-gray-600 transition-colors opacity-50 cursor-not-allowed">
-                <RotateCcw className="h-4 w-4 text-orange-600 dark:text-orange-400" />
-                <span className="text-[10px] font-medium text-gray-700 dark:text-gray-300 text-center leading-tight">
+              <button className="flex flex-col items-center gap-1 px-2 py-2 rounded-2xl bg-surface-sunken hover:bg-rule transition-colors opacity-50 cursor-not-allowed">
+                <RotateCcw className="h-4 w-4 text-ink-muted" />
+                <span className="text-[10px] font-medium text-ink text-center leading-tight">
                   Reset
                 </span>
               </button>

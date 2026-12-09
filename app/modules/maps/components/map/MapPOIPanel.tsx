@@ -20,8 +20,8 @@ import { useTranslations } from "next-intl";
 import type { POI, POICategory, PlaceKind } from "@/app/modules/maps/types/poi";
 import {
   POI_CATEGORIES,
-  getCategoryColor,
-  getCategoryBgColor,
+  getCategoryIconClass,
+  getCategoryTintClass,
 } from "@/app/modules/maps/constants/poi-categories";
 import {
   PLACE_KINDS,
@@ -191,31 +191,28 @@ const POIListItem = memo(function POIListItem({
 }) {
   const t = useTranslations();
   const [isHovered, setIsHovered] = useState(false);
-  const categoryColor = getCategoryColor(poi.category);
-  const categoryBgColor = getCategoryBgColor(poi.category);
+  const iconClass = getCategoryIconClass(poi.category);
+  const tintClass = getCategoryTintClass(poi.category);
 
   return (
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="flex items-center gap-3 w-full px-4 py-3 hover:bg-gray-50 transition-colors group"
+      className="flex items-center gap-3 w-full px-4 py-3 hover:bg-surface-alt transition-colors group"
     >
       {/* Category Icon - Clickable to fly to */}
       <button
         onClick={onFlyTo}
-        className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform"
-        style={{ backgroundColor: categoryBgColor }}
+        className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform ${tintClass}`}
         title={t("geography.poiPanel.item.flyTo")}
       >
-        <MapPin className="h-5 w-5" style={{ color: categoryColor }} />
+        <MapPin className={`h-5 w-5 ${iconClass}`} />
       </button>
 
       {/* Content - Clickable to fly to */}
       <button onClick={onFlyTo} className="flex-1 min-w-0 text-left">
-        <div className="text-sm font-medium text-gray-900 truncate">
-          {poi.title}
-        </div>
-        <div className="text-xs text-gray-500">
+        <div className="text-sm font-medium text-ink truncate">{poi.title}</div>
+        <div className="text-xs text-ink-muted">
           {formatDecimalDegrees([poi.lat, poi.lng], 4)}
         </div>
       </button>
@@ -228,20 +225,20 @@ const POIListItem = memo(function POIListItem({
               e.stopPropagation();
               onEdit();
             }}
-            className="p-1.5 rounded hover:bg-gray-200 transition-colors"
+            className="p-1.5 rounded hover:bg-surface-sunken transition-colors"
             title={t("geography.poiPanel.item.edit")}
           >
-            <Edit2 className="h-4 w-4 text-gray-600" />
+            <Edit2 className="h-4 w-4 text-ink-muted" />
           </button>
           <button
             onClick={(e) => {
               e.stopPropagation();
               onDelete();
             }}
-            className="p-1.5 rounded hover:bg-red-100 transition-colors"
+            className="p-1.5 rounded hover:bg-danger/20 transition-colors"
             title={t("geography.poiPanel.item.delete")}
           >
-            <Trash2 className="h-4 w-4 text-red-600" />
+            <Trash2 className="h-4 w-4 text-danger" />
           </button>
         </div>
       )}
@@ -784,12 +781,12 @@ export const MapPOIPanel = memo(function MapPOIPanel({
     // Form view (Add/Edit)
     if (viewMode === "add" || viewMode === "edit") {
       return (
-        <div className="flex-1 overflow-y-auto bg-white scrollbar-thin px-6 py-4">
+        <div className="flex-1 overflow-y-auto bg-surface-raised scrollbar-thin px-6 py-4">
           {/* Kind Selection — add mode only. Editing is always kind: "poi"
               (see handleEditMode), so changing kind mid-edit has no meaning. */}
           {viewMode === "add" && (
             <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-ink mb-2">
                 {t("geography.poiPanel.fields.kind")}
               </label>
               <select
@@ -802,7 +799,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                     mapFile: null,
                   }));
                 }}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 text-sm"
+                className="w-full px-3 py-2 border border-rule-strong rounded-lg bg-surface-raised text-ink text-sm"
               >
                 {/* SPEC-009 T2 — a drawn area is always a navigable kind
                     (rule 1: a rectangle always means a map); a landmark
@@ -821,14 +818,14 @@ export const MapPOIPanel = memo(function MapPOIPanel({
           {/* Coordinates Section — SPEC-025: typed as a percentage of the
               map image, stored as the raw pair the map works in. */}
           <div className="mb-6">
-            <span className="block text-sm font-medium text-gray-700 mb-2">
+            <span className="block text-sm font-medium text-ink mb-2">
               {t("geography.poiPanel.fields.coordinates")}
             </span>
             {pendingFootprint ? (
               // SPEC-009 T2 — the footprint already fixes the position;
               // there is nothing to pick or type, just the derived centre
               // for confirmation.
-              <div className="px-3 py-2 border border-gray-200 rounded-lg bg-gray-50 text-sm font-mono text-gray-600">
+              <div className="px-3 py-2 border border-rule rounded-lg bg-surface-alt text-sm font-mono text-ink-muted">
                 {formatDecimalDegrees(footprintCentre(pendingFootprint), 4)}
               </div>
             ) : (
@@ -839,7 +836,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                       <div>
                         <label
                           htmlFor="poi-position-across"
-                          className="block text-xs text-gray-600 mb-1"
+                          className="block text-xs text-ink-muted mb-1"
                         >
                           {t("geography.poiPanel.fields.positionAcross")}
                         </label>
@@ -855,13 +852,13 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                             positionError ? "poi-position-error" : undefined
                           }
                           aria-invalid={positionError ? true : undefined}
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 text-sm"
+                          className="w-full px-3 py-2 border border-rule-strong rounded-lg bg-surface-raised text-ink text-sm"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="poi-position-down"
-                          className="block text-xs text-gray-600 mb-1"
+                          className="block text-xs text-ink-muted mb-1"
                         >
                           {t("geography.poiPanel.fields.positionDown")}
                         </label>
@@ -877,18 +874,18 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                             positionError ? "poi-position-error" : undefined
                           }
                           aria-invalid={positionError ? true : undefined}
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 text-sm"
+                          className="w-full px-3 py-2 border border-rule-strong rounded-lg bg-surface-raised text-ink text-sm"
                         />
                       </div>
                     </div>
                     {formData.lat && formData.lng && (
                       <button
                         onClick={handleClearCoordinates}
-                        className="self-end p-2 mb-1 rounded-lg hover:bg-gray-100 transition-colors"
+                        className="self-end p-2 mb-1 rounded-lg hover:bg-surface-alt transition-colors"
                         title={t("geography.poiPanel.clearCoordinates")}
                         aria-label={t("geography.poiPanel.clearCoordinates")}
                       >
-                        <XCircle className="h-5 w-5 text-gray-500" />
+                        <XCircle className="h-5 w-5 text-ink-muted" />
                       </button>
                     )}
                   </div>
@@ -917,7 +914,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                               aria-label={t(
                                 "geography.poiPanel.placeholders.latitude"
                               )}
-                              className="px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 text-sm"
+                              className="px-3 py-2 border border-rule-strong rounded-lg bg-surface-raised text-ink text-sm"
                             />
                             <input
                               type="text"
@@ -934,22 +931,22 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                               aria-label={t(
                                 "geography.poiPanel.placeholders.longitude"
                               )}
-                              className="px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 text-sm"
+                              className="px-3 py-2 border border-rule-strong rounded-lg bg-surface-raised text-ink text-sm"
                             />
                           </div>
                           <button
                             onClick={handleClearCoordinates}
-                            className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+                            className="p-2 rounded-lg hover:bg-surface-alt transition-colors"
                             title={t("geography.poiPanel.clearCoordinates")}
                             aria-label={t(
                               "geography.poiPanel.clearCoordinates"
                             )}
                           >
-                            <XCircle className="h-5 w-5 text-gray-500" />
+                            <XCircle className="h-5 w-5 text-ink-muted" />
                           </button>
                         </div>
                       )}
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-ink-muted">
                       {t("geography.poiPanel.position.unavailable")}
                     </p>
                   </>
@@ -959,7 +956,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                   <p
                     id="poi-position-error"
                     role="alert"
-                    className="text-xs text-red-600"
+                    className="text-xs text-danger"
                   >
                     {t(positionError)}
                   </p>
@@ -969,8 +966,8 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                   onClick={handleToggleLocationSelection}
                   className={`w-full px-4 py-3 border-2 border-dashed rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-2 ${
                     isSelectingLocationProp
-                      ? "border-blue-500 bg-blue-50 text-blue-600 shadow-sm"
-                      : "border-gray-300 bg-white text-gray-600 hover:border-blue-400 hover:bg-blue-50"
+                      ? "border-accent bg-surface-alt text-accent shadow-sm"
+                      : "border-rule-strong bg-surface-raised text-ink-muted hover:border-accent hover:bg-surface-alt"
                   }`}
                 >
                   <MapPin
@@ -983,8 +980,8 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                     : t("geography.poiPanel.selectLocation.prompt")}
                 </button>
                 {isSelectingLocationProp && cursorLat && cursorLng && (
-                  <div className="px-3 py-2 bg-blue-50 border border-blue-200 rounded-lg">
-                    <div className="text-xs text-blue-600 font-mono">
+                  <div className="px-3 py-2 bg-surface-alt border border-rule rounded-lg">
+                    <div className="text-xs text-accent font-mono">
                       {cursorLat.toFixed(6)}, {cursorLng.toFixed(6)}
                     </div>
                   </div>
@@ -996,7 +993,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
           {/* Category Selection — kind: "poi" only */}
           {formData.kind === "poi" && (
             <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-ink mb-2">
                 {t("geography.poiPanel.fields.category")}
               </label>
               <select
@@ -1007,7 +1004,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                     category: e.target.value as POICategory,
                   }))
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 text-sm"
+                className="w-full px-3 py-2 border border-rule-strong rounded-lg bg-surface-raised text-ink text-sm"
               >
                 {POI_CATEGORIES.map((cat) => (
                   <option key={cat.id} value={cat.id}>
@@ -1026,7 +1023,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                   (SPEC-020 T3) — two image file inputs now share this form. */}
               <label
                 htmlFor="poi-panel-map-image"
-                className="block text-sm font-medium text-gray-700 mb-2"
+                className="block text-sm font-medium text-ink mb-2"
               >
                 {t("geography.poiPanel.fields.mapImage")}
               </label>
@@ -1040,7 +1037,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                     mapFile: e.target.files?.[0] ?? null,
                   }))
                 }
-                className="block w-full text-sm text-gray-900"
+                className="block w-full text-sm text-ink"
               />
             </div>
           )}
@@ -1064,7 +1061,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
 
           {/* Title Input */}
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-ink mb-2">
               {t("geography.poiPanel.fields.title")}
             </label>
             <input
@@ -1074,7 +1071,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                 setFormData((prev) => ({ ...prev, title: e.target.value }))
               }
               placeholder={t("geography.poiPanel.placeholders.placeName")}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 text-sm"
+              className="w-full px-3 py-2 border border-rule-strong rounded-lg bg-surface-raised text-ink text-sm"
             />
           </div>
 
@@ -1109,39 +1106,39 @@ export const MapPOIPanel = memo(function MapPOIPanel({
           <div className="grid grid-cols-4 gap-2">
             <button
               onClick={handleAddMode}
-              className="flex flex-col items-center gap-1.5 p-2 rounded-lg bg-blue-100 hover:bg-blue-200 transition-colors"
+              className="flex flex-col items-center gap-1.5 p-2 rounded-lg bg-surface-alt hover:bg-surface-sunken transition-colors"
             >
-              <Plus className="h-5 w-5 text-blue-600" />
-              <span className="text-[10px] font-medium text-gray-700 leading-tight">
+              <Plus className="h-5 w-5 text-accent" />
+              <span className="text-[10px] font-medium text-ink leading-tight">
                 {t("geography.poiPanel.addButton")}
               </span>
             </button>
             <button
               onClick={handleImportClick}
-              className="flex flex-col items-center gap-1.5 p-2 rounded-lg bg-green-100 hover:bg-green-200 transition-colors"
+              className="flex flex-col items-center gap-1.5 p-2 rounded-lg bg-surface-alt hover:bg-surface-sunken transition-colors"
             >
-              <Upload className="h-5 w-5 text-green-600" />
-              <span className="text-[10px] font-medium text-gray-700 leading-tight">
+              <Upload className="h-5 w-5 text-ink-muted" />
+              <span className="text-[10px] font-medium text-ink leading-tight">
                 {t("geography.poiPanel.importButton")}
               </span>
             </button>
             <button
               onClick={onExport}
               disabled={pois.length === 0}
-              className="flex flex-col items-center gap-1.5 p-2 rounded-lg bg-purple-100 hover:bg-purple-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex flex-col items-center gap-1.5 p-2 rounded-lg bg-surface-alt hover:bg-surface-sunken transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Download className="h-5 w-5 text-purple-600" />
-              <span className="text-[10px] font-medium text-gray-700 leading-tight">
+              <Download className="h-5 w-5 text-ink-muted" />
+              <span className="text-[10px] font-medium text-ink leading-tight">
                 {t("geography.poiPanel.exportButton")}
               </span>
             </button>
             <button
               onClick={handleClearAll}
               disabled={pois.length === 0}
-              className="flex flex-col items-center gap-1.5 p-2 rounded-lg bg-red-100 hover:bg-red-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex flex-col items-center gap-1.5 p-2 rounded-lg bg-danger/10 hover:bg-danger/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Trash2 className="h-5 w-5 text-red-600" />
-              <span className="text-[10px] font-medium text-gray-700 leading-tight">
+              <Trash2 className="h-5 w-5 text-danger" />
+              <span className="text-[10px] font-medium text-ink leading-tight">
                 {t("geography.poiPanel.clear")}
               </span>
             </button>
@@ -1149,19 +1146,19 @@ export const MapPOIPanel = memo(function MapPOIPanel({
         </div>
 
         {/* POI List */}
-        <div className="flex-1 overflow-y-auto bg-white scrollbar-thin">
+        <div className="flex-1 overflow-y-auto bg-surface-raised scrollbar-thin">
           {displayPOIs.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 px-6 text-center">
-              <MapPin className="h-12 w-12 text-gray-300 mb-3" />
-              <p className="text-sm text-gray-500 mb-1">
+              <MapPin className="h-12 w-12 text-rule-strong mb-3" />
+              <p className="text-sm text-ink-muted mb-1">
                 {t("geography.poiPanel.emptyState.title")}
               </p>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-ink-muted">
                 {t("geography.poiPanel.emptyState.subtitle")}
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-gray-200">
+            <div className="divide-y divide-rule">
               {displayPOIs.map((poi) => (
                 <POIListItem
                   key={poi.id}
@@ -1182,7 +1179,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
     <div className="flex flex-col h-full">
       {/* Header Image - Hidden on mobile */}
       {!isMobile && (
-        <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-blue-400 to-purple-600">
+        <div className="relative h-48 w-full overflow-hidden bg-ink">
           <Image
             src="/leaflet/images/poi-bg.png"
             alt="POI Background"
@@ -1195,14 +1192,14 @@ export const MapPOIPanel = memo(function MapPOIPanel({
               e.currentTarget.style.display = "none";
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent z-10" />
+          <div className="absolute inset-0 bg-ink/60 z-10" />
 
           {/* Title overlay */}
           <div className="absolute bottom-4 left-6 right-6 z-20">
-            <h2 className="text-3xl font-bold text-white drop-shadow-lg">
+            <h2 className="font-display text-3xl font-bold text-surface-raised">
               {categoryName}
             </h2>
-            <p className="text-sm text-white/90 mt-1 drop-shadow">
+            <p className="text-sm text-surface-raised mt-1">
               {t("geography.poiPanel.placeCount", {
                 count: displayPOIs.length,
               })}
@@ -1214,10 +1211,8 @@ export const MapPOIPanel = memo(function MapPOIPanel({
       {/* Mobile Header / Top Bar */}
       {isMobile && viewMode === "list" && (
         <div className="px-6 py-4 border-b">
-          <h2 className="text-2xl font-semibold text-gray-900">
-            {categoryName}
-          </h2>
-          <p className="text-sm text-gray-500 mt-1">
+          <h2 className="text-2xl font-semibold text-ink">{categoryName}</h2>
+          <p className="text-sm text-ink-muted mt-1">
             {t("geography.poiPanel.placeCount", { count: displayPOIs.length })}
           </p>
         </div>
@@ -1225,20 +1220,20 @@ export const MapPOIPanel = memo(function MapPOIPanel({
 
       {/* Top Bar (for add/edit mode) */}
       {(viewMode === "add" || viewMode === "edit") && (
-        <div className="flex items-center justify-between px-6 py-3 border-b bg-white">
+        <div className="flex items-center justify-between px-6 py-3 border-b bg-surface-raised">
           <button
             onClick={() => {
               setViewMode("list");
               onFootprintConsumed?.();
             }}
-            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
+            className="flex items-center gap-2 text-ink-muted hover:text-ink transition-colors"
           >
             <ArrowLeft className="h-5 w-5" />
             <span className="text-sm font-medium">
               {t("geography.poiPanel.back")}
             </span>
           </button>
-          <h3 className="text-lg font-semibold text-gray-900">
+          <h3 className="text-lg font-semibold text-ink">
             {viewMode === "edit"
               ? t("geography.poiPanel.form.editTitle")
               : t("geography.poiPanel.form.addTitle")}
@@ -1246,7 +1241,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
           <button
             onClick={() => void handleSave()}
             disabled={isSavingPlace}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm font-medium disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-strong text-on-accent rounded-lg transition-colors text-sm font-medium disabled:opacity-50"
           >
             <Save className="h-4 w-4" />
             {isSavingPlace
@@ -1316,10 +1311,10 @@ export const MapPOIPanel = memo(function MapPOIPanel({
       >
         <Drawer.Portal>
           <Drawer.Content
-            className="fixed flex flex-col bg-white rounded-t-[10px] bottom-0 left-0 right-0 h-full max-h-[97%] !z-[1100] shadow-[0_-10px_40px_rgba(0,0,0,0.2)]"
+            className="fixed flex flex-col bg-surface-raised rounded-t-[10px] bottom-0 left-0 right-0 h-full max-h-[97%] !z-[1100] shadow-[0_-10px_40px_rgba(0,0,0,0.2)]"
             aria-describedby={undefined}
           >
-            <div className="mx-auto mt-4 h-2 w-[100px] rounded-full bg-gray-300" />
+            <div className="mx-auto mt-4 h-2 w-[100px] rounded-full bg-rule" />
             <div className="flex-1 overflow-hidden">
               <Drawer.Title className="sr-only">{categoryName}</Drawer.Title>
               {content}
@@ -1333,7 +1328,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
   // Desktop: Side Panel
   return (
     <div
-      className={`absolute top-0 left-0 h-full w-96 bg-white shadow-2xl z-[1000] transform transition-transform duration-300 ${
+      className={`absolute top-0 left-0 h-full w-96 bg-surface-raised shadow-2xl z-[1000] transform transition-transform duration-300 ${
         isOpen ? "translate-x-0" : "-translate-x-full"
       }`}
     >
@@ -1342,10 +1337,10 @@ export const MapPOIPanel = memo(function MapPOIPanel({
         onClick={() => {
           onClose();
         }}
-        className="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/90 hover:bg-white shadow-lg transition-colors"
+        className="absolute top-4 right-4 z-20 p-2 rounded-full bg-surface-raised/90 hover:bg-surface-raised border border-rule transition-colors"
         aria-label={t("geography.poiPanel.close")}
       >
-        <X className="h-5 w-5 text-gray-700" />
+        <X className="h-5 w-5 text-ink" />
       </button>
 
       {content}

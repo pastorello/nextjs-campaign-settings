@@ -55,7 +55,7 @@ export default function PlaceCatalogueList({
 
   return (
     <section className="mb-3" aria-label={t(titleKey)}>
-      <h3 className="mb-1 text-xs font-semibold uppercase text-gray-500">
+      <h3 className="mb-1 font-display text-xs font-semibold uppercase tracking-[.08em] text-ink-muted">
         {t(titleKey)}
       </h3>
       <ul className="flex flex-wrap gap-x-2 text-sm">
@@ -66,7 +66,7 @@ export default function PlaceCatalogueList({
                 system,
                 `/${page}?query=${encodeURIComponent(record.name)}&view=cards`
               )}
-              className="text-blue-700 underline"
+              className="text-accent underline"
             >
               {record.name}
             </Link>

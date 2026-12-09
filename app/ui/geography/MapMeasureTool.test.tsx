@@ -115,7 +115,7 @@ describe("MapMeasureTool", () => {
         [20, 30],
         [20, 30],
       ],
-      expect.objectContaining({ color: "#dc2626" })
+      expect.objectContaining({ className: "stroke-accent" })
     );
 
     act(() => {

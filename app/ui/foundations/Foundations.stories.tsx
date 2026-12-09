@@ -95,6 +95,76 @@ const COLOURS = [
     swatch: "bg-milestone",
     use: "Daggerheart's scene milestone — 6.5 / 7.0 / 5.6",
   },
+  {
+    token: "landmark-food-drink",
+    swatch: "bg-landmark-food-drink",
+    use: "A landmark's category on the map, burnt orange — 4.8 / 5.2 / 4.2",
+  },
+  {
+    token: "landmark-shopping",
+    swatch: "bg-landmark-shopping",
+    use: "A landmark's category on the map, plum — 6.8 / 7.4 / 5.9",
+  },
+  {
+    token: "landmark-transport",
+    swatch: "bg-landmark-transport",
+    use: "A landmark's category on the map, woad blue — 6.1 / 6.6 / 5.3",
+  },
+  {
+    token: "landmark-lodging",
+    swatch: "bg-landmark-lodging",
+    use: "A landmark's category on the map, teal — 4.8 / 5.3 / 4.2",
+  },
+  {
+    token: "landmark-health",
+    swatch: "bg-landmark-health",
+    use: "A landmark's category on the map, madder red — 5.4 / 5.8 / 4.7",
+  },
+  {
+    token: "landmark-entertainment",
+    swatch: "bg-landmark-entertainment",
+    use: "A landmark's category on the map, ochre — 4.7 / 5.1 / 4.1",
+  },
+  {
+    token: "landmark-nature",
+    swatch: "bg-landmark-nature",
+    use: "A landmark's category on the map, forest green — 5.3 / 5.8 / 4.6",
+  },
+  {
+    token: "landmark-services",
+    swatch: "bg-landmark-services",
+    use: "A landmark's category on the map, slate indigo — 8.4 / 9.2 / 7.3",
+  },
+  {
+    token: "landmark-education",
+    swatch: "bg-landmark-education",
+    use: "A landmark's category on the map, sea green — 5.1 / 5.6 / 4.5",
+  },
+  {
+    token: "landmark-religion",
+    swatch: "bg-landmark-religion",
+    use: "A landmark's category on the map, umber — 6.7 / 7.3 / 5.8",
+  },
+  {
+    token: "landmark-business",
+    swatch: "bg-landmark-business",
+    use: "A landmark's category on the map, stone grey — 5.9 / 6.4 / 5.1",
+  },
+  {
+    token: "landmark-tourism",
+    swatch: "bg-landmark-tourism",
+    use: "A landmark's category on the map, rose madder — 5.4 / 5.9 / 4.7",
+  },
+  {
+    token: "landmark-emergency",
+    swatch: "bg-landmark-emergency",
+    use: "A landmark's category on the map, vermilion — 4.8 / 5.3 / 4.2",
+  },
+  {
+    token: "landmark-utilities",
+    swatch: "bg-landmark-utilities",
+    use: "A landmark's category on the map, charcoal — 10.3 / 11.2 / 9.0",
+  },
 ];
 
 export const Colours: Story = {

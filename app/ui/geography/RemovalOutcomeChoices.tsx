@@ -58,9 +58,7 @@ export default function RemovalOutcomeChoices({
 }: RemovalOutcomeChoicesProps) {
   return (
     <fieldset className="space-y-2">
-      <legend className="pb-2 text-sm font-medium text-gray-800">
-        {legend}
-      </legend>
+      <legend className="pb-2 text-sm font-medium text-ink">{legend}</legend>
       {options.map((option) => {
         const id = `${name}-${option.outcome}`;
         const isSelected = value === option.outcome;
@@ -71,8 +69,8 @@ export default function RemovalOutcomeChoices({
             className={clsx(
               "flex gap-2 rounded-lg border p-3",
               isSelected
-                ? "border-indigo-500 bg-indigo-50"
-                : "border-gray-200 hover:bg-gray-50"
+                ? "border-accent bg-surface-alt"
+                : "border-rule hover:bg-surface-alt"
             )}
           >
             <input
@@ -94,7 +92,7 @@ export default function RemovalOutcomeChoices({
               >
                 {option.label}
               </label>
-              <div className="space-y-1 text-sm text-gray-600">
+              <div className="space-y-1 text-sm text-ink-muted">
                 {option.detail}
               </div>
             </div>

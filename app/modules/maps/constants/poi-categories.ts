@@ -11,113 +11,127 @@ export const POI_CATEGORIES: POICategoryConfig[] = [
   {
     id: "food-drink",
     labelKey: "geography.poiCategories.foodDrink",
-    color: "#f97316", // Orange
-    bgColor: "#fed7aa",
-    markerBgClass: "bg-orange-500",
+    // burnt orange — the `landmark-food-drink` token (SPEC-035 T6).
+    markerBgClass: "bg-landmark-food-drink",
+    iconClass: "text-landmark-food-drink",
+    tintClass: "bg-landmark-food-drink/15",
     icon: "🍽️",
   },
   {
     id: "shopping",
     labelKey: "geography.poiCategories.shopping",
-    color: "#a855f7", // Purple
-    bgColor: "#e9d5ff",
-    markerBgClass: "bg-purple-500",
+    // plum — the `landmark-shopping` token (SPEC-035 T6).
+    markerBgClass: "bg-landmark-shopping",
+    iconClass: "text-landmark-shopping",
+    tintClass: "bg-landmark-shopping/15",
     icon: "🛍️",
   },
   {
     id: "transport",
     labelKey: "geography.poiCategories.transport",
-    color: "#3b82f6", // Blue
-    bgColor: "#bfdbfe",
-    markerBgClass: "bg-blue-500",
+    // woad blue — the `landmark-transport` token (SPEC-035 T6).
+    markerBgClass: "bg-landmark-transport",
+    iconClass: "text-landmark-transport",
+    tintClass: "bg-landmark-transport/15",
     icon: "🚌",
   },
   {
     id: "lodging",
     labelKey: "geography.poiCategories.lodging",
-    color: "#06b6d4", // Cyan
-    bgColor: "#a5f3fc",
-    markerBgClass: "bg-cyan-500",
+    // teal — the `landmark-lodging` token (SPEC-035 T6).
+    markerBgClass: "bg-landmark-lodging",
+    iconClass: "text-landmark-lodging",
+    tintClass: "bg-landmark-lodging/15",
     icon: "🏨",
   },
   {
     id: "health",
     labelKey: "geography.poiCategories.health",
-    color: "#ef4444", // Red
-    bgColor: "#fecaca",
-    markerBgClass: "bg-red-500",
+    // madder red — the `landmark-health` token (SPEC-035 T6).
+    markerBgClass: "bg-landmark-health",
+    iconClass: "text-landmark-health",
+    tintClass: "bg-landmark-health/15",
     icon: "🏥",
   },
   {
     id: "entertainment",
     labelKey: "geography.poiCategories.entertainment",
-    color: "#eab308", // Yellow
-    bgColor: "#fef08a",
-    markerBgClass: "bg-yellow-500",
+    // ochre — the `landmark-entertainment` token (SPEC-035 T6).
+    markerBgClass: "bg-landmark-entertainment",
+    iconClass: "text-landmark-entertainment",
+    tintClass: "bg-landmark-entertainment/15",
     icon: "🎭",
   },
   {
     id: "nature",
     labelKey: "geography.poiCategories.nature",
-    color: "#22c55e", // Green
-    bgColor: "#bbf7d0",
-    markerBgClass: "bg-green-500",
+    // forest green — the `landmark-nature` token (SPEC-035 T6).
+    markerBgClass: "bg-landmark-nature",
+    iconClass: "text-landmark-nature",
+    tintClass: "bg-landmark-nature/15",
     icon: "🌳",
   },
   {
     id: "services",
     labelKey: "geography.poiCategories.services",
-    color: "#1e40af", // Dark Blue
-    bgColor: "#93c5fd",
-    markerBgClass: "bg-blue-800",
+    // slate indigo — the `landmark-services` token (SPEC-035 T6).
+    markerBgClass: "bg-landmark-services",
+    iconClass: "text-landmark-services",
+    tintClass: "bg-landmark-services/15",
     icon: "🔧",
   },
   {
     id: "education",
     labelKey: "geography.poiCategories.education",
-    color: "#14b8a6", // Teal
-    bgColor: "#99f6e4",
-    markerBgClass: "bg-teal-500",
+    // sea green — the `landmark-education` token (SPEC-035 T6).
+    markerBgClass: "bg-landmark-education",
+    iconClass: "text-landmark-education",
+    tintClass: "bg-landmark-education/15",
     icon: "🎓",
   },
   {
     id: "religion",
     labelKey: "geography.poiCategories.religion",
-    color: "#92400e", // Brown
-    bgColor: "#d6d3d1",
-    markerBgClass: "bg-amber-800",
+    // umber — the `landmark-religion` token (SPEC-035 T6).
+    markerBgClass: "bg-landmark-religion",
+    iconClass: "text-landmark-religion",
+    tintClass: "bg-landmark-religion/15",
     icon: "⛪",
   },
   {
     id: "business",
     labelKey: "geography.poiCategories.business",
-    color: "#6b7280", // Gray
-    bgColor: "#d1d5db",
-    markerBgClass: "bg-gray-500",
+    // stone grey — the `landmark-business` token (SPEC-035 T6).
+    markerBgClass: "bg-landmark-business",
+    iconClass: "text-landmark-business",
+    tintClass: "bg-landmark-business/15",
     icon: "💼",
   },
   {
     id: "tourism",
     labelKey: "geography.poiCategories.tourism",
-    color: "#ec4899", // Pink
-    bgColor: "#fbcfe8",
-    markerBgClass: "bg-pink-500",
+    // rose madder — the `landmark-tourism` token (SPEC-035 T6).
+    markerBgClass: "bg-landmark-tourism",
+    iconClass: "text-landmark-tourism",
+    tintClass: "bg-landmark-tourism/15",
     icon: "📸",
   },
   {
     id: "emergency",
     labelKey: "geography.poiCategories.emergency",
-    color: "#991b1b", // Red Dark
-    bgColor: "#fca5a5",
-    markerBgClass: "bg-red-800",
+    // vermilion — the `landmark-emergency` token (SPEC-035 T6).
+    markerBgClass: "bg-landmark-emergency",
+    iconClass: "text-landmark-emergency",
+    tintClass: "bg-landmark-emergency/15",
     icon: "🚨",
   },
   {
     id: "utilities",
     labelKey: "geography.poiCategories.utilities",
-    color: "#374151", // Dark Gray
-    bgColor: "#9ca3af",
-    markerBgClass: "bg-gray-700",
+    // charcoal — the `landmark-utilities` token (SPEC-035 T6).
+    markerBgClass: "bg-landmark-utilities",
+    iconClass: "text-landmark-utilities",
+    tintClass: "bg-landmark-utilities/15",
     icon: "⚡",
   },
 ];
@@ -139,25 +153,28 @@ export function isPOICategory(value: string): value is POICategory {
   return POI_CATEGORIES.some((cat) => cat.id === value);
 }
 
-/**
- * Get category color by ID
- */
-export function getCategoryColor(id: string): string {
-  return getCategoryById(id)?.color || "#6b7280";
-}
+/** The `business` category's classes: the fallback for an unknown id. */
+const FALLBACK = {
+  markerBgClass: "bg-landmark-business",
+  iconClass: "text-landmark-business",
+  tintClass: "bg-landmark-business/15",
+};
 
 /**
  * Get category marker Tailwind background class by ID (CLAUDE.md rule #8 —
- * the Leaflet marker's raw HTML string can't use `color`'s hex value, since
- * Tailwind's content scanner only matches literal class names).
+ * the Leaflet marker's raw HTML string takes literal class names, which
+ * Tailwind's content scanner picks up from this file).
  */
 export function getCategoryMarkerBgClass(id: string): string {
-  return getCategoryById(id)?.markerBgClass || "bg-gray-500";
+  return getCategoryById(id)?.markerBgClass ?? FALLBACK.markerBgClass;
 }
 
-/**
- * Get category background color by ID
- */
-export function getCategoryBgColor(id: string): string {
-  return getCategoryById(id)?.bgColor || "#d1d5db";
+/** The category's colour as a text class, for its icon in a list. */
+export function getCategoryIconClass(id: string): string {
+  return getCategoryById(id)?.iconClass ?? FALLBACK.iconClass;
+}
+
+/** The category's 15% tint as a background class, behind that icon. */
+export function getCategoryTintClass(id: string): string {
+  return getCategoryById(id)?.tintClass ?? FALLBACK.tintClass;
 }

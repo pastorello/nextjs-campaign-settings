@@ -24,8 +24,10 @@ interface MapMeasureToolProps {
   onExit: () => void;
 }
 
+// SPEC-035 §5.6 — rubric red through its token: a class on the SVG path
+// beats the stroke/fill attributes Leaflet writes from its default `color`.
 const TRACK_STYLE = {
-  color: "#dc2626",
+  className: "stroke-accent",
   weight: 3,
   opacity: 0.9,
   interactive: false,
@@ -33,9 +35,8 @@ const TRACK_STYLE = {
 
 const POINT_STYLE = {
   radius: 5,
-  color: "#dc2626",
+  className: "stroke-accent fill-accent",
   weight: 2,
-  fillColor: "#dc2626",
   fillOpacity: 0.8,
   interactive: false,
 } as const;
@@ -168,15 +169,15 @@ export default function MapMeasureTool({
   if (!isActive) return null;
 
   return (
-    <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[1000] flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm text-gray-700 shadow-lg">
+    <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[1000] flex items-center gap-2 rounded-lg bg-surface-raised px-3 py-2 text-sm text-ink border border-rule">
       <span>{t("hint")}</span>
       <button
         onClick={onExit}
         aria-label={t("exit")}
         title={t("exit")}
-        className="rounded p-1 hover:bg-gray-100"
+        className="rounded p-1 hover:bg-surface-alt"
       >
-        <X className="h-4 w-4 text-gray-600" />
+        <X className="h-4 w-4 text-ink-muted" />
       </button>
     </div>
   );

@@ -2,6 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import {
+  placeMapKey,
+  tagMapLayer,
+} from "@/app/modules/maps/lib/utils/selectedLayer";
 import type { Layer } from "leaflet";
 
 import { useLeafletMap } from "./useLeafletMap";
@@ -234,15 +238,18 @@ export function useNavigableChildren(
         // gesture, not a drag on this shape — it is never draggable itself.
         if (child.footprint) {
           const area = L.polygon(child.footprint.ring, {
-            color: "#16a34a",
+            // SPEC-035 §5.6 — a region is an accent outline over a light
+            // accent wash; token classes beat the SVG attributes Leaflet
+            // writes from its default `color`.
+            className: "stroke-accent fill-accent",
             weight: 2,
-            fillColor: "#16a34a",
             fillOpacity: 0.15,
           }).addTo(map);
+          tagMapLayer(area, placeMapKey(child.id));
           area.bindTooltip(child.title, {
             permanent: true,
             direction: "center",
-            className: "font-medium",
+            className: "place-area-label",
           });
           // The label sits at the stored centre, a point guaranteed inside
           // the outline (SPEC-024 §5): Leaflet's own centre is the centroid,
@@ -261,9 +268,10 @@ export function useNavigableChildren(
           continue;
         }
 
-        // SPEC-007 T1 — grey/dashed for "positioned but no map of its own
-        // yet" versus the solid green of an actually-drawn place, so the DM
-        // can tell the two apart before clicking through.
+        // SPEC-007 T1 — dashed and hollow for "positioned but no map of its
+        // own yet" versus the solid dot of an actually-drawn place, so the DM
+        // can tell the two apart before clicking through. SPEC-035 §5.6: an
+        // accent dot on a parchment halo; the 36px box stays the hit area.
         const hasMap = child.mapImage !== null;
         const marker = L.marker([child.lat, child.lng], {
           // TD-71, SPEC-005 §5.B — draggable to reposition, for the DM.
@@ -272,16 +280,19 @@ export function useNavigableChildren(
           // and role="button"; `makeKeyboardActivatable` below names it.
           keyboard: true,
           icon: L.divIcon({
-            className: "custom-navigable-marker",
+            // `group`: the selected state (SPEC-035 §5.6) is a class on
+            // this element, read by the dot inside.
+            className: "custom-navigable-marker group",
             html: `
-          <div class="w-9 h-9 ${hasMap ? "bg-green-600" : "bg-gray-400 border-dashed"} border-3 border-white rounded-full shadow-[0_3px_8px_rgba(0,0,0,0.3)] flex items-center justify-center cursor-pointer">
-            <div class="text-base" aria-hidden="true">${hasMap ? "🗺️" : "❔"}</div>
+          <div class="w-9 h-9 flex items-center justify-center cursor-pointer">
+            <div class="w-[22px] h-[22px] rounded-full border-2 ${hasMap ? "bg-accent border-surface-raised" : "bg-surface-raised border-dashed border-accent"} ring-4 ring-surface-raised/80 group-[.is-selected]:outline-2 group-[.is-selected]:outline-offset-4 group-[.is-selected]:outline-accent group-[.is-selected]:ring-surface-raised" aria-hidden="true"></div>
           </div>
         `,
             iconSize: [36, 36],
             iconAnchor: [18, 18],
           }),
         }).addTo(map);
+        tagMapLayer(marker, placeMapKey(child.id));
         marker.bindTooltip(child.title);
 
         // A drop shouldn't also open the popover for the place just dragged

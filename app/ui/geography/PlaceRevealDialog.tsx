@@ -117,9 +117,9 @@ export default function PlaceRevealDialog({
       size="small"
     >
       {reveals === null ? (
-        <p className="text-sm text-gray-600">{t("loading")}</p>
+        <p className="text-sm text-ink-muted">{t("loading")}</p>
       ) : reveals.campaigns.length === 0 ? (
-        <p className="text-sm text-gray-600">{t("empty")}</p>
+        <p className="text-sm text-ink-muted">{t("empty")}</p>
       ) : (
         <ul className="flex flex-col gap-3">
           {reveals.campaigns.map((campaign) => (
@@ -141,7 +141,7 @@ export default function PlaceRevealDialog({
                 {campaign.title}
               </label>
               {campaign.revealed && campaign.hiddenBy !== null && (
-                <p className="ml-6 text-xs text-amber-800">
+                <p className="ml-6 text-xs text-ornament">
                   {t("hiddenBy", { place: campaign.hiddenBy })}
                 </p>
               )}

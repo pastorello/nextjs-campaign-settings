@@ -44,6 +44,23 @@
   --color-fear: #4a2a6a;
   /* Daggerheart's milestone on a scene: game vocabulary (SPEC-035 T5). */
   --color-milestone: #1d5c63;
+  /* A landmark's category on the map (SPEC-035 T6): a categorical code in
+     map-ink hues, each ≥4.1:1 on surface, surface-raised and surface-sunken
+     and on its own 15% tint. Not the accent: a landmark is not an action. */
+  --color-landmark-food-drink: #a0521c;
+  --color-landmark-shopping: #6b3f7a;
+  --color-landmark-transport: #2e5a88;
+  --color-landmark-lodging: #22707f;
+  --color-landmark-health: #a83a3a;
+  --color-landmark-entertainment: #836400;
+  --color-landmark-nature: #3e6b2f;
+  --color-landmark-services: #3b3f6e;
+  --color-landmark-education: #1f6f5c;
+  --color-landmark-religion: #6e4a26;
+  --color-landmark-business: #5c5a50;
+  --color-landmark-tourism: #9e3c68;
+  --color-landmark-emergency: #b4400f;
+  --color-landmark-utilities: #3a3530;
 
   /* SPEC-035 §5.2. The variables are set by `next/font` (app/ui/fonts.ts)
      on <body>. */
@@ -78,6 +95,88 @@
     100% {
       transform: translateX(100%);
     }
+  }
+}
+
+/* SPEC-035 §5.6 — Leaflet renders its own container, tooltips, popups and
+   controls, so they have no markup to carry utilities: this layer is the one
+   place outside markup where they are styled. The uploaded map image itself
+   is never tinted; the ground around it is parchment. */
+@layer components {
+  .leaflet-container {
+    background-color: var(--color-surface-sunken);
+    font-family: var(--font-text);
+  }
+
+  .leaflet-tooltip {
+    border: 1px solid var(--color-rule);
+    border-radius: 3px;
+    background-color: var(--color-surface-raised);
+    box-shadow: none;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .leaflet-tooltip-top::before {
+    border-top-color: var(--color-rule);
+  }
+  .leaflet-tooltip-bottom::before {
+    border-bottom-color: var(--color-rule);
+  }
+  .leaflet-tooltip-left::before {
+    border-left-color: var(--color-rule);
+  }
+  .leaflet-tooltip-right::before {
+    border-right-color: var(--color-rule);
+  }
+
+  /* The selected place's area (its popover is open): a heavier outline and
+     a deeper wash, the area's version of a marker's second ring. */
+  .leaflet-interactive.is-selected {
+    stroke-width: 4;
+    fill-opacity: 0.3;
+  }
+
+  /* A place's area label sits on its own outline, centred: no arrow. */
+  .leaflet-tooltip.place-area-label::before {
+    display: none;
+  }
+
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-tip {
+    background-color: var(--color-surface-raised);
+    box-shadow: 0 0 0 1px var(--color-rule);
+    color: var(--color-ink);
+  }
+
+  .leaflet-bar {
+    border: 1px solid var(--color-rule);
+    box-shadow: none;
+  }
+
+  .leaflet-bar a {
+    border-bottom-color: var(--color-rule);
+    background-color: var(--color-surface-raised);
+    color: var(--color-ink);
+  }
+
+  .leaflet-bar a:hover,
+  .leaflet-bar a:focus {
+    background-color: var(--color-surface-alt);
+  }
+
+  .leaflet-container .leaflet-control-attribution {
+    background-color: color-mix(
+      in srgb,
+      var(--color-surface-raised) 85%,
+      transparent
+    );
+    color: var(--color-ink-muted);
+  }
+
+  .leaflet-container .leaflet-control-attribution a {
+    color: var(--color-accent);
   }
 }
 

@@ -579,6 +579,18 @@ describe("usePOIManager — landmark click (SPEC-016 T7)", () => {
     expect(instance.bindPopup).not.toHaveBeenCalled();
   });
 
+  it("tags the marker with the landmark's client key, for the selection (SPEC-035 §5.6)", async () => {
+    await renderLoaded();
+
+    await waitFor(() => expect(marker).toHaveBeenCalled());
+    const instance = markerAddTo.mock.results[0]?.value as {
+      getElement: () => Element | undefined;
+    };
+    expect(instance.getElement()?.getAttribute("data-map-key")).toBe(
+      "landmark-7"
+    );
+  });
+
   it("calls onPOIClick with the clicked POI", async () => {
     const onPOIClick = vi.fn();
     await renderLoadedWithClick(onPOIClick);

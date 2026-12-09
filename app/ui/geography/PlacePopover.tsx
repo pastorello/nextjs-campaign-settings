@@ -23,6 +23,7 @@ import type { FocusReturnTarget } from "@/app/modules/maps/lib/utils/keyboardAct
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import { recordImageByIdUrl } from "@/app/lib/utils/images/recordImageUrls";
 import ClientResolvedRecordLinks from "@/app/ui/richText/ClientResolvedRecordLinks";
+import Ornament from "@/app/ui/typography/Ornament";
 
 /**
  * What the popover is anchored to (T7) — a navigable zone (marker or drawn
@@ -318,18 +319,23 @@ export default function PlacePopover({
   return (
     <div
       ref={popoverRef}
-      className="absolute z-[1100] w-72 rounded-xl border border-gray-200 bg-white p-3 shadow-xl"
+      // SPEC-035 §5.3: the map's place panel is a featured card — the
+      // double frame (page ground, then rule) instead of a drop shadow.
+      className="absolute z-[1100] w-72 rounded-lg border border-rule bg-surface-raised p-3 text-ink shadow-[0_0_0_4px_var(--color-surface),0_0_0_5px_var(--color-rule)]"
       style={{ left: screenPosition.x, top: screenPosition.y }}
       role="dialog"
       aria-label={title}
     >
       <div className="mb-2 flex items-start justify-between gap-2">
-        <h3 className="text-sm font-semibold text-gray-800">{title}</h3>
+        <div>
+          <h3 className="font-display text-base font-bold">{title}</h3>
+          <Ornament className="mt-1" />
+        </div>
         <button
           type="button"
           onClick={onClose}
           aria-label={t("close")}
-          className="rounded p-1 text-gray-500 hover:bg-gray-100"
+          className="rounded p-1 text-ink-muted hover:bg-surface-alt"
         >
           <X className="h-4 w-4" />
         </button>
@@ -348,7 +354,7 @@ export default function PlacePopover({
           width={264}
           height={160}
           unoptimized
-          className="mb-2 h-40 w-full rounded-lg bg-gray-100 object-contain"
+          className="mb-2 h-40 w-full rounded-lg bg-surface-alt object-contain"
         />
       )}
 
@@ -356,7 +362,7 @@ export default function PlacePopover({
         // Formatted text (SPEC-019 T5); loaded client-side with the map, so
         // its record links resolve through a Server Action.
         <ClientResolvedRecordLinks values={[description]}>
-          <div className="mb-3 text-sm text-gray-600">
+          <div className="mb-3 text-sm italic text-ink-muted">
             {renderRichText(description)}
           </div>
         </ClientResolvedRecordLinks>
@@ -400,7 +406,7 @@ export default function PlacePopover({
           <button
             type="button"
             onClick={() => setIsAttachOpen(true)}
-            className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+            className="rounded-md border border-rule-strong px-3 py-1.5 text-sm font-medium text-ink hover:bg-surface-alt"
           >
             {t("attach")}
           </button>
@@ -416,7 +422,7 @@ export default function PlacePopover({
               <button
                 type="button"
                 onClick={() => onEditZone(place)}
-                className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                className="rounded-md border border-rule-strong px-3 py-1.5 text-sm font-medium text-ink hover:bg-surface-alt"
               >
                 {t("editZone")}
               </button>
@@ -428,7 +434,7 @@ export default function PlacePopover({
               <button
                 type="button"
                 onClick={() => setIsRemoveOpen(true)}
-                className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                className="rounded-md border border-rule-strong px-3 py-1.5 text-sm font-medium text-ink hover:bg-surface-alt"
               >
                 {t("remove")}
               </button>
@@ -442,7 +448,7 @@ export default function PlacePopover({
           <button
             type="button"
             onClick={() => setIsRevealOpen(true)}
-            className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+            className="rounded-md border border-rule-strong px-3 py-1.5 text-sm font-medium text-ink hover:bg-surface-alt"
           >
             {t("reveal")}
           </button>
@@ -454,7 +460,7 @@ export default function PlacePopover({
               <button
                 type="button"
                 onClick={() => onEditLandmark(poi)}
-                className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                className="rounded-md border border-rule-strong px-3 py-1.5 text-sm font-medium text-ink hover:bg-surface-alt"
               >
                 {t("editLandmark")}
               </button>
@@ -467,7 +473,7 @@ export default function PlacePopover({
               <button
                 type="button"
                 onClick={() => setIsRemoveLandmarkOpen(true)}
-                className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                className="rounded-md border border-rule-strong px-3 py-1.5 text-sm font-medium text-ink hover:bg-surface-alt"
               >
                 {t("remove")}
               </button>
@@ -482,12 +488,12 @@ export default function PlacePopover({
             type="button"
             disabled={!hasMap}
             onClick={() => hasMap && onOpenMap(place)}
-            className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500"
+            className="rounded-md bg-accent px-3 py-1.5 font-display text-sm font-bold tracking-[.04em] text-on-accent hover:bg-accent-strong disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-muted"
           >
             {t("openMap")}
           </button>
           {!hasMap && (
-            <p className="text-xs text-gray-500">{t("openMapUnavailable")}</p>
+            <p className="text-xs text-ink-muted">{t("openMapUnavailable")}</p>
           )}
         </div>
       )}

@@ -36,7 +36,7 @@ export function useFormPositionMarker(
         keyboard: false,
         icon: L.divIcon({
           className: "form-position-marker",
-          html: `<div class="w-6 h-6 rounded-full border-[3px] border-dashed border-blue-600 bg-blue-600/20 shadow-[0_3px_8px_rgba(0,0,0,0.3)]" aria-hidden="true"></div>`,
+          html: `<div class="w-6 h-6 rounded-full border-[3px] border-dashed border-accent bg-accent/20 shadow-[0_3px_8px_rgba(0,0,0,0.3)]" aria-hidden="true"></div>`,
           iconSize: [24, 24],
           iconAnchor: [12, 12],
         }),

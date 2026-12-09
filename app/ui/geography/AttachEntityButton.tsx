@@ -116,7 +116,7 @@ export default function AttachEntityButton({
       >
         <div className="flex flex-col gap-2">
           <div>
-            <label htmlFor={`${id}-type`} className="text-sm text-gray-700">
+            <label htmlFor={`${id}-type`} className="text-sm text-ink">
               {tAttach("typeLabel")}
             </label>
             <select
@@ -129,7 +129,7 @@ export default function AttachEntityButton({
                 );
                 setOptions([]);
               }}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 text-sm"
+              className="w-full px-3 py-2 border border-rule-strong rounded-lg bg-surface-raised text-ink text-sm"
             >
               <option value="">{tAttach("typePlaceholder")}</option>
               {LINKABLE_ENTITY_TYPES.map((type) => (
@@ -141,7 +141,7 @@ export default function AttachEntityButton({
           </div>
           {entityType !== null && (
             <div>
-              <label htmlFor={`${id}-entity`} className="text-sm text-gray-700">
+              <label htmlFor={`${id}-entity`} className="text-sm text-ink">
                 {tAttach("entityLabel")}
               </label>
               <select
@@ -154,7 +154,7 @@ export default function AttachEntityButton({
                   );
                   if (option) setSelected(option);
                 }}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 text-sm disabled:opacity-50"
+                className="w-full px-3 py-2 border border-rule-strong rounded-lg bg-surface-raised text-ink text-sm disabled:opacity-50"
               >
                 <option value="">
                   {isLoading

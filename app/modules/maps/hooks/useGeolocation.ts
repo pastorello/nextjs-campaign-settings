@@ -108,7 +108,7 @@ export function useGeolocation() {
         const marker = L.marker(e.latlng, {
           icon: L.divIcon({
             className: "custom-location-marker",
-            html: `<div class="w-4 h-4 bg-blue-500 border-3 border-white rounded-full shadow-[0_2px_4px_rgba(0,0,0,0.3)]"></div>`,
+            html: `<div class="w-4 h-4 bg-accent border-3 border-surface-raised rounded-full shadow-[0_2px_4px_rgba(0,0,0,0.3)]"></div>`,
             iconSize: [16, 16],
             iconAnchor: [8, 8],
           }),

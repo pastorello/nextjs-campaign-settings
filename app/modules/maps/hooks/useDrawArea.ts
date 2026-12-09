@@ -101,7 +101,9 @@ export function useDrawArea({
       let vertices: Point[] = [];
       let cursor: Point | null = null;
       const outline = L.polygon([], {
-        color: "#2563eb",
+        // SPEC-035 §5.6 — the token as a class, which beats the SVG
+        // attribute Leaflet writes from its default `color`.
+        className: "stroke-accent fill-accent",
         weight: 2,
         dashArray: "6,4",
         fillOpacity: 0.08,
@@ -114,7 +116,7 @@ export function useDrawArea({
         if (first && !firstVertex) {
           firstVertex = L.circleMarker(first, {
             radius: 6,
-            color: "#2563eb",
+            className: "stroke-accent fill-accent",
             weight: 2,
             fillOpacity: 1,
           }).addTo(map);

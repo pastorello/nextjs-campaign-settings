@@ -222,8 +222,8 @@ export default function ZoneEditPanel({
             an area, which is a different operation nobody has specified,
             so the control is disabled and says why rather than silently
             absent. Same shape as the popover's "Apri mappa". */}
-        <div className="flex flex-col gap-1 border-t border-gray-200 pt-3">
-          <span className="text-sm font-bold uppercase text-gray-700">
+        <div className="flex flex-col gap-1 border-t border-rule pt-3">
+          <span className="text-sm font-bold uppercase text-ink">
             {tPanel("area.label")}
           </span>
           <div className="flex flex-wrap gap-2">

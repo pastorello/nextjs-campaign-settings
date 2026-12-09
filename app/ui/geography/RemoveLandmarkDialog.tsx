@@ -116,7 +116,7 @@ export default function RemoveLandmarkDialog({
       size="small"
     >
       {impact === null ? (
-        <p className="text-sm text-gray-600">{t("loading")}</p>
+        <p className="text-sm text-ink-muted">{t("loading")}</p>
       ) : (
         <RemovalOutcomeChoices
           name="remove-landmark-outcome"

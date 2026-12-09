@@ -36,13 +36,13 @@ export default function EncounterSummary({
 
   return (
     <div className="mt-1 space-y-0.5 text-sm">
-      <p className="text-gray-700">
+      <p className="text-ink-muted">
         {t("scene.encounter.summary", { xp, ...budgets })}
       </p>
       <p
         className={clsx("font-medium", {
-          "text-red-700": band === "aboveHigh",
-          "text-gray-800": band !== "aboveHigh",
+          "text-danger": band === "aboveHigh",
+          "text-ink": band !== "aboveHigh",
         })}
       >
         {band === null
@@ -52,7 +52,7 @@ export default function EncounterSummary({
             })}
       </p>
       {unpriced > 0 && (
-        <p className="text-gray-600">
+        <p className="text-ink-muted">
           {t("scene.encounter.unpriced", { count: unpriced })}
         </p>
       )}

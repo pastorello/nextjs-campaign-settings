@@ -70,14 +70,14 @@ export default function CampaignPlayersSection({
 
   return (
     <section aria-labelledby="campaign-players" className="mt-8 space-y-3">
-      <h2 id="campaign-players" className="text-lg font-semibold">
+      <h2 id="campaign-players" className="font-display text-lg font-semibold">
         {t("title")}
       </h2>
-      <p className="text-sm text-gray-700">{t("intro")}</p>
+      <p className="text-sm text-ink-muted">{t("intro")}</p>
       {players.members.length === 0 ? (
-        <p className="text-sm text-gray-600">{t("empty")}</p>
+        <p className="text-sm text-ink-muted">{t("empty")}</p>
       ) : (
-        <ul className="divide-y divide-gray-100 rounded-md border border-gray-200">
+        <ul className="divide-y divide-rule rounded-lg border border-rule bg-surface-raised">
           {players.members.map((member) => (
             <li
               key={member.id}
@@ -85,9 +85,9 @@ export default function CampaignPlayersSection({
             >
               <span>
                 <span className="font-medium">{member.name}</span>{" "}
-                <span className="text-gray-600">{member.email}</span>
+                <span className="text-ink-muted">{member.email}</span>
                 {!member.active && (
-                  <span className="ml-2 text-gray-600">
+                  <span className="ml-2 text-ink-muted">
                     ({tRoot("accounts.statuses.inactive")})
                   </span>
                 )}
@@ -111,11 +111,11 @@ export default function CampaignPlayersSection({
         </ul>
       )}
       {players.candidates.length === 0 ? (
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-ink-muted">
           {t("noCandidates")}{" "}
           <Link
             href={dashboardPath(system, "/admin/accounts")}
-            className="text-blue-700 underline"
+            className="text-accent underline"
           >
             {t("accountsLink")}
           </Link>

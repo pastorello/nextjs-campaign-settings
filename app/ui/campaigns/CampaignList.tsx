@@ -26,15 +26,17 @@ export default function CampaignList({ campaigns, system }: CampaignListProps) {
         <li key={campaign.id}>
           <Link
             href={dashboardPath(system, `/campaign/${campaign.id}`)}
-            className="block h-full rounded-md border border-gray-200 p-4 hover:border-blue-600"
+            className="block h-full rounded-lg border border-rule bg-surface-raised p-4 text-ink hover:border-accent"
           >
-            <h2 className="text-lg font-semibold">{campaign.title}</h2>
+            <h2 className="font-display text-lg font-semibold">
+              {campaign.title}
+            </h2>
             {campaign.synopsis && (
-              <p className="mt-1 line-clamp-3 text-sm text-gray-700">
+              <p className="mt-1 line-clamp-3 text-sm text-ink-muted">
                 {richTextToPlainText(campaign.synopsis)}
               </p>
             )}
-            <p className="mt-2 text-sm text-gray-600">
+            <p className="mt-2 text-sm text-ink-muted">
               {t("players", { count: campaign.partySize })}
               {" · "}
               {t("adventures", { count: campaign.adventureCount })}

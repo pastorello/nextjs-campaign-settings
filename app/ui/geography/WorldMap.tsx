@@ -41,6 +41,11 @@ import { usePOIFileIO } from "@/app/ui/geography/hooks/usePOIFileIO";
 import { usePOIPanel } from "@/app/ui/geography/hooks/usePOIPanel";
 import { useAreaDrawing } from "@/app/ui/geography/hooks/useAreaDrawing";
 import { usePlacePopover } from "@/app/ui/geography/hooks/usePlacePopover";
+import { useSelectedMapLayer } from "@/app/modules/maps/hooks/useSelectedMapLayer";
+import {
+  landmarkMapKey,
+  placeMapKey,
+} from "@/app/modules/maps/lib/utils/selectedLayer";
 import { useMeasureTool } from "@/app/ui/geography/hooks/useMeasureTool";
 import { usePlacePositioning } from "@/app/ui/geography/hooks/usePlacePositioning";
 import { useFormPositionMarker } from "@/app/ui/geography/hooks/useFormPositionMarker";
@@ -262,6 +267,16 @@ function WorldMap({
     onDescend,
     onPlacesChanged: bumpPlacesRefetchToken,
   });
+
+  // SPEC-035 §5.6 — the place whose popover is open is the selected one: its
+  // marker or area carries a second ring.
+  useSelectedMapLayer(
+    popoverTarget === null
+      ? null
+      : popoverTarget.kind === "zone"
+        ? placeMapKey(popoverTarget.place.id)
+        : landmarkMapKey(popoverTarget.poi.id)
+  );
 
   // POI Manager hook, scoped to the place currently being viewed
   const {

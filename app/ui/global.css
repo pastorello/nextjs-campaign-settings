@@ -44,6 +44,23 @@
   --color-fear: #4a2a6a;
   /* Daggerheart's milestone on a scene: game vocabulary (SPEC-035 T5). */
   --color-milestone: #1d5c63;
+  /* A landmark's category on the map (SPEC-035 T6): a categorical code in
+     map-ink hues, each ≥4.1:1 on surface, surface-raised and surface-sunken
+     and on its own 15% tint. Not the accent: a landmark is not an action. */
+  --color-landmark-food-drink: #a0521c;
+  --color-landmark-shopping: #6b3f7a;
+  --color-landmark-transport: #2e5a88;
+  --color-landmark-lodging: #22707f;
+  --color-landmark-health: #a83a3a;
+  --color-landmark-entertainment: #836400;
+  --color-landmark-nature: #3e6b2f;
+  --color-landmark-services: #3b3f6e;
+  --color-landmark-education: #1f6f5c;
+  --color-landmark-religion: #6e4a26;
+  --color-landmark-business: #5c5a50;
+  --color-landmark-tourism: #9e3c68;
+  --color-landmark-emergency: #b4400f;
+  --color-landmark-utilities: #3a3530;
 
   /* SPEC-035 §5.2. The variables are set by `next/font` (app/ui/fonts.ts)
      on <body>. */
@@ -112,6 +129,13 @@
   }
   .leaflet-tooltip-right::before {
     border-right-color: var(--color-rule);
+  }
+
+  /* The selected place's area (its popover is open): a heavier outline and
+     a deeper wash, the area's version of a marker's second ring. */
+  .leaflet-interactive.is-selected {
+    stroke-width: 4;
+    fill-opacity: 0.3;
   }
 
   /* A place's area label sits on its own outline, centred: no arrow. */

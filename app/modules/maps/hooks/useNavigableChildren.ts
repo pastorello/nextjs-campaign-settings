@@ -2,6 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import {
+  placeMapKey,
+  tagMapLayer,
+} from "@/app/modules/maps/lib/utils/selectedLayer";
 import type { Layer } from "leaflet";
 
 import { useLeafletMap } from "./useLeafletMap";
@@ -241,6 +245,7 @@ export function useNavigableChildren(
             weight: 2,
             fillOpacity: 0.15,
           }).addTo(map);
+          tagMapLayer(area, placeMapKey(child.id));
           area.bindTooltip(child.title, {
             permanent: true,
             direction: "center",
@@ -275,16 +280,19 @@ export function useNavigableChildren(
           // and role="button"; `makeKeyboardActivatable` below names it.
           keyboard: true,
           icon: L.divIcon({
-            className: "custom-navigable-marker",
+            // `group`: the selected state (SPEC-035 §5.6) is a class on
+            // this element, read by the dot inside.
+            className: "custom-navigable-marker group",
             html: `
           <div class="w-9 h-9 flex items-center justify-center cursor-pointer">
-            <div class="w-[22px] h-[22px] rounded-full border-2 ${hasMap ? "bg-accent border-surface-raised" : "bg-surface-raised border-dashed border-accent"} ring-4 ring-surface-raised/80" aria-hidden="true"></div>
+            <div class="w-[22px] h-[22px] rounded-full border-2 ${hasMap ? "bg-accent border-surface-raised" : "bg-surface-raised border-dashed border-accent"} ring-4 ring-surface-raised/80 group-[.is-selected]:outline-2 group-[.is-selected]:outline-offset-4 group-[.is-selected]:outline-accent group-[.is-selected]:ring-surface-raised" aria-hidden="true"></div>
           </div>
         `,
             iconSize: [36, 36],
             iconAnchor: [18, 18],
           }),
         }).addTo(map);
+        tagMapLayer(marker, placeMapKey(child.id));
         marker.bindTooltip(child.title);
 
         // A drop shouldn't also open the popover for the place just dragged

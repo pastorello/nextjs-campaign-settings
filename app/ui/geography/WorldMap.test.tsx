@@ -458,6 +458,7 @@ const getBoundsZoom = vi.fn(() => -4);
 // zoom/bounds math that depends on it, rather than trusting `LeafletMap`'s
 // own delayed `invalidateSize` to have already fired.
 const invalidateSize = vi.fn();
+const mapContainer = document.createElement("div");
 const fakeMap = {
   setView,
   setMinZoom,
@@ -467,6 +468,7 @@ const fakeMap = {
   fitBounds,
   getBoundsZoom,
   invalidateSize,
+  getContainer: () => mapContainer,
 };
 vi.mock("@/app/modules/maps/hooks/useLeafletMap", () => ({
   useLeafletMap: () => fakeMap,

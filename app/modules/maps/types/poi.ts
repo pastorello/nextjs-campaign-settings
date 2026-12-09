@@ -22,10 +22,10 @@ export interface POICategoryConfig {
   id: POICategory;
   /** Message key resolved with `t()` at the render boundary — see ADR-0007. */
   labelKey: string;
-  color: string;
-  bgColor: string;
-  /** Tailwind `bg-*` class matching `color` exactly — for the Leaflet marker's raw HTML string, which the content scanner can't pick up from `color`'s hex value (CLAUDE.md rule #8). */
+  /** The category's `landmark-*` token as literal Tailwind classes (SPEC-035 T6): the marker's fill in Leaflet's raw HTML (CLAUDE.md rule #8), the icon's colour and its tint in the landmark list. */
   markerBgClass: string;
+  iconClass: string;
+  tintClass: string;
   icon: string;
 }
 

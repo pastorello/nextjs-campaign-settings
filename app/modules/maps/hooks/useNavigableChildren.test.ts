@@ -192,6 +192,18 @@ describe("useNavigableChildren", () => {
     expect(markerAddTo).toHaveBeenCalledWith(fakeMap);
   });
 
+  it("tags each marker with its place's key, for the selection (SPEC-035 §5.6)", async () => {
+    fetchPlaceChildren.mockResolvedValue([row({ id: 7 })]);
+
+    renderHook(() => useNavigableChildren(1, vi.fn()));
+
+    await waitFor(() => expect(markerAddTo).toHaveBeenCalled());
+    const instance = markerAddTo.mock.results[0]?.value as {
+      getElement: () => Element | undefined;
+    };
+    expect(instance.getElement()?.getAttribute("data-map-key")).toBe("place-7");
+  });
+
   it("calls onPlaceClick with the child when its marker is clicked", async () => {
     fetchPlaceChildren.mockResolvedValue([row({ id: 7, title: "Kang" })]);
     const onPlaceClick = vi.fn();
@@ -310,6 +322,20 @@ describe("useNavigableChildren — areas (SPEC-009 T2)", () => {
     );
     expect(polygonAddTo).toHaveBeenCalledWith(fakeMap);
     expect(marker).not.toHaveBeenCalled();
+  });
+
+  it("tags the area with its place's key, for the selection (SPEC-035 §5.6)", async () => {
+    fetchPlaceChildren.mockResolvedValue([
+      row({ id: 4, footprint: rectangleFootprint([0, 0], [10, 20]) }),
+    ]);
+
+    renderHook(() => useNavigableChildren(1, vi.fn()));
+
+    await waitFor(() => expect(polygonAddTo).toHaveBeenCalled());
+    const instance = polygonAddTo.mock.results[0]?.value as {
+      getElement: () => Element | undefined;
+    };
+    expect(instance.getElement()?.getAttribute("data-map-key")).toBe("place-4");
   });
 
   it("binds a permanent, centered tooltip with the area's title", async () => {

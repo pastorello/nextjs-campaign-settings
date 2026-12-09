@@ -15,7 +15,6 @@ export const RAW_PALETTE_ALLOW_LIST = [
   "app/lib/config/daggerheart/dhDomainColours.ts",
   "app/lib/config/deity/magicColors.ts",
   "app/lib/utils/data/getOptionColorClass.test.ts",
-  "app/modules/maps/constants/poi-categories.ts",
   "app/not-found.tsx",
   "app/ui/accounts/AccountRowActions.tsx",
   "app/ui/accounts/AccountsTable.tsx",

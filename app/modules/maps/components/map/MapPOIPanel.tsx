@@ -20,8 +20,8 @@ import { useTranslations } from "next-intl";
 import type { POI, POICategory, PlaceKind } from "@/app/modules/maps/types/poi";
 import {
   POI_CATEGORIES,
-  getCategoryColor,
-  getCategoryBgColor,
+  getCategoryIconClass,
+  getCategoryTintClass,
 } from "@/app/modules/maps/constants/poi-categories";
 import {
   PLACE_KINDS,
@@ -191,8 +191,8 @@ const POIListItem = memo(function POIListItem({
 }) {
   const t = useTranslations();
   const [isHovered, setIsHovered] = useState(false);
-  const categoryColor = getCategoryColor(poi.category);
-  const categoryBgColor = getCategoryBgColor(poi.category);
+  const iconClass = getCategoryIconClass(poi.category);
+  const tintClass = getCategoryTintClass(poi.category);
 
   return (
     <div
@@ -203,11 +203,10 @@ const POIListItem = memo(function POIListItem({
       {/* Category Icon - Clickable to fly to */}
       <button
         onClick={onFlyTo}
-        className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform"
-        style={{ backgroundColor: categoryBgColor }}
+        className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform ${tintClass}`}
         title={t("geography.poiPanel.item.flyTo")}
       >
-        <MapPin className="h-5 w-5" style={{ color: categoryColor }} />
+        <MapPin className={`h-5 w-5 ${iconClass}`} />
       </button>
 
       {/* Content - Clickable to fly to */}

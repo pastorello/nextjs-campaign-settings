@@ -16,8 +16,8 @@ export default async function Forbidden() {
 
   return (
     <main className="flex h-screen flex-col items-center justify-center gap-2 p-6 text-center">
-      <NoSymbolIcon className="w-10 text-gray-400" />
-      <h1 className="text-xl font-semibold">{t("title")}</h1>
+      <NoSymbolIcon className="w-10 text-ink-muted" />
+      <h1 className="font-display text-xl font-semibold">{t("title")}</h1>
       <p>{t("description")}</p>
       <div className="mt-4">
         <SignOutButton />

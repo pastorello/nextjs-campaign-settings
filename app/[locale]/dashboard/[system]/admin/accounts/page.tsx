@@ -27,7 +27,7 @@ export default async function AccountsPage() {
     <div className="w-full space-y-8">
       <div>
         <PageTitle className="mb-2">{t("title")}</PageTitle>
-        <p className="max-w-2xl text-sm text-gray-700">{t("intro")}</p>
+        <p className="max-w-2xl text-sm text-ink-muted">{t("intro")}</p>
       </div>
       <NewAccountForm />
       <AccountsTable

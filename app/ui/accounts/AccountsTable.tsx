@@ -15,46 +15,49 @@ export default async function AccountsTable({
   const t = await getTranslations("accounts");
 
   return (
-    <table className="w-full text-left text-sm">
-      <caption className="mb-2 text-left text-lg font-semibold">
+    <table className="w-full border border-rule bg-surface-raised text-left text-sm">
+      <caption className="mb-2 text-left font-display text-lg font-semibold">
         {t("page.listTitle")}
       </caption>
-      <thead className="border-b border-gray-200 text-gray-600">
+      <thead className="border-b-2 border-accent font-display text-[13px] uppercase tracking-[.08em] text-ink-muted">
         <tr>
-          <th scope="col" className="py-2 pr-4 font-medium">
+          <th scope="col" className="px-3 py-2 font-medium">
             {t("page.name")}
           </th>
-          <th scope="col" className="py-2 pr-4 font-medium">
+          <th scope="col" className="px-3 py-2 font-medium">
             {t("page.email")}
           </th>
-          <th scope="col" className="py-2 pr-4 font-medium">
+          <th scope="col" className="px-3 py-2 font-medium">
             {t("page.role")}
           </th>
-          <th scope="col" className="py-2 pr-4 font-medium">
+          <th scope="col" className="px-3 py-2 font-medium">
             {t("page.status")}
           </th>
-          <th scope="col" className="py-2 font-medium">
+          <th scope="col" className="px-3 py-2 font-medium">
             {t("page.actions")}
           </th>
         </tr>
       </thead>
       <tbody>
         {accounts.map((account) => (
-          <tr key={account.id} className="border-b border-gray-100 align-top">
-            <th scope="row" className="py-2 pr-4 font-medium">
+          <tr
+            key={account.id}
+            className="border-b border-rule align-top even:bg-surface-alt last-of-type:border-none"
+          >
+            <th scope="row" className="px-3 py-2 font-medium">
               {account.name}
               {account.id === currentUserId && (
-                <span className="ml-1 font-normal text-gray-600">
+                <span className="ml-1 font-normal text-ink-muted">
                   {t("page.you")}
                 </span>
               )}
             </th>
-            <td className="py-2 pr-4">{account.email}</td>
-            <td className="py-2 pr-4">{t(`roles.${account.role}`)}</td>
-            <td className="py-2 pr-4">
+            <td className="px-3 py-2">{account.email}</td>
+            <td className="px-3 py-2">{t(`roles.${account.role}`)}</td>
+            <td className="px-3 py-2">
               {account.active ? t("statuses.active") : t("statuses.inactive")}
             </td>
-            <td className="py-2">
+            <td className="px-3 py-2">
               <AccountRowActions account={account} />
             </td>
           </tr>

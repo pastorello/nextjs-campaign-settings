@@ -41,7 +41,7 @@ export default function AdminListHeader({
         <div className="flex shrink-0 text-ink-muted" role="status">
           {countText}
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <BaseButton to={newItemHref}>{newItemLabel}</BaseButton>
           {/* SPEC-037 §5.2: back to the public list. */}
           <EditToggle />

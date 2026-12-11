@@ -50,6 +50,11 @@ export const Danger: Story = {
   args: { variant: ButtonVariant.danger, children: "Elimina" },
 };
 
+/** "Annulla" beside a form's primary action (SPEC-037 §5.5). */
+export const Ghost: Story = {
+  args: { variant: ButtonVariant.ghost, children: "Annulla" },
+};
+
 export const GhostDanger: Story = {
   args: { variant: ButtonVariant.ghostDanger, children: "Rimuovi" },
 };

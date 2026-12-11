@@ -120,7 +120,21 @@
       "delete": "Elimina",
       "deleting": "Eliminazione...",
       "errorPrefix": "Errore: {message}",
-      "saveFailed": "Salvataggio non riuscito. Riprova."
+      "saveFailed": "Salvataggio non riuscito. Riprova.",
+      "unsavedChanges": "Modifiche non salvate",
+      "sections": {
+        "identity": "Identità",
+        "description": "Descrizione",
+        "media": "Immagine e visibilità",
+        "image": "Immagine",
+        "casting": "Lancio",
+        "symbols": "Simboli e culto",
+        "allegiance": "Schieramento",
+        "statistics": "Statistiche",
+        "features": "Capacità",
+        "links": "Collegamenti",
+        "attack": "Attacco"
+      }
     },
     "location": {
       "unknown": "Sconosciuta",

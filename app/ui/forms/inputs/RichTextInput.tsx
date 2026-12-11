@@ -144,7 +144,7 @@ const RichTextInput = ({
   return (
     <div className="w-full">
       {isValidString(label) && (
-        <div id={labelId} className="mb-[10px] text-sm font-medium text-ink">
+        <div id={labelId} className="mb-1.5 text-sm font-semibold text-ink">
           {label}
         </div>
       )}

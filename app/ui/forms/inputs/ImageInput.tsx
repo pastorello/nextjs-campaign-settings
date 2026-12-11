@@ -128,7 +128,7 @@ export default function ImageInput({
       {isValidString(label) && (
         <label
           htmlFor={inputId}
-          className="mb-[10px] block text-sm font-medium text-ink"
+          className="mb-1.5 block text-sm font-semibold text-ink"
         >
           {label}
         </label>

@@ -4,6 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
+import FormSection from "@/app/ui/forms/FormSection";
 import createDhAdversary from "@/app/lib/data/dhAdversaries/createDhAdversary";
 import updateDhAdversary from "@/app/lib/data/dhAdversaries/updateDhAdversary";
 import DhAdversary from "@/app/lib/definitions/interfaces/daggerheart/DhAdversary";
@@ -31,6 +32,7 @@ export default function DhAdversaryForm({
   onSaveFinished: (page: DhAdversary) => void;
 }) {
   const t = useTranslations("dhAdversaries.form");
+  const s = useTranslations("common.form.sections");
 
   return (
     <>
@@ -48,35 +50,36 @@ export default function DhAdversaryForm({
         onSaveFinished={onSaveFinished}
       >
         {(field) => (
-          <Fieldset className="flex w-full flex-col gap-2 p-2">
-            <div className="flex w-full flex-wrap gap-4">
-              <div className="flex min-w-[200px] flex-1">{field(F.name)}</div>
-              <div className="flex w-32">{field(F.tier)}</div>
-              <div className="flex min-w-[140px]">{field(F.adversaryType)}</div>
-              <div className="flex min-w-[160px]">{field(F.hordeDensity)}</div>
-            </div>
-            <div className="flex w-full">{field(F.description)}</div>
-            <div className="flex w-full">{field(F.motives)}</div>
-            <div className="flex w-full flex-wrap gap-4">
-              <div className="flex w-28">{field(F.difficulty)}</div>
-              <div className="flex w-36">{field(F.majorThreshold)}</div>
-              <div className="flex w-36">{field(F.severeThreshold)}</div>
-              <div className="flex w-20">{field(F.hp)}</div>
-              <div className="flex w-20">{field(F.stress)}</div>
-              <div className="flex w-40">{field(F.attackModifier)}</div>
-            </div>
-            <div className="flex w-full flex-wrap gap-4">
-              <div className="flex min-w-[180px] flex-1">
-                {field(F.attackName)}
-              </div>
-              <div className="flex min-w-[140px]">{field(F.attackRange)}</div>
-              <div className="flex w-40">{field(F.attackDamage)}</div>
-              <div className="flex min-w-[120px]">{field(F.attackType)}</div>
-            </div>
-            <div className="flex w-full flex-wrap gap-4">
-              <div className="flex min-w-[160px]">{field(F.origin)}</div>
-              <div className="flex flex-1">{field(F.imageId)}</div>
-            </div>
+          <Fieldset className="flex flex-col gap-5">
+            <FormSection title={s("identity")} columns={2}>
+              <div className="sm:col-span-2">{field(F.name)}</div>
+              <div>{field(F.tier)}</div>
+              <div>{field(F.adversaryType)}</div>
+              <div>{field(F.hordeDensity)}</div>
+              <div>{field(F.origin)}</div>
+            </FormSection>
+            <FormSection title={s("description")}>
+              <div>{field(F.description)}</div>
+              <div>{field(F.motives)}</div>
+            </FormSection>
+            <FormSection title={s("statistics")} columns={2}>
+              <div>{field(F.difficulty)}</div>
+              <div>{field(F.hp)}</div>
+              <div>{field(F.majorThreshold)}</div>
+              <div>{field(F.severeThreshold)}</div>
+              <div>{field(F.stress)}</div>
+              <div>{field(F.attackModifier)}</div>
+            </FormSection>
+            <FormSection title={s("attack")} columns={2}>
+              <div>{field(F.attackName)}</div>
+              <div>{field(F.attackRange)}</div>
+              <div>{field(F.attackDamage)}</div>
+              <div>{field(F.attackType)}</div>
+            </FormSection>
+            <FormSection title={s("image")}>
+              {/* The record's one image (SPEC-020 T3). */}
+              <div>{field(F.imageId)}</div>
+            </FormSection>
           </Fieldset>
         )}
       </EntityForm>

@@ -33,8 +33,8 @@ const PageForm = ({
   return (
     <div
       className={clsx({
-        "w-[400px]": isDeletingMode,
-        "w-[900px]": !isDeletingMode,
+        "w-full max-w-[400px]": isDeletingMode,
+        "w-full max-w-[720px]": !isDeletingMode,
       })}
     >
       {!isDeletingMode && children}
@@ -45,7 +45,16 @@ const PageForm = ({
       ) : (
         false
       )}
+      {/* SPEC-037 §5.5: "Annulla" as a ghost button, the action on the
+          right. */}
       <div className="flex justify-end gap-2">
+        <BaseButton
+          onClick={onCancel}
+          variant={ButtonVariant.ghost}
+          buttonState={isSaving ? ButtonState.Disabled : ButtonState.Default}
+        >
+          {t("cancel")}
+        </BaseButton>
         <BaseButton
           onClick={onSaveFinished}
           disabled={!(hasEdits || isDeletingMode)}
@@ -55,13 +64,6 @@ const PageForm = ({
           }
         >
           {isSaving ? saveButtonLabels.doingIt : saveButtonLabels.doIt}
-        </BaseButton>
-        <BaseButton
-          onClick={onCancel}
-          variant={ButtonVariant.secondary}
-          buttonState={isSaving ? ButtonState.Disabled : ButtonState.Default}
-        >
-          {t("cancel")}
         </BaseButton>
       </div>
     </div>

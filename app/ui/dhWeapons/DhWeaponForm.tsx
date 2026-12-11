@@ -4,6 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
+import FormSection from "@/app/ui/forms/FormSection";
 import createDhWeapon from "@/app/lib/data/dhWeapons/createDhWeapon";
 import updateDhWeapon from "@/app/lib/data/dhWeapons/updateDhWeapon";
 import DhWeapon from "@/app/lib/definitions/interfaces/daggerheart/DhWeapon";
@@ -23,6 +24,7 @@ export default function DhWeaponForm({
   onSaveFinished: (page: DhWeapon) => void;
 }) {
   const t = useTranslations("dhWeapons.form");
+  const s = useTranslations("common.form.sections");
 
   return (
     <EntityForm<DhWeapon>
@@ -39,26 +41,29 @@ export default function DhWeaponForm({
       onSaveFinished={onSaveFinished}
     >
       {(field) => (
-        <Fieldset className="flex w-full flex-col gap-2 p-2">
-          <div className="flex w-full flex-wrap gap-4">
-            <div className="flex min-w-[200px] flex-1">{field(F.name)}</div>
-            <div className="flex w-32">{field(F.tier)}</div>
-            <div className="flex min-w-[140px]">{field(F.slot)}</div>
-          </div>
-          <div className="flex w-full flex-wrap gap-4">
-            <div className="flex min-w-[140px]">{field(F.trait)}</div>
-            <div className="flex min-w-[140px]">{field(F.range)}</div>
-            <div className="flex w-36">{field(F.damageDie)}</div>
-            <div className="flex w-36">{field(F.damageBonus)}</div>
-            <div className="flex min-w-[120px]">{field(F.damageType)}</div>
-            <div className="flex min-w-[140px]">{field(F.burden)}</div>
-          </div>
-          <div className="flex w-full">{field(F.featureName)}</div>
-          <div className="flex w-full">{field(F.featureText)}</div>
-          <div className="flex w-full flex-wrap gap-4">
-            <div className="flex min-w-[160px]">{field(F.origin)}</div>
-            <div className="flex flex-1">{field(F.imageId)}</div>
-          </div>
+        <Fieldset className="flex flex-col gap-5">
+          <FormSection title={s("identity")} columns={2}>
+            <div className="sm:col-span-2">{field(F.name)}</div>
+            <div>{field(F.tier)}</div>
+            <div>{field(F.origin)}</div>
+          </FormSection>
+          <FormSection title={s("statistics")} columns={2}>
+            <div>{field(F.slot)}</div>
+            <div>{field(F.trait)}</div>
+            <div>{field(F.range)}</div>
+            <div>{field(F.burden)}</div>
+            <div>{field(F.damageDie)}</div>
+            <div>{field(F.damageBonus)}</div>
+            <div className="sm:col-span-2">{field(F.damageType)}</div>
+          </FormSection>
+          <FormSection title={s("features")}>
+            <div>{field(F.featureName)}</div>
+            <div>{field(F.featureText)}</div>
+          </FormSection>
+          <FormSection title={s("image")}>
+            {/* The record's one image (SPEC-020 T3). */}
+            <div>{field(F.imageId)}</div>
+          </FormSection>
         </Fieldset>
       )}
     </EntityForm>

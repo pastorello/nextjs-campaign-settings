@@ -5,6 +5,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
+import FormSection from "@/app/ui/forms/FormSection";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
@@ -97,58 +98,32 @@ export default function DhClassForm({
         onSaveFinished={onSaveFinished}
       >
         {(field) => (
-          <Fieldset className="flex w-full flex-col gap-2 p-2">
-            <div className="flex w-full flex-wrap gap-4">
-              <div className="flex min-w-[200px] flex-1">
-                {field(DhClassMetaField.name)}
-              </div>
-              <div className="flex min-w-[160px]">
-                {field(DhClassMetaField.origin)}
-              </div>
-            </div>
-            <div className="flex w-full flex-wrap gap-4">
-              <div className="flex min-w-[160px] flex-1">
-                {field(DhClassMetaField.domainAId)}
-              </div>
-              <div className="flex min-w-[160px] flex-1">
-                {field(DhClassMetaField.domainBId)}
-              </div>
-              <div className="flex w-32">
-                {field(DhClassMetaField.startingEvasion)}
-              </div>
-              <div className="flex w-32">
-                {field(DhClassMetaField.startingHp)}
-              </div>
-            </div>
-            <div className="flex w-full">
-              {field(DhClassMetaField.description)}
-            </div>
-            <div className="flex w-full">
-              {field(DhClassMetaField.classItems)}
-            </div>
-            <fieldset className="flex w-full flex-col gap-2 rounded-md border p-3">
-              <legend className="px-1 text-sm font-medium">
-                {t("dhClasses.hopeFeature.legend")}
-              </legend>
-              {/* The cost is fixed, never stored (SPEC-021 §5.4). */}
-              <p className="text-sm text-ink-muted">
-                {t("dhClasses.hopeFeature.cost")}
-              </p>
-              <div className="flex w-full">
-                {field(DhClassMetaField.hopeFeatureName)}
-              </div>
-              <div className="flex w-full">
-                {field(DhClassMetaField.hopeFeatureText)}
-              </div>
-            </fieldset>
+          <Fieldset className="flex flex-col gap-5">
+            <FormSection title={t("common.form.sections.identity")} columns={2}>
+              <div>{field(DhClassMetaField.name)}</div>
+              <div>{field(DhClassMetaField.origin)}</div>
+              <div>{field(DhClassMetaField.domainAId)}</div>
+              <div>{field(DhClassMetaField.domainBId)}</div>
+              <div>{field(DhClassMetaField.startingEvasion)}</div>
+              <div>{field(DhClassMetaField.startingHp)}</div>
+            </FormSection>
+            <FormSection title={t("common.form.sections.description")}>
+              <div>{field(DhClassMetaField.description)}</div>
+              <div>{field(DhClassMetaField.classItems)}</div>
+            </FormSection>
+            {/* The cost is fixed, never stored (SPEC-021 §5.4). */}
+            <FormSection
+              title={t("dhClasses.hopeFeature.legend")}
+              description={t("dhClasses.hopeFeature.cost")}
+            >
+              <div>{field(DhClassMetaField.hopeFeatureName)}</div>
+              <div>{field(DhClassMetaField.hopeFeatureText)}</div>
+            </FormSection>
             {!isEditMode && (
-              <fieldset className="flex w-full flex-col gap-2 rounded-md border p-3">
-                <legend className="px-1 text-sm font-medium">
-                  {t("dhClasses.firstFeature.legend")}
-                </legend>
-                <p className="text-sm text-ink-muted">
-                  {t("dhClasses.firstFeature.hint")}
-                </p>
+              <FormSection
+                title={t("dhClasses.firstFeature.legend")}
+                description={t("dhClasses.firstFeature.hint")}
+              >
                 <BespokeFormErrorSummary
                   errors={firstFeatureErrors}
                   meta={firstFeatureMeta}
@@ -163,7 +138,7 @@ export default function DhClassForm({
                   value={firstFeatureText}
                   onChange={(value) => setFirstFeatureText(String(value))}
                 />
-              </fieldset>
+              </FormSection>
             )}
           </Fieldset>
         )}

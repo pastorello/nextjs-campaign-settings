@@ -5,7 +5,7 @@ interface FormLabelProps {
 }
 
 const FormLabel = ({ label }: FormLabelProps) => (
-  <Label className="mb-[10px] text-sm font-medium text-ink">{label}</Label>
+  <Label className="mb-1.5 block text-sm font-semibold text-ink">{label}</Label>
 );
 
 export default FormLabel;

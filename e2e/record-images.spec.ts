@@ -29,6 +29,11 @@ const rowFor = (page: Page, name: string) =>
 /** Loaded, not merely present: the authenticated route actually served it. */
 const expectLoaded = async (img: Locator) => {
   await expect(img).toBeVisible();
+  // `next/image` loads lazily, and `toBeVisible` does not scroll: since the
+  // forms became a column of sections (SPEC-037 T3) the image field sits
+  // below the fold, where a person picking a file is looking but the test
+  // was not.
+  await img.scrollIntoViewIfNeeded();
   await expect
     .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
     .toBeGreaterThan(0);

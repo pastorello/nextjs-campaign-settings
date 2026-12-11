@@ -45,6 +45,12 @@ const getCSSClasses = (
       base: "border-rule-strong bg-surface-raised text-ink hover:border-accent hover:text-accent active:text-accent-strong",
       selected: "border-accent text-accent",
     },
+    // No border at rest, rubric text: "Annulla" beside a form's primary
+    // action (SPEC-037 §5.5).
+    ghost: {
+      base: "border-transparent bg-transparent text-accent hover:bg-surface-sunken hover:text-accent-strong active:text-accent-strong",
+      selected: "bg-surface-sunken text-accent-strong",
+    },
     ghostDanger: {
       base: "border-rule-strong bg-surface-raised text-ink hover:border-danger hover:bg-danger hover:text-on-accent active:bg-danger-strong active:text-on-accent",
       selected: "bg-danger-strong text-on-accent",

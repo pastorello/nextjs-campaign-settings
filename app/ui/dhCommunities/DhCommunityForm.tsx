@@ -4,6 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
+import FormSection from "@/app/ui/forms/FormSection";
 import createDhCommunity from "@/app/lib/data/dhCommunities/createDhCommunity";
 import updateDhCommunity from "@/app/lib/data/dhCommunities/updateDhCommunity";
 import DhCommunity from "@/app/lib/definitions/interfaces/daggerheart/DhCommunity";
@@ -30,6 +31,7 @@ export default function DhCommunityForm({
   optionBundle,
 }: DhCommunityFormProps) {
   const t = useTranslations("dhCommunities.form");
+  const s = useTranslations("common.form.sections");
 
   return (
     <EntityForm<DhCommunity>
@@ -47,38 +49,29 @@ export default function DhCommunityForm({
       onSaveFinished={onSaveFinished}
     >
       {(field) => (
-        <Fieldset className="flex w-full flex-wrap">
-          <div className="flex w-full flex-col p-2 md:w-[40%]">
-            <div className="mb-2 flex w-full">
-              {field(DhCommunityMetaField.name)}
-            </div>
-            <div className="mb-2 flex w-full">
+        <Fieldset className="flex flex-col gap-5">
+          <FormSection title={s("identity")} columns={2}>
+            <div>{field(DhCommunityMetaField.name)}</div>
+            <div>{field(DhCommunityMetaField.origin)}</div>
+            <div className="sm:col-span-2">
               {field(DhCommunityMetaField.adjectives)}
             </div>
-            <div className="mb-2 flex w-full">
-              {field(DhCommunityMetaField.origin)}
-            </div>
-          </div>
-          <div className="mb-2 flex w-full p-2 md:w-[60%]">
-            {field(DhCommunityMetaField.description)}
-          </div>
-          <div className="flex w-full flex-col p-2">
-            <div className="mb-2 flex w-full">
-              {field(DhCommunityMetaField.featureName)}
-            </div>
-            <div className="mb-2 flex w-full">
-              {field(DhCommunityMetaField.featureText)}
-            </div>
-          </div>
-          <div className="mb-2 flex w-full p-2 md:w-1/2">
-            {field(DhCommunityMetaField.placeIds)}
-          </div>
-          <div className="mb-2 flex w-full p-2 md:w-1/2">
-            {field(DhCommunityMetaField.factionIds)}
-          </div>
-          <div className="mb-2 flex w-full p-2">
-            {field(DhCommunityMetaField.imageId)}
-          </div>
+          </FormSection>
+          <FormSection title={s("description")}>
+            <div>{field(DhCommunityMetaField.description)}</div>
+          </FormSection>
+          <FormSection title={s("features")}>
+            <div>{field(DhCommunityMetaField.featureName)}</div>
+            <div>{field(DhCommunityMetaField.featureText)}</div>
+          </FormSection>
+          <FormSection title={s("links")}>
+            <div>{field(DhCommunityMetaField.placeIds)}</div>
+            <div>{field(DhCommunityMetaField.factionIds)}</div>
+          </FormSection>
+          <FormSection title={s("image")}>
+            {/* The record's one image (SPEC-020 T3). */}
+            <div>{field(DhCommunityMetaField.imageId)}</div>
+          </FormSection>
         </Fieldset>
       )}
     </EntityForm>

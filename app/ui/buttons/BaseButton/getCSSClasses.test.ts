@@ -21,6 +21,7 @@ describe("getCSSClasses", () => {
       [ButtonVariant.danger, "bg-danger text-on-accent"],
       [ButtonVariant.neutral, "border-accent text-accent"],
       [ButtonVariant.ghostDanger, "bg-danger-strong text-on-accent"],
+      [ButtonVariant.ghost, "bg-surface-sunken text-accent-strong"],
     ];
 
     for (const [variant, expected] of cases) {
@@ -79,5 +80,11 @@ describe("getCSSClasses", () => {
     );
     expect(base).toContain("bg-accent text-on-accent");
     expect(sizeClasses).toBe("h-[40px]");
+  });
+
+  it("ghost has no border or fill at rest (SPEC-037 §5.5)", () => {
+    const { base } = getCSSClasses(ButtonVariant.ghost, ButtonSize.medium);
+    expect(base).toContain("border-transparent");
+    expect(base).toContain("bg-transparent");
   });
 });

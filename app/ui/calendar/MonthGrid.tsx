@@ -16,7 +16,6 @@ import { adjacentMonth } from "@/app/lib/calendar/adjacentMonth";
 import { formatHour } from "@/app/lib/calendar/formatHour";
 import { formatSystemYear } from "@/app/lib/calendar/formatWorldDate";
 import { monthRange } from "@/app/lib/calendar/monthRange";
-import type MoonPhase from "@/app/lib/calendar/MoonPhase";
 import type {
   GridEventDates,
   MonthDayEvent,
@@ -24,39 +23,11 @@ import type {
   MonthViewDay,
 } from "@/app/lib/calendar/MonthView";
 import { systemYearFromUniversalYear } from "@/app/lib/calendar/systemYear";
-import type ZodiacSign from "@/app/lib/calendar/ZodiacSign";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import Modal from "@/app/ui/components/Modal";
+import { MOON_GLYPHS, ZODIAC_GLYPHS } from "./calendarGlyphs";
 import { monthGridKeyTarget } from "./monthGridKeyTarget";
 import useMonthGridHref from "./useMonthGridHref";
-
-/** The symbols drawn for each phase and sign; the words are copy. */
-const MOON_GLYPHS: Record<MoonPhase, string> = {
-  new: "🌑",
-  waxingCrescent: "🌒",
-  firstQuarter: "🌓",
-  waxingGibbous: "🌔",
-  full: "🌕",
-  waningGibbous: "🌖",
-  lastQuarter: "🌗",
-  waningCrescent: "🌘",
-};
-
-const ZODIAC_GLYPHS: Record<ZodiacSign, string> = {
-  aries: "♈",
-  taurus: "♉",
-  gemini: "♊",
-  cancer: "♋",
-  leo: "♌",
-  virgo: "♍",
-  libra: "♎",
-  scorpio: "♏",
-  ophiuchus: "⛎",
-  sagittarius: "♐",
-  capricorn: "♑",
-  aquarius: "♒",
-  pisces: "♓",
-};
 
 interface GridEvent extends GridEventDates {
   id: number;

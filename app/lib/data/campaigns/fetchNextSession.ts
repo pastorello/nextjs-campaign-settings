@@ -67,9 +67,15 @@ export default async function fetchNextSession(
   }
   if (!row) return null;
 
+  // `status` is a closed vocabulary in code, stored as a string.
+  const statusOf = (status: string) => status as AdventureStatus;
   const adventure =
-    row.adventures.find(({ status }) => status === AdventureStatus.Active) ??
-    row.adventures.find(({ status }) => status === AdventureStatus.Planned) ??
+    row.adventures.find(
+      ({ status }) => statusOf(status) === AdventureStatus.Active
+    ) ??
+    row.adventures.find(
+      ({ status }) => statusOf(status) === AdventureStatus.Planned
+    ) ??
     null;
 
   return {
@@ -80,7 +86,7 @@ export default async function fetchNextSession(
     adventure: adventure && {
       id: adventure.id,
       title: adventure.title,
-      status: adventure.status as AdventureStatus,
+      status: statusOf(adventure.status),
       position: adventure.position,
       sceneCount: adventure._count.scenes,
     },

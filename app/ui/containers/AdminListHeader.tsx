@@ -37,15 +37,18 @@ export default function AdminListHeader({
       <div className="w-full sm:w-auto sm:flex-1">
         <Search placeholder={searchPlaceholder} />
       </div>
-      <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:flex-nowrap sm:justify-end">
-        <div className="flex shrink-0 text-ink-muted" role="status">
-          {countText}
+      <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:w-auto sm:justify-end">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <div className="text-ink-muted" role="status">
+            {countText}
+          </div>
+          {/* SPEC-037 §5.4: a link beside the count, not a button. */}
+          <ResetButton />
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <BaseButton to={newItemHref}>{newItemLabel}</BaseButton>
           {/* SPEC-037 §5.2: back to the public list. */}
           <EditToggle />
-          <ResetButton />
         </div>
       </div>
     </div>

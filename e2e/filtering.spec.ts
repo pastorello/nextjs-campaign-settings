@@ -74,17 +74,15 @@ test.describe("spell filtering", () => {
     // surfaced when the library grew from 4 spells to 361 and hydration got
     // slower, which is the kind of flake that would otherwise be blamed on CI.
     await page.waitForLoadState("networkidle");
-    await expect(
-      page.getByRole("button", { name: messages.common.filters.all })
-    ).toBeVisible();
+    // Ten levels are past the chip limit, so the level filter is a select
+    // (SPEC-037 §5.4).
+    const levelSelect = page.getByRole("combobox", {
+      name: messages.spells.fields.level.label,
+    });
+    await expect(levelSelect).toBeVisible();
     const { total } = await readCount(page);
 
-    await page
-      .getByRole("button", {
-        name: messages.spells.levels.level2.label,
-        exact: true,
-      })
-      .click();
+    await levelSelect.selectOption("2");
 
     await page.waitForURL(/level=2/);
 

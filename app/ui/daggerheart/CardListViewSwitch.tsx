@@ -3,10 +3,6 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-import BaseButton from "../buttons/BaseButton";
-import ButtonSize from "../buttons/BaseButton/ButtonSize";
-import ButtonState from "../buttons/BaseButton/ButtonState";
-
 /** The URL parameter the switch writes, and its two values. */
 export const VIEW_PARAM = "view";
 export type CardListView = "rows" | "cards";
@@ -38,20 +34,28 @@ export default function CardListViewSwitch() {
     router.replace(query ? `${pathname}?${query}` : pathname);
   };
 
+  // A segmented ink toggle (SPEC-037 §5.4), not two filled red buttons: the
+  // selected half is filled ink, like an active filter chip.
   return (
-    <div role="group" aria-label={t("label")} className="flex gap-2">
+    <div
+      role="group"
+      aria-label={t("label")}
+      className="inline-flex overflow-hidden rounded-md border border-rule-strong"
+    >
       {(["rows", "cards"] as const).map((view) => (
-        <BaseButton
+        <button
           key={view}
-          isToggle
-          size={ButtonSize.small}
-          buttonState={
-            current === view ? ButtonState.Active : ButtonState.Default
-          }
+          type="button"
+          aria-pressed={current === view}
+          className={`min-h-9 px-4 text-[15px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus ${
+            current === view
+              ? "bg-ink text-surface-raised"
+              : "bg-surface-raised text-ink hover:text-accent"
+          }`}
           onClick={() => select(view)}
         >
           {t(view)}
-        </BaseButton>
+        </button>
       ))}
     </div>
   );

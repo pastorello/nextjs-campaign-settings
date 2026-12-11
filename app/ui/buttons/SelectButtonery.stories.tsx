@@ -2,17 +2,17 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { getRouter } from "@storybook/nextjs-vite/navigation.mock";
 import { expect, waitFor } from "storybook/test";
 
-import ButtonSize from "./BaseButton/ButtonSize";
 import SelectButtonery from "./SelectButtonery";
 import { dashboardPath } from "@/i18n/dashboardPath";
 
 /**
- * A field's options as a column of filter chips, from its `PageMeta` options.
- * Each chip is a toggle (`aria-pressed`, TD-134); "All" clears the filter.
+ * One filter of a list toolbar (SPEC-037 §5.4), from its field's `PageMeta`
+ * options: toggle chips (`aria-pressed`, TD-134), the active one filled ink,
+ * or a select once the field has more than eight options.
  */
 const meta = {
   component: SelectButtonery,
-  args: { fieldKey: "level" },
+  args: { fieldKey: "classes" },
   parameters: {
     nextjs: {
       navigation: { pathname: dashboardPath("dnd5e", "/spells"), query: {} },
@@ -20,7 +20,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="w-48">
+      <div className="max-w-3xl">
         <Story />
       </div>
     ),
@@ -45,33 +45,28 @@ export const OneSelected: Story = {
     nextjs: {
       navigation: {
         pathname: dashboardPath("dnd5e", "/spells"),
-        query: { level: "2" },
+        query: { classes: "2" },
       },
     },
   },
-};
-
-export const WithCounts: Story = {
-  args: {
-    itemStats: {
-      total: 12,
-      filtered: { 0: 3, 1: 4, 2: 5 },
-      partial: { 0: 3, 1: 4, 2: 5 },
-    },
+  play: async ({ canvas }) => {
+    const pressed = canvas
+      .getAllByRole("button")
+      .filter((chip) => chip.getAttribute("aria-pressed") === "true");
+    await expect(pressed).toHaveLength(1);
   },
 };
 
-export const Squared: Story = {
-  args: { buttonSize: ButtonSize.squaredSmall, buttonClassName: "m-1" },
-  decorators: [
-    (Story) => (
-      <div className="flex w-[600px] flex-wrap">
-        <Story />
-      </div>
-    ),
-  ],
+export const WithoutAll: Story = {
+  args: { omitAllButton: true },
 };
 
-export const SomeOptions: Story = {
-  args: { filterOptions: [1, 2, 3], omitAllButton: true },
+/** A spell's ten levels: past eight options the group is a select. */
+export const LongGroupAsSelect: Story = {
+  args: { fieldKey: "level" },
+  play: async ({ canvas, userEvent }) => {
+    const select = canvas.getByRole("combobox");
+    await userEvent.selectOptions(select, "3");
+    await waitFor(() => expect(getRouter().replace).toHaveBeenCalled());
+  },
 };

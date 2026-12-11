@@ -75,4 +75,28 @@ describe("SelectButtonery", () => {
       screen.getByRole("button", { name: "common.filters.all" })
     ).toHaveAttribute("aria-pressed", "false");
   });
+
+  // SPEC-037 §5.4: a long group (a spell's ten levels) is a select, not chips.
+  it("renders a field with more than MAX_CHIP_OPTIONS options as a select", () => {
+    searchParams = new URLSearchParams({ level: "3" });
+    render(<SelectButtonery fieldKey={SpellMetaField.level} />);
+
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    const select = screen.getByRole("combobox", {
+      name: "spells.fields.level.label",
+    });
+    expect(select).toHaveValue("3");
+
+    fireEvent.change(select, { target: { value: "-1" } });
+    expect(replace).toHaveBeenCalledWith("/dashboard/dnd5e/spells?");
+  });
+
+  it("names the chip group after the field's label", () => {
+    searchParams = new URLSearchParams();
+    render(<SelectButtonery fieldKey={SpellMetaField.classes} />);
+
+    expect(
+      screen.getByRole("group", { name: "spells.fields.classes.label" })
+    ).toBeInTheDocument();
+  });
 });

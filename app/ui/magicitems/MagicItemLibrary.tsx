@@ -1,5 +1,6 @@
 "use client";
 import SelectButtonery from "../buttons/SelectButtonery";
+import FilterBar from "../containers/FilterBar";
 import MagicItemCard from "./MagicItemCard";
 import MagicItem from "@/app/lib/definitions/interfaces/magicitem/MagicItem";
 import MagicItemMetaField from "@/app/lib/definitions/enums/magicitem/MagicItemMetaField";
@@ -7,13 +8,10 @@ import MagicItemMetaField from "@/app/lib/definitions/enums/magicitem/MagicItemM
 export default function MagicItemLibrary(props: { items: MagicItem[] }) {
   return (
     <div className="w-full pt-5">
-      <div className="grid gap-2 grid-cols-8">
+      <FilterBar>
         <SelectButtonery fieldKey={MagicItemMetaField.rarity} />
-      </div>
-      <hr className="mb-4" />
-      <div className={"grid gap-2 grid-cols-5"}>
         <SelectButtonery fieldKey={MagicItemMetaField.type} />
-      </div>
+      </FilterBar>
       {props.items.map((item) => (
         <MagicItemCard cardItem={item} key={item.id} />
       ))}

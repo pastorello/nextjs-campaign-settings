@@ -9,6 +9,7 @@ import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link } from "@/i18n/navigation";
 import { displayFont } from "@/app/ui/fonts";
+import PageHeader from "../typography/PageHeader";
 import DhDomainCardsByLevel from "../dhDomainCards/DhDomainCardsByLevel";
 import DhSubclassOnClassPage from "./DhSubclassOnClassPage";
 
@@ -54,15 +55,20 @@ export default function DhClassPageView({
   return (
     <div className="flex w-full flex-col gap-8">
       <header className="flex flex-col gap-3">
-        <h1 className={`${displayFont.className} text-2xl`}>{dhClass.name}</h1>
-        <p className="text-sm text-ink-muted">
-          {t("daggerheart.fields.origin.label")}:{" "}
-          {resolveFieldValue(
-            pageMetaFields[DhClassMetaField.origin],
-            dhClass.origin,
-            t
-          )}
-        </p>
+        <PageHeader
+          subtitle={
+            <>
+              {t("daggerheart.fields.origin.label")}:{" "}
+              {resolveFieldValue(
+                pageMetaFields[DhClassMetaField.origin],
+                dhClass.origin,
+                t
+              )}
+            </>
+          }
+        >
+          {dhClass.name}
+        </PageHeader>
         {dhClass.description && (
           <div>{pageMetaFields.description.getDatum(dhClass.description)}</div>
         )}

@@ -69,7 +69,20 @@ export default function AdventureHeader({
       >
         {t("adventure.backToCampaign")}
       </Link>
-      <PageHeader className="mb-2">{adventure.title}</PageHeader>
+      <PageHeader
+        className="mb-2"
+        actions={
+          <BaseButton
+            onClick={() => setIsEditing(true)}
+            size={ButtonSize.small}
+            variant={ButtonVariant.secondary}
+          >
+            {t("common.table.edit")}
+          </BaseButton>
+        }
+      >
+        {adventure.title}
+      </PageHeader>
       <p className="mb-2 text-sm text-ink-muted">
         {t(adventureMeta[AdventureMetaField.targetLevel].labelKey ?? "")}:{" "}
         {adventure.targetLevel}
@@ -88,13 +101,6 @@ export default function AdventureHeader({
           {t(`adventure.currencyUnits.${currencyUnit}`)}
         </p>
       )}
-      <BaseButton
-        onClick={() => setIsEditing(true)}
-        size={ButtonSize.small}
-        variant={ButtonVariant.secondary}
-      >
-        {t("common.table.edit")}
-      </BaseButton>
     </div>
   );
 }

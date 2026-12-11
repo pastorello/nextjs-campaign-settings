@@ -3,6 +3,7 @@ import { expect } from "storybook/test";
 
 import PageHeader from "./PageHeader";
 import SectionTitle from "./SectionTitle";
+import BaseButton from "../buttons/BaseButton";
 
 /**
  * The two headings every page shares (TD-116): `PageHeader` is the page's one
@@ -45,4 +46,20 @@ export const PageWithSections: Story = {
       <p>…</p>
     </div>
   ),
+};
+
+/** SPEC-037 §5.6: a subtitle line under the ornament, actions on the right. */
+export const PageWithSubtitleAndActions: Story = {
+  args: {
+    subtitle: "Gli incantesimi del tuo mondo.",
+    actions: <BaseButton to="spells/new">Nuovo incantesimo</BaseButton>,
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByText("Gli incantesimi del tuo mondo.")
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("link", { name: "Nuovo incantesimo" })
+    ).toBeVisible();
+  },
 };

@@ -39,7 +39,20 @@ export default function CampaignHeader({ campaign }: CampaignHeaderProps) {
 
   return (
     <div>
-      <PageHeader className="mb-2">{campaign.title}</PageHeader>
+      <PageHeader
+        className="mb-2"
+        actions={
+          <BaseButton
+            onClick={() => setIsEditing(true)}
+            size={ButtonSize.small}
+            variant={ButtonVariant.secondary}
+          >
+            {t("common.table.edit")}
+          </BaseButton>
+        }
+      >
+        {campaign.title}
+      </PageHeader>
       {campaign.synopsis && (
         <div className="mb-2 text-ink-muted">
           {renderRichText(campaign.synopsis)}
@@ -49,13 +62,6 @@ export default function CampaignHeader({ campaign }: CampaignHeaderProps) {
         {t(campaignMeta[CampaignMetaField.partySize].labelKey ?? "")}:{" "}
         {campaign.partySize}
       </p>
-      <BaseButton
-        onClick={() => setIsEditing(true)}
-        size={ButtonSize.small}
-        variant={ButtonVariant.secondary}
-      >
-        {t("common.table.edit")}
-      </BaseButton>
     </div>
   );
 }

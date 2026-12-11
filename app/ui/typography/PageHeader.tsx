@@ -1,21 +1,32 @@
-import { displayFont } from "@/app/ui/fonts";
+import type { ReactNode } from "react";
 import clsx from "clsx";
+
+import { displayFont } from "@/app/ui/fonts";
 import Ornament from "./Ornament";
 
+/**
+ * Every page's one header (SPEC-037 §5.6): the `h1` in Cinzel with the
+ * `Ornament` under it, an optional subtitle line, and the page's actions
+ * on the right ("Modifica", "Nuovo…"), wrapping under the title on a
+ * narrow screen. It replaced the pages' own `h1` variants.
+ */
 const PageHeader = ({
   children,
   className,
+  subtitle,
   actions,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
+  /** One line under the ornament: what the page holds, or its key facts. */
+  subtitle?: ReactNode;
   /** Shown at the title's right, such as SPEC-037's "Modifica". */
-  actions?: React.ReactNode;
+  actions?: ReactNode;
 }) => {
   return (
     <div
       className={clsx(
-        "flex w-full items-center justify-between gap-4",
+        "flex w-full flex-wrap items-end justify-between gap-4",
         className
       )}
     >
@@ -26,8 +37,11 @@ const PageHeader = ({
           {children}
         </h1>
         <Ornament />
+        {subtitle && (
+          <div className="max-w-[640px] text-lg text-ink-muted">{subtitle}</div>
+        )}
       </div>
-      {actions}
+      {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
     </div>
   );
 };

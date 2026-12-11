@@ -713,10 +713,12 @@ describe("WorldMap", () => {
     expect(imageSetBounds).toHaveBeenCalledWith(fittedBounds);
     expect(imageSetOpacity).toHaveBeenCalledWith(1);
     expect(setMaxBounds).toHaveBeenLastCalledWith(fittedBounds);
-    // Leaflet's own `fitBounds` reframes the view against the corrected
-    // (aspect-correct) bounds — not the stored/default square passed at
+    // The view is reframed against the corrected (aspect-correct) bounds —
+    // centred on the image and at the zoom that makes it cover the area
+    // (`getBoundsZoom(…, true)`) — not the stored/default square passed at
     // mount, before the image's real size was known.
-    expect(fitBounds).toHaveBeenLastCalledWith(fittedBounds, {
+    expect(getBoundsZoom).toHaveBeenLastCalledWith(fittedBounds, true);
+    expect(setView).toHaveBeenLastCalledWith([450, 800], -4, {
       animate: false,
     });
   });
@@ -766,12 +768,12 @@ describe("WorldMap", () => {
     });
 
     // The corrective re-fit, once the image "loads," is the second call —
-    // and `fitBounds` only having fired at all proves it happened *inside*
+    // and the second `setView` only having fired at all proves it happened *inside*
     // one of `runWithoutClosing`'s calls, since the mock's pass-through
     // implementation is the only thing that ever invokes the wrapped
     // callback.
     expect(runWithoutClosing).toHaveBeenCalledTimes(2);
-    expect(fitBounds).toHaveBeenCalled();
+    expect(setView).toHaveBeenCalledTimes(2);
   });
 
   // TD-121: the map opened with the image at roughly half the canvas,
@@ -1997,24 +1999,30 @@ describe("WorldMap — the zoom floor leaves room to zoom out (TD-87)", () => {
     // once (at mount) rather than again on load would be caught: the last
     // `setMinZoom` call would still reflect the interim fit instead of this
     // one.
-    getBoundsZoom.mockReturnValueOnce(-4).mockReturnValueOnce(-6);
+    // Interim fit, then the post-load "whole image" fit and cover zoom.
+    getBoundsZoom
+      .mockReturnValueOnce(-4)
+      .mockReturnValueOnce(-6)
+      .mockReturnValueOnce(-5.5);
     imageNaturalWidth = 1600;
     imageNaturalHeight = 900;
 
     await renderMap();
 
-    const fittedBounds = [
-      [0, 0],
-      [900, 1600],
-    ];
-    expect(fitBounds).toHaveBeenLastCalledWith(fittedBounds, {
+    expect(setView).toHaveBeenLastCalledWith([450, 800], -5.5, {
       animate: false,
     });
     const lastMinZoom = setMinZoom.mock.calls.at(-1)?.[0];
-    // `computeMinZoom(-6, -6)` — the second, post-load `getBoundsZoom` call
-    // doubling as both the fit and the opening zoom, since `fitBounds`
-    // targets exactly that fit.
-    expect(lastMinZoom).toBe(-7);
+    // `computeMinZoom(-6, -5.5)` — one step below the cover zoom the map
+    // opens at, which is below the whole-image fit too.
+    expect(lastMinZoom).toBe(-6.5);
+    // Regression (2026-12-11): the floor is set *after* the view. Set
+    // before it, while the map still sat at the interim zoom below it,
+    // Leaflet's `setMinZoom` started an animated zoom up to the floor that
+    // landed after the `setView` and left the map at half the area.
+    expect(setMinZoom.mock.invocationCallOrder.at(-1)).toBeGreaterThan(
+      setView.mock.invocationCallOrder.at(-1)!
+    );
   });
 
   it("does not let a fit at or above the opening zoom leave the floor pinned on it (the original bug's exact shape)", async () => {

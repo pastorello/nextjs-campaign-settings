@@ -2,7 +2,7 @@ import { displayFont } from "@/app/ui/fonts";
 import clsx from "clsx";
 import Ornament from "./Ornament";
 
-const PageTitle = ({
+const PageHeader = ({
   children,
   className,
   actions,
@@ -32,4 +32,4 @@ const PageTitle = ({
   );
 };
 
-export default PageTitle;
+export default PageHeader;

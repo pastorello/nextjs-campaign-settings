@@ -6,7 +6,7 @@ import { ResetButton } from "../buttons/ResetSearchButton";
 import Pagination from "../components/pagination";
 import Search from "../search";
 import { ItemCount } from "@/app/lib/data/getItemsCount";
-import PageTitle from "../typography/PageTitle";
+import PageHeader from "../typography/PageHeader";
 import EditToggle from "../dashboard/EditToggle";
 import EmptyState from "../components/EmptyState";
 
@@ -39,7 +39,7 @@ export const ListPage = async ({
 
   return (
     <div className="w-full">
-      <PageTitle actions={<EditToggle />}>{title}</PageTitle>
+      <PageHeader actions={<EditToggle />}>{title}</PageHeader>
       {/* Wraps below `sm` so the search box keeps a usable width on a phone
           (TD-114), the same shape as `AdminListHeader`. */}
       {/* SPEC-037 §5.4: search, then the count with "Azzera filtri" as a

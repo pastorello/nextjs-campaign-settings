@@ -75,7 +75,7 @@ vi.mock("@/app/lib/data/options/fetchFieldOptions", () => ({
   default: fetchFieldOptions,
 }));
 
-vi.mock("@/app/ui/typography/PageTitle", () => ({
+vi.mock("@/app/ui/typography/PageHeader", () => ({
   default: ({ children }: { children: React.ReactNode }) => <h1>{children}</h1>,
 }));
 vi.mock("@/app/ui/containers/AdminListHeader", () => ({

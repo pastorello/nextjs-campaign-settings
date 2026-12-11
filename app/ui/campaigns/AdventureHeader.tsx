@@ -10,7 +10,7 @@ import adventureMeta from "@/app/lib/config/campaigns/adventureMeta";
 import AdventureMetaField from "@/app/lib/definitions/enums/campaign/AdventureMetaField";
 import Adventure from "@/app/lib/definitions/interfaces/campaign/Adventure";
 import { CurrencyUnit } from "@/app/lib/utils/currency/convertCurrency";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 import BaseButton from "@/app/ui/buttons/BaseButton";
 import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
 import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
@@ -69,7 +69,7 @@ export default function AdventureHeader({
       >
         {t("adventure.backToCampaign")}
       </Link>
-      <PageTitle className="mb-2">{adventure.title}</PageTitle>
+      <PageHeader className="mb-2">{adventure.title}</PageHeader>
       <p className="mb-2 text-sm text-ink-muted">
         {t(adventureMeta[AdventureMetaField.targetLevel].labelKey ?? "")}:{" "}
         {adventure.targetLevel}

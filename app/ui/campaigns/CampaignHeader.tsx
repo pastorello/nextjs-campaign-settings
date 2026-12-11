@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import campaignMeta from "@/app/lib/config/campaigns/campaignMeta";
 import CampaignMetaField from "@/app/lib/definitions/enums/campaign/CampaignMetaField";
 import Campaign from "@/app/lib/definitions/interfaces/campaign/Campaign";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 import BaseButton from "@/app/ui/buttons/BaseButton";
 import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
 import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
@@ -39,7 +39,7 @@ export default function CampaignHeader({ campaign }: CampaignHeaderProps) {
 
   return (
     <div>
-      <PageTitle className="mb-2">{campaign.title}</PageTitle>
+      <PageHeader className="mb-2">{campaign.title}</PageHeader>
       {campaign.synopsis && (
         <div className="mb-2 text-ink-muted">
           {renderRichText(campaign.synopsis)}

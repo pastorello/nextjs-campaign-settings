@@ -9,7 +9,7 @@ import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import EntityList from "@/app/ui/components/EntityList";
 import PageType from "@/app/lib/definitions/types/PageType";
 import { getDeitiesCount } from "@/app/lib/data/deities/getDeitiesCount";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("deities.page");
@@ -33,7 +33,7 @@ export default async function Page(props: {
 
   return (
     <div className="w-full">
-      <PageTitle>{t("title")}</PageTitle>
+      <PageHeader>{t("title")}</PageHeader>
       <AdminListHeader
         searchPlaceholder={t("searchPlaceholder")}
         countText={tCommon("count", {

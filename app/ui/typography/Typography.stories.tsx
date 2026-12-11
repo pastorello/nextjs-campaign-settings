@@ -1,19 +1,19 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import PageTitle from "./PageTitle";
+import PageHeader from "./PageHeader";
 import SectionTitle from "./SectionTitle";
 
 /**
- * The two headings every page shares (TD-116): `PageTitle` is the page's one
+ * The two headings every page shares (TD-116): `PageHeader` is the page's one
  * `h1`, in Cinzel with the `Ornament` under it (SPEC-035); `SectionTitle` is
  * an in-page `h2`.
  */
 const meta = {
-  component: PageTitle,
+  component: PageHeader,
   subcomponents: { SectionTitle },
   args: { children: "Incantesimi" },
-} satisfies Meta<typeof PageTitle>;
+} satisfies Meta<typeof PageHeader>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -38,7 +38,7 @@ export const Section: Story = {
 export const PageWithSections: Story = {
   render: (args) => (
     <div className="space-y-4">
-      <PageTitle {...args}>La caduta di Kang</PageTitle>
+      <PageHeader {...args}>La caduta di Kang</PageHeader>
       <SectionTitle>Scene</SectionTitle>
       <p>…</p>
       <SectionTitle>Bottino</SectionTitle>

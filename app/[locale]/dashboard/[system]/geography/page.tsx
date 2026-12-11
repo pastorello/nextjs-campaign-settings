@@ -17,7 +17,7 @@ import GeographyExplorer from "@/app/ui/geography/GeographyExplorer";
 import toStackEntry, {
   type PlaceStackEntry,
 } from "@/app/modules/maps/lib/utils/toStackEntry";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("geography.page");
@@ -64,7 +64,7 @@ export default async function GeographyPage(
   if (!root) {
     return (
       <div>
-        <PageTitle className="mb-4">{t("page.title")}</PageTitle>
+        <PageHeader className="mb-4">{t("page.title")}</PageHeader>
         <p className="mb-4">{t("noWorldYet")}</p>
         <Link
           href={dashboardPath(system, "/world")}
@@ -161,7 +161,7 @@ async function playerGeography(
 function playerMessage(title: string, message: string) {
   return (
     <div>
-      <PageTitle className="mb-4">{title}</PageTitle>
+      <PageHeader className="mb-4">{title}</PageHeader>
       <p>{message}</p>
     </div>
   );

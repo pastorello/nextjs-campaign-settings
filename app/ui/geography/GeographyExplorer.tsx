@@ -12,7 +12,7 @@ import type { NavigableChild } from "@/app/modules/maps/hooks/useNavigableChildr
 import type RootPlace from "@/app/lib/definitions/interfaces/maps/RootPlace";
 import BaseButton from "@/app/ui/buttons/BaseButton";
 import IconType from "@/app/ui/buttons/BaseButton/IconType";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 import WorldMap from "@/app/ui/geography/WorldMap";
 import toStackEntry, {
   type PlaceStackEntry,
@@ -142,7 +142,7 @@ export default function GeographyExplorer({
   return (
     <div className="flex h-full flex-col overflow-hidden">
       <div className="mb-4 flex flex-none items-center gap-4">
-        <PageTitle>{current.title}</PageTitle>
+        <PageHeader>{current.title}</PageHeader>
       </div>
       <div className="relative w-full flex-1 min-h-0">
         {/* Anchored to the map itself, not the header row above it (TD-83)

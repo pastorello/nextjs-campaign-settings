@@ -11,7 +11,7 @@ import DateSystemsPanel from "@/app/ui/calendar/DateSystemsPanel";
 import DateSystemToggle from "@/app/ui/calendar/DateSystemToggle";
 import MoonReferenceForm from "@/app/ui/calendar/MoonReferenceForm";
 import WorldDate from "@/app/ui/calendar/WorldDate";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 import SectionTitle from "@/app/ui/typography/SectionTitle";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -52,7 +52,7 @@ export default async function CalendarPage(
   return (
     <div className="max-w-4xl space-y-8">
       <div>
-        <PageTitle className="mb-2">{t("systems.title")}</PageTitle>
+        <PageHeader className="mb-2">{t("systems.title")}</PageHeader>
         <p className="text-sm text-ink-muted">{t("systems.intro")}</p>
       </div>
 

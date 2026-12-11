@@ -64,7 +64,7 @@ test("a formatted description keeps its bold text, its list and a working record
     // --- Fixture: the record the link will point at --------------------------
     // The admin NPC list renders `npc.page.adminTitle` ("PNG"), not the public
     // page's `title` ("Personaggi conosciuti") — see the admin page.tsx's
-    // `<PageTitle>{t("adminTitle")}</PageTitle>`. Factions has no such split
+    // `<PageHeader>{t("adminTitle")}</PageHeader>`. Factions has no such split
     // (`page.title` covers both), which is why `gotoAdmin` below, for factions,
     // uses `factions.page.title` unchanged.
     await gotoAdmin(

@@ -1,6 +1,6 @@
 # SPEC-037: Top-header navigation and the page structure from the design critique
 
-- **Status:** Draft
+- **Status:** Agreed 2026-12-11
 - **Date:** 2026-12-11
 - **Phase:** 5 (`docs/ROADMAP.md`, "A design system" — the follow-up to SPEC-035)
 - **Related:** [SPEC-035](./035-design-system.md), [ADR-0022](../adr/0022-semantic-colour-tokens-in-theme.md), [ADR-0013](../adr/0013-game-systems.md), [SPEC-022](./022-accounts-roles-and-party-visibility.md) (players' pages), TD-114, TD-117

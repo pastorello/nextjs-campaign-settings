@@ -84,4 +84,4 @@ feature.
 | 033 | [Export and import the setting](./033-export.md) | Agreed 2026-10-15 | 5 |
 | 034 | [Lighthouse (Core Web Vitals) checks in CI](./034-lighthouse-in-ci.md) | Agreed 2026-10-15 | 5 |
 | 035 | [A design system: "Pergamena e inchiostro"](./035-design-system.md) | Shipped 2026-12-09 | 5 |
-| 037 | [Top-header navigation and the page structure from the design critique](./037-navigation-and-page-structure.md) | Draft 2026-12-11 | 5 |
+| 037 | [Top-header navigation and the page structure from the design critique](./037-navigation-and-page-structure.md) | Agreed 2026-12-11 | 5 |

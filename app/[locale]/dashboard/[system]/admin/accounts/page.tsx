@@ -6,7 +6,7 @@ import requireDmPage from "@/app/lib/auth/requireDmPage";
 import fetchAccounts from "@/app/lib/data/accounts/fetchAccounts";
 import AccountsTable from "@/app/ui/accounts/AccountsTable";
 import NewAccountForm from "@/app/ui/accounts/NewAccountForm";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("accounts.page");
@@ -26,7 +26,7 @@ export default async function AccountsPage() {
   return (
     <div className="w-full space-y-8">
       <div>
-        <PageTitle className="mb-2">{t("title")}</PageTitle>
+        <PageHeader className="mb-2">{t("title")}</PageHeader>
         <p className="max-w-2xl text-sm text-ink-muted">{t("intro")}</p>
       </div>
       <NewAccountForm />

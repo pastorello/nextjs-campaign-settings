@@ -5,6 +5,7 @@ import {
   chooseFromContextMenu,
   openContextMenu,
 } from "./helpers/mapContextMenu";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * SPEC-017 T11 — the capability the whole spec exists for: **moving a place
@@ -195,9 +196,7 @@ test.describe("moving a place from one map to another (SPEC-017)", () => {
     );
     const row = page.getByRole("row").filter({ hasText: npcName });
     await expect(row).toBeVisible();
-    await row
-      .getByRole("button", { name: messages.common.table.assignLocation })
-      .click();
+    await chooseRowAction(page, row, ROW_ACTION.place);
     const assignDialog = page.getByRole("dialog");
     await formSelectButton(assignDialog, 0).click();
     await assignDialog.getByRole("option", { name: fromTitle }).click();

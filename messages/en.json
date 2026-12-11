@@ -105,10 +105,13 @@
       "edit": "Edit",
       "editItem": "Edit {name}",
       "deleteItem": "Delete {name}",
-      "exportItem": "Export {name} as Markdown",
       "exportList": "Export list as Markdown",
       "location": "Location",
-      "assignLocation": "Place"
+      "assignLocation": "Place",
+      "moreActions": "More actions for {name}",
+      "placeOnMap": "Place on the map",
+      "exportMarkdown": "Export to Markdown",
+      "deleteEllipsis": "Delete…"
     },
     "card": {
       "toggleDetails": "Show details"
@@ -164,7 +167,9 @@
     },
     "list": {
       "count": "{filtered} of {total} {item} found",
-      "newItem": "New {item}"
+      "newItem": "New {item}",
+      "filteredTitle": "No results",
+      "filteredDescription": "Nothing matches the search or the active filters."
     },
     "pagination": {
       "previous": "Previous page",
@@ -488,7 +493,10 @@
       "itemSingular": "spell",
       "itemPlural": "spells",
       "newItemButton": "New Spell",
-      "emptyMessage": "No spells found"
+      "emptyMessage": "No spells found",
+      "emptyTitle": "No spells yet",
+      "emptyDescription": "The spells of your world: level, school, the classes that know them and what they do.",
+      "createFirst": "Create the first spell"
     },
     "form": {
       "createTitle": "Create New Spell",
@@ -613,7 +621,10 @@
       "itemSingular": "deity",
       "itemPlural": "deities",
       "newItemButton": "New Deity",
-      "emptyMessage": "No deities found"
+      "emptyMessage": "No deities found",
+      "emptyTitle": "No deities yet",
+      "emptyDescription": "The gods of your pantheon: their domains, alignment and places of worship.",
+      "createFirst": "Create the first deity"
     },
     "form": {
       "createTitle": "Create New Deity",
@@ -1092,7 +1103,10 @@
       "itemSingular": "NPC",
       "itemPlural": "NPCs",
       "newItemButton": "New NPC",
-      "emptyMessage": "No NPCs found"
+      "emptyMessage": "No NPCs found",
+      "emptyTitle": "No characters yet",
+      "emptyDescription": "The characters who live in your world: who they are, which faction they belong to and where they are.",
+      "createFirst": "Create the first NPC"
     },
     "form": {
       "createTitle": "Create New NPC",
@@ -1144,7 +1158,10 @@
       "itemSingular": "faction",
       "itemPlural": "factions",
       "newItemButton": "New Faction",
-      "emptyMessage": "No factions found"
+      "emptyMessage": "No factions found",
+      "emptyTitle": "No factions yet",
+      "emptyDescription": "The factions that move your world: guilds, orders, houses and their members.",
+      "createFirst": "Create the first faction"
     },
     "form": {
       "createTitle": "Create New Faction",
@@ -1184,7 +1201,10 @@
       "itemSingular": "magic item",
       "itemPlural": "magic items",
       "newItemButton": "New Magic Item",
-      "emptyMessage": "No magic items found"
+      "emptyMessage": "No magic items found",
+      "emptyTitle": "No magic items yet",
+      "emptyDescription": "The magic items of your world: rarity, type, attunement and powers.",
+      "createFirst": "Create the first magic item"
     },
     "form": {
       "createTitle": "Create New Magic Item",
@@ -1225,7 +1245,10 @@
       "itemSingular": "treasure",
       "itemPlural": "treasures",
       "newItemButton": "New Treasure",
-      "emptyMessage": "No treasure found"
+      "emptyMessage": "No treasure found",
+      "emptyTitle": "No treasure yet",
+      "emptyDescription": "The treasure waiting to be found: its value, origin and who guards it.",
+      "createFirst": "Create the first treasure"
     },
     "form": {
       "createTitle": "Create New Treasure",
@@ -2138,7 +2161,10 @@
       "itemSingular": "domain",
       "itemPlural": "domains",
       "newItemButton": "New Domain",
-      "emptyMessage": "No domains found"
+      "emptyMessage": "No domains found",
+      "emptyTitle": "No domains yet",
+      "emptyDescription": "Daggerheart's domains: the sources of power the classes draw their cards from.",
+      "createFirst": "Create the first domain"
     },
     "form": {
       "createTitle": "Create New Domain",
@@ -2172,7 +2198,10 @@
       "itemSingular": "card",
       "itemPlural": "cards",
       "newItemButton": "New Domain Card",
-      "emptyMessage": "No domain cards found"
+      "emptyMessage": "No domain cards found",
+      "emptyTitle": "No domain cards yet",
+      "emptyDescription": "The domains' cards: level, type, recall cost and effect.",
+      "createFirst": "Create the first domain card"
     },
     "form": {
       "createTitle": "Create New Domain Card",
@@ -2226,7 +2255,10 @@
       "itemSingular": "class",
       "itemPlural": "classes",
       "newItemButton": "New Class",
-      "emptyMessage": "No class found"
+      "emptyMessage": "No class found",
+      "emptyTitle": "No classes yet",
+      "emptyDescription": "Daggerheart's classes: their two domains, features and subclasses.",
+      "createFirst": "Create the first class"
     },
     "classPage": {
       "domains": "Domains",
@@ -2286,7 +2318,10 @@
       "itemSingular": "subclass",
       "itemPlural": "subclasses",
       "newItemButton": "New Subclass",
-      "emptyMessage": "No subclass found"
+      "emptyMessage": "No subclass found",
+      "emptyTitle": "No subclasses yet",
+      "emptyDescription": "Each class's subclasses, with their foundation, specialization and mastery features.",
+      "createFirst": "Create the first subclass"
     },
     "form": {
       "createTitle": "Create New Subclass",
@@ -2332,7 +2367,10 @@
       "itemSingular": "ancestry",
       "itemPlural": "ancestries",
       "newItemButton": "New ancestry",
-      "emptyMessage": "No ancestries."
+      "emptyMessage": "No ancestries.",
+      "emptyTitle": "No ancestries yet",
+      "emptyDescription": "The ancestries characters choose from, each with its two features.",
+      "createFirst": "Create the first ancestry"
     },
     "form": {
       "createTitle": "Create new ancestry",
@@ -2365,7 +2403,10 @@
       "itemSingular": "community",
       "itemPlural": "communities",
       "newItemButton": "New community",
-      "emptyMessage": "No communities."
+      "emptyMessage": "No communities.",
+      "emptyTitle": "No communities yet",
+      "emptyDescription": "The communities characters grew up in and the feature each one gives.",
+      "createFirst": "Create the first community"
     },
     "form": {
       "createTitle": "Create new community",
@@ -2405,7 +2446,10 @@
       "itemSingular": "adversary",
       "itemPlural": "adversaries",
       "newItemButton": "New adversary",
-      "emptyMessage": "No adversaries."
+      "emptyMessage": "No adversaries.",
+      "emptyTitle": "No adversaries yet",
+      "emptyDescription": "The creatures and foes of your encounters: tier, difficulty, damage thresholds and attack.",
+      "createFirst": "Create the first adversary"
     },
     "form": {
       "createTitle": "Create new adversary",
@@ -2486,7 +2530,10 @@
       "itemSingular": "environment",
       "itemPlural": "environments",
       "newItemButton": "New environment",
-      "emptyMessage": "No environments."
+      "emptyMessage": "No environments.",
+      "emptyTitle": "No environments yet",
+      "emptyDescription": "The places your scenes happen in: tier, type, difficulty and features.",
+      "createFirst": "Create the first environment"
     },
     "form": {
       "createTitle": "Create new environment",
@@ -2547,7 +2594,10 @@
       "itemSingular": "weapon",
       "itemPlural": "weapons",
       "newItemButton": "New weapon",
-      "emptyMessage": "No weapons."
+      "emptyMessage": "No weapons.",
+      "emptyTitle": "No weapons yet",
+      "emptyDescription": "The characters' weapons: tier, trait, range, damage and burden.",
+      "createFirst": "Create the first weapon"
     },
     "form": {
       "createTitle": "Create new weapon",
@@ -2591,7 +2641,10 @@
       "itemSingular": "armor",
       "itemPlural": "armor",
       "newItemButton": "New armor",
-      "emptyMessage": "No armor."
+      "emptyMessage": "No armor.",
+      "emptyTitle": "No armor yet",
+      "emptyDescription": "The characters' armor: tier, damage thresholds and armor score.",
+      "createFirst": "Create the first armor"
     },
     "form": {
       "createTitle": "Create new armor",
@@ -2623,7 +2676,10 @@
       "itemSingular": "item",
       "itemPlural": "items",
       "newItemButton": "New loot",
-      "emptyMessage": "No loot."
+      "emptyMessage": "No loot.",
+      "emptyTitle": "No loot yet",
+      "emptyDescription": "The items and consumables characters can find.",
+      "createFirst": "Create the first loot"
     },
     "form": {
       "createTitle": "Create new loot",

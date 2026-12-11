@@ -23,7 +23,7 @@ import WorldHistoryMonthGrid from "@/app/ui/calendar/WorldHistoryMonthGrid";
 import WorldHistoryFilters from "@/app/ui/calendar/WorldHistoryFilters";
 import WorldHistoryList from "@/app/ui/calendar/WorldHistoryList";
 import Pagination from "@/app/ui/components/pagination";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -75,7 +75,7 @@ export default async function WorldHistoryPage(
   const header = (
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <PageTitle>{t("title")}</PageTitle>
+        <PageHeader>{t("title")}</PageHeader>
         <DateSystemToggle systems={systems} selectedId={displaySystem.id} />
       </div>
       <WorldHistoryFilters query={query} linkOptions={linkOptions} />

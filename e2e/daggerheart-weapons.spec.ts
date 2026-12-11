@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 import messages from "@/messages/it.json";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * SPEC-029 T2, T5: a Daggerheart weapon refused with half a feature, then
@@ -23,7 +24,7 @@ const deleteRow = async (page: Page, name: string) => {
   await page.waitForLoadState("networkidle");
   const row = rowFor(page, name);
   if ((await row.count()) === 0) return;
-  await row.getByRole("button", { name: messages.common.form.delete }).click();
+  await chooseRowAction(page, row, ROW_ACTION.delete);
   await page
     .getByRole("dialog")
     .getByRole("button", { name: messages.common.form.delete })

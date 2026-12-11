@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 import messages from "@/messages/it.json";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * SPEC-027 T3, T4: a Daggerheart community tied to a place and a faction.
@@ -21,7 +22,7 @@ const deleteRow = async (page: Page, listUrl: string, name: string) => {
   await page.waitForLoadState("networkidle");
   const row = rowFor(page, name);
   if ((await row.count()) === 0) return;
-  await row.getByRole("button", { name: messages.common.form.delete }).click();
+  await chooseRowAction(page, row, ROW_ACTION.delete);
   // Wait for the DELETE itself, not just 5 s for the row to go: on a cold
   // dev server the route's first compile alone can outlast that (TD-160).
   const deleted = page.waitForResponse(

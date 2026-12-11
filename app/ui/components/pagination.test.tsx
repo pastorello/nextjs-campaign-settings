@@ -15,6 +15,14 @@ vi.mock("next/navigation", () => ({
 import Pagination from "./pagination";
 
 describe("Pagination", () => {
+  // SPEC-037 §5.6: a single page (or none) shows no pager.
+  it.each([0, 1])("renders nothing with %i page(s)", (totalPages) => {
+    searchParams = new URLSearchParams();
+    const { container } = render(<Pagination totalPages={totalPages} />);
+
+    expect(container).toBeEmptyDOMElement();
+  });
+
   it("defaults to page 1 when there is no page search param", () => {
     searchParams = new URLSearchParams();
     render(<Pagination totalPages={5} />);

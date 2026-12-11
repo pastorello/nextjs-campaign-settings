@@ -31,6 +31,8 @@ export default async function Page(props: {
       searchParams={searchParams}
       itemNamePlural={t("itemPlural")}
       itemNameSingular={t("itemSingular")}
+      emptyTitle={t("emptyTitle")}
+      emptyDescription={t("emptyDescription")}
     >
       <Suspense fallback={<LibrarySkeleton />}>
         <EntityLibrary

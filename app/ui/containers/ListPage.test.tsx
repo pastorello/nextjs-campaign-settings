@@ -47,6 +47,8 @@ describe("ListPage", () => {
         },
         itemNamePlural: "spells",
         itemNameSingular: "spell",
+        emptyTitle: "No spells yet",
+        emptyDescription: "The spells of your world.",
         children: null,
       })
     );
@@ -55,5 +57,52 @@ describe("ListPage", () => {
     expect(status).toHaveTextContent(
       'count:{"filtered":6,"total":361,"item":"spells"}'
     );
+  });
+
+  // SPEC-037 §5.6: the three states of a list with nothing in it.
+  const renderWithCount = async (total: number, filtered: number) =>
+    render(
+      await ListPage({
+        title: "Spells",
+        searchPlaceholder: "Search...",
+        itemCount: {
+          total,
+          filtered,
+          totalPages: 1,
+          filteredPages: 1,
+        },
+        itemNamePlural: "spells",
+        itemNameSingular: "spell",
+        emptyTitle: "No spells yet",
+        emptyDescription: "The spells of your world.",
+        children: <div data-testid="library" />,
+      })
+    );
+
+  it("shows the section's empty state, not the library, when it holds nothing", async () => {
+    await renderWithCount(0, 0);
+
+    expect(
+      screen.getByRole("heading", { name: "No spells yet" })
+    ).toBeInTheDocument();
+    expect(screen.getByText("The spells of your world.")).toBeInTheDocument();
+    expect(screen.queryByTestId("library")).toBeNull();
+  });
+
+  it("keeps the library and its filters, then offers to reset, when only the filters emptied it", async () => {
+    await renderWithCount(12, 0);
+
+    expect(screen.getByTestId("library")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "filteredTitle" })
+    ).toBeInTheDocument();
+    expect(screen.getByTestId("empty-state")).toHaveTextContent("reset");
+  });
+
+  it("shows no empty state when something matches", async () => {
+    await renderWithCount(12, 3);
+
+    expect(screen.getByTestId("library")).toBeInTheDocument();
+    expect(screen.queryByTestId("empty-state")).toBeNull();
   });
 });

@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 
 import Search from "@/app/ui/search";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 import CrossEntitySearchResults from "@/app/ui/search/CrossEntitySearchResults";
 import searchAllDomains from "@/app/lib/data/search/searchAllDomains";
 import SearchParams from "@/app/lib/definitions/interfaces/pages/SearchParams";
@@ -37,7 +37,7 @@ export default async function SearchPage(props: {
 
   return (
     <div className="w-full">
-      <PageTitle className="mb-4">{t("title")}</PageTitle>
+      <PageHeader className="mb-4">{t("title")}</PageHeader>
       <div className="mb-6">
         <Search placeholder={t("searchPlaceholder")} />
       </div>

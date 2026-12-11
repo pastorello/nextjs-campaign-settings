@@ -1,6 +1,7 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * TD-93's invariant, proven against a real Postgres rather than a mocked
@@ -63,9 +64,7 @@ test.describe("an entity's location is single-valued (TD-93)", () => {
     await expect(row).toBeVisible();
 
     const openModal = async () => {
-      await row
-        .getByRole("button", { name: messages.common.table.assignLocation })
-        .click();
+      await chooseRowAction(page, row, ROW_ACTION.place);
       return page.getByRole("dialog");
     };
 
@@ -106,9 +105,7 @@ test.describe("an entity's location is single-valued (TD-93)", () => {
     await save(dialog);
     await expect(dialog).toHaveCount(0);
 
-    await row
-      .getByRole("button", { name: messages.common.form.delete })
-      .click();
+    await chooseRowAction(page, row, ROW_ACTION.delete);
     await page
       .getByRole("dialog")
       .getByRole("button", { name: messages.common.form.delete })

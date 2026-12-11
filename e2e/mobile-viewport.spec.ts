@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 import messages from "@/messages/it.json";
+import { rowMenuButton } from "./helpers/rowActions";
 
 /**
  * Phone-viewport regressions from the 2026-09-17 design critique at 375px:
@@ -29,21 +30,18 @@ test.describe("phone viewport (375×812)", () => {
     const mobileList = page.getByTestId("entity-list-mobile");
     await expect(mobileList.getByText("Aiuto", { exact: true })).toBeVisible();
 
-    // The row's own actions, not just its name — an icon button (TD-118),
-    // so it is found by role and an accessible name that still contains
-    // "Modifica"/"Elimina" rather than by visible text.
+    // The row's own actions, not just its name: "Modifica" and the "⋯"
+    // menu (SPEC-037 §5.6), each named after the item.
     const row = mobileList.locator("li").filter({ hasText: "Aiuto" });
     await expect(
       row.getByRole("button", { name: new RegExp(messages.common.table.edit) })
     ).toBeVisible();
-    const deleteButton = row.getByRole("button", {
-      name: new RegExp(messages.common.form.delete),
-    });
-    await expect(deleteButton).toBeVisible();
+    const menuButton = rowMenuButton(row);
+    await expect(menuButton).toBeVisible();
     // Visible is not enough: on 2026-09-17 the list was 20px wider than the
-    // screen and this button was half cut off at the right edge while
-    // `toBeVisible` still passed.
-    const box = await deleteButton.boundingBox();
+    // screen and the last row button was half cut off at the right edge
+    // while `toBeVisible` still passed.
+    const box = await menuButton.boundingBox();
     expect(box).not.toBeNull();
     expect(box!.x + box!.width).toBeLessThanOrEqual(PHONE_WIDTH);
   });

@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("credits");
@@ -24,7 +24,7 @@ export default async function CreditsPage() {
 
   return (
     <div className="w-full">
-      <PageTitle className="mb-6">{t("title")}</PageTitle>
+      <PageHeader className="mb-6">{t("title")}</PageHeader>
       <section aria-labelledby="credits-srd" className="max-w-2xl">
         <h2
           id="credits-srd"

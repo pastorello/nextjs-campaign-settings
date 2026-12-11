@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import requireDmPage from "@/app/lib/auth/requireDmPage";
 import fetchOwnAccount from "@/app/lib/data/accounts/fetchOwnAccount";
 import OwnAccountForms from "@/app/ui/accounts/OwnAccountForms";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("accounts.ownPage");
@@ -23,7 +23,7 @@ export default async function AccountPage() {
 
   return (
     <div className="w-full">
-      <PageTitle className="mb-6">{t("title")}</PageTitle>
+      <PageHeader className="mb-6">{t("title")}</PageHeader>
       <OwnAccountForms name={account.name} email={account.email} />
     </div>
   );

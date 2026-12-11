@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * The NPC admin list's Fazione header filter (TD-78). SPEC-006 T7 made
@@ -71,9 +72,7 @@ const deleteRow = async (page: Page, listUrl: string, name: string) => {
   // hydration is swallowed and the dialog never appears (seen on PR #298's
   // CI, 2026-09-17).
   await page.waitForLoadState("networkidle");
-  await rowFor(page, name)
-    .getByRole("button", { name: messages.common.form.delete })
-    .click();
+  await chooseRowAction(page, rowFor(page, name), ROW_ACTION.delete);
   await page
     .getByRole("dialog")
     .getByRole("button", { name: messages.common.form.delete })

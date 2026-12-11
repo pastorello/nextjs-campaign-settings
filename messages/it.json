@@ -105,10 +105,13 @@
       "edit": "Modifica",
       "editItem": "Modifica {name}",
       "deleteItem": "Elimina {name}",
-      "exportItem": "Esporta {name} in Markdown",
       "exportList": "Esporta lista in Markdown",
       "location": "Posizione",
-      "assignLocation": "Posiziona"
+      "assignLocation": "Posiziona",
+      "moreActions": "Altre azioni per {name}",
+      "placeOnMap": "Posiziona sulla mappa",
+      "exportMarkdown": "Esporta in Markdown",
+      "deleteEllipsis": "Elimina…"
     },
     "card": {
       "toggleDetails": "Mostra dettagli"
@@ -164,7 +167,9 @@
     },
     "list": {
       "count": "{filtered} di {total} {item} trovati",
-      "newItem": "Nuovo {item}"
+      "newItem": "Nuovo {item}",
+      "filteredTitle": "Nessun risultato",
+      "filteredDescription": "Niente corrisponde alla ricerca o ai filtri attivi."
     },
     "pagination": {
       "previous": "Pagina precedente",
@@ -488,7 +493,10 @@
       "itemSingular": "incantesimo",
       "itemPlural": "incantesimi",
       "newItemButton": "Nuovo incantesimo",
-      "emptyMessage": "Nessun incantesimo trovato"
+      "emptyMessage": "Nessun incantesimo trovato",
+      "emptyTitle": "Nessun incantesimo, per ora",
+      "emptyDescription": "Gli incantesimi del tuo mondo: livello, scuola, classi che li conoscono e cosa fanno.",
+      "createFirst": "Crea il primo incantesimo"
     },
     "form": {
       "createTitle": "Crea nuovo incantesimo",
@@ -613,7 +621,10 @@
       "itemSingular": "divinità",
       "itemPlural": "divinità",
       "newItemButton": "Nuova divinità",
-      "emptyMessage": "Nessuna divinità trovata"
+      "emptyMessage": "Nessuna divinità trovata",
+      "emptyTitle": "Nessuna divinità, per ora",
+      "emptyDescription": "Le divinità del pantheon: domini, allineamento e luoghi di culto.",
+      "createFirst": "Crea la prima divinità"
     },
     "form": {
       "createTitle": "Crea nuova divinità",
@@ -1092,7 +1103,10 @@
       "itemSingular": "PNG",
       "itemPlural": "PNG",
       "newItemButton": "Nuovo PNG",
-      "emptyMessage": "Nessun PNG trovato"
+      "emptyMessage": "Nessun PNG trovato",
+      "emptyTitle": "Nessun personaggio, per ora",
+      "emptyDescription": "I personaggi che abitano il mondo: chi sono, a quale fazione appartengono e dove si trovano.",
+      "createFirst": "Crea il primo PNG"
     },
     "form": {
       "createTitle": "Crea nuovo PNG",
@@ -1144,7 +1158,10 @@
       "itemSingular": "fazione",
       "itemPlural": "fazioni",
       "newItemButton": "Nuova fazione",
-      "emptyMessage": "Nessuna fazione trovata"
+      "emptyMessage": "Nessuna fazione trovata",
+      "emptyTitle": "Nessuna fazione, per ora",
+      "emptyDescription": "Le fazioni che muovono il mondo: gilde, ordini, casate e i loro membri.",
+      "createFirst": "Crea la prima fazione"
     },
     "form": {
       "createTitle": "Crea nuova fazione",
@@ -1184,7 +1201,10 @@
       "itemSingular": "oggetto magico",
       "itemPlural": "oggetti magici",
       "newItemButton": "Nuovo oggetto magico",
-      "emptyMessage": "Nessun oggetto magico trovato"
+      "emptyMessage": "Nessun oggetto magico trovato",
+      "emptyTitle": "Nessun oggetto magico, per ora",
+      "emptyDescription": "Gli oggetti magici del mondo: rarità, tipo, sintonia e poteri.",
+      "createFirst": "Crea il primo oggetto magico"
     },
     "form": {
       "createTitle": "Crea nuovo oggetto magico",
@@ -1225,7 +1245,10 @@
       "itemSingular": "tesoro",
       "itemPlural": "tesori",
       "newItemButton": "Nuovo tesoro",
-      "emptyMessage": "Nessun tesoro trovato"
+      "emptyMessage": "Nessun tesoro trovato",
+      "emptyTitle": "Nessun tesoro, per ora",
+      "emptyDescription": "I tesori da trovare: valore, provenienza e chi li custodisce.",
+      "createFirst": "Crea il primo tesoro"
     },
     "form": {
       "createTitle": "Crea nuovo tesoro",
@@ -2138,7 +2161,10 @@
       "itemSingular": "dominio",
       "itemPlural": "domini",
       "newItemButton": "Nuovo dominio",
-      "emptyMessage": "Nessun dominio trovato"
+      "emptyMessage": "Nessun dominio trovato",
+      "emptyTitle": "Nessun dominio, per ora",
+      "emptyDescription": "I domini di Daggerheart: le fonti di potere da cui le classi pescano le loro carte.",
+      "createFirst": "Crea il primo dominio"
     },
     "form": {
       "createTitle": "Crea nuovo dominio",
@@ -2172,7 +2198,10 @@
       "itemSingular": "carta",
       "itemPlural": "carte",
       "newItemButton": "Nuova carta dominio",
-      "emptyMessage": "Nessuna carta dominio trovata"
+      "emptyMessage": "Nessuna carta dominio trovata",
+      "emptyTitle": "Nessuna carta dominio, per ora",
+      "emptyDescription": "Le carte dei domini: livello, tipo, costo di richiamo e effetto.",
+      "createFirst": "Crea la prima carta dominio"
     },
     "form": {
       "createTitle": "Crea nuova carta dominio",
@@ -2226,7 +2255,10 @@
       "itemSingular": "classe",
       "itemPlural": "classi",
       "newItemButton": "Nuova classe",
-      "emptyMessage": "Nessuna classe trovata"
+      "emptyMessage": "Nessuna classe trovata",
+      "emptyTitle": "Nessuna classe, per ora",
+      "emptyDescription": "Le classi di Daggerheart: i loro due domini, i privilegi e le sottoclassi.",
+      "createFirst": "Crea la prima classe"
     },
     "classPage": {
       "domains": "Domini",
@@ -2286,7 +2318,10 @@
       "itemSingular": "sottoclasse",
       "itemPlural": "sottoclassi",
       "newItemButton": "Nuova sottoclasse",
-      "emptyMessage": "Nessuna sottoclasse trovata"
+      "emptyMessage": "Nessuna sottoclasse trovata",
+      "emptyTitle": "Nessuna sottoclasse, per ora",
+      "emptyDescription": "Le sottoclassi di ogni classe, con i privilegi di base, specializzazione e maestria.",
+      "createFirst": "Crea la prima sottoclasse"
     },
     "form": {
       "createTitle": "Crea nuova sottoclasse",
@@ -2332,7 +2367,10 @@
       "itemSingular": "ascendenza",
       "itemPlural": "ascendenze",
       "newItemButton": "Nuova ascendenza",
-      "emptyMessage": "Nessuna ascendenza."
+      "emptyMessage": "Nessuna ascendenza.",
+      "emptyTitle": "Nessuna ascendenza, per ora",
+      "emptyDescription": "Le ascendenze tra cui scelgono i personaggi, ognuna con i suoi due privilegi.",
+      "createFirst": "Crea la prima ascendenza"
     },
     "form": {
       "createTitle": "Crea nuova ascendenza",
@@ -2365,7 +2403,10 @@
       "itemSingular": "comunità",
       "itemPlural": "comunità",
       "newItemButton": "Nuova comunità",
-      "emptyMessage": "Nessuna comunità."
+      "emptyMessage": "Nessuna comunità.",
+      "emptyTitle": "Nessuna comunità, per ora",
+      "emptyDescription": "Le comunità in cui sono cresciuti i personaggi e il privilegio che ne ricavano.",
+      "createFirst": "Crea la prima comunità"
     },
     "form": {
       "createTitle": "Crea nuova comunità",
@@ -2405,7 +2446,10 @@
       "itemSingular": "avversario",
       "itemPlural": "avversari",
       "newItemButton": "Nuovo avversario",
-      "emptyMessage": "Nessun avversario."
+      "emptyMessage": "Nessun avversario.",
+      "emptyTitle": "Nessun avversario, per ora",
+      "emptyDescription": "Le creature e i nemici dei tuoi incontri: grado, difficoltà, soglie di danno e attacco.",
+      "createFirst": "Crea il primo avversario"
     },
     "form": {
       "createTitle": "Crea nuovo avversario",
@@ -2486,7 +2530,10 @@
       "itemSingular": "ambiente",
       "itemPlural": "ambienti",
       "newItemButton": "Nuovo ambiente",
-      "emptyMessage": "Nessun ambiente."
+      "emptyMessage": "Nessun ambiente.",
+      "emptyTitle": "Nessun ambiente, per ora",
+      "emptyDescription": "I luoghi in cui si svolgono le scene: grado, tipo, difficoltà e privilegi.",
+      "createFirst": "Crea il primo ambiente"
     },
     "form": {
       "createTitle": "Crea nuovo ambiente",
@@ -2547,7 +2594,10 @@
       "itemSingular": "arma",
       "itemPlural": "armi",
       "newItemButton": "Nuova arma",
-      "emptyMessage": "Nessuna arma."
+      "emptyMessage": "Nessuna arma.",
+      "emptyTitle": "Nessuna arma, per ora",
+      "emptyDescription": "Le armi dei personaggi: grado, tratto, portata, danno e impugnatura.",
+      "createFirst": "Crea la prima arma"
     },
     "form": {
       "createTitle": "Crea nuova arma",
@@ -2591,7 +2641,10 @@
       "itemSingular": "armatura",
       "itemPlural": "armature",
       "newItemButton": "Nuova armatura",
-      "emptyMessage": "Nessuna armatura."
+      "emptyMessage": "Nessuna armatura.",
+      "emptyTitle": "Nessuna armatura, per ora",
+      "emptyDescription": "Le armature dei personaggi: grado, soglie di danno e punteggio armatura.",
+      "createFirst": "Crea la prima armatura"
     },
     "form": {
       "createTitle": "Crea nuova armatura",
@@ -2623,7 +2676,10 @@
       "itemSingular": "oggetto",
       "itemPlural": "oggetti",
       "newItemButton": "Nuovo bottino",
-      "emptyMessage": "Nessun bottino."
+      "emptyMessage": "Nessun bottino.",
+      "emptyTitle": "Nessun bottino, per ora",
+      "emptyDescription": "Gli oggetti e i consumabili che i personaggi possono trovare.",
+      "createFirst": "Crea il primo bottino"
     },
     "form": {
       "createTitle": "Crea nuovo bottino",

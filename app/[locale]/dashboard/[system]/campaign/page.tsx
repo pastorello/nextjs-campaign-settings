@@ -8,7 +8,7 @@ import fetchCampaigns from "@/app/lib/data/campaigns/fetchCampaigns";
 import ArchivedCampaigns from "@/app/ui/campaigns/ArchivedCampaigns";
 import CampaignForm from "@/app/ui/campaigns/CampaignForm";
 import CampaignList from "@/app/ui/campaigns/CampaignList";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("campaign.page");
@@ -42,7 +42,7 @@ export default async function CampaignListPage({
 
   return (
     <div>
-      <PageTitle className="mb-4">{t("page.title")}</PageTitle>
+      <PageHeader className="mb-4">{t("page.title")}</PageHeader>
       {campaigns.length === 0 ? (
         <p className="mb-4">{t("emptyState.description")}</p>
       ) : (

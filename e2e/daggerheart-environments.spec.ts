@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 import messages from "@/messages/it.json";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * SPEC-028 T3: a Daggerheart environment that brings an adversary and
@@ -29,7 +30,7 @@ const deleteRow = async (page: Page, listUrl: string, name: string) => {
   await gotoRow(page, listUrl, name);
   const row = rowFor(page, name);
   if ((await row.count()) === 0) return;
-  await row.getByRole("button", { name: messages.common.form.delete }).click();
+  await chooseRowAction(page, row, ROW_ACTION.delete);
   const deleted = page.waitForResponse(
     (response) =>
       response.url().includes("/api/") &&

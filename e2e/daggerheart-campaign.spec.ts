@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import messages from "@/messages/it.json";
 
 import { ensureCampaignPath } from "./helpers/ensureCampaign";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * SPEC-030 T5: a Daggerheart adventure, end to end. An invented Bruiser
@@ -30,13 +31,27 @@ const battlePoints = (spent: number) =>
       .replace(escape("{budget}"), "\\d+")}`
   );
 
-/** Deletes the row of `name` from a list, if it is there. */
-const deleteRow = async (page: Page, url: string, name: string) => {
+/**
+ * Deletes the row of `name` from a list, if it is there: through the "⋯"
+ * menu on an admin list (SPEC-037 §5.6), its own button on the campaign's.
+ */
+const deleteRow = async (
+  page: Page,
+  url: string,
+  name: string,
+  { adminList }: { adminList: boolean }
+) => {
   await page.goto(url);
   await page.waitForLoadState("networkidle");
   const row = page.getByRole("row").filter({ hasText: name });
   if ((await row.count()) === 0) return;
-  await row.getByRole("button", { name: messages.common.form.delete }).click();
+  if (adminList) {
+    await chooseRowAction(page, row, ROW_ACTION.delete);
+  } else {
+    await row
+      .getByRole("button", { name: messages.common.form.delete })
+      .click();
+  }
   await page
     .getByRole("dialog")
     .getByRole("button", { name: messages.common.form.delete })
@@ -192,7 +207,10 @@ test("a Daggerheart fight is budgeted in Battle Points and its loot in gold", as
       )
     ).toEqual([]);
   } finally {
-    if (campaign) await deleteRow(page, campaign, adventure);
-    await deleteRow(page, `${ADVERSARIES}?query=${adversary}`, adversary);
+    if (campaign)
+      await deleteRow(page, campaign, adventure, { adminList: false });
+    await deleteRow(page, `${ADVERSARIES}?query=${adversary}`, adversary, {
+      adminList: true,
+    });
   }
 });

@@ -4,7 +4,7 @@ import { Metadata } from "next";
 
 import fetchRootPlace from "@/app/lib/data/maps/fetchRootPlace";
 import CreateWorldForm from "@/app/ui/geography/CreateWorldForm";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 import { Link } from "@/i18n/navigation";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { isGameSystem } from "@/app/lib/definitions/GameSystem";
@@ -33,7 +33,7 @@ export default async function WorldPage(
 
   return (
     <div>
-      <PageTitle className="mb-4">{t("title")}</PageTitle>
+      <PageHeader className="mb-4">{t("title")}</PageHeader>
       {root ? (
         <p>
           {t("exists", { title: root.title })}{" "}

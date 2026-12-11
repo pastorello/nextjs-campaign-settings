@@ -1,22 +1,35 @@
 "use client";
 
+import type { Dispatch, SetStateAction } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { TrashIcon } from "@heroicons/react/24/outline";
 
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import PageType from "@/app/lib/definitions/types/PageType";
 import type FieldErrorMessage from "@/app/lib/definitions/types/FieldErrorMessage";
-import ButtonVariant from "../buttons/BaseButton/ButtonVariant";
-import ModalButton from "./ModalButton";
+import Modal from "./Modal";
+import PageForm from "../forms/PageForm";
 
-interface DeleteButtonProps {
+interface DeleteRecordDialogProps {
   pageName: string;
   pageId: number;
   pageType: PageType;
+  isOpen: boolean;
+  setIsOpen: Dispatch<SetStateAction<boolean>>;
 }
 
-const DeleteButton = ({ pageName, pageId, pageType }: DeleteButtonProps) => {
+/**
+ * A row's delete confirmation, then the domain's `DELETE` route. Was
+ * `DeleteButton`, which owned its own trigger; since SPEC-037 §5.6 the
+ * trigger is the row menu's "Elimina…", so the dialog is controlled by it.
+ */
+const DeleteRecordDialog = ({
+  pageName,
+  pageId,
+  pageType,
+  isOpen,
+  setIsOpen,
+}: DeleteRecordDialogProps) => {
   const t = useTranslations("common");
   const router = useRouter();
 
@@ -53,18 +66,22 @@ const DeleteButton = ({ pageName, pageId, pageType }: DeleteButtonProps) => {
   };
 
   return (
-    <ModalButton
-      onSave={() => void handleDelete()}
-      buttonLabel={t("form.delete")}
-      ariaLabel={t("table.deleteItem", { name: pageName })}
-      modalTitle={t("deleteButton.confirmTitle", { name: pageName })}
-      modalDescription={t("deleteButton.confirmDescription")}
-      modalContent={"deleteform"}
-      modalSize="small"
-      buttonVariant={ButtonVariant.ghostDanger}
-      icon={<TrashIcon className="h-4 w-4" aria-hidden="true" />}
-    />
+    <Modal
+      isOpen={isOpen}
+      setIsOpen={setIsOpen}
+      title={t("deleteButton.confirmTitle", { name: pageName })}
+      description={t("deleteButton.confirmDescription")}
+      size="small"
+    >
+      <PageForm
+        onCancel={() => setIsOpen(false)}
+        onSaveFinished={() => {
+          setIsOpen(false);
+          void handleDelete();
+        }}
+      />
+    </Modal>
   );
 };
 
-export default DeleteButton;
+export default DeleteRecordDialog;

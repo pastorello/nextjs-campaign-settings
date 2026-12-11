@@ -38,6 +38,12 @@ interface ListConfig {
   /** Shown when a filter matches nothing, as a message key. */
   emptyMessageKey: string;
 
+  /**
+   * The domain's `page` message namespace, which holds its empty state
+   * (`emptyTitle`, `emptyDescription`, `createFirst`; SPEC-037 §5.6).
+   */
+  pageMessagesKey: string;
+
   /** Title of the edit dialog opened from a row, as a message key. */
   editModalTitleKey: string;
 
@@ -58,6 +64,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "spells.page.emptyMessage",
+    pageMessagesKey: "spells.page",
     editModalTitleKey: "spells.form.editTitle",
     modalContent: "spellform",
   },
@@ -94,6 +101,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "npc.page.emptyMessage",
+    pageMessagesKey: "npc.page",
     editModalTitleKey: "npc.form.editTitle",
     modalContent: "npcform",
     subtitleField: NpcMetaField.title,
@@ -133,6 +141,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "deities.page.emptyMessage",
+    pageMessagesKey: "deities.page",
     editModalTitleKey: "deities.form.editTitle",
     modalContent: "deityform",
   },
@@ -169,6 +178,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "magicItems.page.emptyMessage",
+    pageMessagesKey: "magicItems.page",
     editModalTitleKey: "magicItems.form.editTitle",
     modalContent: "magicitemform",
   },
@@ -194,6 +204,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "factions.page.emptyMessage",
+    pageMessagesKey: "factions.page",
     editModalTitleKey: "factions.form.editTitle",
     modalContent: "factionform",
   },
@@ -214,6 +225,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "treasure.page.emptyMessage",
+    pageMessagesKey: "treasure.page",
     editModalTitleKey: "treasure.form.editTitle",
     modalContent: "treasureform",
   },
@@ -230,6 +242,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "dhDomains.page.emptyMessage",
+    pageMessagesKey: "dhDomains.page",
     editModalTitleKey: "dhDomains.form.editTitle",
     modalContent: "dhdomainform",
   },
@@ -262,6 +275,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "dhDomainCards.page.emptyMessage",
+    pageMessagesKey: "dhDomainCards.page",
     editModalTitleKey: "dhDomainCards.form.editTitle",
     modalContent: "dhdomaincardform",
   },
@@ -293,6 +307,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "dhClasses.page.emptyMessage",
+    pageMessagesKey: "dhClasses.page",
     editModalTitleKey: "dhClasses.form.editTitle",
     modalContent: "dhclassform",
   },
@@ -315,6 +330,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "dhSubclasses.page.emptyMessage",
+    pageMessagesKey: "dhSubclasses.page",
     editModalTitleKey: "dhSubclasses.form.editTitle",
     modalContent: "dhsubclassform",
   },
@@ -338,6 +354,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "dhAncestries.page.emptyMessage",
+    pageMessagesKey: "dhAncestries.page",
     editModalTitleKey: "dhAncestries.form.editTitle",
     modalContent: "dhancestryform",
   },
@@ -367,6 +384,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "dhCommunities.page.emptyMessage",
+    pageMessagesKey: "dhCommunities.page",
     editModalTitleKey: "dhCommunities.form.editTitle",
     modalContent: "dhcommunityform",
   },
@@ -394,6 +412,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "dhAdversaries.page.emptyMessage",
+    pageMessagesKey: "dhAdversaries.page",
     editModalTitleKey: "dhAdversaries.form.editTitle",
     modalContent: "dhadversaryform",
   },
@@ -421,6 +440,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "dhEnvironments.page.emptyMessage",
+    pageMessagesKey: "dhEnvironments.page",
     editModalTitleKey: "dhEnvironments.form.editTitle",
     modalContent: "dhenvironmentform",
   },
@@ -458,6 +478,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "dhWeapons.page.emptyMessage",
+    pageMessagesKey: "dhWeapons.page",
     editModalTitleKey: "dhWeapons.form.editTitle",
     modalContent: "dhweaponform",
   },
@@ -490,6 +511,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "dhArmor.page.emptyMessage",
+    pageMessagesKey: "dhArmor.page",
     editModalTitleKey: "dhArmor.form.editTitle",
     modalContent: "dharmorform",
   },
@@ -517,6 +539,7 @@ const listConfig: Record<PageType, ListConfig> = {
       },
     ],
     emptyMessageKey: "dhLoot.page.emptyMessage",
+    pageMessagesKey: "dhLoot.page",
     editModalTitleKey: "dhLoot.form.editTitle",
     modalContent: "dhlootform",
   },

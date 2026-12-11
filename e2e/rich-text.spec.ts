@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * SPEC-019 T7: the formatted-text editor end to end — toolbar formatting, the
@@ -46,9 +47,7 @@ const deleteRow = async (page: Page, listPath: string, name: string) => {
   await page.goto(`${listPath}?query=${encodeURIComponent(name)}`);
   await page.waitForLoadState("networkidle");
   if ((await rowFor(page, name).count()) === 0) return;
-  await rowFor(page, name)
-    .getByRole("button", { name: messages.common.form.delete })
-    .click();
+  await chooseRowAction(page, rowFor(page, name), ROW_ACTION.delete);
   await page
     .getByRole("dialog")
     .getByRole("button", { name: messages.common.form.delete })
@@ -65,7 +64,7 @@ test("a formatted description keeps its bold text, its list and a working record
     // --- Fixture: the record the link will point at --------------------------
     // The admin NPC list renders `npc.page.adminTitle` ("PNG"), not the public
     // page's `title` ("Personaggi conosciuti") — see the admin page.tsx's
-    // `<PageTitle>{t("adminTitle")}</PageTitle>`. Factions has no such split
+    // `<PageHeader>{t("adminTitle")}</PageHeader>`. Factions has no such split
     // (`page.title` covers both), which is why `gotoAdmin` below, for factions,
     // uses `factions.page.title` unchanged.
     await gotoAdmin(

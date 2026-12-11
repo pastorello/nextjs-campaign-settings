@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 
 import BaseButton from "@/app/ui/buttons/BaseButton";
 import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import InputComponent from "@/app/ui/forms/inputs/InputComponent";
 import isValidDataArray from "@/app/lib/utils/validators/isValidDataArray";
@@ -150,11 +150,11 @@ export default function EntityForm<T extends object>({
     // the bottom of the scrolling content while the form is longer than it.
     <div className="mx-auto w-full max-w-[720px]">
       {/* TD-116: was its own bold-Inter <h1> — every list/detail/search/map
-          page titles with `PageTitle`, so the heading used to change typeface
+          page titles with `PageHeader`, so the heading used to change typeface
           on the one navigation from a list to its form. */}
-      <PageTitle className="mb-6">
+      <PageHeader className="mb-6">
         {isEditMode ? copy.editTitle : copy.createTitle}
-      </PageTitle>
+      </PageHeader>
       <Form action={onSubmit} className="flex flex-col gap-5">
         <FormErrorSummary errors={errors} />
         {children(field)}

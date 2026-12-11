@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * The full create → read → update → delete round trip for factions, driven
@@ -84,9 +85,7 @@ test.describe("factions CRUD", () => {
     await expect(rowFor(page, editedName)).toBeVisible();
 
     // --- Delete -------------------------------------------------------------
-    await rowFor(page, editedName)
-      .getByRole("button", { name: messages.common.form.delete })
-      .click();
+    await chooseRowAction(page, rowFor(page, editedName), ROW_ACTION.delete);
 
     const confirmDialog = page.getByRole("dialog");
     await expect(

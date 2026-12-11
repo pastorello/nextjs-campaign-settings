@@ -8,7 +8,7 @@ import EntityList from "@/app/ui/components/EntityList";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getDhArmorCount } from "@/app/lib/data/dhArmor/getDhArmorCount";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("dhArmor.page");
@@ -32,7 +32,7 @@ export default async function Page(props: {
 
   return (
     <div className="w-full">
-      <PageTitle>{t("title")}</PageTitle>
+      <PageHeader>{t("title")}</PageHeader>
       <AdminListHeader
         searchPlaceholder={t("searchPlaceholder")}
         countText={tCommon("count", {
@@ -48,6 +48,7 @@ export default async function Page(props: {
         fallback={<TableSkeleton pageType={PageType.DhArmor} />}
       >
         <EntityList
+          newItemHref="armor/new"
           system={system}
           pageType={PageType.DhArmor}
           searchParams={props.searchParams}

@@ -1,18 +1,25 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { getRouter } from "@storybook/nextjs-vite/navigation.mock";
-import { expect, screen, spyOn, waitFor, within } from "storybook/test";
+import { expect, fn, screen, spyOn, waitFor, within } from "storybook/test";
 
 import PageType from "@/app/lib/definitions/types/PageType";
-import DeleteButton from "./DeleteButton";
+import DeleteRecordDialog from "./DeleteRecordDialog";
 
 /**
- * A row's delete action: a confirmation dialog, then the domain's `DELETE`
- * route. `fetch` is stubbed per story with the route's three answers.
+ * A row's delete confirmation (opened from the row menu's "Elimina…"), then
+ * the domain's `DELETE` route. `fetch` is stubbed per story with the
+ * route's three answers.
  */
 const meta = {
-  component: DeleteButton,
-  args: { pageName: "Lama di brina", pageId: 1, pageType: PageType.Spell },
-} satisfies Meta<typeof DeleteButton>;
+  component: DeleteRecordDialog,
+  args: {
+    pageName: "Lama di brina",
+    pageId: 1,
+    pageType: PageType.Spell,
+    isOpen: true,
+    setIsOpen: fn(),
+  },
+} satisfies Meta<typeof DeleteRecordDialog>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -26,9 +33,8 @@ const answer = (body: object) =>
 
 type PlayContext = Parameters<NonNullable<Story["play"]>>[0];
 
-/** Opens the confirmation and confirms it. */
-async function confirmDelete({ canvas, userEvent }: PlayContext) {
-  await userEvent.click(canvas.getByRole("button", { name: /lama di brina/i }));
+/** Confirms the open dialog. */
+async function confirmDelete({ userEvent }: PlayContext) {
   const dialog = await screen.findByRole("dialog");
   await userEvent.click(
     within(dialog).getByRole("button", { name: /elimina/i })

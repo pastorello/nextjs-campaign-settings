@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * The full create → read → update → delete round trip for spells, driven
@@ -105,9 +106,7 @@ test.describe("spells CRUD", () => {
     await expect(rowFor(page, editedName)).toBeVisible();
 
     // --- Delete -------------------------------------------------------------
-    await rowFor(page, editedName)
-      .getByRole("button", { name: messages.common.form.delete })
-      .click();
+    await chooseRowAction(page, rowFor(page, editedName), ROW_ACTION.delete);
 
     const confirmDialog = page.getByRole("dialog");
     await expect(
@@ -151,9 +150,7 @@ test.describe("spells CRUD", () => {
     const target = rowFor(page, name);
     await expect(target).toBeVisible();
 
-    await target
-      .getByRole("button", { name: messages.common.form.delete })
-      .click();
+    await chooseRowAction(page, target, ROW_ACTION.delete);
     await page
       .getByRole("dialog")
       .getByRole("button", { name: messages.common.form.cancel })
@@ -163,9 +160,7 @@ test.describe("spells CRUD", () => {
     await expect(target).toBeVisible();
 
     // Clean up after itself.
-    await target
-      .getByRole("button", { name: messages.common.form.delete })
-      .click();
+    await chooseRowAction(page, target, ROW_ACTION.delete);
     await page
       .getByRole("dialog")
       .getByRole("button", { name: messages.common.form.delete })

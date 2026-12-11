@@ -18,6 +18,9 @@ export default function Pagination({ totalPages }: { totalPages: number }) {
     return `${pathname}?${params.toString()}`;
   };
 
+  // SPEC-037 §5.6: one page has nowhere to go, so no pager at all.
+  if (totalPages <= 1) return null;
+
   const allPages = generatePagination(currentPage, totalPages);
 
   return (

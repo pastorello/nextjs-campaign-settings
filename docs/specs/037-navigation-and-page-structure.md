@@ -1,6 +1,6 @@
 # SPEC-037: Top-header navigation and the page structure from the design critique
 
-- **Status:** In progress (T1–T3 done 2026-12-11). Agreed 2026-12-11
+- **Status:** In progress (T1–T4 done 2026-12-11). Agreed 2026-12-11
 - **Date:** 2026-12-11
 - **Phase:** 5 (`docs/ROADMAP.md`, "A design system" — the follow-up to SPEC-035)
 - **Related:** [SPEC-035](./035-design-system.md), [ADR-0022](../adr/0022-semantic-colour-tokens-in-theme.md), [ADR-0013](../adr/0013-game-systems.md), [SPEC-022](./022-accounts-roles-and-party-visibility.md) (players' pages), TD-114, TD-117
@@ -134,6 +134,9 @@ One PR per task, each merged before the next (AGENT_WORKFLOW).
    **Done 2026-12-11.** A generic `FormSection` (title, optional line, one or two columns) frames every `EntityForm` layout — seventeen domain forms, with eleven shared section titles in `common.form.sections` — and the per-domain percentage grids are gone; which field goes in which section stays in the domain form (TD-09). `EntityForm` is capped at 720px with a sticky bar ("Modifiche non salvate" on the left once edited, "Annulla" as the new `ghost` variant, then the action). `PageForm` keeps its inline bar but follows the same order and drops its fixed widths. Labels were already 14px; they are now semibold. Inputs keep their height.
 
 4. **T4 — Empty states, one `PageHeader`, row-action menu.**
+
+   **Done 2026-12-11.** A shared `EmptyState` (title, one line, an optional action) replaces the lists' bare "Nessun … trovato": each domain has its own `emptyTitle`/`emptyDescription`/`createFirst` under its `page` messages (`listConfig.pageMessagesKey`), and "Crea il primo…" appears only on the admin lists, which are a DM's. When only a filter empties a list, the table or library stays (its filters live there) and a "Nessun risultato" state with "Azzera filtri" follows; `Pagination` renders nothing with one page. `PageTitle` was renamed `PageHeader` and gained a `subtitle`; the overview, the Daggerheart class page and the campaign/adventure headers (whose "Modifica" moved into `actions`) dropped their own `h1`s. The auth pages and the Daggerheart domain's coloured band keep theirs: the first are not dashboard pages, the second is T5's. An admin row shows "Modifica" and a "⋯" headlessui `Menu` ("Posiziona sulla mappa" for NPCs and deities, "Esporta in Markdown", then "Elimina…" in `danger`); `DeleteButton` became the controlled `DeleteRecordDialog`, and the e2e specs reach row actions through `e2e/helpers/rowActions.ts`. `AssignLocationButton`'s `"button"` variant is now unwired (the cards use `"text"`); it stays, per the "unused is not dead" rule.
+
 5. **T5 — Bespoke pages:** overview, campaign, calendar, Daggerheart details, map.
 
 **Risks**

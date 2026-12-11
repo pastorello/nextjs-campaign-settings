@@ -27,7 +27,7 @@ import CampaignMonthGrid from "@/app/ui/calendar/CampaignMonthGrid";
 import CurrentDayForm from "@/app/ui/calendar/CurrentDayForm";
 import DateSystemToggle from "@/app/ui/calendar/DateSystemToggle";
 import MonthGridNavigation from "@/app/ui/calendar/MonthGridNavigation";
-import PageTitle from "@/app/ui/typography/PageTitle";
+import PageHeader from "@/app/ui/typography/PageHeader";
 import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -108,7 +108,7 @@ export default async function CampaignCalendarPage(
         {t("backToCampaign")}
       </Link>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <PageTitle>{t("page.title")}</PageTitle>
+        <PageHeader>{t("page.title")}</PageHeader>
         <DateSystemToggle systems={systems} selectedId={displaySystem.id} />
       </div>
       <CurrentDayForm

@@ -37,6 +37,10 @@ const row = {
   synopsis: null,
   partySize: 5,
   currentDay: null,
+  currentHour: null,
+  temperature: "normal",
+  environment: "plains",
+  weatherSeed: 0,
   system: "dnd5e",
   adventures: [adventureRow],
 };
@@ -90,6 +94,29 @@ describe("fetchCampaignById (SPEC-032 T2)", () => {
     findUnique.mockResolvedValue({ ...row, currentDay: 2_100_000 });
 
     expect((await fetchCampaignById(1))?.currentDay).toBe(2_100_000);
+  });
+
+  it("reads the rest of the campaign's now (SPEC-036)", async () => {
+    findUnique.mockResolvedValue({
+      ...row,
+      currentHour: 14,
+      temperature: "severeCold",
+      environment: "glacier",
+      weatherSeed: 2,
+    });
+
+    expect(await fetchCampaignById(1)).toMatchObject({
+      currentHour: 14,
+      temperature: "severeCold",
+      environment: "glacier",
+      weatherSeed: 2,
+    });
+  });
+
+  it("refuses an unknown temperature or environment as a corrupt row", async () => {
+    findUnique.mockResolvedValue({ ...row, environment: "moon" });
+
+    await expect(fetchCampaignById(1)).rejects.toThrow(DatabaseError);
   });
 
   it("wraps a Prisma failure in a DatabaseError", async () => {

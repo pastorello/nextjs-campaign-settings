@@ -83,6 +83,36 @@ Treasure is given per level on a schedule (permanent items by level, plus
 currency). **Not started.** The adventure-path method transfers to 5e; the XP and
 treasure maths of the Pathfinder spreadsheet it came from do not.
 
+## 7. Environment and temperature
+
+_Source: GM Core, "Environment" and "Temperature" (Archives of Nethys
+Rules.aspx?ID=2960 and ID=2814), read 2026-12-11. Restated, not quoted._
+Used by [SPEC-036](../specs/036-campaign-current-day.md)'s current-day panel.
+
+**Environments.** Eight common ones — aquatic, arctic, desert, forest,
+mountain (hills included), plains, swamp, urban — and five extreme ones:
+aerial, glacier, volcanic, undersea (a kind of aquatic) and underground.
+
+**Temperature categories.** Nine, each with the travel time after which a
+traveller becomes fatigued, and the damage it deals:
+
+| Category        | °F           | ≈ °C       | Fatigued after | Damage                    |
+| --------------- | ------------ | ---------- | -------------- | ------------------------- |
+| Incredible cold | −80 or below | ≤ −62      | 2 hours        | moderate cold, per minute |
+| Extreme cold    | −79 to −20   | −62 to −29 | 4 hours        | minor cold, per 10 min    |
+| Severe cold     | −21 to 12    | −29 to −11 | 4 hours        | minor cold, per hour      |
+| Mild cold       | 13 to 32     | −11 to 0   | 4 hours        | none                      |
+| Normal          | 33 to 94     | 1 to 34    | 8 hours        | none                      |
+| Mild heat       | 95 to 104    | 35 to 40   | 4 hours        | none                      |
+| Severe heat     | 105 to 114   | 41 to 46   | 4 hours        | minor fire, per hour      |
+| Extreme heat    | 115 to 139   | 46 to 59   | 4 hours        | minor fire, per 10 min    |
+| Incredible heat | 140 or above | ≥ 60       | 2 hours        | moderate fire, per minute |
+
+In high humidity the mild and severe heat thresholds drop by 15 °F. Cold-weather
+gear negates severe cold's damage and reduces extreme cold to severe; a soaked
+creature treats the temperature as one step colder. The app shows these as a
+reminder and applies none of them.
+
 ---
 
 ## Not in this file

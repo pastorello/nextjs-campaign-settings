@@ -1807,6 +1807,157 @@
       "capricorn": "Capricorno",
       "aquarius": "Acquario",
       "pisces": "Pesci"
+    },
+    "today": {
+      "title": "Il giorno corrente",
+      "card": {
+        "title": "Oggi nella campagna",
+        "openButton": "Gestisci il giorno",
+        "unset": "Nessun giorno corrente: imposta una data per seguire luce, luna e tempo."
+      },
+      "unset": "Nessun giorno corrente impostato.",
+      "setDate": {
+        "summary": "Vai a una data",
+        "legend": "Data e ora",
+        "button": "Imposta"
+      },
+      "hour": "Ora del giorno",
+      "hourUnset": "Ora non impostata",
+      "previousDay": "Giorno precedente",
+      "nextDay": "Giorno successivo",
+      "previousHour": "Un'ora indietro",
+      "nextHour": "Un'ora avanti",
+      "saveFailed": "Non è stato possibile salvare il giorno corrente.",
+      "light": {
+        "label": "Luce",
+        "noHour": "Imposta l'ora per conoscere la luce.",
+        "dawn": "Alba",
+        "morning": "Mattina",
+        "noon": "Mezzogiorno",
+        "afternoon": "Pomeriggio",
+        "sunset": "Tramonto",
+        "evening": "Sera",
+        "midnight": "Mezzanotte",
+        "deepNight": "Notte fonda",
+        "underground": "Nessuna luce naturale quaggiù."
+      },
+      "season": {
+        "label": "Stagione",
+        "winter": "Inverno",
+        "spring": "Primavera",
+        "summer": "Estate",
+        "autumn": "Autunno"
+      },
+      "moon": {
+        "label": "Luna",
+        "notSet": "Nessuna luna di riferimento: impostala nel calendario del mondo."
+      },
+      "zodiac": {
+        "label": "Segno zodiacale"
+      },
+      "temperature": {
+        "label": "Temperatura",
+        "humidityNote": "Con aria molto umida le soglie del caldo lieve e intenso scendono di circa 8 °C; chi è fradicio conta la temperatura un grado più fredda.",
+        "options": {
+          "incredibleCold": "Freddo incredibile (≤ −62 °C)",
+          "extremeCold": "Freddo estremo (−62 / −29 °C)",
+          "severeCold": "Freddo intenso (−29 / −11 °C)",
+          "mildCold": "Freddo lieve (−11 / 0 °C)",
+          "normal": "Normale (1 / 34 °C)",
+          "mildHeat": "Caldo lieve (35 / 40 °C)",
+          "severeHeat": "Caldo intenso (41 / 46 °C)",
+          "extremeHeat": "Caldo estremo (46 / 59 °C)",
+          "incredibleHeat": "Caldo incredibile (≥ 60 °C)"
+        },
+        "effects": {
+          "incredibleCold": "Affaticati dopo 2 ore di viaggio; danni da freddo moderati ogni minuto.",
+          "extremeCold": "Affaticati dopo 4 ore di viaggio; danni da freddo minori ogni 10 minuti.",
+          "severeCold": "Affaticati dopo 4 ore di viaggio; danni da freddo minori ogni ora.",
+          "mildCold": "Affaticati dopo 4 ore di viaggio; nessun danno.",
+          "normal": "Affaticati dopo 8 ore di viaggio; nessun danno.",
+          "mildHeat": "Affaticati dopo 4 ore di viaggio; nessun danno.",
+          "severeHeat": "Affaticati dopo 4 ore di viaggio; danni da fuoco minori ogni ora.",
+          "extremeHeat": "Affaticati dopo 4 ore di viaggio; danni da fuoco minori ogni 10 minuti.",
+          "incredibleHeat": "Affaticati dopo 2 ore di viaggio; danni da fuoco moderati ogni minuto."
+        }
+      },
+      "environment": {
+        "label": "Ambiente",
+        "common": "Ambienti comuni",
+        "extreme": "Ambienti estremi",
+        "options": {
+          "aquatic": "Acquatico",
+          "arctic": "Artico",
+          "desert": "Deserto",
+          "forest": "Foresta",
+          "mountain": "Montagna",
+          "plains": "Pianura",
+          "swamp": "Palude",
+          "urban": "Urbano",
+          "aerial": "Aereo",
+          "glacier": "Ghiacciaio",
+          "volcanic": "Vulcanico",
+          "undersea": "Sottomarino",
+          "underground": "Sotterraneo"
+        }
+      },
+      "weather": {
+        "title": "Tempo atmosferico",
+        "reroll": "Rigenera",
+        "sky": {
+          "clear": {
+            "day": "Cielo sereno, sole pieno.",
+            "night": "Cielo limpido e stellato."
+          },
+          "fewClouds": {
+            "day": "Qualche nuvola sparsa nel cielo azzurro.",
+            "night": "Qualche nuvola sfilacciata tra le stelle."
+          },
+          "cloudy": {
+            "day": "Cielo nuvoloso, il sole va e viene.",
+            "night": "Nuvole fitte coprono quasi tutte le stelle."
+          },
+          "overcast": {
+            "day": "Cielo coperto, grigio e uniforme.",
+            "night": "Notte coperta, senza stelle né luna."
+          }
+        },
+        "precipitation": {
+          "drizzle": "Cade una pioggerella sottile.",
+          "rain": "Piove con costanza.",
+          "heavyRain": "Piove a dirotto: strade e sentieri si allagano.",
+          "thunderstorm": "Un temporale rimbomba, tra lampi e scrosci violenti.",
+          "sleet": "Cade nevischio gelido, misto a pioggia.",
+          "snow": "Nevica a fiocchi leggeri.",
+          "heavySnow": "Nevica fitto: la neve si accumula in fretta.",
+          "hail": "Grandina: chicchi duri rimbalzano al suolo.",
+          "ashfall": "Una pioggia di cenere grigia cade dal cielo."
+        },
+        "wind": {
+          "calm": "Aria immobile, nessun vento.",
+          "breeze": "Soffia una brezza leggera.",
+          "strong": "Vento forte, a raffiche.",
+          "gale": "Una burrasca piega alberi e stendardi."
+        },
+        "phenomena": {
+          "fog": "Una nebbia fitta riduce la visibilità a pochi passi.",
+          "mist": "Una foschia leggera vela l'orizzonte.",
+          "heatHaze": "L'aria tremola per la calura.",
+          "sandstorm": "Il vento solleva sabbia e polvere: si vede poco e si respira a fatica.",
+          "blizzard": "La neve sferzata dal vento diventa tormenta.",
+          "aurora": "Un'aurora verde e viola danza nel cielo.",
+          "ashCloud": "Nubi di cenere e fumi sulfurei incombono all'orizzonte.",
+          "seaOfClouds": "Un mare di nubi si stende più in basso.",
+          "roughSea": "Il mare è grosso, le onde si alzano alte.",
+          "stillAir": "L'aria è ferma e stantia; il silenzio è rotto solo dai vostri passi.",
+          "draught": "Una corrente d'aria fredda arriva da gallerie lontane.",
+          "dripping": "L'acqua gocciola dalle volte: tutto è umido e scivoloso.",
+          "calmCurrents": "Le correnti sono calme.",
+          "strongCurrents": "Correnti forti spingono e trascinano.",
+          "murkyWater": "L'acqua è torbida: si vede a pochi metri.",
+          "clearWater": "L'acqua è limpida, la luce filtra dall'alto."
+        }
+      }
     }
   },
   "dnd5e": {

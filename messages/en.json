@@ -1807,6 +1807,157 @@
       "capricorn": "Capricorn",
       "aquarius": "Aquarius",
       "pisces": "Pisces"
+    },
+    "today": {
+      "title": "The current day",
+      "card": {
+        "title": "Today in the campaign",
+        "openButton": "Manage the day",
+        "unset": "No current day: set a date to follow light, moon and weather."
+      },
+      "unset": "No current day set.",
+      "setDate": {
+        "summary": "Go to a date",
+        "legend": "Date and hour",
+        "button": "Set"
+      },
+      "hour": "Hour of the day",
+      "hourUnset": "No hour set",
+      "previousDay": "Previous day",
+      "nextDay": "Next day",
+      "previousHour": "One hour back",
+      "nextHour": "One hour forward",
+      "saveFailed": "The current day could not be saved.",
+      "light": {
+        "label": "Light",
+        "noHour": "Set the hour to know the light.",
+        "dawn": "Dawn",
+        "morning": "Morning",
+        "noon": "Noon",
+        "afternoon": "Afternoon",
+        "sunset": "Sunset",
+        "evening": "Evening",
+        "midnight": "Midnight",
+        "deepNight": "Dead of night",
+        "underground": "No natural light down here."
+      },
+      "season": {
+        "label": "Season",
+        "winter": "Winter",
+        "spring": "Spring",
+        "summer": "Summer",
+        "autumn": "Autumn"
+      },
+      "moon": {
+        "label": "Moon",
+        "notSet": "No reference moon: set it in the world calendar."
+      },
+      "zodiac": {
+        "label": "Zodiac sign"
+      },
+      "temperature": {
+        "label": "Temperature",
+        "humidityNote": "In very humid air the mild and severe heat thresholds drop by 15 °F; a soaked character treats the temperature as one step colder.",
+        "options": {
+          "incredibleCold": "Incredible cold (−80 °F or colder)",
+          "extremeCold": "Extreme cold (−79 to −20 °F)",
+          "severeCold": "Severe cold (−21 to 12 °F)",
+          "mildCold": "Mild cold (13 to 32 °F)",
+          "normal": "Normal (33 to 94 °F)",
+          "mildHeat": "Mild heat (95 to 104 °F)",
+          "severeHeat": "Severe heat (105 to 114 °F)",
+          "extremeHeat": "Extreme heat (115 to 139 °F)",
+          "incredibleHeat": "Incredible heat (140 °F or warmer)"
+        },
+        "effects": {
+          "incredibleCold": "Fatigued after 2 hours of travel; moderate cold damage every minute.",
+          "extremeCold": "Fatigued after 4 hours of travel; minor cold damage every 10 minutes.",
+          "severeCold": "Fatigued after 4 hours of travel; minor cold damage every hour.",
+          "mildCold": "Fatigued after 4 hours of travel; no damage.",
+          "normal": "Fatigued after 8 hours of travel; no damage.",
+          "mildHeat": "Fatigued after 4 hours of travel; no damage.",
+          "severeHeat": "Fatigued after 4 hours of travel; minor fire damage every hour.",
+          "extremeHeat": "Fatigued after 4 hours of travel; minor fire damage every 10 minutes.",
+          "incredibleHeat": "Fatigued after 2 hours of travel; moderate fire damage every minute."
+        }
+      },
+      "environment": {
+        "label": "Environment",
+        "common": "Common environments",
+        "extreme": "Extreme environments",
+        "options": {
+          "aquatic": "Aquatic",
+          "arctic": "Arctic",
+          "desert": "Desert",
+          "forest": "Forest",
+          "mountain": "Mountain",
+          "plains": "Plains",
+          "swamp": "Swamp",
+          "urban": "Urban",
+          "aerial": "Aerial",
+          "glacier": "Glacier",
+          "volcanic": "Volcanic",
+          "undersea": "Undersea",
+          "underground": "Underground"
+        }
+      },
+      "weather": {
+        "title": "Weather",
+        "reroll": "Re-roll",
+        "sky": {
+          "clear": {
+            "day": "Clear sky, full sun.",
+            "night": "A clear, starry sky."
+          },
+          "fewClouds": {
+            "day": "A few scattered clouds in a blue sky.",
+            "night": "A few ragged clouds among the stars."
+          },
+          "cloudy": {
+            "day": "Cloudy; the sun comes and goes.",
+            "night": "Thick clouds hide most of the stars."
+          },
+          "overcast": {
+            "day": "Overcast, an even grey sky.",
+            "night": "An overcast night, with neither stars nor moon."
+          }
+        },
+        "precipitation": {
+          "drizzle": "A fine drizzle is falling.",
+          "rain": "It rains steadily.",
+          "heavyRain": "It pours: roads and paths flood.",
+          "thunderstorm": "A thunderstorm rumbles, with lightning and violent downpours.",
+          "sleet": "Icy sleet falls, mixed with rain.",
+          "snow": "Light snow is falling.",
+          "heavySnow": "Heavy snow: it piles up fast.",
+          "hail": "Hail: hard stones bounce off the ground.",
+          "ashfall": "A rain of grey ash falls from the sky."
+        },
+        "wind": {
+          "calm": "The air is still; no wind.",
+          "breeze": "A light breeze blows.",
+          "strong": "Strong, gusting wind.",
+          "gale": "A gale bends trees and banners."
+        },
+        "phenomena": {
+          "fog": "Thick fog cuts sight to a few paces.",
+          "mist": "A light mist veils the horizon.",
+          "heatHaze": "The air shimmers with heat.",
+          "sandstorm": "The wind lifts sand and dust: little can be seen, and breathing is hard.",
+          "blizzard": "Wind-driven snow turns into a blizzard.",
+          "aurora": "A green and violet aurora dances across the sky.",
+          "ashCloud": "Clouds of ash and sulphurous fumes loom on the horizon.",
+          "seaOfClouds": "A sea of clouds spreads out below.",
+          "roughSea": "The sea is rough, the waves running high.",
+          "stillAir": "The air is still and stale; only your footsteps break the silence.",
+          "draught": "A cold draught comes from distant tunnels.",
+          "dripping": "Water drips from the vaults: everything is damp and slippery.",
+          "calmCurrents": "The currents are calm.",
+          "strongCurrents": "Strong currents push and drag.",
+          "murkyWater": "The water is murky: sight reaches a few metres.",
+          "clearWater": "The water is clear; light filters down from above."
+        }
+      }
     }
   },
   "dnd5e": {

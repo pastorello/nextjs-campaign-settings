@@ -231,7 +231,7 @@ This is a genuinely good pattern, and since TD-08 it is type-safe: `PageMeta` is
 2026-10-15**. They fall into six groups: the 5e catalogues; the seventeen `dh`-prefixed
 Daggerheart ones, which are §1's eleven catalogues plus the feature, experience
 and link tables that sit one per owner ([ADR-0018](./adr/0018-daggerheart-features-one-table-per-owner.md));
-campaign management (SPEC-013, SPEC-030, SPEC-031); the calendar (SPEC-014, [ADR-0015](./adr/0015-time-as-a-universal-day-number.md));
+campaign management (SPEC-013, SPEC-030, SPEC-031); the calendar (SPEC-014, [ADR-0015](./adr/0015-time-as-a-universal-day-number.md)) and the campaign's current day with light, moon and weather (SPEC-036);
 `recordImage` (SPEC-020); and `users` plus the two the world-tree work left behind —
 **`zone`** (the places: the tree itself) and **`poi`** (the landmarks sitting on a
 place's map).

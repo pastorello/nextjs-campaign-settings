@@ -13,12 +13,14 @@ import fetchAdventureSceneProgress from "@/app/lib/data/campaigns/fetchAdventure
 import fetchCampaignPlayers from "@/app/lib/data/campaigns/fetchCampaignPlayers";
 import fetchCampaignEvents from "@/app/lib/data/calendar/fetchCampaignEvents";
 import fetchDateSystems from "@/app/lib/data/calendar/fetchDateSystems";
+import fetchCalendarSettings from "@/app/lib/data/calendar/fetchCalendarSettings";
 import readDisplayDateSystemId from "@/app/lib/data/calendar/readDisplayDateSystemId";
 import CampaignActions from "@/app/ui/campaigns/CampaignActions";
 import CampaignHeader from "@/app/ui/campaigns/CampaignHeader";
 import AdventureLadder from "@/app/ui/campaigns/AdventureLadder";
 import CampaignPlayersSection from "@/app/ui/campaigns/CampaignPlayers";
 import UpcomingEvents from "@/app/ui/calendar/UpcomingEvents";
+import TodayWidget from "@/app/ui/calendar/TodayWidget";
 import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
 
 /** How many upcoming events the campaign page shows (SPEC-014 §9, 5). */
@@ -47,6 +49,9 @@ export async function generateMetadata(): Promise<Metadata> {
  * so, with "Riattiva" in place of "Archivia"; nothing in it is read-only.
  *
  * Ends with the campaign's players, its group (SPEC-022 T5).
+ *
+ * Under the header sits the campaign's current day (SPEC-036): date, hour,
+ * light, moon, zodiac, climate and weather, managed in a modal.
  */
 export default async function CampaignPage({
   params,
@@ -70,11 +75,11 @@ export default async function CampaignPage({
 
   const t = await getTranslations();
 
-  const [progress, upcoming, players, destinations] = await Promise.all([
+  const [progress, calendar, players, destinations] = await Promise.all([
     fetchAdventureSceneProgress(
       campaign.adventures.map((adventure) => adventure.id)
     ),
-    readUpcoming(campaign.id, campaign.currentDay),
+    readCalendar(campaign.id, campaign.currentDay),
     fetchCampaignPlayers(campaign.id),
     // Reads through `activeCampaigns`: an archived campaign is no destination.
     fetchCampaigns(system),
@@ -102,16 +107,31 @@ export default async function CampaignPage({
             system={system}
           />
         </div>
+        {calendar && (
+          <TodayWidget
+            campaignId={campaign.id}
+            today={{
+              currentDay: campaign.currentDay,
+              currentHour: campaign.currentHour,
+              temperature: campaign.temperature,
+              environment: campaign.environment,
+              weatherSeed: campaign.weatherSeed,
+            }}
+            systems={calendar.systems}
+            displaySystem={calendar.displaySystem}
+            moonReferenceDay={calendar.moonReferenceDay}
+          />
+        )}
         <Link
           href={dashboardPath(system, `/campaign/${campaign.id}/calendar`)}
           className="mt-4 inline-block text-accent underline"
         >
           {t("calendar.campaign.link")}
         </Link>
-        {upcoming && (
+        {calendar?.upcoming && (
           <UpcomingEvents
-            upcoming={upcoming.events}
-            displaySystem={upcoming.displaySystem}
+            upcoming={calendar.upcoming}
+            displaySystem={calendar.displaySystem}
             campaignId={campaign.id}
             system={system}
           />
@@ -131,18 +151,26 @@ export default async function CampaignPage({
   );
 }
 
-/** The next events after `today`, and the date system to read them in. */
-async function readUpcoming(campaignId: number, today: number | null) {
-  if (today === null) return null;
-  const [events, systems, preferredId] = await Promise.all([
-    fetchCampaignEvents(campaignId),
+/**
+ * The date systems and the moon for the current-day widget, and the next
+ * events after `today` (none, and no event read, while no today is set).
+ */
+async function readCalendar(campaignId: number, today: number | null) {
+  const [systems, preferredId, settings, events] = await Promise.all([
     fetchDateSystems(),
     readDisplayDateSystemId(),
+    fetchCalendarSettings(),
+    today === null ? null : fetchCampaignEvents(campaignId),
   ]);
   const displaySystem = resolveDisplayDateSystem(systems, preferredId);
   if (displaySystem === undefined) return null;
   return {
-    events: upcomingEvents(events, today, UPCOMING_COUNT),
+    systems,
     displaySystem,
+    moonReferenceDay: settings.moonNewMoonDay,
+    upcoming:
+      events === null || today === null
+        ? null
+        : upcomingEvents(events, today, UPCOMING_COUNT),
   };
 }

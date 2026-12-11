@@ -346,6 +346,9 @@
         "noMatches": "No records match \"{term}\".",
         "error": "Search failed. Try again."
       }
+    },
+    "detail": {
+      "onThisPage": "On this page"
     }
   },
   "spells": {
@@ -2189,7 +2192,11 @@
       "slate": "Slate",
       "stone": "Stone"
     },
-    "emblemAlt": "Emblem of {domain}"
+    "emblemAlt": "Emblem of {domain}",
+    "domainPage": {
+      "dataCard": "Domain sheet",
+      "cardCount": "Cards"
+    }
   },
   "dhDomainCards": {
     "page": {
@@ -2263,7 +2270,8 @@
     "classPage": {
       "domains": "Domains",
       "noSubclasses": "This class has no subclasses yet.",
-      "domainCards": "Domain cards"
+      "domainCards": "Domain cards",
+      "dataCard": "Class sheet"
     },
     "form": {
       "createTitle": "Create New Class",

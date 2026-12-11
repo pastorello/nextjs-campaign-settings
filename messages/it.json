@@ -346,6 +346,9 @@
         "noMatches": "Nessuna scheda corrisponde a \"{term}\".",
         "error": "Ricerca non riuscita. Riprova."
       }
+    },
+    "detail": {
+      "onThisPage": "In questa pagina"
     }
   },
   "spells": {
@@ -2189,7 +2192,11 @@
       "slate": "Ardesia",
       "stone": "Pietra"
     },
-    "emblemAlt": "Emblema di {domain}"
+    "emblemAlt": "Emblema di {domain}",
+    "domainPage": {
+      "dataCard": "Scheda del dominio",
+      "cardCount": "Carte"
+    }
   },
   "dhDomainCards": {
     "page": {
@@ -2263,7 +2270,8 @@
     "classPage": {
       "domains": "Domini",
       "noSubclasses": "Questa classe non ha ancora sottoclassi.",
-      "domainCards": "Carte dominio"
+      "domainCards": "Carte dominio",
+      "dataCard": "Scheda della classe"
     },
     "form": {
       "createTitle": "Crea nuova classe",

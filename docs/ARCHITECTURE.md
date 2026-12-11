@@ -181,9 +181,12 @@ app/ui/
 │   └── inputs/                  TextInput, TextareaInput, RichTextInput (+ richText/), CheckboxInput, Select
 ├── components/                  Modal, Spinner, pagination, Icon, ItemMeta,
 │                                EntityList, EntityLibrary
+├── containers/                  Card, ListPage, FilterBar; DetailLayout + DataCard +
+│                                OnThisPage (record side column), TabNav (SPEC-037 T5)
 ├── buttons/BaseButton/          variant/size/state-driven button
 ├── <domain>/                    XxxCard + the form's field layout  (×4 domains)
-└── dashboard/                   DashboardHeader + navSections (SPEC-037), cards
+└── dashboard/                   DashboardHeader + navSections (SPEC-037), cards,
+                                 NextSessionCard (overview, SPEC-037 T5)
 ```
 
 ### ✅ Closed: the per-domain quartets were ~80% duplicated (TD-09)

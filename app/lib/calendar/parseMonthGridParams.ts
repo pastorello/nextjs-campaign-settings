@@ -14,15 +14,15 @@ export interface MonthGridParams {
 
 /**
  * The calendar pages' view in the URL (SPEC-014 §5.6, T7):
- * `?view=grid&year=<universal year>&month=<1–12>`. The list is the default
- * view. The year is universal, so a month kept in a link survives a change
+ * `?view=grid&year=<universal year>&month=<1–12>`. The month grid is the
+ * default view since SPEC-037 T5; `?view=list` asks for the list. The year is universal, so a month kept in a link survives a change
  * of displayed date system. Anything malformed reads as absent, as the
  * pages' filters do — the URL is the viewer's to edit.
  */
 export function parseMonthGridParams(
   searchParams: SearchParams
 ): MonthGridParams {
-  const view = single(searchParams.view) === "grid" ? "grid" : "list";
+  const view = single(searchParams.view) === "list" ? "list" : "grid";
   const year = wholeNumber(single(searchParams.year));
   const month = wholeNumber(single(searchParams.month));
   const valid =

@@ -37,15 +37,18 @@ test.describe("deities admin list", () => {
     expect(headers).toBe(cells);
   });
 
-  test("an empty result names deities, not NPCs", async ({ page }) => {
+  test("an empty result never names NPCs", async ({ page }) => {
     // The empty state read "Nessun PNG trovato", copy-pasted from PngList.
+    // A search that matches nothing shows SPEC-037's "Nessun risultato",
+    // which names no domain.
     await page.goto(
       "/dashboard/dnd5e/admin/deities?query=zzz-nessun-risultato"
     );
 
     await expect(
-      page.getByText(messages.deities.page.emptyMessage)
+      page.getByRole("heading", { name: messages.common.list.filteredTitle })
     ).toBeVisible();
+    await expect(page.getByText(messages.npc.page.emptyTitle)).toHaveCount(0);
     await expect(page.getByText(messages.npc.page.emptyMessage)).toHaveCount(0);
   });
 });

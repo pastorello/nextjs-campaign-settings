@@ -54,7 +54,28 @@
       }
     },
     "dashboard": {
-      "title": "Dashboard"
+      "title": "Dashboard",
+      "subtitle": "Everything you need to prepare the next session.",
+      "world": "Your world",
+      "nextSession": {
+        "title": "Next session",
+        "eyebrow": "Next session · most recently updated campaign",
+        "worldDate": "World date",
+        "noDate": "No date set",
+        "adventureOf": "Adventure {position} of {count}",
+        "noAdventure": "No adventure to prepare",
+        "scenes": "Scenes",
+        "sceneCount": "{count, plural, =0 {No scenes} one {# scene} other {# scenes}}",
+        "players": "Players",
+        "party": "{partySize} at the table",
+        "accounts": "{count, plural, =0 {no linked account} one {# linked account} other {# linked accounts}}",
+        "openAdventure": "Open the adventure",
+        "openCampaign": "Open the campaign",
+        "calendar": "Calendar",
+        "emptyTitle": "No campaign in progress",
+        "emptyDescription": "Create a campaign to prepare its next session here.",
+        "emptyAction": "Create a campaign"
+      }
     },
     "cards": {
       "magicItems": "Magic Items",

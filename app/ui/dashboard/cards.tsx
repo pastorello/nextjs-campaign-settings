@@ -110,20 +110,21 @@ export function Card({
   return (
     <Link
       href={dashboardPath(system, pathMap[type])}
-      className="block rounded-lg border border-rule bg-surface-sunken p-2 text-ink transition-colors hover:border-rule-strong hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      className="flex flex-col gap-1 rounded-lg border border-rule bg-surface-raised px-4 py-3 text-ink transition-colors hover:border-rule-strong hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
-      <div className="flex p-4">
-        {Icon ? <Icon className="h-5 w-5 text-ornament" /> : null}
-        <h2 className="ml-2 font-display text-sm font-medium tracking-[.08em] text-ink-muted uppercase">
-          {title}
-        </h2>
-      </div>
-      <p
-        className={`${displayFont.className}
-          truncate rounded-md bg-surface-raised px-4 py-8 text-center text-2xl`}
-      >
+      <p className={`${displayFont.className} truncate text-3xl font-bold`}>
         {value}
       </p>
+      <div className="flex items-center gap-2">
+        {Icon ? (
+          <Icon
+            aria-hidden="true"
+            className="h-4 w-4 flex-none text-ornament"
+          />
+        ) : null}
+        {/* Under the overview's "Il tuo mondo" h2 (SPEC-037 T5). */}
+        <h3 className="truncate text-ink-muted">{title}</h3>
+      </div>
     </Link>
   );
 }

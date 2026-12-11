@@ -156,7 +156,7 @@ export default async function CampaignPage({
         >
           <Link
             href={dashboardPath(system, "/campaign")}
-            className="text-accent hover:underline"
+            className="text-accent underline"
           >
             {t("campaign.page.campaigns")}
           </Link>{" "}

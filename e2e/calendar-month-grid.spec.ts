@@ -108,7 +108,7 @@ test.describe("month grid", () => {
       await expect(dialog).toHaveCount(0);
     } finally {
       // --- Clean up, from the list --------------------------------------------
-      await visit(page, HISTORY);
+      await visit(page, `${HISTORY}?view=list`);
       await page
         .getByTestId("world-history-event")
         .filter({ hasText: title })

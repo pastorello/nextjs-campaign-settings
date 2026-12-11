@@ -8,6 +8,7 @@ import Search from "../search";
 import { ItemCount } from "@/app/lib/data/getItemsCount";
 import PageTitle from "../typography/PageTitle";
 import EditToggle from "../dashboard/EditToggle";
+import EmptyState from "../components/EmptyState";
 
 interface ListPageProps {
   title: string;
@@ -15,6 +16,9 @@ interface ListPageProps {
   itemCount: ItemCount;
   itemNamePlural: string;
   itemNameSingular: string;
+  /** The empty state's title and line when the section holds nothing. */
+  emptyTitle: string;
+  emptyDescription: string;
   searchParams?: SearchParams | undefined;
   newItemRoute?: string | undefined;
   children: ReactNode;
@@ -26,6 +30,8 @@ export const ListPage = async ({
   itemCount,
   itemNamePlural,
   itemNameSingular,
+  emptyTitle,
+  emptyDescription,
   newItemRoute,
   children,
 }: ListPageProps) => {
@@ -60,7 +66,26 @@ export const ListPage = async ({
           </BaseButton>
         )}
       </div>
-      {children}
+      {/* SPEC-037 §5.6: nothing to show is a titled state, not a blank
+          grid — the section's own line when it holds nothing; when only
+          the filters emptied it, the library (and its filter bar) stays
+          and "Azzera filtri" follows. */}
+      {itemCount.total === 0 ? (
+        <div className="mt-6">
+          <EmptyState title={emptyTitle} description={emptyDescription} />
+        </div>
+      ) : (
+        children
+      )}
+      {itemCount.total > 0 && itemCount.filtered === 0 && (
+        <div className="mt-6">
+          <EmptyState
+            title={t("filteredTitle")}
+            description={t("filteredDescription")}
+            action={<ResetButton />}
+          />
+        </div>
+      )}
       <div className="mt-5 flex w-full justify-center">
         <Pagination totalPages={itemCount.filteredPages} />
       </div>

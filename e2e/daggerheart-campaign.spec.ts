@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import messages from "@/messages/it.json";
 
 import { ensureCampaignPath } from "./helpers/ensureCampaign";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * SPEC-030 T5: a Daggerheart adventure, end to end. An invented Bruiser
@@ -36,7 +37,7 @@ const deleteRow = async (page: Page, url: string, name: string) => {
   await page.waitForLoadState("networkidle");
   const row = page.getByRole("row").filter({ hasText: name });
   if ((await row.count()) === 0) return;
-  await row.getByRole("button", { name: messages.common.form.delete }).click();
+  await chooseRowAction(page, row, ROW_ACTION.delete);
   await page
     .getByRole("dialog")
     .getByRole("button", { name: messages.common.form.delete })

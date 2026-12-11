@@ -1,8 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import {
-  ArrowDownTrayIcon,
-  PencilSquareIcon,
-} from "@heroicons/react/24/outline";
+import { ArrowDownTrayIcon } from "@heroicons/react/24/outline";
 
 import renderFieldValue from "@/app/lib/utils/data/renderFieldValue";
 import listConfig from "@/app/lib/config/listConfig";
@@ -20,12 +17,13 @@ import { toDerivedPlacements } from "@/app/modules/maps/lib/utils/deriveEntityAn
 import type DerivedPlacement from "@/app/lib/definitions/interfaces/maps/DerivedPlacement";
 
 import SortableHeader from "../buttons/SortableHeader";
-import DeleteButton from "../buttons/DeleteButton";
 import ModalButton from "../buttons/ModalButton";
 import BaseButton from "../buttons/BaseButton";
 import ButtonSize from "../buttons/BaseButton/ButtonSize";
 import ButtonVariant from "../buttons/BaseButton/ButtonVariant";
-import AssignLocationButton from "../buttons/AssignLocationButton";
+import { ResetButton } from "../buttons/ResetSearchButton";
+import EmptyState from "./EmptyState";
+import RowActionsMenu from "./RowActionsMenu";
 import LocationFilterControl from "./LocationFilterControl";
 import ResolvedRecordLinks from "../richText/ResolvedRecordLinks";
 import RecordThumbnail from "./RecordThumbnail";
@@ -33,6 +31,9 @@ import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/Record
 import richTextValuesOf from "@/app/lib/utils/richText/richTextValuesOf";
 
 const NAME_FIELD = "name";
+
+/** Query params that page or order the list rather than narrow it. */
+const NON_FILTER_PARAMS = new Set(["page", "sort"]);
 
 /**
  * The admin list for any domain, driven by `listConfig` (TD-09).
@@ -68,6 +69,11 @@ export default async function EntityList(props: {
   /** The route's game system: record links resolve within it (SPEC-019). */
   system: string;
   searchParams?: SearchParamsInput | undefined;
+  /**
+   * The admin page's own "new" route, which the empty state's "Crea il
+   * primo…" links to (SPEC-037 §5.6). The admin lists are a DM's only.
+   */
+  newItemHref?: string | undefined;
 }) {
   const t = await getTranslations();
   const locale = await getLocale();
@@ -111,30 +117,14 @@ export default async function EntityList(props: {
   // headers' filters.
   const optionBundle = await fetchOptionBundle(props.pageType);
 
-  // The desktop table's action cell. Icon buttons rather than labelled ones
-  // (TD-118) — the accessible name still carries the item's own name
-  // (TD-136), which is what the e2e suite matches row buttons by. The
-  // phone-viewport stacked row below (TD-113) repeats the edit/delete pair
-  // but deliberately leaves out AssignLocationButton, per that item's scope
-  // (name, the domain's first two columns, edit and delete) — and so does
-  // the Markdown export (SPEC-033 T1), which the list-wide export above the
-  // table still offers on a phone.
+  // A row's actions (SPEC-037 §5.6): "Modifica", then a "⋯" menu holding
+  // the rest — "Posiziona sulla mappa" (NPCs and deities), the row's
+  // Markdown export (SPEC-033 T1) and "Elimina…". Both keep the item's own
+  // name in their accessible name (TD-136), which is what the e2e suite
+  // matches row buttons by. The phone-viewport stacked row (TD-113) shows
+  // the same pair.
   const renderRowActions = (item: ListItem) => (
     <>
-      {placements &&
-        (props.pageType === PageType.Npc ||
-          props.pageType === PageType.Deity) && (
-          <AssignLocationButton
-            pageType={props.pageType}
-            entityId={item.id as number}
-            currentZoneId={placements[item.id as number]?.zoneId ?? null}
-            currentPoiId={placements[item.id as number]?.poiId ?? null}
-            currentLocationLabel={
-              placements[item.id as number]?.place ??
-              t("common.location.unknown")
-            }
-          />
-        )}
       <ModalButton
         buttonLabel={t("common.table.edit")}
         ariaLabel={t("common.table.editItem", {
@@ -145,26 +135,49 @@ export default async function EntityList(props: {
         componentProps={{ formData: item }}
         optionBundle={optionBundle}
         buttonVariant={ButtonVariant.secondary}
-        icon={<PencilSquareIcon className="h-4 w-4" aria-hidden="true" />}
       />
-      <BaseButton
-        to={exportHref(props.pageType, locale, { id: String(item.id) })}
-        download
-        size={ButtonSize.small}
-        variant={ButtonVariant.secondary}
-        ariaLabel={t("common.table.exportItem", {
-          name: item.name as string,
-        })}
-      >
-        <ArrowDownTrayIcon className="h-4 w-4" aria-hidden="true" />
-      </BaseButton>
-      <DeleteButton
-        pageName={item.name as string}
-        pageId={item.id as number}
+      <RowActionsMenu
         pageType={props.pageType}
+        id={item.id as number}
+        name={item.name as string}
+        exportHref={exportHref(props.pageType, locale, {
+          id: String(item.id),
+        })}
+        {...(placements && {
+          placement: {
+            current: placements[item.id as number],
+            unknownLabel: t("common.location.unknown"),
+          },
+        })}
       />
     </>
   );
+
+  // Nothing under a filter is the filter's doing, and the table stays so
+  // its header filters can be changed; nothing at all is an empty section,
+  // which a DM fills from here (SPEC-037 §5.6).
+  const isEmpty = isArrayEmpty(items);
+  const isFiltered = Object.entries(listParams).some(
+    ([key, value]) => !NON_FILTER_PARAMS.has(key) && Boolean(value)
+  );
+  if (isEmpty && !isFiltered) {
+    return (
+      <div className="mt-6 flow-root">
+        {placements && <LocationFilterControl />}
+        <EmptyState
+          title={t(`${config.pageMessagesKey}.emptyTitle`)}
+          description={t(`${config.pageMessagesKey}.emptyDescription`)}
+          action={
+            props.newItemHref && (
+              <BaseButton to={props.newItemHref}>
+                {t(`${config.pageMessagesKey}.createFirst`)}
+              </BaseButton>
+            )
+          }
+        />
+      </div>
+    );
+  }
 
   // Formatted columns (factions' description) and the edit forms opened from
   // this list read the rows' record links, resolved in one batch (SPEC-019
@@ -179,7 +192,7 @@ export default async function EntityList(props: {
     >
       <div className="mt-6 flow-root">
         {placements && <LocationFilterControl />}
-        {!isArrayEmpty(items) && (
+        {!isEmpty && (
           // Every page of the list under its current filter (SPEC-033 T1).
           <div className="mb-2 flex justify-end">
             <BaseButton
@@ -198,7 +211,6 @@ export default async function EntityList(props: {
               stay flat), with the header in Cinzel over an accent rule and
               zebra rows on `surface-alt`. */}
           <div className="rounded-lg border border-rule bg-surface-raised p-2 md:pt-0">
-            {isArrayEmpty(items) && <p>{t(config.emptyMessageKey)}</p>}
             <table
               data-testid="entity-list-table"
               className="hidden min-w-full text-ink md:table"
@@ -278,7 +290,7 @@ export default async function EntityList(props: {
                       </td>
                     ))}
                     <td className="whitespace-nowrap py-3 pl-6 pr-3">
-                      <div className="flex justify-end gap-3">
+                      <div className="flex items-center justify-end gap-2">
                         {renderRowActions(item)}
                       </div>
                     </td>
@@ -286,6 +298,13 @@ export default async function EntityList(props: {
                 ))}
               </tbody>
             </table>
+            {isEmpty && (
+              <EmptyState
+                title={t("common.list.filteredTitle")}
+                description={t("common.list.filteredDescription")}
+                action={<ResetButton />}
+              />
+            )}
             {/* The phone-viewport fallback (TD-113): the table above is
               `md:table`/`hidden` below that, so without this the admin lists
               showed nothing but pagination under 768px. Built from the same
@@ -332,29 +351,8 @@ export default async function EntityList(props: {
                       </div>
                     ))}
                   </div>
-                  <div className="flex shrink-0 items-center gap-3">
-                    <ModalButton
-                      buttonLabel={t("common.table.edit")}
-                      ariaLabel={t("common.table.editItem", {
-                        name: item.name as string,
-                      })}
-                      modalTitle={t(config.editModalTitleKey)}
-                      modalContent={config.modalContent}
-                      componentProps={{ formData: item }}
-                      optionBundle={optionBundle}
-                      buttonVariant={ButtonVariant.secondary}
-                      icon={
-                        <PencilSquareIcon
-                          className="h-4 w-4"
-                          aria-hidden="true"
-                        />
-                      }
-                    />
-                    <DeleteButton
-                      pageName={item.name as string}
-                      pageId={item.id as number}
-                      pageType={props.pageType}
-                    />
+                  <div className="flex shrink-0 items-center gap-2">
+                    {renderRowActions(item)}
                   </div>
                 </li>
               ))}

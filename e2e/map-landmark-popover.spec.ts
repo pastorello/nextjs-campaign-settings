@@ -5,6 +5,7 @@ import {
   chooseFromContextMenu,
   openContextMenu,
 } from "./helpers/mapContextMenu";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * SPEC-016 T7: the landmark popover variant — "Modifica" and "Elimina" reach
@@ -318,9 +319,7 @@ test.describe("landmark popover (SPEC-016 T7)", () => {
       `/dashboard/dnd5e/admin/npc?query=${encodeURIComponent(npcName)}`
     );
     const npcRow = page.getByRole("row").filter({ hasText: npcName });
-    await npcRow
-      .getByRole("button", { name: messages.common.form.delete })
-      .click();
+    await chooseRowAction(page, npcRow, ROW_ACTION.delete);
     await page
       .getByRole("dialog")
       .getByRole("button", { name: messages.common.form.delete })
@@ -441,9 +440,7 @@ test.describe("landmark popover (SPEC-016 T7)", () => {
     await expect(npcRow).not.toContainText(title);
     await expect(npcRow).not.toContainText(messages.common.location.unknown);
 
-    await npcRow
-      .getByRole("button", { name: messages.common.form.delete })
-      .click();
+    await chooseRowAction(page, npcRow, ROW_ACTION.delete);
     await page
       .getByRole("dialog")
       .getByRole("button", { name: messages.common.form.delete })

@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * The same round trip for NPCs — the domain with the most fields, so it is the
@@ -72,9 +73,7 @@ test.describe("NPC CRUD", () => {
     await gotoPng(page, editedName);
     await expect(rowFor(page, editedName)).toBeVisible();
 
-    await rowFor(page, editedName)
-      .getByRole("button", { name: messages.common.form.delete })
-      .click();
+    await chooseRowAction(page, rowFor(page, editedName), ROW_ACTION.delete);
     await page
       .getByRole("dialog")
       .getByRole("button", { name: messages.common.form.delete })

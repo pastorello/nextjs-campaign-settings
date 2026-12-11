@@ -5,6 +5,7 @@ import messages from "@/messages/it.json";
 
 import { chooseFromContextMenu } from "./helpers/mapContextMenu";
 import { portraitPng as portrait } from "./helpers/portraitPng";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * An NPC's portrait end to end (SPEC-020 T4, T6): uploaded through the
@@ -67,9 +68,7 @@ const createNpcWithPortrait = async (page: Page, name: string) => {
 const deleteNpcIfPresent = async (page: Page, name: string) => {
   await gotoAdminList(page, name);
   if ((await rowFor(page, name).count()) === 0) return;
-  await rowFor(page, name)
-    .getByRole("button", { name: messages.common.form.delete })
-    .click();
+  await chooseRowAction(page, rowFor(page, name), ROW_ACTION.delete);
   await page
     .getByRole("dialog")
     .getByRole("button", { name: messages.common.form.delete })

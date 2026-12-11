@@ -1,6 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
+import { chooseRowAction, ROW_ACTION } from "./rowActions";
 
 /**
  * Builders for SPEC-021's Daggerheart fixtures, through the admin UI, for
@@ -54,7 +55,7 @@ const deleteRow = async (page: Page, listUrl: string, name: string) => {
   await gotoRow(page, listUrl, name);
   const row = rowFor(page, name);
   if ((await row.count()) === 0) return;
-  await row.getByRole("button", { name: messages.common.form.delete }).click();
+  await chooseRowAction(page, row, ROW_ACTION.delete);
   const deleted = page.waitForResponse(
     (response) =>
       response.url().includes("/api/") &&

@@ -22,67 +22,91 @@ vi.mock("@/app/lib/notifications/notify", () => ({
   notifyError,
 }));
 
-// ModalButton owns the confirm dialog and has its own suite. DeleteButton's
-// own logic — the fetch call, and how it reports success/failure — lives in
-// the `onSave` callback it hands ModalButton, so the stub exposes exactly
-// that: a button that fires `onSave`, the same contract ModalButton's real
-// "deleteform" branch offers.
-vi.mock("./ModalButton", () => ({
+// Modal and PageForm have their own suites. The dialog's own logic — the
+// fetch call, and how it reports success/failure — runs on PageForm's
+// confirm, so the stubs expose exactly that: the title, and a button that
+// fires `onSaveFinished`.
+vi.mock("./Modal", () => ({
   default: ({
-    onSave,
-    ariaLabel,
-    icon,
-    buttonVariant,
+    isOpen,
+    title,
+    children,
   }: {
-    onSave?: () => void;
-    ariaLabel?: string;
-    icon?: React.ReactNode;
-    buttonVariant?: string;
+    isOpen: boolean;
+    title: string;
+    children: React.ReactNode;
+  }) =>
+    isOpen ? (
+      <div role="dialog" aria-label={title}>
+        {children}
+      </div>
+    ) : null,
+}));
+vi.mock("../forms/PageForm", () => ({
+  default: ({
+    onSaveFinished,
+    onCancel,
+  }: {
+    onSaveFinished: () => void;
+    onCancel: () => void;
   }) => (
-    <button
-      onClick={onSave}
-      aria-label={ariaLabel}
-      data-variant={buttonVariant}
-    >
-      confirm-delete
-      {icon}
-    </button>
+    <>
+      <button onClick={onSaveFinished}>confirm-delete</button>
+      <button onClick={onCancel}>cancel</button>
+    </>
   ),
 }));
 
-import DeleteButton from "./DeleteButton";
-import ButtonVariant from "./BaseButton/ButtonVariant";
+import DeleteRecordDialog from "./DeleteRecordDialog";
 
-describe("DeleteButton", () => {
+const setIsOpen = vi.fn();
+
+describe("DeleteRecordDialog", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     global.fetch = vi.fn();
   });
 
-  // TD-136: every row's delete button announced as plain "Elimina" — this
-  // is what gives each one the item's name instead.
-  it("passes an aria-label carrying the item name to ModalButton", () => {
-    render(
-      <DeleteButton pageName="Fireball" pageId={1} pageType={PageType.Spell} />
+  it("names the record in its title, and renders nothing while closed", () => {
+    const { rerender } = render(
+      <DeleteRecordDialog
+        pageName="Fireball"
+        pageId={1}
+        pageType={PageType.Spell}
+        isOpen
+        setIsOpen={setIsOpen}
+      />
     );
+    expect(
+      screen.getByRole("dialog", { name: "deleteButton.confirmTitle:Fireball" })
+    ).toBeInTheDocument();
 
-    expect(screen.getByText("confirm-delete")).toHaveAttribute(
-      "aria-label",
-      "table.deleteItem:Fireball"
+    rerender(
+      <DeleteRecordDialog
+        pageName="Fireball"
+        pageId={1}
+        pageType={PageType.Spell}
+        isOpen={false}
+        setIsOpen={setIsOpen}
+      />
     );
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  // TD-118: the row action is an icon button now, so it needs the quiet
-  // ghostDanger variant (secondary at rest, danger only on hover) plus a
-  // trash icon rather than the visible "Elimina" text.
-  it("renders as a ghostDanger icon button", () => {
+  it("closes without deleting on cancel", () => {
     render(
-      <DeleteButton pageName="Fireball" pageId={1} pageType={PageType.Spell} />
+      <DeleteRecordDialog
+        pageName="Fireball"
+        pageId={1}
+        pageType={PageType.Spell}
+        isOpen
+        setIsOpen={setIsOpen}
+      />
     );
+    fireEvent.click(screen.getByText("cancel"));
 
-    const button = screen.getByText("confirm-delete").closest("button");
-    expect(button).toHaveAttribute("data-variant", ButtonVariant.ghostDanger);
-    expect(button?.querySelector("svg")).not.toBeNull();
+    expect(setIsOpen).toHaveBeenCalledWith(false);
+    expect(global.fetch).not.toHaveBeenCalled();
   });
 
   it("deletes, notifies success and refreshes the route on a successful response", async () => {
@@ -91,7 +115,13 @@ describe("DeleteButton", () => {
     } as unknown as Response);
 
     render(
-      <DeleteButton pageName="Fireball" pageId={1} pageType={PageType.Spell} />
+      <DeleteRecordDialog
+        pageName="Fireball"
+        pageId={1}
+        pageType={PageType.Spell}
+        isOpen
+        setIsOpen={setIsOpen}
+      />
     );
     fireEvent.click(screen.getByText("confirm-delete"));
 
@@ -110,7 +140,13 @@ describe("DeleteButton", () => {
     } as unknown as Response);
 
     render(
-      <DeleteButton pageName="Fireball" pageId={1} pageType={PageType.Spell} />
+      <DeleteRecordDialog
+        pageName="Fireball"
+        pageId={1}
+        pageType={PageType.Spell}
+        isOpen
+        setIsOpen={setIsOpen}
+      />
     );
     fireEvent.click(screen.getByText("confirm-delete"));
 
@@ -130,10 +166,12 @@ describe("DeleteButton", () => {
     } as unknown as Response);
 
     render(
-      <DeleteButton
+      <DeleteRecordDialog
         pageName="Veilwright"
         pageId={3}
         pageType={PageType.DhDomain}
+        isOpen
+        setIsOpen={setIsOpen}
       />
     );
     fireEvent.click(screen.getByText("confirm-delete"));
@@ -154,7 +192,13 @@ describe("DeleteButton", () => {
     } as unknown as Response);
 
     render(
-      <DeleteButton pageName="Fireball" pageId={1} pageType={PageType.Spell} />
+      <DeleteRecordDialog
+        pageName="Fireball"
+        pageId={1}
+        pageType={PageType.Spell}
+        isOpen
+        setIsOpen={setIsOpen}
+      />
     );
     fireEvent.click(screen.getByText("confirm-delete"));
 
@@ -167,7 +211,13 @@ describe("DeleteButton", () => {
     vi.mocked(global.fetch).mockRejectedValue(new Error("offline"));
 
     render(
-      <DeleteButton pageName="Fireball" pageId={1} pageType={PageType.Spell} />
+      <DeleteRecordDialog
+        pageName="Fireball"
+        pageId={1}
+        pageType={PageType.Spell}
+        isOpen
+        setIsOpen={setIsOpen}
+      />
     );
     fireEvent.click(screen.getByText("confirm-delete"));
 

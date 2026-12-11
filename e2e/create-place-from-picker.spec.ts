@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 import messages from "@/messages/it.json";
 import { openContextMenu } from "./helpers/mapContextMenu";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * SPEC-026 — the DM is writing up a character who drinks at a tavern that
@@ -40,9 +41,7 @@ test.describe("create a place without leaving the flow (SPEC-026)", () => {
     );
     const row = page.getByRole("row").filter({ hasText: npcName });
     await expect(row).toBeVisible();
-    await row
-      .getByRole("button", { name: messages.common.table.assignLocation })
-      .click();
+    await chooseRowAction(page, row, ROW_ACTION.place);
     const dialog = page.getByRole("dialog");
 
     // The picker offers to create the place instead of finding it.
@@ -176,9 +175,7 @@ test.describe("create a place without leaving the flow (SPEC-026)", () => {
     await page.goto(
       `/dashboard/dnd5e/admin/npc?query=${encodeURIComponent(npcName)}`
     );
-    await row
-      .getByRole("button", { name: messages.common.form.delete })
-      .click();
+    await chooseRowAction(page, row, ROW_ACTION.delete);
     await page
       .getByRole("dialog")
       .getByRole("button", { name: messages.common.form.delete })

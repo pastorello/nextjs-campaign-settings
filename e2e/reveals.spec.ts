@@ -3,6 +3,7 @@ import { test, expect, type Page } from "@playwright/test";
 import messages from "@/messages/it.json";
 
 import { ensureCampaign } from "./helpers/ensureCampaign";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 const revealedTo = messages.common.fields.revealedTo.label;
 
@@ -60,9 +61,7 @@ test("an NPC is revealed to a campaign, and hidden again", async ({ page }) => {
     await gotoNpc(page, name);
     const row = rowFor(page, name);
     if (await row.count()) {
-      await row
-        .getByRole("button", { name: messages.common.form.delete })
-        .click();
+      await chooseRowAction(page, row, ROW_ACTION.delete);
       await page
         .getByRole("dialog")
         .getByRole("button", { name: messages.common.form.delete })

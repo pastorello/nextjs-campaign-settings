@@ -2,6 +2,11 @@ import { readFile } from "node:fs/promises";
 import { test, expect, type Locator, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
+import {
+  chooseRowAction,
+  ROW_ACTION,
+  rowExportItem,
+} from "./helpers/rowActions";
 
 /**
  * SPEC-033 T1: one record's and one list's Markdown export, downloaded from
@@ -56,9 +61,8 @@ test.describe("Markdown export (SPEC-033 T1)", () => {
     await gotoNpc(page, name);
     const record = await download(
       page,
-      page.getByRole("link", {
-        name: messages.common.table.exportItem.replace("{name}", name),
-      })
+      // The row menu's entry (SPEC-037 §5.6), still a download link.
+      await rowExportItem(page, page.getByRole("row").filter({ hasText: name }))
     );
 
     expect(record.fileName).toBe(`${name.toLowerCase().replace(/ /g, "-")}.md`);
@@ -83,11 +87,11 @@ test.describe("Markdown export (SPEC-033 T1)", () => {
     expect(list.text).toBe(record.text);
 
     // --- Clean up ------------------------------------------------------------
-    await page
-      .getByRole("row")
-      .filter({ hasText: name })
-      .getByRole("button", { name: messages.common.form.delete })
-      .click();
+    await chooseRowAction(
+      page,
+      page.getByRole("row").filter({ hasText: name }),
+      ROW_ACTION.delete
+    );
     await page
       .getByRole("dialog")
       .getByRole("button", { name: messages.common.form.delete })

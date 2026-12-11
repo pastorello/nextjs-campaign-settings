@@ -48,6 +48,7 @@ export default async function Page(props: {
         fallback={<TableSkeleton pageType={PageType.Treasure} />}
       >
         <EntityList
+          newItemHref="treasures/new"
           system={system}
           pageType={PageType.Treasure}
           searchParams={props.searchParams}

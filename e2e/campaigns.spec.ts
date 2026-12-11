@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * SPEC-032 T2: several campaigns in one system. Two campaigns are created
@@ -160,9 +161,7 @@ test("an archived campaign leaves the list, keeps its reveals, and comes back (S
   } finally {
     await gotoNpc();
     if (await row().count()) {
-      await row()
-        .getByRole("button", { name: messages.common.form.delete })
-        .click();
+      await chooseRowAction(page, row(), ROW_ACTION.delete);
       await page
         .getByRole("dialog")
         .getByRole("button", { name: messages.common.form.delete })

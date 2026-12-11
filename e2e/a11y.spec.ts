@@ -12,6 +12,7 @@ import {
   deleteDaggerheartFixture,
   DAGGERHEART_FIXTURE_TIMEOUT,
 } from "./helpers/daggerheart";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * Automated accessibility scan (TD-15).
@@ -686,9 +687,7 @@ test("the image field and list thumbnails have no accessibility violations", asy
     );
     await page.waitForLoadState("networkidle");
     if ((await adminRow.count()) > 0) {
-      await adminRow
-        .getByRole("button", { name: messages.common.form.delete })
-        .click();
+      await chooseRowAction(page, adminRow, ROW_ACTION.delete);
       await page
         .getByRole("dialog")
         .getByRole("button", { name: messages.common.form.delete })

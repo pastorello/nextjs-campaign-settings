@@ -48,6 +48,7 @@ export default async function Page(props: {
         fallback={<TableSkeleton pageType={PageType.DhAncestry} />}
       >
         <EntityList
+          newItemHref="ancestries/new"
           system={system}
           pageType={PageType.DhAncestry}
           searchParams={props.searchParams}

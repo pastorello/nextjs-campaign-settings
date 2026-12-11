@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, mocked } from "storybook/test";
+import { expect, mocked, screen } from "storybook/test";
 
 import { aldric, factionOptions, mira } from "@/.storybook/fixtures/npcs";
 import { spells } from "@/.storybook/fixtures/spells";
@@ -48,19 +48,47 @@ export const Spells: Story = {
   },
 };
 
+/** SPEC-037 §5.6: an empty section, and "Crea il primo…" for the DM. */
 export const Empty: Story = {
+  args: { newItemHref: "spells/new" },
   beforeEach: () => {
     mocked(fetchFilteredSpells).mockResolvedValue([]);
   },
   play: async ({ canvas }) => {
     await expect(
-      await canvas.findByTestId("entity-list-table")
-    ).toBeInTheDocument();
+      await canvas.findByRole("heading", {
+        name: "Nessun incantesimo, per ora",
+      })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("link", { name: "Crea il primo incantesimo" })
+    ).toBeVisible();
+    await expect(canvas.queryByTestId("entity-list-table")).toBeNull();
     await expect(canvas.queryByRole("link", { name: /Esporta/ })).toBeNull();
   },
 };
 
-/** NPCs and deities carry a location: its filter and a "place" row action. */
+/** A filter that matches nothing keeps the table, and offers the reset. */
+export const FilteredToNothing: Story = {
+  args: { searchParams: { query: "nessuno" } },
+  beforeEach: () => {
+    mocked(fetchFilteredSpells).mockResolvedValue([]);
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      await canvas.findByRole("heading", { name: "Nessun risultato" })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("button", { name: "Azzera filtri" })
+    ).toBeVisible();
+    await expect(canvas.getByTestId("entity-list-table")).toBeInTheDocument();
+  },
+};
+
+/**
+ * NPCs and deities carry a location: its filter, and "Posiziona sulla
+ * mappa" in the row menu.
+ */
 export const NpcsWithLocation: Story = {
   args: { pageType: PageType.Npc },
   beforeEach: () => {
@@ -78,9 +106,13 @@ export const NpcsWithLocation: Story = {
       ])
     );
   },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, userEvent }) => {
+    const [menu] = await canvas.findAllByRole("button", {
+      name: `Altre azioni per ${aldric.name}`,
+    });
+    await userEvent.click(menu!);
     await expect(
-      (await canvas.findAllByRole("button", { name: "Posiziona" })).length
-    ).toBeGreaterThan(0);
+      await screen.findByRole("menuitem", { name: "Posiziona sulla mappa" })
+    ).toBeVisible();
   },
 };

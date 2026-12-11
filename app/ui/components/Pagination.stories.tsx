@@ -70,4 +70,10 @@ export const KeepsFilters: Story = {
   },
 };
 
-export const SinglePage: Story = { args: { totalPages: 1 } };
+/** SPEC-037 §5.6: one page shows no pager at all. */
+export const SinglePage: Story = {
+  args: { totalPages: 1 },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelector("a, [aria-current]")).toBeNull();
+  },
+};

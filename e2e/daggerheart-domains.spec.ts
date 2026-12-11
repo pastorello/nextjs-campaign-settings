@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * SPEC-021 T2/T3: a Daggerheart domain with a colour, a card in it, the card
@@ -38,7 +39,7 @@ const deleteRow = async (page: Page, listUrl: string, name: string) => {
   await gotoRow(page, listUrl, name);
   const row = rowFor(page, name);
   if ((await row.count()) === 0) return;
-  await row.getByRole("button", { name: messages.common.form.delete }).click();
+  await chooseRowAction(page, row, ROW_ACTION.delete);
   // Wait for the DELETE itself — refused or not — so the next navigation
   // cannot abort it.
   const deleted = page.waitForResponse(

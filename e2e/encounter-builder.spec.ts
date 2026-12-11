@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import messages from "@/messages/it.json";
 
 import { ensureCampaignPath } from "./helpers/ensureCampaign";
+import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
  * SPEC-031 T5: a 5e fight, end to end. An invented creature's challenge
@@ -48,7 +49,7 @@ const deleteAdventure = async (page: Page, campaign: string, title: string) => {
   await page.waitForLoadState("networkidle");
   const row = page.getByRole("row").filter({ hasText: title });
   if ((await row.count()) === 0) return;
-  await row.getByRole("button", { name: messages.common.form.delete }).click();
+  await chooseRowAction(page, row, ROW_ACTION.delete);
   await page
     .getByRole("dialog")
     .getByRole("button", { name: messages.common.form.delete })

@@ -48,6 +48,7 @@ export default async function Page(props: {
         fallback={<TableSkeleton pageType={PageType.DhDomainCard} />}
       >
         <EntityList
+          newItemHref="domain-cards/new"
           system={system}
           pageType={PageType.DhDomainCard}
           searchParams={props.searchParams}

@@ -544,6 +544,11 @@ function WorldMap({
       {/* Map */}
       <LeafletMap
         className="w-full h-full"
+        // Fractional zoom, so the opening view can fill the area exactly
+        // (cover) instead of rounding to a whole zoom level, and a drag
+        // stops at the image's edge rather than showing blank canvas.
+        zoomSnap={0}
+        maxBoundsViscosity={1}
         onClick={handleMapClick}
         onMouseMove={poiPanel.trackCursor}
         cursorStyle={

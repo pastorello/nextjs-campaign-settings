@@ -20,7 +20,7 @@ export default async function CampaignSettingsLogo(props: {
           className={clsx("fill-current -rotate-15", {
             "w-10": size === "sm",
             "w-20": size === "md",
-            "w-32": size === "lg",
+            "w-20 md:w-24": size === "lg",
           })}
           version="1.1"
           viewBox="144 144 512 512"
@@ -33,12 +33,14 @@ export default async function CampaignSettingsLogo(props: {
           </g>
         </svg>
       </div>
-      <div className="flex max-w-40">
+      <div className="flex">
+        {/* `w-min` breaks the name one word per line, as wide as its longest
+            word: a fixed max width let Cinzel's "Campaign" spill past it. */}
         <p
-          className={clsx("", {
+          className={clsx("w-min", {
             "text-[14px]": size === "sm",
             "text-[22px]": size === "md",
-            "text-[36px]": size === "lg",
+            "text-[28px] md:text-[36px]": size === "lg",
           })}
         >
           {t("name")}

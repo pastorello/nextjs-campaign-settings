@@ -34,6 +34,8 @@ export function LeafletMap({
   zoom = DEFAULT_MAP_CONFIG.defaultZoom,
   minZoom = DEFAULT_MAP_CONFIG.minZoom,
   maxZoom = DEFAULT_MAP_CONFIG.maxZoom,
+  zoomSnap,
+  maxBoundsViscosity,
   className = "",
   children,
   onClick,
@@ -107,6 +109,10 @@ export function LeafletMap({
           zoomControl: DEFAULT_MAP_CONFIG.zoomControl,
           attributionControl: DEFAULT_MAP_CONFIG.attributionControl,
           crs: L.CRS.Simple,
+          // Spread only when given, so an omitted prop keeps Leaflet's own
+          // default rather than overriding it with `undefined`.
+          ...(zoomSnap === undefined ? {} : { zoomSnap }),
+          ...(maxBoundsViscosity === undefined ? {} : { maxBoundsViscosity }),
         });
 
         // Mark as initialized before storing reference
@@ -138,7 +144,7 @@ export function LeafletMap({
       isMounted = false;
       cleanupMap();
     };
-  }, [minZoom, maxZoom, setMap, cleanupMap]);
+  }, [minZoom, maxZoom, zoomSnap, maxBoundsViscosity, setMap, cleanupMap]);
 
   // Handle click events - separate effect to allow updates
   useEffect(() => {

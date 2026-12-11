@@ -4,6 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
+import FormSection from "@/app/ui/forms/FormSection";
 import createDhAncestry from "@/app/lib/data/dhAncestries/createDhAncestry";
 import updateDhAncestry from "@/app/lib/data/dhAncestries/updateDhAncestry";
 import DhAncestry from "@/app/lib/definitions/interfaces/daggerheart/DhAncestry";
@@ -23,6 +24,7 @@ export default function DhAncestryForm({
   onSaveFinished,
 }: DhAncestryFormProps) {
   const t = useTranslations("dhAncestries.form");
+  const s = useTranslations("common.form.sections");
 
   return (
     <EntityForm<DhAncestry>
@@ -39,37 +41,24 @@ export default function DhAncestryForm({
       onSaveFinished={onSaveFinished}
     >
       {(field) => (
-        <Fieldset className="flex w-full flex-wrap">
-          <div className="flex w-full flex-col p-2 md:w-[40%]">
-            <div className="mb-2 flex w-full">
-              {field(DhAncestryMetaField.name)}
-            </div>
-            <div className="mb-2 flex w-full">
-              {field(DhAncestryMetaField.origin)}
-            </div>
-          </div>
-          <div className="mb-2 flex w-full p-2 md:w-[60%]">
-            {field(DhAncestryMetaField.description)}
-          </div>
-          <div className="flex w-full flex-col p-2 md:w-1/2">
-            <div className="mb-2 flex w-full">
-              {field(DhAncestryMetaField.featureAName)}
-            </div>
-            <div className="mb-2 flex w-full">
-              {field(DhAncestryMetaField.featureAText)}
-            </div>
-          </div>
-          <div className="flex w-full flex-col p-2 md:w-1/2">
-            <div className="mb-2 flex w-full">
-              {field(DhAncestryMetaField.featureBName)}
-            </div>
-            <div className="mb-2 flex w-full">
-              {field(DhAncestryMetaField.featureBText)}
-            </div>
-          </div>
-          <div className="mb-2 flex w-full p-2">
-            {field(DhAncestryMetaField.imageId)}
-          </div>
+        <Fieldset className="flex flex-col gap-5">
+          <FormSection title={s("identity")} columns={2}>
+            <div>{field(DhAncestryMetaField.name)}</div>
+            <div>{field(DhAncestryMetaField.origin)}</div>
+          </FormSection>
+          <FormSection title={s("description")}>
+            <div>{field(DhAncestryMetaField.description)}</div>
+          </FormSection>
+          <FormSection title={s("features")}>
+            <div>{field(DhAncestryMetaField.featureAName)}</div>
+            <div>{field(DhAncestryMetaField.featureAText)}</div>
+            <div>{field(DhAncestryMetaField.featureBName)}</div>
+            <div>{field(DhAncestryMetaField.featureBText)}</div>
+          </FormSection>
+          <FormSection title={s("image")}>
+            {/* The record's one image (SPEC-020 T3). */}
+            <div>{field(DhAncestryMetaField.imageId)}</div>
+          </FormSection>
         </Fieldset>
       )}
     </EntityForm>

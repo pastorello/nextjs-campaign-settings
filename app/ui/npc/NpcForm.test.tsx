@@ -52,7 +52,8 @@ describe("NpcForm", () => {
       "secrets",
       "description",
     ]) {
-      expect(screen.getByText(field)).toBeInTheDocument();
+      // `span`: a section heading can carry the same stub text ("description").
+      expect(screen.getByText(field, { selector: "span" })).toBeInTheDocument();
     }
   });
 });

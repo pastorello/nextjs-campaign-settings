@@ -142,29 +142,34 @@ export default function EntityForm<T extends object>({
     }
   };
 
+  const hasEdits = isValidDataArray(editedFields);
+
   return (
-    // TD-114: a fixed 900px pushed the page wider than a phone viewport;
-    // `max-w-[900px]` keeps the same cap on a wide screen while letting the
-    // form shrink to fit below it.
-    <div className="w-full max-w-[900px] mx-auto p-4">
+    // SPEC-037 §5.5: one column of `FormSection`s at most 720px wide (the
+    // cap TD-114 made shrinkable), with the actions in a bar that stays at
+    // the bottom of the scrolling content while the form is longer than it.
+    <div className="mx-auto w-full max-w-[720px]">
       {/* TD-116: was its own bold-Inter <h1> — every list/detail/search/map
-          page titles with `PageTitle` (Lusitana), so the heading used to
-          change typeface on the one navigation from a list to its form. */}
+          page titles with `PageTitle`, so the heading used to change typeface
+          on the one navigation from a list to its form. */}
       <PageTitle className="mb-6">
         {isEditMode ? copy.editTitle : copy.createTitle}
       </PageTitle>
-      <Form action={onSubmit} className="space-y-6">
+      <Form action={onSubmit} className="flex flex-col gap-5">
         <FormErrorSummary errors={errors} />
         {children(field)}
-        <div className="flex justify-end gap-2">
-          <BaseButton
-            disabled={disableUntilEdited && !isValidDataArray(editedFields)}
-          >
-            {isEditMode ? copy.editButton : copy.createButton}
-          </BaseButton>
-          <BaseButton onClick={onCancel} variant={ButtonVariant.secondary}>
-            {t("cancel")}
-          </BaseButton>
+        <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rule bg-surface-raised px-5 py-3 shadow-[0_-4px_16px_rgba(43,33,24,0.08)]">
+          <span className="text-[15px] text-ink-muted" aria-live="polite">
+            {hasEdits ? t("unsavedChanges") : ""}
+          </span>
+          <div className="ml-auto flex gap-2">
+            <BaseButton onClick={onCancel} variant={ButtonVariant.ghost}>
+              {t("cancel")}
+            </BaseButton>
+            <BaseButton disabled={disableUntilEdited && !hasEdits}>
+              {isEditMode ? copy.editButton : copy.createButton}
+            </BaseButton>
+          </div>
         </div>
       </Form>
     </div>

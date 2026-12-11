@@ -4,6 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
+import FormSection from "@/app/ui/forms/FormSection";
 import createDhDomainCard from "@/app/lib/data/dhDomainCards/createDhDomainCard";
 import updateDhDomainCard from "@/app/lib/data/dhDomainCards/updateDhDomainCard";
 import DhDomainCard from "@/app/lib/definitions/interfaces/daggerheart/DhDomainCard";
@@ -27,6 +28,7 @@ export default function DhDomainCardForm({
   optionBundle,
 }: DhDomainCardFormProps) {
   const t = useTranslations("dhDomainCards.form");
+  const s = useTranslations("common.form.sections");
 
   return (
     <EntityForm<DhDomainCard>
@@ -44,34 +46,20 @@ export default function DhDomainCardForm({
       optionBundle={optionBundle}
     >
       {(field) => (
-        <Fieldset className="flex w-full flex-wrap">
-          <div className="flex w-full flex-col p-2 md:w-[40%]">
-            <div className="mb-2 flex w-full">
+        <Fieldset className="flex flex-col gap-5">
+          <FormSection title={s("identity")} columns={2}>
+            <div className="sm:col-span-2">
               {field(DhDomainCardMetaField.name)}
             </div>
-            <div className="mb-2 flex w-full">
-              {field(DhDomainCardMetaField.domainId)}
-            </div>
-            <div className="mb-2 flex w-full gap-4">
-              <div className="flex w-1/2">
-                {field(DhDomainCardMetaField.cardLevel)}
-              </div>
-              <div className="flex w-1/2">
-                {field(DhDomainCardMetaField.recallCost)}
-              </div>
-            </div>
-            <div className="mb-2 flex w-full gap-4">
-              <div className="flex w-1/2">
-                {field(DhDomainCardMetaField.cardType)}
-              </div>
-              <div className="flex w-1/2">
-                {field(DhDomainCardMetaField.origin)}
-              </div>
-            </div>
-          </div>
-          <div className="mb-2 flex w-full p-2 md:w-[60%]">
-            {field(DhDomainCardMetaField.featureText)}
-          </div>
+            <div>{field(DhDomainCardMetaField.domainId)}</div>
+            <div>{field(DhDomainCardMetaField.cardType)}</div>
+            <div>{field(DhDomainCardMetaField.cardLevel)}</div>
+            <div>{field(DhDomainCardMetaField.recallCost)}</div>
+            <div>{field(DhDomainCardMetaField.origin)}</div>
+          </FormSection>
+          <FormSection title={s("features")}>
+            <div>{field(DhDomainCardMetaField.featureText)}</div>
+          </FormSection>
         </Fieldset>
       )}
     </EntityForm>

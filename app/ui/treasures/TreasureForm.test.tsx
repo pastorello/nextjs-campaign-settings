@@ -46,7 +46,8 @@ describe("TreasureForm", () => {
     render(<TreasureForm onCancel={vi.fn()} onSaveFinished={vi.fn()} />);
 
     for (const field of ["name", "category", "value", "description"]) {
-      expect(screen.getByText(field)).toBeInTheDocument();
+      // `span`: a section heading can carry the same stub text ("description").
+      expect(screen.getByText(field, { selector: "span" })).toBeInTheDocument();
     }
   });
 });

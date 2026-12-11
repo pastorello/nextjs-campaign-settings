@@ -4,6 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
+import FormSection from "@/app/ui/forms/FormSection";
 import createDeity from "@/app/lib/data/deities/createDeity";
 import updateDeity from "@/app/lib/data/deities/updateDeity";
 import PageType from "@/app/lib/definitions/types/PageType";
@@ -26,6 +27,7 @@ export default function DeityForm({
   optionBundle,
 }: DeityFormProps) {
   const t = useTranslations("deities.form");
+  const s = useTranslations("common.form.sections");
 
   return (
     <EntityForm<Deity>
@@ -43,35 +45,35 @@ export default function DeityForm({
       onSaveFinished={onSaveFinished}
     >
       {(field) => (
-        <Fieldset className="flex w-full flex-wrap">
-          <div className="flex w-full flex-wrap">
-            <div className="box-border w-full p-2 lg:w-[30%]">
-              {field(DeityMetaField.name)}
-              {field(DeityMetaField.deityTitle)}
-              {field(DeityMetaField.deityRank)}
-              {field(DeityMetaField.deityType)}
-            </div>
-            <div className="box-border w-full p-2 lg:w-[15%]">
-              {field(DeityMetaField.alignment)}
-              {field(DeityMetaField.alignmentDomain)}
-            </div>
-            <div className="box-border w-full p-2 lg:w-[15%]">
-              {field(DeityMetaField.celestialBody)}
-              {field(DeityMetaField.tarotCard)}
-              {field(DeityMetaField.meaning)}
+        <Fieldset className="flex flex-col gap-5">
+          <FormSection title={s("identity")} columns={2}>
+            <div className="sm:col-span-2">{field(DeityMetaField.name)}</div>
+            <div>{field(DeityMetaField.deityTitle)}</div>
+            <div>{field(DeityMetaField.deityRank)}</div>
+            <div>{field(DeityMetaField.deityType)}</div>
+            <div>{field(DeityMetaField.deityClass)}</div>
+            <div>{field(DeityMetaField.alignment)}</div>
+            <div>{field(DeityMetaField.alignmentDomain)}</div>
+          </FormSection>
+          <FormSection title={s("symbols")} columns={2}>
+            <div>{field(DeityMetaField.celestialBody)}</div>
+            <div>{field(DeityMetaField.tarotCard)}</div>
+            <div>{field(DeityMetaField.color)}</div>
+            <div>{field(DeityMetaField.element)}</div>
+            <div className="sm:col-span-2">{field(DeityMetaField.meaning)}</div>
+            <div className="sm:col-span-2">
               {field(DeityMetaField.holidays)}
             </div>
-            <div className="box-border w-full p-2 lg:w-[40%]">
-              {field(DeityMetaField.color)}
-              {field(DeityMetaField.element)}
+            <div className="sm:col-span-2">
               {field(DeityMetaField.tradition)}
-              {field(DeityMetaField.deityClass)}
             </div>
-          </div>
-          {/* The record's one image (SPEC-020 T3). */}
-          <div className="mb-2 flex w-full p-2">{field("imageId")}</div>
-          {/* The campaigns that see this record (SPEC-022 T6). */}
-          <div className="mb-2 flex w-full p-2">{field("revealedTo")}</div>
+          </FormSection>
+          <FormSection title={s("media")}>
+            {/* The record's one image (SPEC-020 T3). */}
+            <div>{field("imageId")}</div>
+            {/* The campaigns that see this record (SPEC-022 T6). */}
+            <div>{field("revealedTo")}</div>
+          </FormSection>
         </Fieldset>
       )}
     </EntityForm>

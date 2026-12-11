@@ -4,6 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
+import FormSection from "@/app/ui/forms/FormSection";
 import createDhDomain from "@/app/lib/data/dhDomains/createDhDomain";
 import updateDhDomain from "@/app/lib/data/dhDomains/updateDhDomain";
 import DhDomain from "@/app/lib/definitions/interfaces/daggerheart/DhDomain";
@@ -23,6 +24,7 @@ export default function DhDomainForm({
   onSaveFinished,
 }: DhDomainFormProps) {
   const t = useTranslations("dhDomains.form");
+  const s = useTranslations("common.form.sections");
 
   return (
     <EntityForm<DhDomain>
@@ -39,25 +41,19 @@ export default function DhDomainForm({
       onSaveFinished={onSaveFinished}
     >
       {(field) => (
-        <Fieldset className="flex w-full flex-wrap">
-          <div className="flex w-full flex-col p-2 md:w-[40%]">
-            <div className="mb-2 flex w-full">
-              {field(DhDomainMetaField.name)}
-            </div>
-            <div className="mb-2 flex w-full">
-              {field(DhDomainMetaField.colour)}
-            </div>
-            <div className="mb-2 flex w-full">
-              {field(DhDomainMetaField.origin)}
-            </div>
-          </div>
-          <div className="mb-2 flex w-full p-2 md:w-[60%]">
-            {field(DhDomainMetaField.description)}
-          </div>
-          {/* The domain's emblem: the shared record image (SPEC-020). */}
-          <div className="mb-2 flex w-full p-2">
-            {field(DhDomainMetaField.imageId)}
-          </div>
+        <Fieldset className="flex flex-col gap-5">
+          <FormSection title={s("identity")} columns={2}>
+            <div className="sm:col-span-2">{field(DhDomainMetaField.name)}</div>
+            <div>{field(DhDomainMetaField.colour)}</div>
+            <div>{field(DhDomainMetaField.origin)}</div>
+          </FormSection>
+          <FormSection title={s("description")}>
+            <div>{field(DhDomainMetaField.description)}</div>
+          </FormSection>
+          <FormSection title={s("image")}>
+            {/* The record's one image (SPEC-020 T3). */}
+            <div>{field(DhDomainMetaField.imageId)}</div>
+          </FormSection>
         </Fieldset>
       )}
     </EntityForm>

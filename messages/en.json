@@ -120,7 +120,21 @@
       "delete": "Delete",
       "deleting": "Deleting",
       "errorPrefix": "Error: {message}",
-      "saveFailed": "Saving failed. Try again."
+      "saveFailed": "Saving failed. Try again.",
+      "unsavedChanges": "Unsaved changes",
+      "sections": {
+        "identity": "Identity",
+        "description": "Description",
+        "media": "Image and visibility",
+        "image": "Image",
+        "casting": "Casting",
+        "symbols": "Symbols and worship",
+        "allegiance": "Allegiance",
+        "statistics": "Statistics",
+        "features": "Features",
+        "links": "Links",
+        "attack": "Attack"
+      }
     },
     "location": {
       "unknown": "Unknown",

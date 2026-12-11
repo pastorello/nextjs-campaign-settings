@@ -4,6 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
+import FormSection from "@/app/ui/forms/FormSection";
 import createDhSubclass from "@/app/lib/data/dhSubclasses/createDhSubclass";
 import updateDhSubclass from "@/app/lib/data/dhSubclasses/updateDhSubclass";
 import DhSubclass from "@/app/lib/definitions/interfaces/daggerheart/DhSubclass";
@@ -32,6 +33,7 @@ export default function DhSubclassForm({
   onSaveFinished,
 }: DhSubclassFormProps) {
   const t = useTranslations("dhSubclasses.form");
+  const s = useTranslations("common.form.sections");
 
   return (
     <>
@@ -50,26 +52,18 @@ export default function DhSubclassForm({
         onSaveFinished={onSaveFinished}
       >
         {(field) => (
-          <Fieldset className="flex w-full flex-col gap-2 p-2">
-            <div className="flex w-full flex-wrap gap-4">
-              <div className="flex min-w-[200px] flex-1">
+          <Fieldset className="flex flex-col gap-5">
+            <FormSection title={s("identity")} columns={2}>
+              <div className="sm:col-span-2">
                 {field(DhSubclassMetaField.name)}
               </div>
-              <div className="flex min-w-[160px] flex-1">
-                {field(DhSubclassMetaField.classId)}
-              </div>
-            </div>
-            <div className="flex w-full flex-wrap gap-4">
-              <div className="flex min-w-[160px] flex-1">
-                {field(DhSubclassMetaField.spellcastTrait)}
-              </div>
-              <div className="flex min-w-[160px] flex-1">
-                {field(DhSubclassMetaField.origin)}
-              </div>
-            </div>
-            <div className="flex w-full">
-              {field(DhSubclassMetaField.description)}
-            </div>
+              <div>{field(DhSubclassMetaField.classId)}</div>
+              <div>{field(DhSubclassMetaField.spellcastTrait)}</div>
+              <div>{field(DhSubclassMetaField.origin)}</div>
+            </FormSection>
+            <FormSection title={s("description")}>
+              <div>{field(DhSubclassMetaField.description)}</div>
+            </FormSection>
           </Fieldset>
         )}
       </EntityForm>

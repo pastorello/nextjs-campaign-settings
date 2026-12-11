@@ -40,7 +40,7 @@ test.describe("month grid", () => {
     const title = uniqueTitle();
 
     // --- Create, from the list ----------------------------------------------
-    await visit(page, HISTORY);
+    await visit(page, `${HISTORY}?view=list`);
     await page
       .getByRole("button", { name: messages.calendar.history.list.addButton })
       .click();
@@ -68,7 +68,8 @@ test.describe("month grid", () => {
       await page
         .getByRole("link", { name: messages.calendar.grid.month, exact: true })
         .click();
-      await expect(page).toHaveURL(/view=grid/);
+      // The grid is the default view (SPEC-037 T5): the switch drops `?view=`.
+      await expect(page).not.toHaveURL(/view=list/);
       await expect(page.getByTestId("month-grid")).toBeVisible();
 
       // --- The event's month, by URL: it sits on its day --------------------

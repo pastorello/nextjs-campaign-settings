@@ -120,10 +120,16 @@ vi.mock("next/navigation", () => ({ notFound: () => notFound() }));
 
 import CampaignCalendarPage, { generateMetadata } from "./page";
 
-function routeProps(system = "dnd5e", searchParams = {}, campaignId = "1") {
+// The month grid is the default view (SPEC-037 T5); most cases below are
+// about the list, so they ask for it unless they name a view.
+function routeProps(
+  system = "dnd5e",
+  searchParams: Record<string, string> = {},
+  campaignId = "1"
+) {
   return {
     params: Promise.resolve({ locale: "it", system, campaignId }),
-    searchParams: Promise.resolve(searchParams),
+    searchParams: Promise.resolve({ view: "list", ...searchParams }),
   };
 }
 
@@ -258,7 +264,17 @@ describe("Campaign calendar page (SPEC-014 T6)", () => {
   it("shows the month grid of today's month, reading only that month (T7)", async () => {
     fetchCampaign.mockResolvedValue(campaign);
 
-    render(await CampaignCalendarPage(routeProps("dnd5e", { view: "grid" })));
+    // No `?view=` at all: the grid is the default (SPEC-037 T5).
+    render(
+      await CampaignCalendarPage({
+        params: Promise.resolve({
+          locale: "it",
+          system: "dnd5e",
+          campaignId: "1",
+        }),
+        searchParams: Promise.resolve({}),
+      })
+    );
 
     // Day 400 is year 1, day 35 of it: February (days 396–423).
     expect(screen.getByTestId("grid")).toHaveTextContent("1-1/1/1/3");

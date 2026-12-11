@@ -334,8 +334,10 @@ describe("parseMonthGridParams", () => {
     });
   });
 
-  it("defaults to the list and reads a malformed month as absent", () => {
-    expect(parseMonthGridParams({})).toEqual({ view: "list", month: null });
+  it("defaults to the grid and reads a malformed month as absent", () => {
+    expect(parseMonthGridParams({})).toEqual({ view: "grid", month: null });
+    expect(parseMonthGridParams({ view: "list" }).view).toBe("list");
+    expect(parseMonthGridParams({ view: "other" }).view).toBe("grid");
     for (const [year, month] of [
       ["5770", "0"],
       ["5770", "13"],

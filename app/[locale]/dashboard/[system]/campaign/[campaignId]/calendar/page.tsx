@@ -50,7 +50,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * grouped by year. Dates are read in the viewer's chosen system (the
  * toggle's cookie), else the world default.
  *
- * `?view=grid` shows one month instead (T7): `?year=&month=` or, absent,
+ * The month grid is the default view (SPEC-037 T5); `?view=list` shows the
+ * chronological list. The grid shows one month (T7): `?year=&month=` or, absent,
  * today's month, else the first event's (else the display system's year
  * 0) — reading only the events, and the world history, that can fall in
  * that month, yearly ones that started earlier included.

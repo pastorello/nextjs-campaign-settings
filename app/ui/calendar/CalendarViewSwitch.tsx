@@ -7,12 +7,12 @@ import { useTranslations } from "next-intl";
 import type { CalendarView } from "@/app/lib/calendar/parseMonthGridParams";
 import useSearchParamsHref from "@/app/lib/hooks/useSearchParamsHref";
 
-const VIEWS: CalendarView[] = ["list", "grid"];
+const VIEWS: CalendarView[] = ["grid", "list"];
 
 /**
  * Switches a calendar page between its chronological list and its month
  * grid (SPEC-014 §5.6, T7). The view is the `?view=` URL parameter — the
- * list when absent — so it survives a reload and keeps the page's filters.
+ * month grid when absent (SPEC-037 T5) — so it survives a reload and keeps the page's filters.
  */
 export default function CalendarViewSwitch({ view }: { view: CalendarView }) {
   const t = useTranslations("calendar.grid");
@@ -26,7 +26,7 @@ export default function CalendarViewSwitch({ view }: { view: CalendarView }) {
           <Link
             key={option}
             href={hrefWith({
-              view: option === "grid" ? "grid" : null,
+              view: option === "list" ? "list" : null,
             })}
             aria-current={isCurrent ? "page" : undefined}
             className={clsx(

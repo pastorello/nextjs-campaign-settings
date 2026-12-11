@@ -75,7 +75,7 @@ test.describe("campaign calendar", () => {
     const futureTitle = `E2E Dopo ${stamp}`;
 
     const campaign = await ensureCampaignPath(page);
-    await page.goto(`${campaign}/calendar`);
+    await page.goto(`${campaign}/calendar?view=list`);
     await settle(page);
     await expect(
       page.getByRole("heading", {
@@ -114,7 +114,7 @@ test.describe("campaign calendar", () => {
     await expect(upcoming).not.toContainText(pastTitle);
 
     // --- Restore: delete both, clear today --------------------------------
-    await page.goto(`${campaign}/calendar`);
+    await page.goto(`${campaign}/calendar?view=list`);
     await settle(page);
     await deleteEvent(page, pastTitle);
     await deleteEvent(page, futureTitle);
@@ -145,14 +145,14 @@ test.describe("campaign calendar", () => {
       const path = new URL(page.url()).pathname;
       calendars.push({ title, path });
 
-      await page.goto(`${path}/calendar`);
+      await page.goto(`${path}/calendar?view=list`);
       await settle(page);
       await addEvent(page, title, 5 + index);
     }
 
     // Each calendar shows its own event and none of the other's.
     for (const { title, path } of calendars) {
-      await page.goto(`${path}/calendar`);
+      await page.goto(`${path}/calendar?view=list`);
       await settle(page);
       await expect(eventItem(page, title)).toBeVisible();
       for (const other of calendars.filter((c) => c.title !== title)) {
@@ -173,7 +173,7 @@ test.describe("campaign calendar", () => {
 
     // Restore: the campaigns have no delete before T4, their events do.
     for (const { title, path } of calendars) {
-      await page.goto(`${path}/calendar`);
+      await page.goto(`${path}/calendar?view=list`);
       await settle(page);
       await deleteEvent(page, title);
     }

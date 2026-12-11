@@ -1,6 +1,7 @@
 "use client";
 
 import SelectButtonery from "../buttons/SelectButtonery";
+import FilterBar from "../containers/FilterBar";
 
 import DeityCard from "./DeityCard";
 import Deity from "@/app/lib/definitions/interfaces/deities/Deity";
@@ -13,11 +14,10 @@ export default function DeityLibrary(props: {
 }) {
   return (
     <div className="w-full pt-5">
-      <hr className="mb-4" />
-      <div className={"grid gap-2 grid-cols-8"}>
+      <FilterBar>
         <SelectButtonery fieldKey={DeityMetaField.alignmentDomain} />
         <SelectButtonery fieldKey={DeityMetaField.alignment} />
-      </div>
+      </FilterBar>
       <div className="p-5">
         {props.items.map((item) => (
           <DeityCard

@@ -137,6 +137,7 @@
       "createPlace": "Crea un nuovo luogo"
     },
     "filters": {
+      "label": "Filtri",
       "all": "Tutti",
       "allCount": "Tutti ({count})",
       "reset": "Azzera filtri"

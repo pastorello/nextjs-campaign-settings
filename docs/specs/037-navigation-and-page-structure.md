@@ -1,6 +1,6 @@
 # SPEC-037: Top-header navigation and the page structure from the design critique
 
-- **Status:** In progress (T1 done 2026-12-11). Agreed 2026-12-11
+- **Status:** In progress (T1, T2 done 2026-12-11). Agreed 2026-12-11
 - **Date:** 2026-12-11
 - **Phase:** 5 (`docs/ROADMAP.md`, "A design system" — the follow-up to SPEC-035)
 - **Related:** [SPEC-035](./035-design-system.md), [ADR-0022](../adr/0022-semantic-colour-tokens-in-theme.md), [ADR-0013](../adr/0013-game-systems.md), [SPEC-022](./022-accounts-roles-and-party-visibility.md) (players' pages), TD-114, TD-117
@@ -126,6 +126,9 @@ One PR per task, each merged before the next (AGENT_WORKFLOW).
    **Done 2026-12-11.** As described, with two findings. Leaving a closed headlessui `Dialog` mounted for the drawer stopped the map's own dialogs from making the page behind them inert (`e2e/player-map.spec.ts` found three "Chiudi" buttons), so the drawer is mounted only while open. And the header leaves the map wider and ~105px shorter at 1280×720, which centres the e2e world's 500px image further right: four map specs that right-clicked fixed points beside the old sidebar now click inside the image.
 
 2. **T2 — List toolbar and chip filters.** `ListPage`, `AdminListHeader`, `SelectButtonery`, `ResetSearchButton`.
+
+   **Done 2026-12-11.** "Long" is a rule, not a list: a field with more than eight options (`MAX_CHIP_OPTIONS`) is a select, so a spell's level (10), a magic item's type (9) and a domain card's level (10) are selects and every other group is chips. The canvas's spell list drew the opposite (classes as a select, levels as chips); this follows §5.4's text instead. The groups sit in one raised `FilterBar` panel under the toolbar, "Azzera filtri" is a link beside the count, and the Daggerheart rows/cards switch became a segmented ink toggle. `SelectButtonery`'s unused count, size and option-subset props were removed, with `FilterOptionStats`.
+
 3. **T3 — Sectioned forms with a sticky action bar.** `EntityForm`, `PageForm`, `BaseButton`'s secondary/ghost variants, the domain forms' layouts.
 4. **T4 — Empty states, one `PageHeader`, row-action menu.**
 5. **T5 — Bespoke pages:** overview, campaign, calendar, Daggerheart details, map.

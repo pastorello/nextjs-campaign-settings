@@ -137,6 +137,7 @@
       "createPlace": "Create a new place"
     },
     "filters": {
+      "label": "Filters",
       "all": "All",
       "allCount": "All ({count})",
       "reset": "Reset Filters"

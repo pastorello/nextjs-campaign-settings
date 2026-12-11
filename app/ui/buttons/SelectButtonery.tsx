@@ -1,131 +1,122 @@
 "use client";
 
+import { useId } from "react";
 import { useTranslations } from "next-intl";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
 
-import FilterOptionStats from "@/app/lib/definitions/interfaces/FilterOptionStats";
 import MetaConfigKey from "@/app/lib/definitions/types/MetaConfigKey";
-
-import isValidString from "@/app/lib/utils/validators/isValidString";
-import ButtonSize from "./BaseButton/ButtonSize";
-import ButtonState from "./BaseButton/ButtonState";
-import BaseButton from "./BaseButton";
 import { fieldMeta } from "@/app/lib/config/pageMetaFields";
 import useFilterController from "@/app/lib/hooks/useFilterController";
-import isValidDataArray from "@/app/lib/utils/validators/isValidDataArray";
 import resolveOptions from "@/app/lib/utils/data/resolveOptions";
+
+/**
+ * Past this many options a group stops being chips and becomes a select
+ * (SPEC-037 §5.4): a spell's level, a magic item's type and a domain card's
+ * level wrap over several lines as chips, while every shorter group fits one.
+ */
+export const MAX_CHIP_OPTIONS = 8;
 
 interface SelectButtoneryProps {
   fieldKey: MetaConfigKey;
-  itemStats?: FilterOptionStats;
-  isFiltered?: boolean;
+  /** Leaves out the "All" chip; the select keeps its "All" entry. */
   omitAllButton?: boolean;
-  buttonClassName?: string;
-  buttonSize?: ButtonSize;
-  filterOptions?: (number | string)[];
 }
 
-const getOptionsList = (
-  fieldKey: MetaConfigKey,
-  filterOptions?: (number | string)[]
-) => {
-  const optionsList = fieldMeta[fieldKey]?.options ?? [];
+// The pill shape of the list toolbar's filters (SPEC-037 §5.4): outline at
+// rest, filled ink when it is the active filter.
+const CHIP_BASE =
+  "inline-flex min-h-9 items-center justify-center rounded-full border px-3.5 text-[15px] " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+const CHIP_REST =
+  "border-rule-strong bg-surface-raised text-ink hover:border-accent hover:text-accent";
+const CHIP_ACTIVE = "border-ink bg-ink text-surface-raised";
 
-  return isValidDataArray(filterOptions)
-    ? optionsList.filter((option) => {
-        const hasOption = !filterOptions.includes(option.value);
-        return !hasOption;
-      })
-    : optionsList;
-};
+const GROUP_LABEL =
+  "font-display text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted";
 
+/**
+ * One filter of a list toolbar, from its field's `PageMeta` options: a row of
+ * toggle chips (`aria-pressed`, TD-134), or a labelled select once the field
+ * has more than `MAX_CHIP_OPTIONS` options. Either way the choice lives in the
+ * URL through `useFilterController`, and "All" clears it.
+ */
 const SelectButtonery = ({
   fieldKey,
-  itemStats,
-  isFiltered = false,
   omitAllButton = false,
-  buttonClassName,
-  buttonSize = ButtonSize.medium,
-  filterOptions,
 }: SelectButtoneryProps) => {
   const t = useTranslations();
-  const optionsList = resolveOptions(
-    getOptionsList(fieldKey, filterOptions),
-    t
-  );
+  const selectId = useId();
+  const meta = fieldMeta[fieldKey];
+  const options = resolveOptions(meta?.options ?? [], t);
+  const label = meta?.labelKey ? t(meta.labelKey) : fieldKey;
   const { onFilter, isActive, filterValue } = useFilterController(fieldKey);
 
+  if (options.length > MAX_CHIP_OPTIONS) {
+    return (
+      <div className="flex flex-wrap items-center gap-2">
+        <label htmlFor={selectId} className={GROUP_LABEL}>
+          {label}
+        </label>
+        <div className="relative">
+          <select
+            id={selectId}
+            className="min-h-10 appearance-none rounded-md border border-rule-strong bg-surface-raised py-1 pr-9 pl-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            value={isActive ? String(filterValue) : "-1"}
+            onChange={(event) => onFilter(event.target.value)}
+          >
+            <option value="-1">{t("common.filters.all")}</option>
+            {options.map((option) => (
+              <option key={option.value} value={String(option.value)}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+          <ChevronDownIcon
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 right-2.5 size-5 -translate-y-1/2 text-ink-muted"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  const chip = (
+    key: string | number,
+    pressed: boolean,
+    onClick: () => void,
+    text: string
+  ) => (
+    <button
+      type="button"
+      key={key}
+      aria-pressed={pressed}
+      className={`${CHIP_BASE} ${pressed ? CHIP_ACTIVE : CHIP_REST}`}
+      onClick={onClick}
+    >
+      {text}
+    </button>
+  );
+
   return (
-    <>
-      {!omitAllButton && (
-        <BaseButton
-          className={
-            isValidString(buttonClassName)
-              ? buttonClassName
-              : "mb-2 w-full text-center"
-          }
-          buttonState={!isActive ? ButtonState.Active : ButtonState.Default}
-          isToggle
-          key={-1}
-          onClick={() => onFilter(-1)}
-          size={buttonSize}
-        >
-          {buttonSize === ButtonSize.squaredSmall ? (
-            <>
-              <div>{t("common.filters.all")}</div>
-              <div>{itemStats && `(${itemStats.total})`}</div>
-            </>
-          ) : itemStats ? (
-            t("common.filters.allCount", { count: itemStats.total })
-          ) : (
-            t("common.filters.all")
-          )}
-        </BaseButton>
+    <div
+      role="group"
+      aria-label={label}
+      className="flex flex-wrap items-center gap-1.5"
+    >
+      <span aria-hidden="true" className={`${GROUP_LABEL} mr-1.5`}>
+        {label}
+      </span>
+      {!omitAllButton &&
+        chip(-1, !isActive, () => onFilter(-1), t("common.filters.all"))}
+      {options.map((option) =>
+        chip(
+          option.value,
+          option.value === filterValue,
+          () => onFilter(option.value),
+          option.label
+        )
       )}
-      {optionsList.map((item) => (
-        <BaseButton
-          className={
-            isValidString(buttonClassName)
-              ? buttonClassName
-              : "mb-2 w-full text-center"
-          }
-          buttonState={
-            item.value === filterValue
-              ? ButtonState.Active
-              : ButtonState.Default
-          }
-          isToggle
-          key={item.value}
-          onClick={() => onFilter(item.value)}
-          size={buttonSize}
-        >
-          {buttonSize === ButtonSize.squaredSmall ? (
-            <>
-              <div>{item.label}</div>
-              <div>
-                {itemStats &&
-                  `(${
-                    filterValue !== -1 && !isFiltered
-                      ? itemStats.partial[item.value]
-                      : itemStats.filtered[item.value]
-                  })`}
-              </div>
-            </>
-          ) : (
-            `${item.label} ${
-              itemStats
-                ? `(
-          ${
-            filterValue !== -1 && !isFiltered
-              ? itemStats.partial[item.value]
-              : itemStats.filtered[item.value]
-          }
-          )`
-                : ""
-            }`
-          )}
-        </BaseButton>
-      ))}
-    </>
+    </div>
   );
 };
 

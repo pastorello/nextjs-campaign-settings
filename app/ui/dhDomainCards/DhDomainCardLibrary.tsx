@@ -8,6 +8,7 @@ import DhDomainCardMetaField from "@/app/lib/definitions/enums/daggerheart/DhDom
 import DhDomainCard from "@/app/lib/definitions/interfaces/daggerheart/DhDomainCard";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import SelectButtonery from "../buttons/SelectButtonery";
+import FilterBar from "../containers/FilterBar";
 import DhDomainCardView from "./DhDomainCardView";
 import CardListViewSwitch, {
   cardListView,
@@ -24,12 +25,10 @@ export default function DhDomainCardLibrary(props: { items: DhDomainCard[] }) {
 
   return (
     <div className="w-full pt-5">
-      <div className="mb-2 grid grid-cols-6 gap-2 lg:grid-cols-11">
+      <FilterBar>
         <SelectButtonery fieldKey={DhDomainCardMetaField.cardLevel} />
-      </div>
-      <div className="mb-4 grid grid-cols-4 gap-2">
         <SelectButtonery fieldKey={DhDomainCardMetaField.cardType} />
-      </div>
+      </FilterBar>
       <div className="mb-4 flex justify-end">
         <CardListViewSwitch />
       </div>

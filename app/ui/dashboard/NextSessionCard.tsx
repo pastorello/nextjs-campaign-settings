@@ -125,7 +125,7 @@ export default function NextSessionCard({
           to={`${campaignPath}/calendar`}
           variant={ButtonVariant.secondary}
         >
-          <CalendarDaysIcon aria-hidden="true" className="h-5 w-5" />
+          <CalendarDaysIcon aria-hidden="true" className="mr-2 h-5 w-5" />
           {t("calendar")}
         </BaseButton>
         {adventure && (

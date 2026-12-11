@@ -6,7 +6,7 @@ import CampaignSettingsLogo from "@/app/ui/icons/CampaignSettingsLogo";
  */
 export default function AuthBrandPanel() {
   return (
-    <div className="flex w-full items-center justify-center rounded-lg bg-accent h-20 p-3 md:h-36 text-on-accent">
+    <div className="flex w-full items-center justify-center rounded-lg bg-accent px-6 py-8 text-on-accent">
       <CampaignSettingsLogo size="lg" />
     </div>
   );

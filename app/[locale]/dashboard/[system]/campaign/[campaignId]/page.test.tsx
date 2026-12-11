@@ -27,8 +27,18 @@ const redirect = vi.fn((_args: unknown) => {
   throw new Error("NEXT_REDIRECT");
 });
 vi.mock("@/i18n/navigation", () => ({
-  Link: ({ href, children }: { href: string; children: React.ReactNode }) => (
-    <a href={href}>{children}</a>
+  Link: ({
+    href,
+    children,
+    ...rest
+  }: {
+    href: string;
+    children: React.ReactNode;
+    "aria-current"?: "page";
+  }) => (
+    <a href={href} aria-current={rest["aria-current"]}>
+      {children}
+    </a>
   ),
   redirect: (args: unknown) => redirect(args),
 }));
@@ -119,10 +129,10 @@ vi.mock("next/navigation", () => ({
 
 import CampaignPage, { generateMetadata } from "./page";
 
-function routeProps(system = "dnd5e", campaignId = "1") {
+function routeProps(system = "dnd5e", campaignId = "1", tab?: string) {
   return {
     params: Promise.resolve({ locale: "it", system, campaignId }),
-    searchParams: Promise.resolve({}),
+    searchParams: Promise.resolve(tab === undefined ? {} : { tab }),
   };
 }
 
@@ -232,7 +242,7 @@ describe("Campaign page (SPEC-013 T7)", () => {
     );
     expect(screen.getByTestId("campaign-actions")).toHaveTextContent("true");
     expect(screen.getByTestId("adventure-ladder")).toBeInTheDocument();
-    expect(screen.getByTestId("campaign-players")).toBeInTheDocument();
+    expect(screen.getByTestId("players-summary")).toBeInTheDocument();
   });
 
   it("shows the campaign header and its adventure ladder once a campaign exists", async () => {
@@ -243,16 +253,43 @@ describe("Campaign page (SPEC-013 T7)", () => {
     expect(screen.getByTestId("campaign-header")).toBeInTheDocument();
     expect(screen.getByTestId("adventure-ladder")).toBeInTheDocument();
     expect(fetchAdventureSceneProgress).toHaveBeenCalledWith([10, 11]);
+    // SPEC-037 T5: the other tabs are not rendered, only linked.
+    expect(screen.queryByTestId("campaign-players")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "campaign.tabs.adventures" })
+    ).toHaveAttribute("aria-current", "page");
+    expect(
+      screen.getByRole("link", { name: "campaign.tabs.players" })
+    ).toHaveAttribute("href", "/dashboard/dnd5e/campaign/1?tab=players");
+  });
+
+  it("opens the players tab from ?tab=players (SPEC-037 T5)", async () => {
+    fetchCampaign.mockResolvedValue(campaign);
+
+    render(await CampaignPage(routeProps("dnd5e", "1", "players")));
+
     // SPEC-022 T5: the campaign's players, for this campaign.
     expect(screen.getByTestId("campaign-players")).toHaveTextContent(
       String(campaign.id)
     );
+    expect(screen.queryByTestId("adventure-ladder")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "campaign.tabs.players" })
+    ).toHaveAttribute("aria-current", "page");
+  });
+
+  it("reads an unknown tab as the adventures", async () => {
+    fetchCampaign.mockResolvedValue(campaign);
+
+    render(await CampaignPage(routeProps("dnd5e", "1", "other")));
+
+    expect(screen.getByTestId("adventure-ladder")).toBeInTheDocument();
   });
 
   it("reads the campaign in the address, not the system's first", async () => {
     fetchCampaign.mockResolvedValue({ ...campaign, id: 2 });
 
-    render(await CampaignPage(routeProps("dnd5e", "2")));
+    render(await CampaignPage(routeProps("dnd5e", "2", "players")));
 
     expect(fetchCampaign).toHaveBeenCalledWith(2);
     expect(screen.getByTestId("campaign-players")).toHaveTextContent("2");
@@ -273,10 +310,10 @@ describe("Campaign page — calendar (SPEC-014 T6)", () => {
     fetchAdventureSceneProgress.mockResolvedValue({});
   });
 
-  it("links to the campaign calendar", async () => {
+  it("links to the campaign calendar, on the calendar tab", async () => {
     fetchCampaign.mockResolvedValue(campaign);
 
-    render(await CampaignPage(routeProps()));
+    render(await CampaignPage(routeProps("dnd5e", "1", "calendar")));
 
     expect(
       screen.getByRole("link", { name: "calendar.campaign.link" })
@@ -302,7 +339,7 @@ describe("Campaign page — calendar (SPEC-014 T6)", () => {
       event(5, 900),
     ]);
 
-    render(await CampaignPage(routeProps()));
+    render(await CampaignPage(routeProps("dnd5e", "1", "calendar")));
 
     expect(fetchCampaignEvents).toHaveBeenCalledWith(1);
     const items = screen.getByTestId("upcoming-events").querySelectorAll("li");

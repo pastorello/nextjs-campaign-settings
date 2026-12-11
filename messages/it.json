@@ -1291,7 +1291,12 @@
   },
   "campaign": {
     "page": {
-      "title": "Campagna"
+      "title": "Campagna",
+      "breadcrumb": "Percorso",
+      "campaigns": "Campagne",
+      "aside": "La campagna in breve",
+      "playersCount": "{count, plural, =0 {Nessun giocatore} one {# giocatore} other {# giocatori}}",
+      "managePlayers": "Gestisci"
     },
     "list": {
       "players": "{count, plural, one {# giocatore} other {# giocatori}}",
@@ -1359,6 +1364,12 @@
       "archived": "Campagna archiviata.",
       "restored": "Campagna riattivata.",
       "banner": "Questa campagna è archiviata: non compare nell'elenco e i suoi giocatori non la vedono. Nulla è stato modificato o eliminato; riattivala per riportarla com'era."
+    },
+    "tabs": {
+      "label": "Sezioni della campagna",
+      "adventures": "Avventure",
+      "calendar": "Calendario",
+      "players": "Giocatori"
     }
   },
   "adventure": {

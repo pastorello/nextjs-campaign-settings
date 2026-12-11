@@ -22,6 +22,10 @@ import CampaignPlayersSection from "@/app/ui/campaigns/CampaignPlayers";
 import UpcomingEvents from "@/app/ui/calendar/UpcomingEvents";
 import TodayWidget from "@/app/ui/calendar/TodayWidget";
 import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
+import Card from "@/app/ui/containers/Card";
+import { dataLabelClass } from "@/app/ui/containers/DataCard";
+import DetailLayout from "@/app/ui/containers/DetailLayout";
+import TabNav from "@/app/ui/containers/TabNav";
 
 /** How many upcoming events the campaign page shows (SPEC-014 §9, 5). */
 const UPCOMING_COUNT = 3;
@@ -52,9 +56,15 @@ export async function generateMetadata(): Promise<Metadata> {
  *
  * Under the header sits the campaign's current day (SPEC-036): date, hour,
  * light, moon, zodiac, climate and weather, managed in a modal.
+ *
+ * SPEC-037 T5 lays it out as tabs (`?tab=`): the adventures (the default),
+ * the calendar (its link and the upcoming events) and the players. The
+ * current day and a summary of the players sit in a side column beside
+ * every tab.
  */
 export default async function CampaignPage({
   params,
+  searchParams,
 }: PageProps<"/[locale]/dashboard/[system]/campaign/[campaignId]">) {
   const { campaignId, system, locale } = await params;
   // `[system]/layout.tsx` has already 404ed this; the guard narrows the type.
@@ -73,6 +83,7 @@ export default async function CampaignPage({
     });
   }
 
+  const tab = campaignTabOf((await searchParams).tab);
   const t = await getTranslations();
 
   const [progress, calendar, players, destinations] = await Promise.all([
@@ -85,70 +96,151 @@ export default async function CampaignPage({
     fetchCampaigns(system),
   ]);
 
+  const pagePath = dashboardPath(system, `/campaign/${campaign.id}`);
+  const tabHref = (key: CampaignTab) =>
+    key === "adventures" ? pagePath : `${pagePath}?tab=${key}`;
+
+  const aside = (
+    <>
+      {calendar && (
+        <TodayWidget
+          campaignId={campaign.id}
+          today={{
+            currentDay: campaign.currentDay,
+            currentHour: campaign.currentHour,
+            temperature: campaign.temperature,
+            environment: campaign.environment,
+            weatherSeed: campaign.weatherSeed,
+          }}
+          systems={calendar.systems}
+          displaySystem={calendar.displaySystem}
+          moonReferenceDay={calendar.moonReferenceDay}
+        />
+      )}
+      <Card
+        compact
+        className="flex flex-col gap-2"
+        data-testid="players-summary"
+      >
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className={dataLabelClass}>{t("campaign.players.title")}</h2>
+          <Link
+            href={tabHref("players")}
+            className="text-accent hover:underline"
+          >
+            {t("campaign.page.managePlayers")}
+          </Link>
+        </div>
+        <p className="font-semibold">
+          {t("campaign.page.playersCount", { count: players.members.length })}
+        </p>
+        {players.members.length > 0 && (
+          <ul className="flex flex-col gap-1 text-ink-muted">
+            {players.members.map((member) => (
+              <li key={member.id}>{member.name}</li>
+            ))}
+          </ul>
+        )}
+      </Card>
+    </>
+  );
+
   // The synopsis is formatted text (SPEC-019 T5), shown by the header and
   // opened by its edit form; the upcoming events show titles only.
   return (
     <ResolvedRecordLinks values={[campaign.synopsis]} system={system}>
-      <div>
+      <div className="flex flex-col gap-6">
+        <nav
+          aria-label={t("campaign.page.breadcrumb")}
+          className="text-ink-muted"
+        >
+          <Link
+            href={dashboardPath(system, "/campaign")}
+            className="text-accent hover:underline"
+          >
+            {t("campaign.page.campaigns")}
+          </Link>{" "}
+          / <span aria-current="page">{campaign.title}</span>
+        </nav>
         {campaign.archivedAt && (
           <p
             role="status"
             data-testid="archived-banner"
-            className="mb-4 rounded-md border border-ornament bg-surface-alt p-3 text-sm text-ink"
+            className="rounded-md border border-ornament bg-surface-alt p-3 text-sm text-ink"
           >
             {t("campaign.archive.banner")}
           </p>
         )}
-        <CampaignHeader campaign={campaign} />
-        <div className="mt-2">
+        <div>
+          <CampaignHeader campaign={campaign} />
           <CampaignActions
             campaignId={campaign.id}
             archived={campaign.archivedAt !== null}
             system={system}
           />
         </div>
-        {calendar && (
-          <TodayWidget
-            campaignId={campaign.id}
-            today={{
-              currentDay: campaign.currentDay,
-              currentHour: campaign.currentHour,
-              temperature: campaign.temperature,
-              environment: campaign.environment,
-              weatherSeed: campaign.weatherSeed,
-            }}
-            systems={calendar.systems}
-            displaySystem={calendar.displaySystem}
-            moonReferenceDay={calendar.moonReferenceDay}
-          />
-        )}
-        <Link
-          href={dashboardPath(system, `/campaign/${campaign.id}/calendar`)}
-          className="mt-4 inline-block text-accent underline"
-        >
-          {t("calendar.campaign.link")}
-        </Link>
-        {calendar?.upcoming && (
-          <UpcomingEvents
-            upcoming={calendar.upcoming}
-            displaySystem={calendar.displaySystem}
-            campaignId={campaign.id}
-            system={system}
-          />
-        )}
-        <AdventureLadder
-          campaignId={campaign.id}
-          adventures={campaign.adventures}
-          progress={progress}
-          copyDestinations={destinations.map(({ id, title }) => ({
-            id,
-            title,
+        <TabNav
+          label={t("campaign.tabs.label")}
+          current={tab}
+          items={CAMPAIGN_TABS.map((key) => ({
+            key,
+            label: t(`campaign.tabs.${key}`),
+            href: tabHref(key),
           }))}
         />
-        <CampaignPlayersSection campaignId={campaign.id} players={players} />
+        <DetailLayout aside={aside} asideLabel={t("campaign.page.aside")}>
+          {tab === "adventures" && (
+            <AdventureLadder
+              campaignId={campaign.id}
+              adventures={campaign.adventures}
+              progress={progress}
+              copyDestinations={destinations.map(({ id, title }) => ({
+                id,
+                title,
+              }))}
+            />
+          )}
+          {tab === "calendar" && (
+            <div className="flex flex-col gap-4">
+              <Link
+                href={dashboardPath(
+                  system,
+                  `/campaign/${campaign.id}/calendar`
+                )}
+                className="self-start text-accent underline"
+              >
+                {t("calendar.campaign.link")}
+              </Link>
+              {calendar?.upcoming && (
+                <UpcomingEvents
+                  upcoming={calendar.upcoming}
+                  displaySystem={calendar.displaySystem}
+                  campaignId={campaign.id}
+                  system={system}
+                />
+              )}
+            </div>
+          )}
+          {tab === "players" && (
+            <CampaignPlayersSection
+              campaignId={campaign.id}
+              players={players}
+            />
+          )}
+        </DetailLayout>
       </div>
     </ResolvedRecordLinks>
   );
+}
+
+/** The campaign page's tabs (SPEC-037 §5.7), the first the default. */
+const CAMPAIGN_TABS = ["adventures", "calendar", "players"] as const;
+type CampaignTab = (typeof CAMPAIGN_TABS)[number];
+
+/** `?tab=`, anything unknown reading as the adventures. */
+function campaignTabOf(value: string | string[] | undefined): CampaignTab {
+  const single = Array.isArray(value) ? value[0] : value;
+  return CAMPAIGN_TABS.find((tab) => tab === single) ?? "adventures";
 }
 
 /**

@@ -107,8 +107,8 @@ test.describe("campaign calendar", () => {
       "upcoming"
     );
 
-    // --- The campaign page shows the future one coming up ----------------
-    await page.goto(campaign);
+    // --- The campaign page's calendar tab shows the future one coming up --
+    await page.goto(`${campaign}?tab=calendar`);
     const upcoming = page.getByTestId("upcoming-events");
     await expect(upcoming).toContainText(futureTitle);
     await expect(upcoming).not.toContainText(pastTitle);
@@ -163,11 +163,13 @@ test.describe("campaign calendar", () => {
     // The campaign's page links to its own calendar.
     const last = calendars.slice(-1)[0];
     if (!last) throw new Error("no campaign was created");
-    await page.goto(last.path);
+    await page.goto(`${last.path}?tab=calendar`);
     await page
       .getByRole("link", { name: messages.calendar.campaign.link })
       .click();
     await expect(page).toHaveURL(new RegExp(`${last.path}/calendar$`));
+    // The grid is the default view (SPEC-037 T5); the event is on the list.
+    await page.goto(`${last.path}/calendar?view=list`);
     await settle(page);
     await expect(eventItem(page, last.title)).toBeVisible();
 

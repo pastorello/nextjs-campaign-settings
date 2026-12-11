@@ -143,7 +143,7 @@ export default function GeographyExplorer({
     // `data-full-height` asks the dashboard layout for its thin margin
     // (SPEC-037 T5): the map fills the pane below the header, framed.
     <div data-full-height className="flex h-full flex-col overflow-hidden">
-      <div className="mb-3 flex flex-none items-center gap-4">
+      <div className="mb-4 flex flex-none items-center gap-4">
         <PageHeader>{current.title}</PageHeader>
       </div>
       <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-lg border border-rule">

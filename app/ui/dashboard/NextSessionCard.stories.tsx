@@ -3,6 +3,7 @@ import { expect } from "storybook/test";
 
 import { human, today } from "@/.storybook/fixtures/calendar";
 import AdventureStatus from "@/app/lib/definitions/enums/campaign/AdventureStatus";
+import { dashboardPath } from "@/i18n/dashboardPath";
 import NextSessionCard from "./NextSessionCard";
 
 /**
@@ -44,10 +45,10 @@ export const Default: Story = {
     await expect(canvas.getByText(/Le miniere di Valleferro/)).toBeVisible();
     await expect(
       canvas.getByRole("link", { name: "Apri l'avventura" })
-    ).toHaveAttribute("href", "/dashboard/dnd5e/adventure/3");
+    ).toHaveAttribute("href", dashboardPath("dnd5e", "/adventure/3"));
     await expect(
       canvas.getByRole("link", { name: "Calendario" })
-    ).toHaveAttribute("href", "/dashboard/dnd5e/campaign/1/calendar");
+    ).toHaveAttribute("href", dashboardPath("dnd5e", "/campaign/1/calendar"));
   },
 };
 
@@ -72,7 +73,7 @@ export const NothingToPrepare: Story = {
     await expect(canvas.getByText("Nessuna data impostata")).toBeVisible();
     await expect(
       canvas.getByRole("link", { name: "Apri la campagna" })
-    ).toHaveAttribute("href", "/dashboard/dnd5e/campaign/1");
+    ).toHaveAttribute("href", dashboardPath("dnd5e", "/campaign/1"));
   },
 };
 
@@ -82,6 +83,6 @@ export const NoCampaign: Story = {
   play: async ({ canvas }) => {
     await expect(
       canvas.getByRole("link", { name: "Crea una campagna" })
-    ).toHaveAttribute("href", "/dashboard/dnd5e/campaign");
+    ).toHaveAttribute("href", dashboardPath("dnd5e", "/campaign"));
   },
 };

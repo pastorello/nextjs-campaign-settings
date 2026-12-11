@@ -60,6 +60,9 @@ export function useMapImageOverlay({
     if (!isValidString(mapUrl)) return;
 
     let cancelled = false;
+    // The loaded image's bounds, once known — what a resize re-fills to.
+    let loadedBounds: L.LatLngBoundsExpression | null = null;
+    let resizeObserver: ResizeObserver | null = null;
 
     // The dynamic `import()` is the only genuinely async step; everything
     // that follows (building the overlay, committing state) runs in this
@@ -118,6 +121,67 @@ export function useMapImageOverlay({
             frame();
             map.setMaxBounds(limit);
           };
+
+          // Frames the loaded image so it *fills* the map's area — "cover",
+          // not "contain" (2026-12-11, the DM: the map opened too small).
+          // `getBoundsZoom(b, true)` is the zoom at which the image covers
+          // the container on both axes, so no blank band shows on either
+          // side; the plain `getBoundsZoom(b)` (the whole image visible) is
+          // kept as the floor, so zooming out to see all of it still works.
+          // `WorldMap` gives the map `zoomSnap: 0`, so the cover zoom is
+          // exact instead of rounded up to a whole level.
+          //
+          // TD-87 still holds: the floor sits strictly below the opening
+          // zoom (`computeMinZoom`). TD-121: the container is re-measured
+          // right before it is read. TD-153: the bounds go on after the
+          // view. Wrapped in `runWithoutClosing`, and `animate: false`, for
+          // the same context-menu reason as the interim framing below — the
+          // image's `load` (and a resize) can land while a menu is open.
+          const fillWith = (fitted: L.LatLngBoundsExpression) => {
+            const [[south, west], [north, east]] = fitted as [
+              L.LatLngTuple,
+              L.LatLngTuple,
+            ];
+            runWithoutClosing(() => {
+              map.setMinZoom(-Infinity);
+              map.invalidateSize({ animate: false });
+              const fitZoom = map.getBoundsZoom(fitted);
+              const coverZoom = map.getBoundsZoom(fitted, true);
+              frameThenRestrict(fitted, () => {
+                map.setView(
+                  [(south + north) / 2, (west + east) / 2],
+                  coverZoom,
+                  { animate: false }
+                );
+                // The floor goes on only *after* the view. Leaflet's
+                // `setMinZoom` zooms a map that sits below the new floor up
+                // to it, with an *animated* `setZoom` deferred to the next
+                // frame — and the interim framing leaves the map at the
+                // stored zoom (-2 by default), below it. That deferred zoom
+                // landed after this `setView` and won, so the map opened at
+                // the floor (one step below the fit, TD-87's headroom): the
+                // image at about half the area, the DM's "too small" report.
+                map.setMinZoom(computeMinZoom(fitZoom, coverZoom));
+              });
+            });
+          };
+
+          // Re-fill when the map's area changes size (window resize,
+          // sidebar, fullscreen) — Leaflet only tracks the window, and the
+          // fill is only right for the size it was measured at. Inert until
+          // the image has loaded, and on the observer's first callback,
+          // which only reports the size the map already has.
+          if (typeof ResizeObserver !== "undefined") {
+            const container = map.getContainer();
+            let lastSize = `${container.clientWidth}x${container.clientHeight}`;
+            resizeObserver = new ResizeObserver(() => {
+              const size = `${container.clientWidth}x${container.clientHeight}`;
+              if (size === lastSize) return;
+              lastSize = size;
+              if (loadedBounds) fillWith(loadedBounds);
+            });
+            resizeObserver.observe(container);
+          }
 
           image.addTo(map);
           setCurrentImage(image);
@@ -212,41 +276,9 @@ export function useMapImageOverlay({
             image.setBounds(L.latLngBounds(southWest, northEast));
             image.setOpacity(1);
             setEffectiveBounds(fittedBounds);
+            loadedBounds = fittedBounds;
 
-            // TD-87, same reasoning as the interim framing above: the
-            // floor is re-measured against the corrected bounds (fixing
-            // bounds without re-fitting the floor to match would leave the
-            // floor stale, still measured against the stored/default
-            // square) — loosened first so `getBoundsZoom` reports the real
-            // fit rather than the floor just set above. `fitBounds` below
-            // is what the map is about to open at, so it doubles as its
-            // own `openZoom`.
-            //
-            // This whole re-fit is wrapped in `runWithoutClosing`: it fires
-            // whenever the browser finishes loading the image, which is
-            // asynchronous and can land well after mount — including while
-            // a DM has the right-click context menu open. `fitBounds`
-            // changes the zoom, and Leaflet fires `zoomstart` for that
-            // exactly as it does for the DM's own wheel or pinch, so
-            // unwrapped it closed the menu (and detached its "Aggiungi
-            // luogo" button) mid-click in CI, a real regression this fixes
-            // rather than a flaky test.
-            runWithoutClosing(() => {
-              map.setMinZoom(-Infinity);
-              // TD-121, same reasoning as the interim framing above — the
-              // image's `load` event is exactly the asynchronous case where
-              // `LeafletMap`'s own delayed `invalidateSize` may not have
-              // fired yet.
-              map.invalidateSize({ animate: false });
-              const fitZoom = map.getBoundsZoom(fittedBounds);
-              map.setMinZoom(computeMinZoom(fitZoom, fitZoom));
-              // Same `animate: false` reasoning as the interim framing
-              // above — this re-fit is the case that actually bit in CI —
-              // and the same bounds-after-view order (TD-153).
-              frameThenRestrict(fittedBounds, () => {
-                map.fitBounds(fittedBounds, { animate: false });
-              });
-            });
+            fillWith(fittedBounds);
           });
         }
       })
@@ -256,6 +288,7 @@ export function useMapImageOverlay({
 
     return () => {
       cancelled = true;
+      resizeObserver?.disconnect();
     };
     // `currentImage` is read (to remove the previous overlay) and set by this
     // effect; adding it to the dependency list would re-run the effect every

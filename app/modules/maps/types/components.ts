@@ -13,6 +13,10 @@ export interface LeafletMapProps {
   zoom?: number;
   minZoom?: number;
   maxZoom?: number;
+  /** Leaflet's `zoomSnap` — `0` allows any fractional zoom. Leaflet's default (1) when omitted. */
+  zoomSnap?: number;
+  /** Leaflet's `maxBoundsViscosity` — `1` stops a drag at the `maxBounds` edge. Leaflet's default (0) when omitted. */
+  maxBoundsViscosity?: number;
   className?: string;
   children?: ReactNode;
   onClick?: (lat: number, lng: number) => void;

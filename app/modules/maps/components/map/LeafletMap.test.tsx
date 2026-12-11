@@ -96,6 +96,37 @@ describe("LeafletMap", () => {
     expect(setMap).toHaveBeenCalledWith(fakeMapInstance);
   });
 
+  it("passes zoomSnap and maxBoundsViscosity through only when given", async () => {
+    render(
+      <Wrapper setMap={vi.fn()}>
+        <LeafletMap zoomSnap={0} maxBoundsViscosity={1} />
+      </Wrapper>
+    );
+
+    await waitFor(() => {
+      expect(mapConstructor).toHaveBeenCalled();
+    });
+    expect(mapConstructor).toHaveBeenLastCalledWith(
+      expect.any(HTMLElement),
+      expect.objectContaining({ zoomSnap: 0, maxBoundsViscosity: 1 })
+    );
+  });
+
+  it("leaves Leaflet's own zoomSnap and maxBoundsViscosity defaults when omitted", async () => {
+    render(
+      <Wrapper setMap={vi.fn()}>
+        <LeafletMap />
+      </Wrapper>
+    );
+
+    await waitFor(() => {
+      expect(mapConstructor).toHaveBeenCalled();
+    });
+    const options = mapConstructor.mock.lastCall?.[1] as object;
+    expect(options).not.toHaveProperty("zoomSnap");
+    expect(options).not.toHaveProperty("maxBoundsViscosity");
+  });
+
   // The click-wiring effect's dependency array is [onClick], not tied to
   // whether the (async) map init has finished — so on first mount, with
   // mapRef.current still null, it wires nothing. It only attaches once

@@ -84,3 +84,4 @@ feature.
 | 033 | [Export and import the setting](./033-export.md) | Agreed 2026-10-15 | 5 |
 | 034 | [Lighthouse (Core Web Vitals) checks in CI](./034-lighthouse-in-ci.md) | Agreed 2026-10-15 | 5 |
 | 035 | [A design system: "Pergamena e inchiostro"](./035-design-system.md) | Shipped 2026-12-09 | 5 |
+| 036 | [The campaign's current day](./036-campaign-current-day.md) | Shipped 2026-12-11 | 5 |

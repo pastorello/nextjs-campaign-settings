@@ -306,22 +306,31 @@ model users {
 // `@map` — the Italian columns elsewhere are legacy decoupled by `@map`,
 // not a convention to extend (CLAUDE.md, Language conventions).
 model campaign {
-  id         Int      @id @default(autoincrement())
-  title      String
-  synopsis   String?
-  partySize  Int      @default(4)
+  id          Int       @id @default(autoincrement())
+  title       String
+  synopsis    String?
+  partySize   Int       @default(4)
   // SPEC-018 T3 / ADR-0013 rule 9: the game system's URL slug, a closed
   // vocabulary in code (`GAME_SYSTEMS`), like `adventure.status`. The
   // default backfills every campaign that existed before systems did.
-  system     String   @default("dnd5e")
+  system      String    @default("dnd5e")
   // SPEC-014 T2 — the campaign's "today", a universal day number (§5.5).
   // Null = no today set, so nothing reads as past.
-  currentDay Int?
+  currentDay  Int?
+  // SPEC-036 — the rest of the campaign's "now": the hour (0–23; null =
+  // none set), PF2's temperature category and environment (closed
+  // vocabularies in code, `TemperatureBand` / `WorldEnvironment`), and the
+  // weather's re-roll count, which keeps a generated sky stable until the
+  // DM asks for another.
+  currentHour Int?
+  temperature String    @default("normal")
+  environment String    @default("plains")
+  weatherSeed Int       @default(0)
   // SPEC-032 T4: null = active. A timestamp rather than a boolean so the
   // list can say when it was put away. Nothing is deleted or cascaded by it.
-  archivedAt DateTime?
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  archivedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 
   adventures       adventure[]
   calendarEvents   calendarEvent[]

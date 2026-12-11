@@ -79,3 +79,52 @@ The table is `ZODIAC_STARTS` in `app/lib/calendar/zodiacSignOf.ts`; change the
 two together. Month and sign names here are the Gregorian and English ones for
 reference only — in the app, month names come from each date system and sign
 and phase names from the message catalogues.
+
+## Daylight
+
+[SPEC-036](../specs/036-campaign-current-day.md) names the light of an hour
+roughly. Day length follows a northern mid-latitude year: 12 hours at the
+spring equinox (21 March), about 15½ at midsummer and 8½ at midwinter,
+`12 + 3.5 · sin(2π · (dayOfYear − 79) / 365)`, centred on noon. With dawn
+and dusk the sunrise and sunset hours rounded, an hour (0–23) reads as:
+
+| Hour                              | Period     |
+| --------------------------------- | ---------- |
+| 00                                | Midnight   |
+| 01 up to the hour before dawn − 1 | Deep night |
+| dawn − 1 and dawn                 | Dawn       |
+| after dawn, before 12             | Morning    |
+| 12                                | Noon       |
+| after 12, before dusk − 1         | Afternoon  |
+| dusk − 1 and dusk                 | Sunset     |
+| after dusk to 23                  | Evening    |
+
+The code is `app/lib/calendar/daylightPeriodOf.ts`. Seasons split at 21 March,
+21 June, 23 September and 21 December (`seasonOf.ts`).
+
+## Weather
+
+SPEC-036's generator (`app/lib/weather/generateWeather.ts`) is seeded by the
+campaign, the day and the DM's re-roll count, so it is stable until re-rolled.
+The day's pattern — wet or dry, cloud cover, wind — is drawn once per day;
+each six-hour part of the day (00–05, 06–11, 12–17, 18–23) varies it.
+
+- **Wet days:** a base chance per environment (desert 5 %, swamp 45 %, plains
+  25 %, …), scaled by season (autumn ×1.3, spring ×1.2, summer ×0.75) and cut
+  by heat (×0.5 from mild heat, ×0.2 from extreme heat). Rain falls in about
+  two parts in three of a wet day.
+- **What falls** depends on the temperature: snow from severe cold down,
+  snow or sleet in mild cold, otherwise drizzle, rain or heavy rain; summer or
+  hot afternoons and evenings can bring thunderstorms, spring rarely hail,
+  volcanic land ash.
+- **Wind** leans on exposure: mountains, the open sea, the air and the ice are
+  windier, forests and towns sheltered.
+- **Conditions:** fog or mist on calm, dry nights and mornings (likelier in
+  swamps, by water, in autumn and winter); heat haze on clear hot days;
+  sandstorms in windy deserts; blizzards in windy snow; aurorae on clear
+  arctic nights; ash clouds over volcanic land; a sea of clouds below aerial
+  places; rough seas in wind. Undersea and underground have no sky: only
+  currents and water clarity, or still air, draughts and dripping.
+
+The weights are tuned for plausibility, not measured; change them here and in
+the code together.

@@ -4,11 +4,23 @@ import Campaign from "@/app/lib/definitions/interfaces/campaign/Campaign";
 import Adventure from "@/app/lib/definitions/interfaces/campaign/Adventure";
 import AdventureStatus from "@/app/lib/definitions/enums/campaign/AdventureStatus";
 import { isGameSystem } from "@/app/lib/definitions/GameSystem";
+import { isTemperatureBand } from "@/app/lib/weather/TemperatureBand";
+import type TemperatureBand from "@/app/lib/weather/TemperatureBand";
+import { isWorldEnvironment } from "@/app/lib/weather/WorldEnvironment";
+import type WorldEnvironment from "@/app/lib/weather/WorldEnvironment";
 
 export interface CampaignWithAdventures extends Campaign {
   adventures: Adventure[];
   /** The campaign's "today", a universal day; `null` = not set (SPEC-014 §5.5). */
   currentDay: number | null;
+  /** The hour of that day, 0–23; `null` = not set (SPEC-036 §5.2). */
+  currentHour: number | null;
+  /** PF2's temperature category where the party is (SPEC-036 §5.5). */
+  temperature: TemperatureBand;
+  /** PF2's environment the party is in (SPEC-036 §5.5). */
+  environment: WorldEnvironment;
+  /** The weather's re-roll count (SPEC-036 §5.4). */
+  weatherSeed: number;
   /** When the campaign was archived; `null` = active (SPEC-032 §5.6). */
   archivedAt: Date | null;
 }
@@ -42,6 +54,10 @@ export default async function fetchCampaignById(
         synopsis: true,
         partySize: true,
         currentDay: true,
+        currentHour: true,
+        temperature: true,
+        environment: true,
+        weatherSeed: true,
         archivedAt: true,
         system: true,
         adventures: {
@@ -77,12 +93,30 @@ export default async function fetchCampaignById(
     );
   }
 
+  // Both are raw `String` columns (SPEC-036), written only through
+  // `updateCampaignToday`'s enum validators — anything else is corrupt.
+  if (
+    !isTemperatureBand(row.temperature) ||
+    !isWorldEnvironment(row.environment)
+  ) {
+    throw toDatabaseError(
+      "fetching the campaign",
+      new Error(
+        `Campaign ${row.id} has an unknown temperature "${row.temperature}" or environment "${row.environment}".`
+      )
+    );
+  }
+
   return {
     id: row.id,
     title: row.title,
     synopsis: row.synopsis,
     partySize: row.partySize,
     currentDay: row.currentDay,
+    currentHour: row.currentHour,
+    temperature: row.temperature,
+    environment: row.environment,
+    weatherSeed: row.weatherSeed,
     archivedAt: row.archivedAt,
     system: row.system,
     // `status` is a raw `String` column (SPEC-013 §6); the three values

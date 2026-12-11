@@ -85,6 +85,17 @@ vi.mock("@/app/ui/campaigns/CampaignPlayers", () => ({
   ),
 }));
 
+vi.mock("@/app/lib/data/calendar/fetchCalendarSettings", () => ({
+  default: () => Promise.resolve({ moonNewMoonDay: null }),
+}));
+
+// SPEC-036: the current-day card; its own behaviour is TodayPanel's test.
+vi.mock("@/app/ui/calendar/TodayWidget", () => ({
+  default: ({ today }: { today: { currentDay: number | null } }) => (
+    <div data-testid="today-widget">{String(today.currentDay)}</div>
+  ),
+}));
+
 vi.mock("@/app/ui/calendar/UpcomingEvents", () => ({
   default: ({
     upcoming,
@@ -122,6 +133,10 @@ const campaign = {
   partySize: 5,
   archivedAt: null,
   currentDay: null,
+  currentHour: null,
+  temperature: "normal",
+  environment: "plains",
+  weatherSeed: 0,
   system: "dnd5e",
   adventures: [{ id: 10 }, { id: 11 }],
 };
@@ -296,5 +311,13 @@ describe("Campaign page — calendar (SPEC-014 T6)", () => {
       "Event 3@500",
       "Event 2@760",
     ]);
+  });
+
+  it("shows the current-day card, with or without a day set (SPEC-036)", async () => {
+    fetchCampaign.mockResolvedValue({ ...campaign, currentDay: 400 });
+
+    render(await CampaignPage(routeProps()));
+
+    expect(screen.getByTestId("today-widget")).toHaveTextContent("400");
   });
 });

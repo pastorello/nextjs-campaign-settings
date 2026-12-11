@@ -1,5 +1,6 @@
 "use client";
 
+import { SELECT_TONE_CLASSES, type SelectTone } from "./selectTone";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 
@@ -13,7 +14,11 @@ const localeNames: Record<(typeof routing.locales)[number], string> = {
   en: "English",
 };
 
-export default function LocaleSwitcher() {
+export default function LocaleSwitcher({
+  tone = "panel",
+}: {
+  tone?: SelectTone;
+}) {
   const t = useTranslations("common.nav");
   const locale = useLocale();
   const pathname = usePathname();
@@ -24,7 +29,7 @@ export default function LocaleSwitcher() {
     <select
       aria-label={t("language")}
       value={locale}
-      className="w-full rounded-md border border-rule-strong bg-surface-raised p-2 text-sm font-medium text-ink hover:text-accent"
+      className={SELECT_TONE_CLASSES[tone]}
       onChange={(event) => {
         router.replace(
           { pathname, query: Object.fromEntries(searchParams) },

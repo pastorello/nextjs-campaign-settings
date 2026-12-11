@@ -10,7 +10,7 @@ import SystemSwitcher from "./SystemSwitcher";
 import { dashboardPath } from "@/i18n/dashboardPath";
 
 /**
- * The sidebar's three switches: game system (ADR-0013), language (ADR-0006)
+ * The header's three switches: game system (ADR-0013), language (ADR-0006)
  * and, for a player in several campaigns, the campaign (SPEC-022).
  */
 const meta = {

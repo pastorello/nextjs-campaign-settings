@@ -179,7 +179,8 @@ test.describe("place repositioning (TD-71, SPEC-005 §5.B)", () => {
     // the right-click instead of the map.
     await chooseFromContextMenu(
       page,
-      { x: 300, y: 500 },
+      // y 400: SPEC-037's header left the map ~445px tall at 1280×720.
+      { x: 300, y: 400 },
       messages.geography.contextMenu.addPlace.trigger
     );
     await page

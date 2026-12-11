@@ -1,11 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-const sideNav = vi.fn();
-vi.mock("@/app/ui/dashboard/sidenav", () => ({
+const header = vi.fn();
+vi.mock("@/app/ui/dashboard/DashboardHeader", () => ({
   default: ({ viewer }: { viewer: unknown }) => {
-    sideNav(viewer);
-    return <nav data-testid="sidenav" />;
+    header(viewer);
+    return <header data-testid="dashboard-header" />;
   },
 }));
 
@@ -36,10 +36,10 @@ async function renderLayout(system: string) {
 }
 
 describe("dashboard Layout", () => {
-  it("renders the side nav alongside its children for a known system", async () => {
+  it("renders the header above its children for a known system (SPEC-037)", async () => {
     await renderLayout("dnd5e");
 
-    expect(screen.getByTestId("sidenav")).toBeInTheDocument();
+    expect(screen.getByTestId("dashboard-header")).toBeInTheDocument();
     expect(screen.getByText("page content")).toBeInTheDocument();
   });
 
@@ -96,11 +96,11 @@ describe("dashboard Layout", () => {
     await renderLayout("dnd5e");
 
     expect(screen.getByText("page content")).toBeInTheDocument();
-    expect(sideNav).toHaveBeenLastCalledWith(player);
+    expect(header).toHaveBeenLastCalledWith(player);
   });
 
-  // TD-88: the sidebar's own column now scrolls (see sidenav.test.tsx), but
-  // the page-level column must still not — only the content pane does.
+  // TD-88, SPEC-037: the header stays in view; the page-level column must
+  // not scroll — only the content pane does.
   it("keeps the page-level column from scrolling; only the content pane does", async () => {
     const { container } = await renderLayout("dnd5e");
 

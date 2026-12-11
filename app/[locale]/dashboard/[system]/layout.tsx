@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import SideNav from "@/app/ui/dashboard/sidenav";
+import DashboardHeader from "@/app/ui/dashboard/DashboardHeader";
 import { ReadOnlyViewProvider } from "@/app/ui/dashboard/ReadOnlyView";
 import getViewer from "@/app/lib/auth/getViewer";
 import { isGameSystem } from "@/app/lib/definitions/GameSystem";
@@ -38,11 +38,13 @@ export default async function Layout({
   }
 
   return (
-    <div className="flex h-screen flex-col md:flex-row md:overflow-hidden">
-      <div className="w-full flex-none md:w-64">
-        <SideNav viewer={viewer} />
+    // SPEC-037: the header stays in view and only the content pane scrolls,
+    // so the map's `h-full` still fills what is left of the screen.
+    <div className="flex h-screen flex-col md:overflow-hidden">
+      <div className="flex-none">
+        <DashboardHeader viewer={viewer} system={system} />
       </div>
-      <div className="grow p-6 md:overflow-y-auto md:p-12">
+      <div className="min-h-0 grow p-6 md:overflow-y-auto md:p-12">
         <ReadOnlyViewProvider readOnly={viewer.kind === "player"}>
           {children}
         </ReadOnlyViewProvider>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
+import { SELECT_TONE_CLASSES, type SelectTone } from "./selectTone";
 import { useTranslations } from "next-intl";
 
 import type { ViewerCampaign } from "@/app/lib/auth/Viewer";
@@ -19,9 +20,11 @@ import { useRouter } from "@/i18n/navigation";
 export default function CampaignSelector({
   campaigns,
   currentId,
+  tone = "panel",
 }: {
   campaigns: ViewerCampaign[];
   currentId: number | null;
+  tone?: SelectTone;
 }) {
   const t = useTranslations("common.nav");
   const router = useRouter();
@@ -33,7 +36,7 @@ export default function CampaignSelector({
         aria-label={t("campaignSelector")}
         value={currentId ?? ""}
         disabled={isPending}
-        className="w-full rounded-md border border-rule-strong bg-surface-raised p-2 text-sm font-medium text-ink hover:text-accent"
+        className={SELECT_TONE_CLASSES[tone]}
         onChange={(event) => {
           const campaignId = Number(event.target.value);
           startTransition(async () => {

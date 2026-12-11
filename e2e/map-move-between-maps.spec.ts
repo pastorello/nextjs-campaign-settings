@@ -163,7 +163,9 @@ test.describe("moving a place from one map to another (SPEC-017)", () => {
     await descendInto(workspaceTitle);
 
     await addRegion(fromTitle, { x: 500, y: 200 });
-    await addRegion(toTitle, { x: 260, y: 360 });
+    // Inside the map's 500px image, which SPEC-037's header centres further
+    // right than the sidebar did (it spans x 342–842 at 1280×720).
+    await addRegion(toTitle, { x: 700, y: 360 });
 
     // 3. A landmark on the first map.
     await descendInto(fromTitle);

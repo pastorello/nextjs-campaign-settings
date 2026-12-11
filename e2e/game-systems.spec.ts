@@ -8,20 +8,28 @@ import messages from "@/messages/it.json";
  * rule 4), and the system switch (rule 6) is live.
  */
 test.describe("the daggerheart system", () => {
-  test("renders its dashboard home, without the 5e catalogues in the sidebar", async ({
+  test("renders its dashboard home, without the 5e catalogues in the header", async ({
     page,
   }) => {
     await page.goto("/dashboard/daggerheart");
 
     await expect(page.getByTestId("dashboard-page")).toBeVisible();
+    // SPEC-037: each section opens its first page, under the URL's system.
     const nav = page.getByRole("navigation", {
-      name: messages.common.nav.sidebarLabel,
+      name: messages.common.nav.mainLabel,
     });
     await expect(
-      nav.getByRole("link", { name: messages.common.nav.geography })
+      nav.getByRole("link", { name: messages.common.nav.sections.world })
     ).toHaveAttribute("href", "/dashboard/daggerheart/geography");
+    await nav
+      .getByRole("link", { name: messages.common.nav.sections.compendium })
+      .click();
+    await expect(page).toHaveURL(/\/dashboard\/daggerheart\/classes$/);
     await expect(
-      nav.getByRole("link", { name: messages.common.nav.spells, exact: true })
+      page.getByRole("link", {
+        name: messages.common.nav.spells,
+        exact: true,
+      })
     ).toHaveCount(0);
     await expect(
       page.getByText(messages.gameSystemCompatibility.daggerheart)

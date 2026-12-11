@@ -5,13 +5,19 @@ import Ornament from "./Ornament";
 const PageTitle = ({
   children,
   className,
+  actions,
 }: {
   children: React.ReactNode;
   className?: string;
+  /** Shown at the title's right, such as SPEC-037's "Modifica". */
+  actions?: React.ReactNode;
 }) => {
   return (
     <div
-      className={clsx("flex w-full items-center justify-between", className)}
+      className={clsx(
+        "flex w-full items-center justify-between gap-4",
+        className
+      )}
     >
       <div className="flex flex-col gap-2">
         <h1
@@ -21,6 +27,7 @@ const PageTitle = ({
         </h1>
         <Ornament />
       </div>
+      {actions}
     </div>
   );
 };

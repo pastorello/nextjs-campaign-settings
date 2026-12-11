@@ -4,10 +4,10 @@ import { useTranslations } from "next-intl";
 import { signOut } from "@/auth";
 
 /**
- * The sidebar's sign-out tile, also offered by the 403 page (SPEC-022), where
- * a player's account has no sidebar to find it in. Hand-rolled on purpose:
- * it matches `NavLinks`' tiles, which no `BaseButton` variant reproduces
- * (`CLAUDE.md`, TD-117).
+ * Sign-out, in the header's account menu and the mobile drawer (SPEC-037
+ * §5.1), and on the 403 page (SPEC-022), where a player's account has no
+ * header to find it in. Hand-rolled on purpose: it is a menu row, which no
+ * `BaseButton` variant reproduces (`CLAUDE.md`, TD-117).
  */
 export default function SignOutButton() {
   const t = useTranslations("common.nav");
@@ -19,9 +19,9 @@ export default function SignOutButton() {
         await signOut({ redirectTo: "/" });
       }}
     >
-      <button className="flex h-[48px] grow items-center justify-center gap-2 rounded-md p-3 text-base font-medium text-ink hover:bg-surface-raised hover:text-accent md:flex-none md:justify-start md:p-2 md:px-3">
-        <PowerIcon className="w-6" />
-        <div className="hidden md:block">{t("signOut")}</div>
+      <button className="flex min-h-11 w-full items-center gap-2 rounded-md px-3 text-base font-medium text-ink hover:bg-surface-alt hover:text-accent focus-visible:outline-2 focus-visible:outline-focus">
+        <PowerIcon className="w-6" aria-hidden="true" />
+        {t("signOut")}
       </button>
     </form>
   );

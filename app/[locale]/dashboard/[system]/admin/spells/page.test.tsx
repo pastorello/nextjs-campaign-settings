@@ -1,6 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+// SPEC-037's edit toggle reads next-intl's navigation, which the unit
+// environment cannot load; `EditToggle.test.tsx` covers it.
+vi.mock("@/app/ui/dashboard/EditToggle", () => ({ default: () => null }));
+
 import PageType from "@/app/lib/definitions/types/PageType";
 
 // Representative of the admin list-page pattern shared by admin/deities,

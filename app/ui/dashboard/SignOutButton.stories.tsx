@@ -4,7 +4,7 @@ import { expect, waitFor } from "storybook/test";
 import { signOut } from "@/auth";
 import SignOutButton from "./SignOutButton";
 
-/** The sidebar's sign-out tile; `@/auth` is a spy in Storybook (ADR-0021). */
+/** The account menu's sign-out row (SPEC-037); `@/auth` is a spy in Storybook (ADR-0021). */
 const meta = {
   component: SignOutButton,
 } satisfies Meta<typeof SignOutButton>;

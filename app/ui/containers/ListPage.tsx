@@ -7,6 +7,7 @@ import Pagination from "../components/pagination";
 import Search from "../search";
 import { ItemCount } from "@/app/lib/data/getItemsCount";
 import PageTitle from "../typography/PageTitle";
+import EditToggle from "../dashboard/EditToggle";
 
 interface ListPageProps {
   title: string;
@@ -32,7 +33,7 @@ export const ListPage = async ({
 
   return (
     <div className="w-full">
-      <PageTitle>{title}</PageTitle>
+      <PageTitle actions={<EditToggle />}>{title}</PageTitle>
       {/* Wraps below `sm` so the search box keeps a usable width on a phone
           (TD-114), the same shape as `AdminListHeader`. */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 md:mt-8 md:flex-nowrap">

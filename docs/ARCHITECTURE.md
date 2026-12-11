@@ -183,7 +183,7 @@ app/ui/
 │                                EntityList, EntityLibrary
 ├── buttons/BaseButton/          variant/size/state-driven button
 ├── <domain>/                    XxxCard + the form's field layout  (×4 domains)
-└── dashboard/                   sidenav, nav-links, cards
+└── dashboard/                   DashboardHeader + navSections (SPEC-037), cards
 ```
 
 ### ✅ Closed: the per-domain quartets were ~80% duplicated (TD-09)

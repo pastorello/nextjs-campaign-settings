@@ -18,10 +18,12 @@ setup("authenticate", async ({ page }) => {
 
   await page.waitForURL("**/dashboard/dnd5e");
 
-  // Proves the session is real rather than just a redirect: the dashboard nav
-  // only renders for an authenticated user.
+  // Proves the session is real rather than just a redirect: the dashboard
+  // header only renders for an authenticated user.
   await expect(
-    page.getByRole("link", { name: messages.common.nav.spells, exact: true })
+    page
+      .getByRole("navigation", { name: messages.common.nav.mainLabel })
+      .getByRole("link", { name: messages.common.nav.sections.compendium })
   ).toBeVisible();
 
   await page.context().storageState({ path: STORAGE_STATE });

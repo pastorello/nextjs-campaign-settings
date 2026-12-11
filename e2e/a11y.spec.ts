@@ -405,9 +405,11 @@ test("the place popover has no accessibility violations", async ({ page }) => {
   const navigableMarkers = page.locator(".custom-navigable-marker");
   const baselineMarkerCount = await navigableMarkers.count();
 
+  // Inside the e2e world's 500px image, which SPEC-037's header centres
+  // further right than the sidebar did (it spans x 342–842 at 1280×720).
   await chooseFromContextMenu(
     page,
-    { x: 300, y: 200 },
+    { x: 500, y: 200 },
     messages.geography.contextMenu.addPlace.trigger
   );
   // Scoped to the "Kind" field: the dashboard's `LocaleSwitcher` is a

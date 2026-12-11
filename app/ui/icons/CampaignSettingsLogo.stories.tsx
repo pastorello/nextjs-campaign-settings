@@ -6,7 +6,7 @@ import CampaignSettingsLogo from "./CampaignSettingsLogo";
 /**
  * An async Server Component: its name comes from `getTranslations`, which
  * Storybook serves from the same catalogues (`.storybook/mocks`). Parchment on
- * the sidebar's rubric tile, as `sidenav.tsx` places it (SPEC-035).
+ * the header's rubric band, as `DashboardHeader.tsx` places it (SPEC-037).
  */
 const meta = {
   component: CampaignSettingsLogo,

@@ -30,7 +30,7 @@ Every control and text on a dashboard page is the design system's own and at lea
 - **No change to routes, permissions or the metadata layer.** Which fields a row shows still comes from `pagesConfig.ts`; this spec changes how the row is drawn, not what it holds.
 - **Search still matches names and titles only.** The excerpt (§5.3) is read for display; it is never searched (CLAUDE.md, 2026-09-19). Campaign material stays out of search (AGENT_WORKFLOW).
 - **The vendored map library is left alone.** `app/modules/maps/components/map/**` and `components/ui/**` are inventory (CLAUDE.md, 2026-07-22); only what the app renders from them is in scope, and §5.1 lists it.
-- **No campaign notes field.** The mockup's campaign "Note" tab needs a field a campaign does not have; that is a feature, and §10 asks the DM about it.
+- **No campaign notes field.** The mockup's campaign "Note" tab needs a field a campaign does not have; that is a feature, and the DM left it out on 2026-12-14 (§10).
 - **"Modificati di recente" is not an activity log.** It reads `updatedAt` from the records that already carry one; it records nothing new.
 
 ## 4. User stories
@@ -132,7 +132,7 @@ One PR per task, each merged before the next (AGENT_WORKFLOW). T1 goes first bec
 
 ## 10. Open questions for the DM
 
-1. **The campaign "Note" tab.** The mockup draws a "Note" tab on the campaign page, but a campaign has no notes field. Options: leave it out (recommended: this spec stays free of schema changes, and the idea goes to `docs/ROADMAP.md`), or add a DM-only formatted-text notes field to the campaign as a seventh task, with its migration.
+1. ~~**The campaign "Note" tab.**~~ **Answered 2026-12-14: left out of this spec.** A campaign has no notes field; the idea is in `docs/ROADMAP.md` for a spec of its own.
 2. **Sign-up title.** If "Richiedi un account da DM" does not fit one line at 400px, may the catalogue shorten it (e.g. "Account da DM")?
 
 ## 11. Outcome

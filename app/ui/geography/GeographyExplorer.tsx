@@ -140,11 +140,13 @@ export default function GeographyExplorer({
   if (!current) return null;
 
   return (
-    <div className="flex h-full flex-col overflow-hidden">
+    // `data-full-height` asks the dashboard layout for its thin margin
+    // (SPEC-037 T5): the map fills the pane below the header, framed.
+    <div data-full-height className="flex h-full flex-col overflow-hidden">
       <div className="mb-4 flex flex-none items-center gap-4">
         <PageHeader>{current.title}</PageHeader>
       </div>
-      <div className="relative w-full flex-1 min-h-0">
+      <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-lg border border-rule">
         {/* Anchored to the map itself, not the header row above it (TD-83)
             — the header can still scroll out of view inside the dashboard's
             own scroll container, and "up" is the only way out of a map

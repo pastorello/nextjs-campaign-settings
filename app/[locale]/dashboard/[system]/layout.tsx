@@ -39,12 +39,14 @@ export default async function Layout({
 
   return (
     // SPEC-037: the header stays in view and only the content pane scrolls,
-    // so the map's `h-full` still fills what is left of the screen.
+    // so the map's `h-full` still fills what is left of the screen. A page
+    // that marks itself `data-full-height` (the map, SPEC-037 T5) trades the
+    // reading margins for a thin one, so the map takes the whole pane.
     <div className="flex h-screen flex-col md:overflow-hidden">
       <div className="flex-none">
         <DashboardHeader viewer={viewer} system={system} />
       </div>
-      <div className="min-h-0 grow p-6 md:overflow-y-auto md:p-12">
+      <div className="min-h-0 grow p-6 md:overflow-y-auto md:p-12 has-[[data-full-height]]:p-3 md:has-[[data-full-height]]:p-4">
         <ReadOnlyViewProvider readOnly={viewer.kind === "player"}>
           {children}
         </ReadOnlyViewProvider>

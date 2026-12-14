@@ -66,7 +66,9 @@ export async function addPlayerToCampaign(
   system: "dnd5e" | "daggerheart" = "dnd5e"
 ) {
   const players = messages.campaign.players;
-  await ensureCampaignPath(page, system);
+  // The players are the campaign page's own tab (SPEC-037 T5).
+  const campaign = await ensureCampaignPath(page, system);
+  await page.goto(`${campaign}?tab=players`);
   const section = page.getByRole("region", { name: players.title });
   await section.getByRole("button", { name: players.candidate }).click();
   await page.getByRole("option", { name }).click();

@@ -54,7 +54,28 @@
       }
     },
     "dashboard": {
-      "title": "Dashboard"
+      "title": "Dashboard",
+      "subtitle": "Everything you need to prepare the next session.",
+      "world": "Your world",
+      "nextSession": {
+        "title": "Next session",
+        "eyebrow": "Next session · most recently updated campaign",
+        "worldDate": "World date",
+        "noDate": "No date set",
+        "adventureOf": "Adventure {position} of {count}",
+        "noAdventure": "No adventure to prepare",
+        "scenes": "Scenes",
+        "sceneCount": "{count, plural, =0 {No scenes} one {# scene} other {# scenes}}",
+        "players": "Players",
+        "party": "{partySize} at the table",
+        "accounts": "{count, plural, =0 {no linked account} one {# linked account} other {# linked accounts}}",
+        "openAdventure": "Open the adventure",
+        "openCampaign": "Open the campaign",
+        "calendar": "Calendar",
+        "emptyTitle": "No campaign in progress",
+        "emptyDescription": "Create a campaign to prepare its next session here.",
+        "emptyAction": "Create a campaign"
+      }
     },
     "cards": {
       "magicItems": "Magic Items",
@@ -346,6 +367,9 @@
         "noMatches": "No records match \"{term}\".",
         "error": "Search failed. Try again."
       }
+    },
+    "detail": {
+      "onThisPage": "On this page"
     }
   },
   "spells": {
@@ -1288,7 +1312,12 @@
   },
   "campaign": {
     "page": {
-      "title": "Campaign"
+      "title": "Campaign",
+      "breadcrumb": "Breadcrumb",
+      "campaigns": "Campaigns",
+      "aside": "The campaign at a glance",
+      "playersCount": "{count, plural, =0 {No players} one {# player} other {# players}}",
+      "managePlayers": "Manage"
     },
     "list": {
       "players": "{count, plural, one {# player} other {# players}}",
@@ -1356,6 +1385,12 @@
       "archived": "Campaign archived.",
       "restored": "Campaign restored.",
       "banner": "This campaign is archived: it is out of the list and its players cannot see it. Nothing in it has been changed or deleted; restore it to bring it back."
+    },
+    "tabs": {
+      "label": "Campaign sections",
+      "adventures": "Adventures",
+      "calendar": "Calendar",
+      "players": "Players"
     }
   },
   "adventure": {
@@ -1818,7 +1853,7 @@
         "title": "Coming up",
         "openCalendar": "Open the calendar"
       },
-      "link": "Calendar"
+      "link": "Open the campaign calendar"
     },
     "grid": {
       "viewLabel": "View",
@@ -2189,7 +2224,11 @@
       "slate": "Slate",
       "stone": "Stone"
     },
-    "emblemAlt": "Emblem of {domain}"
+    "emblemAlt": "Emblem of {domain}",
+    "domainPage": {
+      "dataCard": "Domain sheet",
+      "cardCount": "Cards"
+    }
   },
   "dhDomainCards": {
     "page": {
@@ -2263,7 +2302,8 @@
     "classPage": {
       "domains": "Domains",
       "noSubclasses": "This class has no subclasses yet.",
-      "domainCards": "Domain cards"
+      "domainCards": "Domain cards",
+      "dataCard": "Class sheet"
     },
     "form": {
       "createTitle": "Create New Class",

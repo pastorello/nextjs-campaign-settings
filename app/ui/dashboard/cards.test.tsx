@@ -80,14 +80,14 @@ describe("CardWrapper (TD-91)", () => {
   });
 });
 
-// TD-138: the overview page's only other heading is its h1 "Dashboard", so
-// the card titles skipped straight to h3 with no h2 in between.
-describe("Card (TD-138)", () => {
-  it("renders the card title as an h2, not an h3", () => {
+// TD-138: the card titles once skipped from the h1 to h3. Since SPEC-037 T5
+// the cards sit under the overview's "Il tuo mondo" h2, so they are h3.
+describe("Card (TD-138, SPEC-037 T5)", () => {
+  it("renders the card title as an h3, under the section's h2", () => {
     render(<Card title="a title" value={1} type="spells" system="dnd5e" />);
 
     expect(
-      screen.getByRole("heading", { level: 2, name: "a title" })
+      screen.getByRole("heading", { level: 3, name: "a title" })
     ).toBeInTheDocument();
   });
 });

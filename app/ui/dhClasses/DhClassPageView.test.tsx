@@ -127,6 +127,29 @@ describe("DhClassPageView (SPEC-021 T6)", () => {
     ).toEqual(["Wick", "Flue"]);
   });
 
+  it("puts its numbers and domains in a side data card, with section links (SPEC-037 T5)", () => {
+    render(<DhClassPageView page={basePage} system="daggerheart" />);
+
+    const aside = screen.getByRole("complementary", {
+      name: "dhClasses.classPage.dataCard",
+    });
+    expect(
+      within(aside).getByText("dhClasses.fields.startingEvasion.label")
+    ).toBeInTheDocument();
+    expect(
+      within(aside).getByRole("link", { name: "Veilwright" })
+    ).toBeInTheDocument();
+    const nav = within(aside).getByRole("navigation", {
+      name: "common.detail.onThisPage",
+    });
+    expect(
+      within(nav).getByRole("link", { name: "dhSubclasses.page.title" })
+    ).toHaveAttribute("href", "#subclasses");
+    expect(document.getElementById("subclasses")).toBe(
+      section("dhSubclasses.page.title")
+    );
+  });
+
   it("shows the Hope feature with its fixed cost of 3 Hope", () => {
     render(<DhClassPageView page={basePage} system="daggerheart" />);
     const hope = section("dhClasses.hopeFeature.legend");

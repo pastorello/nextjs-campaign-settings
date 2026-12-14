@@ -1,6 +1,6 @@
 # SPEC-037: Top-header navigation and the page structure from the design critique
 
-- **Status:** In progress (T1–T4 done 2026-12-11). Agreed 2026-12-11
+- **Status:** Shipped 2026-12-11 (T1–T5). Agreed 2026-12-11
 - **Date:** 2026-12-11
 - **Phase:** 5 (`docs/ROADMAP.md`, "A design system" — the follow-up to SPEC-035)
 - **Related:** [SPEC-035](./035-design-system.md), [ADR-0022](../adr/0022-semantic-colour-tokens-in-theme.md), [ADR-0013](../adr/0013-game-systems.md), [SPEC-022](./022-accounts-roles-and-party-visibility.md) (players' pages), TD-114, TD-117
@@ -139,6 +139,8 @@ One PR per task, each merged before the next (AGENT_WORKFLOW).
 
 5. **T5 — Bespoke pages:** overview, campaign, calendar, Daggerheart details, map.
 
+   **Done 2026-12-11.** The DM's overview leads with a "Prossima sessione" card (`fetchNextSession`): the system's most recently updated active campaign, its first active adventure (else first planned) with its scene count, the campaign's "today", party size and linked accounts, and "Apri l'avventura" / "Calendario". A player's overview keeps only the counts, now compact cards under an "Il tuo mondo" `h2` (their titles became `h3`). The campaign page has a breadcrumb and link tabs (`TabNav`, `?tab=`): Avventure (default), Calendario (the calendar link and the upcoming events) and Giocatori; the current-day widget and a players summary sit in a side column beside every tab. The canvas's "Note" tab was left out: a campaign has no notes field, and adding one is a feature. Both calendars (the campaign's and world history) open on the month grid; `?view=list` asks for the list. The Daggerheart class page moved its numbers, domains, origin and items into a side `DataCard` with an `OnThisPage` nav (`DetailLayout`, shared); the domain header became a raised card edged in the domain's colour with the `PageHeader` title and ornament. The map asks the dashboard layout for a thin margin (`data-full-height`, a `has-[]` variant on the content pane) and is framed. Left for later, as not in §5.7's text: the canvas's "Modificati di recente" list on the overview (a cross-domain read), the map's side list of places, and a more compact campaign calendar header (its current-day form still sits above the grid).
+
 **Risks**
 
 - E2E specs that find links through the sidebar's landmark name (`game-systems.spec.ts`) move to the header's.
@@ -152,4 +154,4 @@ One PR per task, each merged before the next (AGENT_WORKFLOW).
 
 ## 11. Outcome
 
-_Fill in at close._
+Shipped 2026-12-11 in five PRs (#461–#464 and T5's). Every dashboard page is under the two-row header with the drawer on a phone; lists have the chip toolbar, forms the sectioned layout with a sticky bar, empty lists an empty state, and the overview, campaign, calendars, Daggerheart class/domain pages and map their bespoke layouts. What T5 left for later is listed in its entry above.

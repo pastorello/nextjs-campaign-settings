@@ -10,6 +10,9 @@ import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link } from "@/i18n/navigation";
 import { displayFont } from "@/app/ui/fonts";
 import PageHeader from "../typography/PageHeader";
+import DetailLayout from "../containers/DetailLayout";
+import DataCard from "../containers/DataCard";
+import OnThisPage from "../containers/OnThisPage";
 import DhDomainCardsByLevel from "../dhDomainCards/DhDomainCardsByLevel";
 import DhSubclassOnClassPage from "./DhSubclassOnClassPage";
 
@@ -24,8 +27,12 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3">
-      <h2 id={id} className={`${displayFont.className} text-xl`}>
+    <section
+      aria-labelledby={`${id}-title`}
+      id={id}
+      className="flex scroll-mt-4 flex-col gap-3"
+    >
+      <h2 id={`${id}-title`} className={`${displayFont.className} text-xl`}>
         {title}
       </h2>
       {children}
@@ -34,10 +41,12 @@ function Section({
 }
 
 /**
- * A class's page (SPEC-021 §5.4, T6): the class and its fields, its features
+ * A class's page (SPEC-021 §5.4, T6; laid out per SPEC-037 §5.7): the class's
+ * description, then its features
  * in order, its Hope feature at its fixed cost of 3 Hope, its subclasses with
  * their features by tier, then every card of its two domains grouped by
- * level as card views.
+ * level as card views. Its numbers, domains, origin and items sit in a side
+ * data card, with links to the sections under it.
  *
  * Not async: the route reads the data and mounts the record-link targets
  * above it (SPEC-019 T5), so every formatted text here renders its links.
@@ -52,107 +61,121 @@ export default function DhClassPageView({
   const t = useTranslations();
   const { dhClass, domains, subclasses, cards } = page;
 
+  const sections = [
+    { id: "class-features", title: t("dhClasses.features.title") },
+    { id: "hope-feature", title: t("dhClasses.hopeFeature.legend") },
+    { id: "subclasses", title: t("dhSubclasses.page.title") },
+    { id: "domain-cards", title: t("dhClasses.classPage.domainCards") },
+  ];
+
+  const aside = (
+    <>
+      <DataCard
+        title={t("dhClasses.classPage.dataCard")}
+        entries={[
+          {
+            label: t("dhClasses.fields.startingEvasion.label"),
+            value: dhClass.startingEvasion,
+            figure: true,
+          },
+          {
+            label: t("dhClasses.fields.startingHp.label"),
+            value: dhClass.startingHp,
+            figure: true,
+          },
+          {
+            label: t("dhClasses.classPage.domains"),
+            value: (
+              <ul className="flex flex-wrap gap-2">
+                {domains.map((domain) => (
+                  <li key={domain.id}>
+                    <Link
+                      href={dashboardPath(system, `/domains/${domain.id}`)}
+                      className="inline-flex min-h-9 items-center rounded-full border border-rule bg-surface px-3 text-accent hover:underline"
+                    >
+                      {domain.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ),
+          },
+          {
+            label: t("daggerheart.fields.origin.label"),
+            value: resolveFieldValue(
+              pageMetaFields[DhClassMetaField.origin],
+              dhClass.origin,
+              t
+            ),
+          },
+          {
+            label: t("dhClasses.fields.classItems.label"),
+            value:
+              dhClass.classItems &&
+              pageMetaFields[DhClassMetaField.classItems].getDatum(
+                dhClass.classItems
+              ),
+          },
+        ]}
+      />
+      <OnThisPage title={t("common.detail.onThisPage")} sections={sections} />
+    </>
+  );
+
   return (
     <div className="flex w-full flex-col gap-8">
-      <header className="flex flex-col gap-3">
-        <PageHeader
-          subtitle={
-            <>
-              {t("daggerheart.fields.origin.label")}:{" "}
-              {resolveFieldValue(
-                pageMetaFields[DhClassMetaField.origin],
-                dhClass.origin,
-                t
-              )}
-            </>
-          }
-        >
-          {dhClass.name}
-        </PageHeader>
+      <PageHeader>{dhClass.name}</PageHeader>
+      <DetailLayout
+        aside={aside}
+        asideLabel={t("dhClasses.classPage.dataCard")}
+      >
         {dhClass.description && (
-          <div>{pageMetaFields.description.getDatum(dhClass.description)}</div>
-        )}
-        <dl className="grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
-          <dt className="font-medium text-ink-muted">
-            {t("dhClasses.classPage.domains")}
-          </dt>
-          <dd>
-            <ul className="flex flex-wrap gap-x-4">
-              {domains.map((domain) => (
-                <li key={domain.id}>
-                  <Link
-                    href={dashboardPath(system, `/domains/${domain.id}`)}
-                    className="text-accent hover:underline"
-                  >
-                    {domain.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </dd>
-          <dt className="font-medium text-ink-muted">
-            {t("dhClasses.fields.startingEvasion.label")}
-          </dt>
-          <dd>{dhClass.startingEvasion}</dd>
-          <dt className="font-medium text-ink-muted">
-            {t("dhClasses.fields.startingHp.label")}
-          </dt>
-          <dd>{dhClass.startingHp}</dd>
-          {dhClass.classItems && (
-            <>
-              <dt className="font-medium text-ink-muted">
-                {t("dhClasses.fields.classItems.label")}
-              </dt>
-              <dd>
-                {pageMetaFields[DhClassMetaField.classItems].getDatum(
-                  dhClass.classItems
-                )}
-              </dd>
-            </>
-          )}
-        </dl>
-      </header>
-
-      <Section id="class-features" title={t("dhClasses.features.title")}>
-        <ul className="flex flex-col gap-3">
-          {dhClass.features.map((feature) => (
-            <li key={feature.id}>
-              <h3 className="font-semibold">{feature.name}</h3>
-              <div className="text-sm">{renderRichText(feature.text)}</div>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="hope-feature" title={t("dhClasses.hopeFeature.legend")}>
-        <div>
-          <h3 className="font-semibold">{dhClass.hopeFeatureName}</h3>
-          <p className="text-sm text-ink-muted">
-            {t("dhClasses.hopeFeature.cost")}
-          </p>
-          <div className="text-sm">
-            {pageMetaFields[DhClassMetaField.hopeFeatureText].getDatum(
-              dhClass.hopeFeatureText
-            )}
+          <div className="text-lg">
+            {pageMetaFields.description.getDatum(dhClass.description)}
           </div>
-        </div>
-      </Section>
-
-      <Section id="subclasses" title={t("dhSubclasses.page.title")}>
-        {subclasses.length === 0 ? (
-          <p className="text-ink-muted">
-            {t("dhClasses.classPage.noSubclasses")}
-          </p>
-        ) : (
-          subclasses.map((subclass) => (
-            <DhSubclassOnClassPage key={subclass.id} subclass={subclass} />
-          ))
         )}
-      </Section>
 
-      <Section id="domain-cards" title={t("dhClasses.classPage.domainCards")}>
-        <DhDomainCardsByLevel cards={cards} levelHeading="h3" />
-      </Section>
+        <Section id="class-features" title={t("dhClasses.features.title")}>
+          <ul className="flex flex-col gap-3">
+            {dhClass.features.map((feature) => (
+              <li key={feature.id}>
+                <h3 className="font-semibold">{feature.name}</h3>
+                <div className="text-sm">{renderRichText(feature.text)}</div>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="hope-feature" title={t("dhClasses.hopeFeature.legend")}>
+          <div>
+            <h3 className="font-semibold">{dhClass.hopeFeatureName}</h3>
+            <p className="text-sm text-ink-muted">
+              {t("dhClasses.hopeFeature.cost")}
+            </p>
+            <div className="text-sm">
+              {pageMetaFields[DhClassMetaField.hopeFeatureText].getDatum(
+                dhClass.hopeFeatureText
+              )}
+            </div>
+          </div>
+        </Section>
+
+        <Section id="subclasses" title={t("dhSubclasses.page.title")}>
+          {subclasses.length === 0 ? (
+            <p className="text-ink-muted">
+              {t("dhClasses.classPage.noSubclasses")}
+            </p>
+          ) : (
+            subclasses.map((subclass) => (
+              <DhSubclassOnClassPage key={subclass.id} subclass={subclass} />
+            ))
+          )}
+        </Section>
+
+        <Section id="domain-cards" title={t("dhClasses.classPage.domainCards")}>
+          <DhDomainCardsByLevel cards={cards} levelHeading="h3" />
+        </Section>
+      </DetailLayout>
     </div>
   );
 }

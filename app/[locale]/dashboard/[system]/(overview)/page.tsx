@@ -5,9 +5,15 @@ import PageHeader from "@/app/ui/typography/PageHeader";
 import { Suspense } from "react";
 import { CardsSkeleton } from "@/app/ui/skeletons";
 import { isGameSystem } from "@/app/lib/definitions/GameSystem";
+import type GameSystem from "@/app/lib/definitions/GameSystem";
 import getViewer from "@/app/lib/auth/getViewer";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { redirect } from "@/i18n/navigation";
+import fetchNextSession from "@/app/lib/data/campaigns/fetchNextSession";
+import fetchDateSystems from "@/app/lib/data/calendar/fetchDateSystems";
+import readDisplayDateSystemId from "@/app/lib/data/calendar/readDisplayDateSystemId";
+import { resolveDisplayDateSystem } from "@/app/lib/calendar/resolveDisplayDateSystem";
+import NextSessionCard from "@/app/ui/dashboard/NextSessionCard";
 
 // The cards below are live record counts. Without this the page has no dynamic
 // input — no searchParams, no cookies — so Next prerenders it at build time and
@@ -39,14 +45,48 @@ export default async function Page(
 
   const t = await getTranslations("common.dashboard");
 
+  // SPEC-037 T5: the overview leads with the next session of the most
+  // recently updated campaign. Campaigns are the DM's working material, so a
+  // player's overview keeps only the counts.
+  const lead =
+    viewer?.kind === "dm" ? await readNextSession(system) : undefined;
+
   return (
-    <main data-testid="dashboard-page">
-      <PageHeader className="mb-6">{t("title")}</PageHeader>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <Suspense fallback={<CardsSkeleton />}>
-          <CardWrapper system={system} />
-        </Suspense>
-      </div>
+    <main data-testid="dashboard-page" className="flex flex-col gap-8">
+      <PageHeader subtitle={t("subtitle")}>{t("title")}</PageHeader>
+      {lead && (
+        <NextSessionCard
+          session={lead.session}
+          system={system}
+          dateSystem={lead.dateSystem}
+        />
+      )}
+      <section aria-labelledby="overview-world" className="flex flex-col gap-3">
+        <h2
+          id="overview-world"
+          className="font-display text-xl font-bold text-ink"
+        >
+          {t("world")}
+        </h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <Suspense fallback={<CardsSkeleton />}>
+            <CardWrapper system={system} />
+          </Suspense>
+        </div>
+      </section>
     </main>
   );
+}
+
+/** The next session, and the date system its "today" is read in. */
+async function readNextSession(system: GameSystem) {
+  const [session, systems, preferredId] = await Promise.all([
+    fetchNextSession(system),
+    fetchDateSystems(),
+    readDisplayDateSystemId(),
+  ]);
+  return {
+    session,
+    dateSystem: resolveDisplayDateSystem(systems, preferredId) ?? null,
+  };
 }

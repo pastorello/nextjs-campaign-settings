@@ -23,6 +23,7 @@ const Card = ({
   children: ReactNode;
   "aria-label"?: string;
   "aria-labelledby"?: string;
+  "data-testid"?: string;
 }) => (
   <Element
     className={clsx(

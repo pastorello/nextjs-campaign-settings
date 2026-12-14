@@ -61,7 +61,7 @@ const PAGES = [
   // with or without events, so they need no fixture.
   "/dashboard/dnd5e/world/calendar",
   "/dashboard/dnd5e/world/history",
-  "/dashboard/dnd5e/world/history?view=grid",
+  "/dashboard/dnd5e/world/history?view=list",
   // The SRD attribution: static text and two external links, in a block
   // tagged `lang="en"` inside an Italian page.
   "/dashboard/dnd5e/credits",

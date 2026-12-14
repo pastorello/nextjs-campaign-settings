@@ -105,7 +105,7 @@ describe("MonthGridNavigation (SPEC-014 T7)", () => {
   });
 });
 
-describe("CalendarViewSwitch (SPEC-014 T7)", () => {
+describe("CalendarViewSwitch (SPEC-014 T7; grid default since SPEC-037 T5)", () => {
   beforeEach(() => {
     search = "place=4&view=grid";
   });
@@ -119,10 +119,10 @@ describe("CalendarViewSwitch (SPEC-014 T7)", () => {
 
     expect(screen.getByRole("link", { name: "List" })).toHaveAttribute(
       "href",
-      `${PATH}?place=4`
+      `${PATH}?place=4&view=list`
     );
     const month = screen.getByRole("link", { name: "Month" });
-    expect(month).toHaveAttribute("href", `${PATH}?place=4&view=grid`);
+    expect(month).toHaveAttribute("href", `${PATH}?place=4`);
     expect(month).toHaveAttribute("aria-current", "page");
   });
 });

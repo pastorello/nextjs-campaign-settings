@@ -29,7 +29,7 @@ export default function TodayWidget(props: TodayPanelProps) {
 
   return (
     <section
-      className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-rule bg-surface-raised p-4"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-rule bg-surface-raised p-4"
       data-testid="today-widget"
     >
       <div>

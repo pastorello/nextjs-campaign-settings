@@ -15,7 +15,7 @@ import messages from "@/messages/it.json";
 const uniqueTitle = () => `E2E Evento ${Date.now()}`;
 
 const gotoHistory = async (page: Page) => {
-  await page.goto("/dashboard/dnd5e/world/history");
+  await page.goto("/dashboard/dnd5e/world/history?view=list");
   // The add/edit/delete buttons are client-side; a click that lands before
   // hydration is swallowed (seen on CI, 2026-09-18).
   await page.waitForLoadState("networkidle");

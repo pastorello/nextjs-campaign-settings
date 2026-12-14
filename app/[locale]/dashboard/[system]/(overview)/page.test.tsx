@@ -8,6 +8,26 @@ vi.mock("@/app/ui/dashboard/cards", () => ({
   default: () => <div data-testid="card-wrapper" />,
 }));
 
+// SPEC-037 T5: the DM's next-session card and what it reads.
+const fetchNextSession = vi.fn<(system: string) => Promise<unknown>>();
+vi.mock("@/app/lib/data/campaigns/fetchNextSession", () => ({
+  default: (system: string) => fetchNextSession(system),
+}));
+vi.mock("@/app/lib/data/calendar/fetchDateSystems", () => ({
+  default: () => Promise.resolve([{ id: 1 }]),
+}));
+vi.mock("@/app/lib/data/calendar/readDisplayDateSystemId", () => ({
+  default: () => Promise.resolve(null),
+}));
+vi.mock("@/app/lib/calendar/resolveDisplayDateSystem", () => ({
+  resolveDisplayDateSystem: (systems: unknown[]) => systems[0],
+}));
+vi.mock("@/app/ui/dashboard/NextSessionCard", () => ({
+  default: ({ session }: { session: { campaignTitle: string } | null }) => (
+    <div data-testid="next-session">{session?.campaignTitle ?? "none"}</div>
+  ),
+}));
+
 const getViewer = vi.fn<() => Promise<unknown>>();
 vi.mock("@/app/lib/auth/getViewer", () => ({
   default: () => getViewer(),
@@ -39,6 +59,7 @@ describe("dashboard overview Page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     getViewer.mockResolvedValue({ kind: "dm", userId: "1" });
+    fetchNextSession.mockResolvedValue(null);
   });
 
   it("is force-dynamic, so the live counts are never build-time frozen", () => {
@@ -51,6 +72,28 @@ describe("dashboard overview Page", () => {
     expect(screen.getByText("title")).toBeInTheDocument();
     expect(screen.getByTestId("card-wrapper")).toBeInTheDocument();
     expect(redirect).not.toHaveBeenCalled();
+  });
+
+  it("leads a DM's overview with the next session of the route system (SPEC-037 T5)", async () => {
+    fetchNextSession.mockResolvedValue({ campaignTitle: "Corona di Cenere" });
+
+    render(await Page(props("daggerheart")));
+
+    expect(fetchNextSession).toHaveBeenCalledWith("daggerheart");
+    expect(screen.getByTestId("next-session")).toHaveTextContent(
+      "Corona di Cenere"
+    );
+  });
+
+  it("shows a player no next-session card and reads no campaign", async () => {
+    getViewer.mockResolvedValue(
+      player({ id: 4, title: "Rovine", system: "dnd5e" })
+    );
+
+    render(await Page(props("dnd5e")));
+
+    expect(screen.queryByTestId("next-session")).not.toBeInTheDocument();
+    expect(fetchNextSession).not.toHaveBeenCalled();
   });
 
   // SPEC-022 T8c: a player's overview counts their campaign's share

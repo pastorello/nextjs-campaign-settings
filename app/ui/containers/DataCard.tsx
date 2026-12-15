@@ -4,7 +4,7 @@ import Card from "./Card";
 
 /** The small-caps label used above a value in a data card. */
 export const dataLabelClass =
-  "font-display text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted";
+  "font-display text-sm font-semibold uppercase tracking-[0.12em] text-ink-muted";
 
 export interface DataCardEntry {
   label: string;

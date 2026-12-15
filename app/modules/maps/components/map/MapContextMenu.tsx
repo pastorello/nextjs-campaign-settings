@@ -240,7 +240,7 @@ function PickerGroup({
   return (
     <>
       {label !== undefined && (
-        <p className="px-2 pt-1 text-xs font-medium uppercase tracking-wide text-ink-muted">
+        <p className="px-2 pt-1 text-sm font-medium uppercase tracking-wide text-ink-muted">
           {label}
         </p>
       )}
@@ -252,7 +252,7 @@ function PickerGroup({
         >
           <span>{row.title}</span>
           {row.sublabel !== undefined && (
-            <span className="text-xs text-ink-muted">{row.sublabel}</span>
+            <span className="text-sm text-ink-muted">{row.sublabel}</span>
           )}
         </button>
       ))}
@@ -294,7 +294,7 @@ const MenuItem = memo(function MenuItem({
       <div className="flex-1 min-w-0">
         <div className="text-sm font-medium text-ink">{label}</div>
         {sublabel && (
-          <div className="text-xs text-ink-muted truncate">{sublabel}</div>
+          <div className="text-sm text-ink-muted truncate">{sublabel}</div>
         )}
       </div>
     </button>

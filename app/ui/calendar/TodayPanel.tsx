@@ -314,7 +314,7 @@ export default function TodayPanel({
           </select>
         </div>
         <p
-          className="text-xs text-ink-muted sm:col-span-2"
+          className="text-sm text-ink-muted sm:col-span-2"
           data-testid="today-temperature-effect"
         >
           {t(`temperature.effects.${today.temperature}`)}{" "}
@@ -402,7 +402,7 @@ function SkyFact({
 }) {
   return (
     <div>
-      <dt className="font-display text-xs tracking-[.08em] text-ink-muted uppercase">
+      <dt className="font-display text-sm tracking-[.08em] text-ink-muted uppercase">
         {label}
       </dt>
       <dd className="text-ink">{children}</dd>

@@ -19,7 +19,7 @@ interface EventSummaryProps {
 /** A small pill after an event's title. */
 export function EventBadge({ children }: { children: ReactNode }) {
   return (
-    <span className="ml-2 rounded-full border border-ornament px-2 py-0.5 text-xs font-medium text-ornament uppercase">
+    <span className="ml-2 rounded-full border border-ornament px-2 py-0.5 text-sm font-medium text-ornament uppercase">
       {children}
     </span>
   );

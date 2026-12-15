@@ -66,7 +66,7 @@ export default function HeaderSearch() {
       />
       <kbd
         aria-hidden="true"
-        className="absolute top-1/2 right-2 -translate-y-1/2 rounded border border-on-accent/60 px-1.5 text-xs text-on-accent"
+        className="absolute top-1/2 right-2 -translate-y-1/2 rounded border border-on-accent/60 px-1.5 text-sm text-on-accent"
       >
         /
       </kbd>

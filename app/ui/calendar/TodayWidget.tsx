@@ -33,7 +33,7 @@ export default function TodayWidget(props: TodayPanelProps) {
       data-testid="today-widget"
     >
       <div>
-        <h2 className="font-display text-xs tracking-[.12em] text-ink-muted uppercase">
+        <h2 className="font-display text-sm tracking-[.12em] text-ink-muted uppercase">
           {t("card.title")}
         </h2>
         {date === null || currentDay === null ? (

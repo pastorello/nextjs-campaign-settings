@@ -1,6 +1,6 @@
 # SPEC-038: The design-critique fixes SPEC-037 left
 
-- **Status:** Agreed 2026-12-15 — drafted 2026-12-14; the DM answered the last open question (§10.2) and said go the same day. T1–T6 open.
+- **Status:** Agreed 2026-12-15 — drafted 2026-12-14; the DM answered the last open question (§10.2) and said go the same day. T1 shipped 2026-12-15; T2–T6 open.
 - **Date:** 2026-12-14
 - **Phase:** 5 (`docs/ROADMAP.md`, "A design system" — the second follow-up to SPEC-035)
 - **Related:** [SPEC-037](./037-navigation-and-page-structure.md), [SPEC-035](./035-design-system.md), [ADR-0022](../adr/0022-semantic-colour-tokens-in-theme.md), [SPEC-011](./011-cross-entity-search.md) (search), [SPEC-032](./032-several-campaigns-in-one-system.md) (campaign list), [SPEC-014](./014-calendar-and-timeline.md) / [SPEC-036](./036-campaign-current-day.md) (calendars), [SPEC-022](./022-accounts-roles-and-party-visibility.md) (accounts)
@@ -137,4 +137,6 @@ One PR per task, each merged before the next (AGENT_WORKFLOW). T1 goes first bec
 
 ## 11. Outcome
 
-_Fill in at close._
+_Fill in at close._ Progress so far:
+
+- **T1 (2026-12-15) — the 14px floor.** 47 `text-xs` became `text-sm` across 30 files, in `app/ui/**` and the three vendored map pieces the app renders. §1's count missed three sub-14px sizes written as arbitrary values, fixed in the same pass: the uppercase table heads at `text-[13px]` (`EntityList`, `AccountsTable`, `AdventureLadder`, `BudgetPanel`), `MapPOIPanel`'s four action labels at `text-[10px]`, and the area editor's midpoint "+", a 10px glyph inside a 14px handle, which is now drawn as an SVG because no 14px text fits there. The rule is `eslint/textSizeFloor.mjs`, with `eslint/textSizeAllowList.mjs` holding the five vendored files only the unmounted `MapMain` draws. Both class rules are `no-restricted-syntax`, and a file keeps only one of those, so `eslint.config.mjs` applies them in three blocks whose files do not overlap; `eslint/textSizeFloor.test.ts` resolves the config for a file of each kind to prove that neither rule silently replaces the other. Every story of the touched components was checked at 1280px and 390px for clipped text and horizontal page scroll. Nothing needed a layout change, and no cell had to be shrunk back. Four phone-width overflows showed up and were compared against `main`: the month grids (651px both before and after, by design: `min-w-[640px]` in its own scroll box), `AccountsTable` (626 → 628px, the four row buttons T5 moves into a menu), and the scene rows (443 → 453px, filed as TD-168, since the creature and loot rows T1 did not touch overflow the same way).

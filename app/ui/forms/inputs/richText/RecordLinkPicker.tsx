@@ -104,7 +104,7 @@ export default function RecordLinkPicker({
           <section key={domain} aria-labelledby={`${inputId}-${domain}`}>
             <h3
               id={`${inputId}-${domain}`}
-              className="text-xs font-semibold text-ink-muted uppercase"
+              className="text-sm font-semibold text-ink-muted uppercase"
             >
               {tDomain(domain)}
             </h3>

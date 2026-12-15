@@ -121,7 +121,7 @@ export default async function BudgetPanel({
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b-2 border-accent text-left font-display text-[13px] uppercase tracking-[.08em] text-ink-muted">
+            <tr className="border-b-2 border-accent text-left font-display text-sm uppercase tracking-[.08em] text-ink-muted">
               <th className="pr-4 py-1 font-medium">
                 {t("budget.columns.category")}
               </th>

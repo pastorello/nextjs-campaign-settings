@@ -142,7 +142,7 @@ export default function PlaceEntityList({
 
   return (
     <section className="mb-3">
-      <h4 className="mb-1 font-display text-xs font-semibold uppercase tracking-[.08em] text-ink-muted">
+      <h4 className="mb-1 font-display text-sm font-semibold uppercase tracking-[.08em] text-ink-muted">
         {t("entities")}
       </h4>
 

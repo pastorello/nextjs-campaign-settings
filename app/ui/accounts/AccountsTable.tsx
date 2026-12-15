@@ -19,7 +19,7 @@ export default async function AccountsTable({
       <caption className="mb-2 text-left font-display text-lg font-semibold">
         {t("page.listTitle")}
       </caption>
-      <thead className="border-b-2 border-accent font-display text-[13px] uppercase tracking-[.08em] text-ink-muted">
+      <thead className="border-b-2 border-accent font-display text-sm uppercase tracking-[.08em] text-ink-muted">
         <tr>
           <th scope="col" className="px-3 py-2 font-medium">
             {t("page.name")}

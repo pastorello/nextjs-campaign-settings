@@ -226,7 +226,7 @@ export default function MonthGrid<Event extends GridEvent>({
         data-testid="month-grid-day"
         data-day={cell.day}
       >
-        <div className="flex items-start justify-between gap-1 text-xs">
+        <div className="flex items-start justify-between gap-1 text-sm">
           {/*
            * Today and the past are not told by colour alone: today's word
            * is shown, a past day's number is struck through.
@@ -257,7 +257,7 @@ export default function MonthGrid<Event extends GridEvent>({
               const { event } = placement;
               const { className, testId } = itemStyle(event);
               const itemClass = clsx(
-                "block w-full rounded px-1 text-left text-xs break-words",
+                "block w-full rounded px-1 text-left text-sm break-words",
                 className
               );
               return (
@@ -310,7 +310,7 @@ export default function MonthGrid<Event extends GridEvent>({
                 key={weekday}
                 scope="col"
                 role="columnheader"
-                className="border border-rule bg-surface-alt p-1 font-display text-xs font-medium tracking-[.08em] text-ink-muted uppercase"
+                className="border border-rule bg-surface-alt p-1 font-display text-sm font-medium tracking-[.08em] text-ink-muted uppercase"
               >
                 {name}
               </th>

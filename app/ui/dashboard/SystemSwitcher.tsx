@@ -69,8 +69,8 @@ export default function SystemSwitcher({
           id={compatibilityId}
           className={
             tone === "band"
-              ? "mt-1 px-1 text-xs text-on-accent"
-              : "mt-1 px-2 text-xs text-ink-muted"
+              ? "mt-1 px-1 text-sm text-on-accent"
+              : "mt-1 px-2 text-sm text-ink-muted"
           }
         >
           {tCompatibility(system)}

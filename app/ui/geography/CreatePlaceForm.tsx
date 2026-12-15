@@ -115,7 +115,7 @@ export default function CreatePlaceForm({
           ...zones.map((zone) => ({ value: zone.id, label: zone.title })),
         ]}
       />
-      <p className="text-xs text-ink-muted">{tCreate("unplacedNote")}</p>
+      <p className="text-sm text-ink-muted">{tCreate("unplacedNote")}</p>
       <div className="flex justify-end gap-2">
         <BaseButton variant={ButtonVariant.neutral} onClick={onCancel}>
           {tCreate("cancel")}

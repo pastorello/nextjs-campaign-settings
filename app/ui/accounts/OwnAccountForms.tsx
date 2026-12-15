@@ -105,7 +105,7 @@ export default function OwnAccountForms({
         <p className="text-sm text-ink-muted">
           {t("ownPage.email")}: {email}
         </p>
-        <p className="text-xs text-ink-muted">{t("ownPage.emailHint")}</p>
+        <p className="text-sm text-ink-muted">{t("ownPage.emailHint")}</p>
         <BaseButton
           type="submit"
           buttonState={savingName ? ButtonState.Loading : ButtonState.Default}
@@ -149,7 +149,7 @@ export default function OwnAccountForms({
           value={newPassword}
           onChange={(value) => setNewPassword(String(value ?? ""))}
         />
-        <p className="text-xs text-ink-muted">{t("ownPage.passwordHint")}</p>
+        <p className="text-sm text-ink-muted">{t("ownPage.passwordHint")}</p>
         <BaseButton
           type="submit"
           buttonState={

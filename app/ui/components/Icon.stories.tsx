@@ -25,7 +25,7 @@ export const AllIcons: Story = {
       {Object.values(IconType).map((iconType) => (
         <li key={iconType} className="flex flex-col items-center gap-2">
           <Icon {...args} iconType={iconType} />
-          <code className="text-xs">{iconType}</code>
+          <code className="text-sm">{iconType}</code>
         </li>
       ))}
     </ul>

@@ -212,7 +212,7 @@ const POIListItem = memo(function POIListItem({
       {/* Content - Clickable to fly to */}
       <button onClick={onFlyTo} className="flex-1 min-w-0 text-left">
         <div className="text-sm font-medium text-ink truncate">{poi.title}</div>
-        <div className="text-xs text-ink-muted">
+        <div className="text-sm text-ink-muted">
           {formatDecimalDegrees([poi.lat, poi.lng], 4)}
         </div>
       </button>
@@ -836,7 +836,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                       <div>
                         <label
                           htmlFor="poi-position-across"
-                          className="block text-xs text-ink-muted mb-1"
+                          className="block text-sm text-ink-muted mb-1"
                         >
                           {t("geography.poiPanel.fields.positionAcross")}
                         </label>
@@ -858,7 +858,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                       <div>
                         <label
                           htmlFor="poi-position-down"
-                          className="block text-xs text-ink-muted mb-1"
+                          className="block text-sm text-ink-muted mb-1"
                         >
                           {t("geography.poiPanel.fields.positionDown")}
                         </label>
@@ -946,7 +946,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                           </button>
                         </div>
                       )}
-                    <p className="text-xs text-ink-muted">
+                    <p className="text-sm text-ink-muted">
                       {t("geography.poiPanel.position.unavailable")}
                     </p>
                   </>
@@ -956,7 +956,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                   <p
                     id="poi-position-error"
                     role="alert"
-                    className="text-xs text-danger"
+                    className="text-sm text-danger"
                   >
                     {t(positionError)}
                   </p>
@@ -981,7 +981,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
                 </button>
                 {isSelectingLocationProp && cursorLat && cursorLng && (
                   <div className="px-3 py-2 bg-surface-alt border border-rule rounded-lg">
-                    <div className="text-xs text-accent font-mono">
+                    <div className="text-sm text-accent font-mono">
                       {cursorLat.toFixed(6)}, {cursorLng.toFixed(6)}
                     </div>
                   </div>
@@ -1109,7 +1109,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
               className="flex flex-col items-center gap-1.5 p-2 rounded-lg bg-surface-alt hover:bg-surface-sunken transition-colors"
             >
               <Plus className="h-5 w-5 text-accent" />
-              <span className="text-[10px] font-medium text-ink leading-tight">
+              <span className="text-sm font-medium text-ink leading-tight">
                 {t("geography.poiPanel.addButton")}
               </span>
             </button>
@@ -1118,7 +1118,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
               className="flex flex-col items-center gap-1.5 p-2 rounded-lg bg-surface-alt hover:bg-surface-sunken transition-colors"
             >
               <Upload className="h-5 w-5 text-ink-muted" />
-              <span className="text-[10px] font-medium text-ink leading-tight">
+              <span className="text-sm font-medium text-ink leading-tight">
                 {t("geography.poiPanel.importButton")}
               </span>
             </button>
@@ -1128,7 +1128,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
               className="flex flex-col items-center gap-1.5 p-2 rounded-lg bg-surface-alt hover:bg-surface-sunken transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Download className="h-5 w-5 text-ink-muted" />
-              <span className="text-[10px] font-medium text-ink leading-tight">
+              <span className="text-sm font-medium text-ink leading-tight">
                 {t("geography.poiPanel.exportButton")}
               </span>
             </button>
@@ -1138,7 +1138,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
               className="flex flex-col items-center gap-1.5 p-2 rounded-lg bg-danger/10 hover:bg-danger/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Trash2 className="h-5 w-5 text-danger" />
-              <span className="text-[10px] font-medium text-ink leading-tight">
+              <span className="text-sm font-medium text-ink leading-tight">
                 {t("geography.poiPanel.clear")}
               </span>
             </button>
@@ -1153,7 +1153,7 @@ export const MapPOIPanel = memo(function MapPOIPanel({
               <p className="text-sm text-ink-muted mb-1">
                 {t("geography.poiPanel.emptyState.title")}
               </p>
-              <p className="text-xs text-ink-muted">
+              <p className="text-sm text-ink-muted">
                 {t("geography.poiPanel.emptyState.subtitle")}
               </p>
             </div>

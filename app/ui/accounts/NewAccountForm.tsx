@@ -92,7 +92,7 @@ export default function NewAccountForm() {
         value={password}
         onChange={(value) => setPassword(String(value ?? ""))}
       />
-      <p className="text-xs text-ink-muted">{t("page.firstPasswordHint")}</p>
+      <p className="text-sm text-ink-muted">{t("page.firstPasswordHint")}</p>
       <Select
         label={t("page.role")}
         value={role}

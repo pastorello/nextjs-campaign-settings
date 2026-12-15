@@ -141,7 +141,7 @@ export default function PlaceRevealDialog({
                 {campaign.title}
               </label>
               {campaign.revealed && campaign.hiddenBy !== null && (
-                <p className="ml-6 text-xs text-ornament">
+                <p className="ml-6 text-sm text-ornament">
                   {t("hiddenBy", { place: campaign.hiddenBy })}
                 </p>
               )}

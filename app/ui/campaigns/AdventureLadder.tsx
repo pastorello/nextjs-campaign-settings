@@ -145,7 +145,7 @@ export default function AdventureLadder({
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b-2 border-accent font-display text-[13px] uppercase tracking-[.08em] text-ink-muted">
+            <thead className="border-b-2 border-accent font-display text-sm uppercase tracking-[.08em] text-ink-muted">
               <tr>
                 <th scope="col" className="px-3 py-2 font-medium">
                   {t("adventure.fields.position.label")}

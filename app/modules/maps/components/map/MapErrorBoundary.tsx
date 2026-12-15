@@ -138,7 +138,7 @@ class MapErrorBoundaryClass extends Component<
               <summary className="cursor-pointer text-sm text-ink-muted hover:text-ink">
                 {this.props.technicalDetails}
               </summary>
-              <pre className="mt-2 p-3 bg-surface-alt rounded text-xs overflow-auto text-ink">
+              <pre className="mt-2 p-3 bg-surface-alt rounded text-sm overflow-auto text-ink">
                 {this.state.error?.stack || this.props.noStackTrace}
               </pre>
             </details>

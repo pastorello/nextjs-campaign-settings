@@ -493,7 +493,7 @@ export default function PlacePopover({
             {t("openMap")}
           </button>
           {!hasMap && (
-            <p className="text-xs text-ink-muted">{t("openMapUnavailable")}</p>
+            <p className="text-sm text-ink-muted">{t("openMapUnavailable")}</p>
           )}
         </div>
       )}

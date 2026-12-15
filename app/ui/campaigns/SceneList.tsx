@@ -190,7 +190,7 @@ export default function SceneList({
                 <>
                   <div className="mb-3 flex items-start justify-between gap-2">
                     <div>
-                      <span className="mr-2 rounded-full border border-ornament px-2 py-0.5 text-xs font-medium uppercase text-ornament">
+                      <span className="mr-2 rounded-full border border-ornament px-2 py-0.5 text-sm font-medium uppercase text-ornament">
                         {t(`scene.kinds.${scene.kind}`)}
                       </span>
                       <h3 className="inline font-display text-lg font-semibold">

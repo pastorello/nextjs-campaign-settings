@@ -38,7 +38,7 @@ export default function LoginForm() {
         <div className="w-full">
           <div>
             <label
-              className="mb-3 mt-5 block text-xs font-medium text-ink"
+              className="mb-3 mt-5 block text-sm font-medium text-ink"
               htmlFor="email"
             >
               {t("email")}
@@ -57,7 +57,7 @@ export default function LoginForm() {
           </div>
           <div className="mt-4">
             <label
-              className="mb-3 mt-5 block text-xs font-medium text-ink"
+              className="mb-3 mt-5 block text-sm font-medium text-ink"
               htmlFor="password"
             >
               {t("password")}

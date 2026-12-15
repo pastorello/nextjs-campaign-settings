@@ -1,0 +1,140 @@
+# SPEC-038: The design-critique fixes SPEC-037 left
+
+- **Status:** Draft
+- **Date:** 2026-12-14
+- **Phase:** 5 (`docs/ROADMAP.md`, "A design system" — the second follow-up to SPEC-035)
+- **Related:** [SPEC-037](./037-navigation-and-page-structure.md), [SPEC-035](./035-design-system.md), [ADR-0022](../adr/0022-semantic-colour-tokens-in-theme.md), [SPEC-011](./011-cross-entity-search.md) (search), [SPEC-032](./032-several-campaigns-in-one-system.md) (campaign list), [SPEC-014](./014-calendar-and-timeline.md) / [SPEC-036](./036-campaign-current-day.md) (calendars), [SPEC-022](./022-accounts-roles-and-party-visibility.md) (accounts)
+
+---
+
+## 1. Problem
+
+The design critique of all 70 routes ([Hellshgaz — critica del design di tutte le pagine](https://claude.ai/artifact/7dxHypD8NYvNQLfW27UGHt), 2026-12-11) and its mockups ([Hellshgaz — mockup del redesign](https://claude.ai/artifact/5GxdmQnFeDSJS5qPrBBy1W)) listed more than SPEC-037 took on. SPEC-037 shipped the header, the list toolbar, the sectioned forms, the empty states and five bespoke pages; what is still true for a DM using the app today:
+
+- **Small text is hard to read.** 57 `text-xs` (12px) uses in 34 components: form hints, row subtitles, metadata, the calendar's day cells. EB Garamond's low x-height makes 12px uncomfortable, and the critique set 14px as the floor.
+- **Some controls are still the browser's.** The calendar's "today" panel, the world-date input and the date-system toggle use native `<select>`s while every other form uses the styled `Select`; "Crea il tuo mondo" and the map upload show the browser's file input, in English ("Choose File — No file chosen").
+- **The compendium's rows disagree.** Spells centre the name, magic items and NPCs align it left with an image, deities centre it inside a 4px frame in the magic colour (purple, red, yellow, orange) that breaks the palette.
+- **Search results say nothing.** `/search` is a bulleted list of names under each group: no hint of what a result is beyond its group heading, and no preview.
+- **Forms that are used once a month sit open on the page.** The campaign list keeps the "Nuova campagna" form open under the cards; the campaign calendar keeps "Oggi nella campagna" and the world calendar "Luna nuova di riferimento" open above the grid, which also makes the campaign calendar's header tall.
+- **The account pages waste or confuse space.** "Il mio account" puts two narrow cards in a column and leaves 60% of the page empty; the accounts table shows four equal outline buttons per row (Modifica, Nuova password, Disattiva, Elimina), with Elimina no different from the rest — the same problem SPEC-037 T4 fixed for every other admin table.
+- **Sign-up's title wraps badly.** "Richiedi un account da DM" breaks across lines in its narrow column.
+- **Two things the mockups drew are missing.** The overview has no "Modificati di recente" list, and the map with a world has no side list of its places.
+
+## 2. Goal
+
+Every control and text on a dashboard page is the design system's own and at least 14px, the compendium shares one row, and forms used rarely open in a dialog instead of sitting on the page.
+
+## 3. Non-goals
+
+- **No new colours or fonts**, as in SPEC-037. A token is added only if a task cannot be drawn without one, and is flagged to the DM.
+- **No change to routes, permissions or the metadata layer.** Which fields a row shows still comes from `pagesConfig.ts`; this spec changes how the row is drawn, not what it holds.
+- **Search still matches names and titles only.** The excerpt (§5.3) is read for display; it is never searched (CLAUDE.md, 2026-09-19). Campaign material stays out of search (AGENT_WORKFLOW).
+- **The vendored map library is left alone.** `app/modules/maps/components/map/**` and `components/ui/**` are inventory (CLAUDE.md, 2026-07-22); only what the app renders from them is in scope, and §5.1 lists it.
+- **No campaign notes field.** The mockup's campaign "Note" tab needs a field a campaign does not have; that is a feature, and the DM left it out on 2026-12-14 (§10).
+- **"Modificati di recente" is not an activity log.** It reads `updatedAt` from the records that already carry one; it records nothing new.
+
+## 4. User stories
+
+- As a DM, I want every label and hint readable without leaning in, so that I can prepare a session on a laptop at arm's length.
+- As a DM, I want every select and upload to look and speak like the rest of the app, so that nothing reads as broken or foreign.
+- As a DM, I want every compendium list to scan the same way, so that I find a spell, an item or a deity with the same eye movement.
+- As a DM, I want a search result to tell me what it is and show a line of it, so that I open the right one first.
+- As a DM, I want the campaign and calendar pages to show content first and settings behind a button, so that the page is about the campaign, not its forms.
+- As a DM, I want "Elimina" on an account to look dangerous, so that I do not hit it instead of "Nuova password".
+- As a DM, I want the overview to show what I touched last and the map to list its places, so that I pick up where I left off.
+
+## 5. Behaviour
+
+The reference is the design canvas linked in §1; the artboard for each item is named.
+
+### 5.1 A 14px floor (T1)
+
+No text a user reads on a dashboard, auth or map page is below 14px (`text-sm`); running text stays 16px. Every `text-xs` in `app/ui/**` and in the map module's rendered pieces (`MapContextMenu`, `MapPOIPanel`, `MapErrorBoundary`) becomes `text-sm`, and the layout around it is adjusted where the larger size would wrap or overflow (the month grid's day cells, `DataCard` labels, the stat-block lines, the header's system switch and search). A lint rule in the style of `eslint/rawPaletteClasses.mjs` rejects `text-xs` and `text-[<14px]` outside an allow-list holding only the vendored, unrendered map files, so the floor does not drift back.
+
+### 5.2 The design system's own controls (T2)
+
+- **Selects.** `TodayPanel`'s three selects, `WorldDateInput`'s three and `DateSystemToggle` use the styled `Select` (`app/ui/forms/inputs/Select`). `MapGridConfigPanel`'s native select stays: its comment records why. The header's `SystemSwitcher`, `LocaleSwitcher` and `CampaignSelector`, `SelectButtonery`'s long-group select (SPEC-037 T2), `LocationFilterControl` and `AttachEntityButton` are checked against the same rule and moved too, unless one has a recorded reason to stay native, which the task then writes down beside it.
+- **Uploads.** One drop zone, drawn as `ImageInput`'s today (dashed `rule-strong` border, accent on drag-over, a "Scegli un'immagine" button, the file name once chosen, the catalogue's accepted types), is shared by `ImageInput`, `CreateWorldForm` and `MapUploadControl`. `ImageInput` keeps uploading on choice; the world form and the map upload keep the file until their own submit, as now. All copy comes from the catalogues, so the English "Choose File" goes.
+
+Artboards: _Crea il mondo_, _Calendario del mondo_, _Storia del mondo_.
+
+### 5.3 One compendium row, deities and search (T3)
+
+- **One row.** A shared `LibraryRow` draws every public list's row view: a 48px image (or the domain's placeholder), the name left-aligned in Cinzel with the subtitle under it, the metadata right-aligned, a chevron that expands the row's card. Spells, magic items, NPCs, deities, factions, treasures and the Daggerheart lists' row view use it; which fields are the subtitle and the metadata is the domain's choice, read from its existing `PageMeta`s. The card view (SPEC-037 T2's toggle) is unchanged. Artboard: _Incantesimi_.
+- **Deities.** The magic colour leaves the card frame: it becomes the portrait's border and a dot beside the magic's name. The card frame is the standard `rule` border. `magicColors.ts` stays allow-listed as content colour (ADR-0022). Artboard: _Religione_.
+- **Search results.** Each result is a row: the icon of its domain, the name, the domain's label, and an excerpt — the first ~140 characters of its description as plain text (`richTextToPlainText`), cut at a word, with no excerpt when there is no description. Groups and "Vedi tutti" stay as SPEC-011 §5.4 has them. Artboard: _Cerca_.
+
+### 5.4 Campaign and calendar pages (T4)
+
+- **Campaign list.** The cards come first; "Nuova campagna" is a primary button in the `PageHeader`'s actions that opens `CampaignForm` in a `Modal`. With no campaign, the empty state's action opens the same dialog. Archived campaigns stay below, collapsed. Artboard: _Campagne_.
+- **Current day and moon reference.** On the campaign calendar, "Oggi nella campagna" becomes a read-only box (the date in the campaign's date systems, as `TodayWidget` shows it) with an "Imposta data" button that opens `CurrentDayForm` in a dialog. On the world calendar, "Luna nuova di riferimento" becomes the same kind of box with "Imposta data" opening `MoonReferenceForm`. Saving closes the dialog and refreshes the box. This also makes the campaign calendar's header compact, the item SPEC-037 T5 left. Artboards: _Calendario campagna_, _Calendario del mondo_.
+- **"Modificati di recente" on the overview** (a DM's only). Under the "Prossima sessione" card, the five records of the route system most recently updated across the searchable domains (the same opt-in list as search, so no campaign material), each as a search-style row with its relative time ("2 ore fa"). Hidden when there is none. Artboard: _Panoramica_.
+
+### 5.5 Accounts and sign-up (T5)
+
+- **Il mio account** lays its two cards side by side from `lg` (one column below), with the hints at 14px. Artboard: _Il mio account_.
+- **The accounts table** gets the row-action pattern of SPEC-037 T4: "Modifica" stays a button; "Nuova password", "Disattiva"/"Riattiva" and "Elimina…" go into the shared `RowActionsMenu`, Elimina last and in `danger`. Artboard: _Account e giocatori_.
+- **Sign-up**'s card is 400px with the logo centred above and the title on one line at that width (shortened in the catalogue if it does not fit at 14px+ Cinzel); the secondary links sit under the button. Artboard: _Registrazione_.
+
+### 5.6 The map's place list (T6)
+
+With a world, the geography page shows a side panel beside the full-height map, from `lg`: the current level's places as a list (name, kind), filtered by a search box; choosing one centres the map on it and opens its popover, as clicking its marker does. The panel collapses to a button below `lg`. Places without a position are listed under a separate "Non posizionati" heading, linking to the existing pool (SPEC-017). Artboard: _Geografia_.
+
+**Edge cases**
+
+| Situation                                 | Expected behaviour                                                    |
+| ----------------------------------------- | --------------------------------------------------------------------- |
+| A record with no image in `LibraryRow`    | The domain's placeholder, same size; the row does not shift           |
+| A search result with an empty description | Name and domain only, no blank line                                   |
+| A player on the overview                  | No "Modificati di recente" (it can name records the player can't see) |
+| Closing the "Imposta data" dialog unsaved | Nothing changes; the box keeps the old date                           |
+| A level with 200+ places in the map panel | The list scrolls inside the panel; the filter narrows it              |
+| Disabling or deleting the last active DM  | The server's refusal is shown, as today; the menu does not hide it    |
+
+## 6. Data model changes
+
+None. "Modificati di recente" reads existing `updatedAt` columns.
+
+## 7. Metadata changes
+
+None to the fields. `LibraryRow` needs to know which `PageMeta`s are a domain's subtitle and metadata; if `listConfig` cannot say so today, T3 adds that choice to the domain's list config, not to the row component.
+
+## 8. Acceptance criteria
+
+- [ ] No `text-xs` or sub-14px text class outside the vendored allow-list, and the new lint rule fails on one.
+- [ ] No native `<select>` or `<input type="file">` is visible on a calendar, history, world-creation or map-upload page; each new or changed control has a story whose axe check passes.
+- [ ] Every public compendium list's row view renders `LibraryRow`; a deity card has no coloured frame and shows the magic colour on the portrait border and a dot.
+- [ ] A search result shows its domain icon and label and, when the record has a description, an excerpt of at most ~140 characters without markup.
+- [ ] The campaign list has no form on the page until "Nuova campagna" is clicked; the campaign and world calendars show a read-only date box with "Imposta data".
+- [ ] A DM's overview lists at most five recently updated records of the route system, none from campaign material; a player's shows none.
+- [ ] The accounts table's row shows "Modifica" and a "⋯" menu with "Elimina…" in `danger`.
+- [ ] Sign-up's title fits one line at 400px.
+- [ ] Choosing a place in the map's side list centres it and opens its popover.
+- [ ] `e2e/a11y.spec.ts` passes with zero violations; existing e2e specs stay green (updated where they found a form or button that moved into a dialog or menu).
+- [ ] Coverage has not dropped.
+
+## 9. Implementation plan
+
+One PR per task, each merged before the next (AGENT_WORKFLOW). T1 goes first because every later task would otherwise carry `text-xs` it then has to fix; the rest can go in any order.
+
+1. **T1 — 14px floor and its lint rule.** The 34 components, layout fixes where the size grows, `eslint/` rule + allow-list + its test.
+2. **T2 — Styled selects and one drop zone.** `TodayPanel`, `WorldDateInput`, `DateSystemToggle`, the switchers if they qualify; a `FileDropZone` extracted from `ImageInput`, used by `CreateWorldForm` and `MapUploadControl`.
+3. **T3 — `LibraryRow`, deity colour, search rows.** The libraries' row view, `DeityCard`, `CrossEntitySearchResults` and `SearchResultItem` gaining an optional excerpt (read, not searched).
+4. **T4 — Campaign list dialog, "Imposta data" boxes, "Modificati di recente".** The campaign list page, both calendar pages, a new `fetchRecentlyUpdated` (one function per file) over the search domains.
+5. **T5 — Account page, accounts row menu, sign-up.** `OwnAccountForms`, `AccountRowActions` on `RowActionsMenu`, `SignUpForm` / `AuthBrandPanel`.
+6. **T6 — The map's place list.** A side panel in the geography page, reusing the place data the page already loads and the popover's open-on-select path.
+
+**Risks**
+
+- T1 touches the month grid and the stat blocks, the densest layouts: the stories of both are the check, and any cell that cannot fit 14px is reported rather than shrunk back.
+- T4 moves forms into dialogs that e2e specs fill in directly (`calendar`, `campaign`, `several-campaigns` specs): they need an "open the dialog" step, as SPEC-037 T4's `rowActions.ts` helper did for row actions.
+- T6 couples the panel to the map's selection state (`useSelectedMapLayer`, SPEC-035 T6): it must reuse it, not keep a second selection.
+
+## 10. Open questions for the DM
+
+1. ~~**The campaign "Note" tab.**~~ **Answered 2026-12-14: left out of this spec.** A campaign has no notes field; the idea is in `docs/ROADMAP.md` for a spec of its own.
+2. **Sign-up title.** If "Richiedi un account da DM" does not fit one line at 400px, may the catalogue shorten it (e.g. "Account da DM")?
+
+## 11. Outcome
+
+_Fill in at close._

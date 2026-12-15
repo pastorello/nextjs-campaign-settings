@@ -3,7 +3,12 @@ import tseslint from "typescript-eslint";
 import prettier from "eslint-config-prettier";
 import { rawPaletteRule } from "./eslint/rawPaletteClasses.mjs";
 import { RAW_PALETTE_ALLOW_LIST } from "./eslint/rawPaletteAllowList.mjs";
+import { textSizeRule } from "./eslint/textSizeFloor.mjs";
+import { TEXT_SIZE_ALLOW_LIST } from "./eslint/textSizeAllowList.mjs";
 import storybook from "eslint-plugin-storybook";
+
+const CLASS_RULE_FILES = ["app/**/*.{ts,tsx}", ".storybook/**/*.{ts,tsx}"];
+const VENDORED_MAP_PRIMITIVES = "app/modules/maps/components/ui/**";
 
 export default tseslint.config(
   {
@@ -110,15 +115,41 @@ export default tseslint.config(
     },
   },
 
-  // SPEC-035 §5.5 / ADR-0022: no raw Tailwind palette classes. A ratchet:
-  // files not yet moved onto the semantic tokens are listed in
-  // `eslint/rawPaletteAllowList.mjs`, each rollout PR removes its own, and the
-  // list only shrinks. Vendored map code is out of scope (CLAUDE.md, "unused
-  // is not dead").
+  // Two class-name rules, both `no-restricted-syntax` selectors:
+  // - SPEC-035 §5.5 / ADR-0022: no raw Tailwind palette classes. A ratchet:
+  //   files not yet moved onto the semantic tokens are listed in
+  //   `eslint/rawPaletteAllowList.mjs`, each rollout PR removed its own, and
+  //   the list only shrinks. Vendored map primitives are out of scope
+  //   (CLAUDE.md, "unused is not dead").
+  // - SPEC-038 §5.1: no text below 14px, except the vendored map files the
+  //   app never renders (`eslint/textSizeAllowList.mjs`).
+  // A file keeps one `no-restricted-syntax`: a later block replaces an
+  // earlier one's, it does not add to it. So the rules are applied by three
+  // blocks whose files do not overlap — both, palette only, floor only — and
+  // `eslint/textSizeFloor.test.ts` resolves the config to prove it.
   {
-    files: ["app/**/*.{ts,tsx}", ".storybook/**/*.{ts,tsx}"],
-    ignores: [...RAW_PALETTE_ALLOW_LIST, "app/modules/maps/components/ui/**"],
+    files: CLASS_RULE_FILES,
+    ignores: [
+      ...RAW_PALETTE_ALLOW_LIST,
+      ...TEXT_SIZE_ALLOW_LIST,
+      VENDORED_MAP_PRIMITIVES,
+    ],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        ...rawPaletteRule.slice(1),
+        ...textSizeRule.slice(1),
+      ],
+    },
+  },
+  {
+    files: TEXT_SIZE_ALLOW_LIST,
+    ignores: [VENDORED_MAP_PRIMITIVES],
     rules: { "no-restricted-syntax": rawPaletteRule },
+  },
+  {
+    files: RAW_PALETTE_ALLOW_LIST,
+    rules: { "no-restricted-syntax": textSizeRule },
   },
 
   // CSF rules for `*.stories.tsx` and `.storybook/main.ts` (ADR-0021): a story

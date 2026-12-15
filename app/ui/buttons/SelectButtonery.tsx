@@ -32,7 +32,7 @@ const CHIP_REST =
 const CHIP_ACTIVE = "border-ink bg-ink text-surface-raised";
 
 const GROUP_LABEL =
-  "font-display text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted";
+  "font-display text-sm font-semibold uppercase tracking-[0.12em] text-ink-muted";
 
 /**
  * One filter of a list toolbar, from its field's `PageMeta` options: a row of

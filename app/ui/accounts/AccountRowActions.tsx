@@ -202,7 +202,7 @@ export default function AccountRowActions({ account }: { account: Account }) {
             value={password}
             onChange={(value) => setPassword(String(value ?? ""))}
           />
-          <p className="text-xs text-ink-muted">
+          <p className="text-sm text-ink-muted">
             {t("page.firstPasswordHint")}
           </p>
           <div className="flex justify-end gap-2">

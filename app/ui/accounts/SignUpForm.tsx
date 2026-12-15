@@ -105,7 +105,7 @@ export default function SignUpForm() {
         value={password}
         onChange={(value) => setPassword(String(value ?? ""))}
       />
-      <p className="text-xs text-ink-muted">{t("passwordHint")}</p>
+      <p className="text-sm text-ink-muted">{t("passwordHint")}</p>
       <BaseButton
         type="submit"
         className="w-full"

@@ -97,7 +97,7 @@ export default function MobileNav({
                 >
                   <p
                     id={`menu-${section.key}`}
-                    className="px-3 pt-3 pb-1 font-display text-xs font-semibold tracking-widest text-ink-muted uppercase"
+                    className="px-3 pt-3 pb-1 font-display text-sm font-semibold tracking-widest text-ink-muted uppercase"
                   >
                     {t(`sections.${section.key}`)}
                   </p>

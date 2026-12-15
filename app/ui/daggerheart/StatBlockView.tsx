@@ -61,7 +61,7 @@ export function StatBlockNumber({
 }) {
   return (
     <div className="flex flex-col">
-      <dt className="font-display text-xs font-semibold tracking-[.08em] text-ink-muted uppercase">
+      <dt className="font-display text-sm font-semibold tracking-[.08em] text-ink-muted uppercase">
         {label}
       </dt>
       <dd className="text-base font-bold">{value}</dd>

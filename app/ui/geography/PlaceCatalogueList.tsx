@@ -55,7 +55,7 @@ export default function PlaceCatalogueList({
 
   return (
     <section className="mb-3" aria-label={t(titleKey)}>
-      <h3 className="mb-1 font-display text-xs font-semibold uppercase tracking-[.08em] text-ink-muted">
+      <h3 className="mb-1 font-display text-sm font-semibold uppercase tracking-[.08em] text-ink-muted">
         {t(titleKey)}
       </h3>
       <ul className="flex flex-wrap gap-x-2 text-sm">

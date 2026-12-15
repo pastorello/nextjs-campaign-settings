@@ -318,7 +318,9 @@ export function useEditArea({
           keyboard: true,
           icon: handleIcon(
             "area-edit-midpoint",
-            '<div class="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-accent bg-surface-raised text-[10px] leading-none text-accent shadow" aria-hidden="true">+</div>'
+            // The "+" is drawn, not typed: a 14px handle has no room for text
+            // at the 14px floor (SPEC-038 §5.1).
+            '<div class="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-accent bg-surface-raised text-accent shadow" aria-hidden="true"><svg class="h-2 w-2" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 1v6M1 4h6"/></svg></div>'
           ),
         }).addTo(map);
         layers.push(handle);

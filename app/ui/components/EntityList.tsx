@@ -215,7 +215,7 @@ export default async function EntityList(props: {
               data-testid="entity-list-table"
               className="hidden min-w-full text-ink md:table"
             >
-              <thead className="border-b-2 border-accent text-left font-display text-[13px] font-medium uppercase tracking-[.08em] text-ink-muted">
+              <thead className="border-b-2 border-accent text-left font-display text-sm font-medium uppercase tracking-[.08em] text-ink-muted">
                 <tr>
                   <th scope="col" className="px-4 py-5 font-medium sm:pl-6">
                     <SortableHeader

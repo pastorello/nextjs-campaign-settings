@@ -148,3 +148,29 @@ export const AddOpensForm: Story = {
     ).toBeVisible();
   },
 };
+
+/**
+ * TD-168: on a phone, every scene, creature and loot row keeps its actions
+ * inside the screen. The viewport is applied to the browser by the Vitest
+ * addon as well as by the Storybook toolbar, so breakpoints behave as on a
+ * real 390px phone.
+ */
+export const PhoneWidth: Story = {
+  parameters: {
+    viewport: {
+      options: {
+        phone390: {
+          name: "Phone (390px)",
+          styles: { width: "390px", height: "844px" },
+        },
+      },
+    },
+  },
+  globals: { viewport: { value: "phone390", isRotated: false } },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("L'imboscata al ponte")).toBeVisible();
+    const page = document.documentElement;
+    await expect(page.clientWidth).toBe(390);
+    await expect(page.scrollWidth).toBeLessThanOrEqual(page.clientWidth);
+  },
+};

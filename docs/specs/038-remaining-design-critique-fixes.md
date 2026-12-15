@@ -1,6 +1,6 @@
 # SPEC-038: The design-critique fixes SPEC-037 left
 
-- **Status:** Draft
+- **Status:** Agreed 2026-12-15 — drafted 2026-12-14; the DM answered the last open question (§10.2) and said go the same day. T1–T6 open.
 - **Date:** 2026-12-14
 - **Phase:** 5 (`docs/ROADMAP.md`, "A design system" — the second follow-up to SPEC-035)
 - **Related:** [SPEC-037](./037-navigation-and-page-structure.md), [SPEC-035](./035-design-system.md), [ADR-0022](../adr/0022-semantic-colour-tokens-in-theme.md), [SPEC-011](./011-cross-entity-search.md) (search), [SPEC-032](./032-several-campaigns-in-one-system.md) (campaign list), [SPEC-014](./014-calendar-and-timeline.md) / [SPEC-036](./036-campaign-current-day.md) (calendars), [SPEC-022](./022-accounts-roles-and-party-visibility.md) (accounts)
@@ -74,7 +74,7 @@ Artboards: _Crea il mondo_, _Calendario del mondo_, _Storia del mondo_.
 
 - **Il mio account** lays its two cards side by side from `lg` (one column below), with the hints at 14px. Artboard: _Il mio account_.
 - **The accounts table** gets the row-action pattern of SPEC-037 T4: "Modifica" stays a button; "Nuova password", "Disattiva"/"Riattiva" and "Elimina…" go into the shared `RowActionsMenu`, Elimina last and in `danger`. Artboard: _Account e giocatori_.
-- **Sign-up**'s card is 400px with the logo centred above and the title on one line at that width (shortened in the catalogue if it does not fit at 14px+ Cinzel); the secondary links sit under the button. Artboard: _Registrazione_.
+- **Sign-up**'s card is 400px with the logo centred above and the title kept whole — "Richiedi un account da DM" is not shortened; if it does not fit one line at that width it wraps onto two (§10.2); the secondary links sit under the button. Artboard: _Registrazione_.
 
 ### 5.6 The map's place list (T6)
 
@@ -108,7 +108,7 @@ None to the fields. `LibraryRow` needs to know which `PageMeta`s are a domain's 
 - [ ] The campaign list has no form on the page until "Nuova campagna" is clicked; the campaign and world calendars show a read-only date box with "Imposta data".
 - [ ] A DM's overview lists at most five recently updated records of the route system, none from campaign material; a player's shows none.
 - [ ] The accounts table's row shows "Modifica" and a "⋯" menu with "Elimina…" in `danger`.
-- [ ] Sign-up's title fits one line at 400px.
+- [ ] Sign-up's title keeps its wording; at 400px it may wrap onto two lines (§10.2).
 - [ ] Choosing a place in the map's side list centres it and opens its popover.
 - [ ] `e2e/a11y.spec.ts` passes with zero violations; existing e2e specs stay green (updated where they found a form or button that moved into a dialog or menu).
 - [ ] Coverage has not dropped.
@@ -133,7 +133,7 @@ One PR per task, each merged before the next (AGENT_WORKFLOW). T1 goes first bec
 ## 10. Open questions for the DM
 
 1. ~~**The campaign "Note" tab.**~~ **Answered 2026-12-14: left out of this spec.** A campaign has no notes field; the idea is in `docs/ROADMAP.md` for a spec of its own.
-2. **Sign-up title.** If "Richiedi un account da DM" does not fit one line at 400px, may the catalogue shorten it (e.g. "Account da DM")?
+2. ~~**Sign-up title.** If "Richiedi un account da DM" does not fit one line at 400px, may the catalogue shorten it (e.g. "Account da DM")?~~ **Answered 2026-12-15: no.** The title keeps its wording and may wrap onto two lines at 400px; T5 does not touch the catalogue text.
 
 ## 11. Outcome
 

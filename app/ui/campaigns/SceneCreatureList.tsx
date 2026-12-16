@@ -184,9 +184,9 @@ export default function SceneCreatureList({
             ) : (
               <li
                 key={creature.id}
-                className="flex items-center justify-between gap-2 rounded-md border border-rule px-3 py-2 text-sm"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-rule px-3 py-2 text-sm"
               >
-                <div className="flex-1">
+                <div className="grow basis-48">
                   <span className="font-medium">{creature.name}</span>
                   <span className="ml-2 text-ink-muted">
                     ×{creature.quantity}
@@ -268,7 +268,7 @@ export default function SceneCreatureList({
                     </div>
                   )}
                 </div>
-                <div className="flex items-center gap-1">
+                <div className="flex flex-wrap items-center gap-1">
                   <BaseButton
                     onClick={() => void moveCreature(index, -1)}
                     disabled={index === 0}

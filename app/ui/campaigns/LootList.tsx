@@ -164,9 +164,9 @@ export default function LootList({
             ) : (
               <li
                 key={row.id}
-                className="flex items-center justify-between gap-2 rounded-md border border-rule px-3 py-2 text-sm"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-rule px-3 py-2 text-sm"
               >
-                <div className="flex-1">
+                <div className="grow basis-48">
                   <span className="font-medium">{row.description}</span>
                   <span className="ml-2 text-ink-muted">×{row.quantity}</span>
                   {row.value !== null && (
@@ -206,7 +206,7 @@ export default function LootList({
                     />
                   </div>
                 </div>
-                <div className="flex items-center gap-1">
+                <div className="flex flex-wrap items-center gap-1">
                   <BaseButton
                     onClick={() => void moveLoot(index, -1)}
                     disabled={index === 0}

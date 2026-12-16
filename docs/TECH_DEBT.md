@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-15
 **What this file is for:** deciding what to work on next. It carries the summary table and the write-ups of items that are **still open** — nothing else. Every closed item's full write-up lives in [`TECH_DEBT_ARCHIVE.md`](./TECH_DEBT_ARCHIVE.md), which is where to look for whether something was already tried and rejected.
 
-**Eight items are open.** TD-161 – TD-167 were filed 2026-11-05 with Storybook (ADR-0021) by the last batches of TD-156 (archived), which found them as axe findings; TD-168 was found on 2026-12-15 by SPEC-038 T1's phone-width check. Every item the earlier batches found, TD-157 to TD-159, and the two found beside them, TD-155 and TD-160 (an E2E time budget), was filed and closed the same day and is archived with the rest. TD-157, found by batch 1, undid half of TD-155. The next thing found goes in as TD-169.
+**Seven items are open, TD-161 – TD-167**, filed 2026-11-05 with Storybook (ADR-0021) by the last batches of TD-156 (archived), which found them as axe findings. TD-168, found on 2026-12-15 by SPEC-038 T1's phone-width check, was fixed the same day and is archived. Every item the earlier batches found, TD-157 to TD-159, and the two found beside them, TD-155 and TD-160 (an E2E time budget), was filed and closed the same day and is archived with the rest. TD-157, found by batch 1, undid half of TD-155. The next thing found goes in as TD-169.
 
 **Scope note.** TD-01 – TD-22 came out of the 2026-07-22 audit; TD-23 onward were found while doing the work, which is why the numbering is chronological rather than thematic. Each item is sized to be completable in one focused session.
 
@@ -39,7 +39,6 @@ Effort: **S** ≈ under 1h · **M** ≈ 1–3h · **L** ≈ half a day or more.
 | TD-165 | The vendored map starter components fail four axe rules             | 🟢 Low   | M      | 5     |
 | TD-166 | The map's context menu is a `menu` of buttons, with a faint heading | 🟢 Low   | S      | 5     |
 | TD-167 | The landmark panel has unnamed selects and a faint empty state      | 🟢 Low   | S      | 5     |
-| TD-168 | A scene's rows overflow a phone-width screen                        | 🟢 Low   | S      | 5     |
 
 **All 134 closed rows moved to the archive on 2026-09-22**, with the write-ups they
 index — see [`TECH_DEBT_ARCHIVE.md`](./TECH_DEBT_ARCHIVE.md)'s _Index of every closed
@@ -51,7 +50,7 @@ item_. That list is the work queue, not a history of the project.
 
 Everything the 2026-07-22 audit found, plus everything found while doing the work through 2026-09-19, is closed: correctness, security, dead code, formatting, CI, accessibility, the metadata-layer types, the identifier rename, the bilingual UI, the migration drift, the E2E harness, the coverage sweep that crossed Phase 2's 70% gate, the whole SPEC-004 map/world-tree run, the clean-checkout `pnpm test` gap, the metadata layer's unguarded field-name collision, description fields rendering as unsanitised HTML, the entity-location read path duplication, the deity/magic-item/faction mutation coverage gap, SPEC-016/017's map work, and the September 2026 quality, accessibility and copy sweep (TD-112 – TD-146). The archive's _Index of every closed item_ carries the summary row for each.
 
-**Each item's full write-up — what was found, why, the fix — is in [`TECH_DEBT_ARCHIVE.md`](./TECH_DEBT_ARCHIVE.md)**, moved there in six passes (TD-01–TD-36 on 2026-08-01, TD-37–TD-75 on 2026-08-08, TD-76 and TD-77 on 2026-08-13, TD-80 on 2026-08-17, TD-81–TD-102 on 2026-08-31, and the remaining fifty-one on 2026-09-22), plus TD-147 to TD-150 on 2026-09-30, the day TD-148 to TD-150 were filed, TD-151 and TD-152 on 2026-10-01, each filed and closed the same day, TD-153 on 2026-10-12 (filed 2026-10-01), TD-154 on 2026-10-15, filed and closed the same day, and TD-155 on 2026-11-05, likewise. Nothing was deleted; the archive keeps every "(original)" problem framing exactly as recorded, per the policy in [`docs/README.md`](./README.md#keeping-them-honest).
+**Each item's full write-up — what was found, why, the fix — is in [`TECH_DEBT_ARCHIVE.md`](./TECH_DEBT_ARCHIVE.md)**, moved there in six passes (TD-01–TD-36 on 2026-08-01, TD-37–TD-75 on 2026-08-08, TD-76 and TD-77 on 2026-08-13, TD-80 on 2026-08-17, TD-81–TD-102 on 2026-08-31, and the remaining fifty-one on 2026-09-22), plus TD-147 to TD-150 on 2026-09-30, the day TD-148 to TD-150 were filed, TD-151 and TD-152 on 2026-10-01, each filed and closed the same day, TD-153 on 2026-10-12 (filed 2026-10-01), TD-154 on 2026-10-15, filed and closed the same day, TD-155 on 2026-11-05, likewise, and TD-168 on 2026-12-15, filed and closed the same day. Nothing was deleted; the archive keeps every "(original)" problem framing exactly as recorded, per the policy in [`docs/README.md`](./README.md#keeping-them-honest).
 
 ---
 
@@ -103,9 +102,3 @@ Those stories carry `todo`. **Decide** whether each is fixed, or the component i
 **Filed 2026-11-05** by TD-156 batch 4. In `MapPOIPanel`'s form the kind and category `<select>`s sit under a `<label>` with no `htmlFor` (`select-name`), and the empty state's subtitle is `text-gray-400`, 2.6:1. The `Add`, `Edit` and `Empty` stories carry `todo`.
 
 **Fix:** associate the labels (`htmlFor`/`id`), `text-gray-600` on the subtitle.
-
-### TD-168 🟢 A scene's rows overflow a phone-width screen
-
-**Filed 2026-12-15** by SPEC-038 T1, whose check of every touched component's stories at 390px found it. In `SceneList` the scene header, and in `SceneCreatureList` and `LootList` each row, keep their action buttons (up, down, "Modifica", "Elimina") on one line that does not wrap, so at 390px the stories are 443px wide on `main` and the buttons run past the card's edge. T1's 14px scene-kind badge widens the scene header by 10px (453px); it did not cause the overflow, and the creature and loot rows, which T1 did not touch, overflow the same way.
-
-**Fix:** let the action group wrap under the title below `sm`, or move the rarely used actions into `RowActionsMenu` as SPEC-037 T4 did for the admin tables. Check with the `SceneList` stories at 390px.

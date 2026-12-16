@@ -3296,6 +3296,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-158 | ✅ Inline feature lists break heading order in edit forms                                                      | ~~🟢 Low~~ done      | S      | 5     |
 | TD-159 | ✅ The NPC link in a scene's creature row has an accessible name without its visible text                      | ~~🟢 Low~~ done      | S      | 5     |
 | TD-160 | ✅ `daggerheart-classes.spec.ts` runs past the default 30 s E2E budget                                         | ~~🟡 Medium~~ done   | S      | 5     |
+| TD-168 | ✅ A scene's rows overflow a phone-width screen                                                                | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
 
@@ -5897,3 +5898,17 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 5. ~~What is left: accounts, search, rich text, the data shells, `ModalButton`, `ImageInput`, the location assignment components.~~ Done 2026-11-05: 22 components in 22 story files, fixtures in `.storybook/fixtures/zones.ts`. The async data shells mock the readers (`mocked(fetchFilteredSpells)`, `fetchRecordLinkTargets`, `getViewer`); `fetchRecordLinkResolution` is not a stub, since it does not import Prisma.
 
 **Outcome:** five batches, one PR each (#419 infrastructure, #421, #422, #425, #426, #428), and every component has a story or is a context with no UI of its own. `PENDING_STORIES` is deleted. `storyCoverage.test.ts` now requires a story for every component; the exemption list, `NO_UI_OF_THEIR_OWN`, moved to `.storybook/noUiComponents.ts`. The batches found TD-157 – TD-159 (fixed and archived) and TD-161 – TD-167 (open), plus TD-155 and TD-160 beside them.
+
+### TD-168 ✅ A scene's rows overflow a phone-width screen — **DONE (2026-12-15)**
+
+**(original)**
+**Filed 2026-12-15** by SPEC-038 T1, whose check of every touched component's stories at 390px found it. In `SceneList` the scene header, and in `SceneCreatureList` and `LootList` each row, keep their action buttons (up, down, "Modifica", "Elimina") on one line that does not wrap, so at 390px the stories are 443px wide on `main` and the buttons run past the card's edge. T1's 14px scene-kind badge widens the scene header by 10px (453px); it did not cause the overflow, and the creature and loot rows, which T1 did not touch, overflow the same way.
+
+**Fix:** let the action group wrap under the title below `sm`, or move the rarely used actions into `RowActionsMenu` as SPEC-037 T4 did for the admin tables. Check with the `SceneList` stories at 390px.
+
+**Outcome:**
+
+- **The rows wrap when they do not fit, not below a breakpoint.** The scene header and each creature and loot row are `flex-wrap`. Their content takes `grow basis-64` (scene) or `grow basis-48` (rows), and the action group drops under it once the content would get narrower than that. A `sm:` breakpoint, as the fix text proposed, would not have been enough: from `md` the creature and loot lists sit in two columns, each as narrow as a phone. Each action group wraps too, as a last resort.
+- **The actions stay buttons.** Moving them into `RowActionsMenu` would have hidden the reorder arrows, which are used while building an adventure, behind a click.
+- **The regression test is a story.** `SceneList`'s `PhoneWidth` story sets a 390px viewport, which the Vitest addon applies to the browser too, and its play function fails if the page is wider than the screen. Before the fix it measured 437px.
+- **Desktop is unchanged.** At 1280px the actions sit on the right of each row as before, checked by screenshot.

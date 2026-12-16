@@ -188,8 +188,8 @@ export default function SceneList({
                 />
               ) : (
                 <>
-                  <div className="mb-3 flex items-start justify-between gap-2">
-                    <div>
+                  <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+                    <div className="grow basis-64">
                       <span className="mr-2 rounded-full border border-ornament px-2 py-0.5 text-sm font-medium uppercase text-ornament">
                         {t(`scene.kinds.${scene.kind}`)}
                       </span>
@@ -283,7 +283,7 @@ export default function SceneList({
                         />
                       </div>
                     </div>
-                    <div className="flex items-center gap-1">
+                    <div className="flex flex-wrap items-center gap-1">
                       <BaseButton
                         onClick={() => void moveScene(index, -1)}
                         disabled={index === 0}

@@ -23,6 +23,11 @@ import isValidString from "@/app/lib/utils/validators/isValidString";
 import createPlace from "@/app/lib/data/maps/createPlace";
 import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors";
 import PlacePopover from "@/app/ui/geography/PlacePopover";
+import MapPlaceList, {
+  type MapPlaceListItem,
+} from "@/app/ui/geography/MapPlaceList";
+import { useLeafletMap } from "@/app/modules/maps/hooks/useLeafletMap";
+import { getCategoryById } from "@/app/modules/maps/constants/poi-categories";
 import MapUploadControl from "@/app/ui/geography/MapUploadControl";
 import RemovePlaceDialog from "@/app/ui/geography/RemovePlaceDialog";
 import PlaceRevealDialog from "@/app/ui/geography/PlaceRevealDialog";
@@ -166,6 +171,8 @@ function WorldMap({
   const tContextMenu = useTranslations("geography.contextMenu");
   const tDrawArea = useTranslations("geography.drawArea");
   const tTemporaryMarkers = useTranslations("geography.temporaryMarkers");
+  const tPlaceList = useTranslations("geography.placeList");
+  const leafletMap = useLeafletMap();
   // Consolidated map controls (usability fix, 2026-08-17): these used to be
   // always-visible floating buttons of their own; now each is a controlled
   // dialog/picker opened from `MapOptionsButton`'s "administer this map"
@@ -270,13 +277,13 @@ function WorldMap({
 
   // SPEC-035 §5.6 — the place whose popover is open is the selected one: its
   // marker or area carries a second ring.
-  useSelectedMapLayer(
+  const selectedMapKey =
     popoverTarget === null
       ? null
       : popoverTarget.kind === "zone"
         ? placeMapKey(popoverTarget.place.id)
-        : landmarkMapKey(popoverTarget.poi.id)
-  );
+        : landmarkMapKey(popoverTarget.poi.id);
+  useSelectedMapLayer(selectedMapKey);
 
   // POI Manager hook, scoped to the place currently being viewed
   const {
@@ -289,6 +296,7 @@ function WorldMap({
     exportGeoJSON,
     importGeoJSON,
     flyToPOI,
+    openPOI,
     reloadPOIs,
   } = usePOIManager(parentId, handlePOIClick, readOnly);
 
@@ -529,6 +537,52 @@ function WorldMap({
   const { handleExport: handlePOIExport, handleImport: handlePOIImport } =
     usePOIFileIO({ exportGeoJSON, importGeoJSON });
 
+  // SPEC-038 T6 — the side list of this map's places. Choosing one centres
+  // the map on it, keeping the zoom, and opens its popover through the same
+  // handlers a marker click calls, so the selection stays one.
+  const placeListItems = useMemo<MapPlaceListItem[]>(
+    () =>
+      [
+        ...navigableChildren.map((child) => ({
+          key: placeMapKey(child.id),
+          title: child.title,
+          kindLabel: tPlaceList(child.footprint ? "area" : "place"),
+        })),
+        ...pois.map((poi) => {
+          const category = getCategoryById(poi.category);
+          return {
+            key: landmarkMapKey(poi.id),
+            title: poi.title,
+            kindLabel: category
+              ? tRoot(category.labelKey)
+              : tPlaceList("place"),
+          };
+        }),
+      ].sort((a, b) => a.title.localeCompare(b.title)),
+    [navigableChildren, pois, tPlaceList, tRoot]
+  );
+
+  const handleChoosePlace = useCallback(
+    (key: string) => {
+      const child = navigableChildren.find(
+        (candidate) => placeMapKey(candidate.id) === key
+      );
+      if (child) {
+        leafletMap?.panTo([child.lat, child.lng]);
+        handlePlaceClick(child);
+        return;
+      }
+      const poi = pois.find(
+        (candidate) => landmarkMapKey(candidate.id) === key
+      );
+      if (poi) {
+        leafletMap?.panTo([poi.lat, poi.lng]);
+        openPOI(poi);
+      }
+    },
+    [navigableChildren, pois, leafletMap, handlePlaceClick, openPOI]
+  );
+
   return (
     // `h-full`, not `h-screen` (TD-84) — this fills whatever height
     // `GeographyExplorer`'s `flex-1 min-h-0` slot actually has, rather than
@@ -540,279 +594,294 @@ function WorldMap({
     // (`useMapControls.ts`) calls `document.documentElement.requestFullscreen()`,
     // not this element, so it does not depend on this box being
     // viewport-sized either.
-    <div className="relative h-full w-full overflow-hidden">
-      {/* Map */}
-      <LeafletMap
-        className="w-full h-full"
-        // Fractional zoom, so the opening view can fill the area exactly
-        // (cover) instead of rounding to a whole zoom level, and a drag
-        // stops at the image's edge rather than showing blank canvas.
-        zoomSnap={0}
-        maxBoundsViscosity={1}
-        onClick={handleMapClick}
-        onMouseMove={poiPanel.trackCursor}
-        cursorStyle={
-          isSelectingPOILocation || isDrawingArea || editingArea || isMeasuring
-            ? "crosshair"
-            : "grab"
-        }
-      ></LeafletMap>
+    // SPEC-038 T6: a row of the map and its place list, which sits beside
+    // it from `lg` and over it, behind a button, below.
+    <div className="relative flex h-full w-full overflow-hidden">
+      <div className="relative h-full min-w-0 flex-1 overflow-hidden">
+        {/* Map */}
+        <LeafletMap
+          className="w-full h-full"
+          // Fractional zoom, so the opening view can fill the area exactly
+          // (cover) instead of rounding to a whole zoom level, and a drag
+          // stops at the image's edge rather than showing blank canvas.
+          zoomSnap={0}
+          maxBoundsViscosity={1}
+          onClick={handleMapClick}
+          onMouseMove={poiPanel.trackCursor}
+          cursorStyle={
+            isSelectingPOILocation ||
+            isDrawingArea ||
+            editingArea ||
+            isMeasuring
+              ? "crosshair"
+              : "grab"
+          }
+        ></LeafletMap>
 
-      {/* Map Controls, plus the "administer this map" entry point
+        {/* Map Controls, plus the "administer this map" entry point
           (usability fix, 2026-08-17): replace/delete this map, stacked
           above zoom/reset/fullscreen via MapControls' extraControls slot. */}
-      <MapControls
-        extraControls={
-          readOnly ? undefined : (
-            <MapOptionsButton
-              hasMap={isValidString(mapUrl)}
-              isRoot={isRoot}
-              onReplaceMap={() => setIsMapUploadOpen(true)}
-              onDeleteMap={() => setIsDeleteMapOpen(true)}
-              onConfigureGrid={() => setIsGridConfigOpen(true)}
-              onReveal={() => setIsRevealOpen(true)}
-            />
-          )
-        }
-        belowZoomControls={
-          // No map image → no grid surface at all (§5's edge-case table),
-          // matching the absence of the configuration entry above.
-          // A player toggles a grid the DM configured; configuring is the
-          // DM's (SPEC-022 T7).
-          isValidString(mapUrl) &&
-          !(readOnly && (gridColumns === null || gridScale === null)) ? (
-            <MapGridToggle
-              isConfigured={gridColumns !== null && gridScale !== null}
-              isVisible={isGridVisible}
-              onToggle={() => setIsGridVisible((visible) => !visible)}
-              onConfigure={() => setIsGridConfigOpen(true)}
-            />
-          ) : undefined
-        }
-      />
+        <MapControls
+          extraControls={
+            readOnly ? undefined : (
+              <MapOptionsButton
+                hasMap={isValidString(mapUrl)}
+                isRoot={isRoot}
+                onReplaceMap={() => setIsMapUploadOpen(true)}
+                onDeleteMap={() => setIsDeleteMapOpen(true)}
+                onConfigureGrid={() => setIsGridConfigOpen(true)}
+                onReveal={() => setIsRevealOpen(true)}
+              />
+            )
+          }
+          belowZoomControls={
+            // No map image → no grid surface at all (§5's edge-case table),
+            // matching the absence of the configuration entry above.
+            // A player toggles a grid the DM configured; configuring is the
+            // DM's (SPEC-022 T7).
+            isValidString(mapUrl) &&
+            !(readOnly && (gridColumns === null || gridScale === null)) ? (
+              <MapGridToggle
+                isConfigured={gridColumns !== null && gridScale !== null}
+                isVisible={isGridVisible}
+                onToggle={() => setIsGridVisible((visible) => !visible)}
+                onConfigure={() => setIsGridConfigOpen(true)}
+              />
+            ) : undefined
+          }
+        />
 
-      {/* The grid overlay and its legend (SPEC-015 T6) — draws only while
+        {/* The grid overlay and its legend (SPEC-015 T6) — draws only while
           the toggle is on and the grid is configured. */}
-      <MapGridOverlay
-        isVisible={isGridVisible}
-        gridColumns={gridColumns}
-        gridScale={gridScale}
-        imageSize={imageSize}
-      />
+        <MapGridOverlay
+          isVisible={isGridVisible}
+          gridColumns={gridColumns}
+          gridScale={gridScale}
+          imageSize={imageSize}
+        />
 
-      {/* Dismiss the temporary markers (TD-86) — a scratch pin for table
+        {/* Dismiss the temporary markers (TD-86) — a scratch pin for table
           talk, not a record of anything, so its only UI besides "add" is
           "clear them all." Visible to every viewer, not just the DM
           (TD-86: "this one is for players too"). */}
-      {markers.length > 0 && (
-        <button
-          type="button"
-          onClick={clearMarkers}
-          className="absolute top-4 right-4 z-[1000] flex items-center gap-2 rounded-lg bg-surface-raised px-3 py-2 text-sm font-medium text-ink border border-rule hover:bg-surface-alt transition-colors"
-        >
-          {tTemporaryMarkers("clear", { count: markers.length })}
-        </button>
-      )}
+        {markers.length > 0 && (
+          <button
+            type="button"
+            onClick={clearMarkers}
+            className="absolute top-16 right-4 z-[1000] flex items-center gap-2 rounded-lg bg-surface-raised px-3 py-2 text-sm font-medium text-ink border border-rule hover:bg-surface-alt transition-colors lg:top-4"
+          >
+            {tTemporaryMarkers("clear", { count: markers.length })}
+          </button>
+        )}
 
-      {/* Give the place currently being viewed a map, or replace it
+        {/* Give the place currently being viewed a map, or replace it
           (SPEC-007 T1). Externally controlled, opened from
           `MapOptionsButton`'s menu (usability fix, 2026-08-17). */}
-      <MapUploadControl
-        placeId={parentId}
-        hasMap={isValidString(mapUrl)}
-        isOpen={isMapUploadOpen}
-        onClose={() => setIsMapUploadOpen(false)}
-        onMapChanged={onMapChanged}
-      />
+        <MapUploadControl
+          placeId={parentId}
+          hasMap={isValidString(mapUrl)}
+          isOpen={isMapUploadOpen}
+          onClose={() => setIsMapUploadOpen(false)}
+          onMapChanged={onMapChanged}
+        />
 
-      {/* Delete the place currently being viewed (SPEC-010 T3) — absent for
+        {/* Delete the place currently being viewed (SPEC-010 T3) — absent for
           the root (rule 1). Externally controlled, opened from
           `MapOptionsButton`'s menu (usability fix, 2026-08-17). */}
-      <RemovePlaceDialog
-        placeId={parentId}
-        placeTitle={placeTitle}
-        parentTitle={parentTitle}
-        isRoot={isRoot}
-        isOpen={isDeleteMapOpen}
-        onClose={() => setIsDeleteMapOpen(false)}
-        onDeleted={onDeleted}
-      />
+        <RemovePlaceDialog
+          placeId={parentId}
+          placeTitle={placeTitle}
+          parentTitle={parentTitle}
+          isRoot={isRoot}
+          isOpen={isDeleteMapOpen}
+          onClose={() => setIsDeleteMapOpen(false)}
+          onDeleted={onDeleted}
+        />
 
-      {/* Configure the grid of the place currently being viewed (SPEC-015
+        {/* Configure the grid of the place currently being viewed (SPEC-015
           T5) — externally controlled like its two siblings above, opened
           from `MapOptionsButton`'s menu, which only offers it when the
           place has a map image. */}
-      <MapGridConfigPanel
-        placeId={parentId}
-        isOpen={isGridConfigOpen}
-        onClose={() => setIsGridConfigOpen(false)}
-        gridColumns={gridColumns}
-        gridScale={gridScale}
-        imageSize={imageSize}
-        onSaved={onGridChanged}
-      />
+        <MapGridConfigPanel
+          placeId={parentId}
+          isOpen={isGridConfigOpen}
+          onClose={() => setIsGridConfigOpen(false)}
+          gridColumns={gridColumns}
+          gridScale={gridScale}
+          imageSize={imageSize}
+          onSaved={onGridChanged}
+        />
 
-      {/* Which campaigns see the place in view (SPEC-022 T7), opened from
+        {/* Which campaigns see the place in view (SPEC-022 T7), opened from
           `MapOptionsButton`'s menu. A child's is the popover's; this one is
           the only way to the root's. */}
-      {!readOnly && (
-        <PlaceRevealDialog
-          kind="zone"
-          placeId={parentId}
-          title={placeTitle}
-          isOpen={isRevealOpen}
-          onClose={() => setIsRevealOpen(false)}
-        />
-      )}
+        {!readOnly && (
+          <PlaceRevealDialog
+            kind="zone"
+            placeId={parentId}
+            title={placeTitle}
+            isOpen={isRevealOpen}
+            onClose={() => setIsRevealOpen(false)}
+          />
+        )}
 
-      {/* "Modifica" for a place (TD-104) — name, description and area in
+        {/* "Modifica" for a place (TD-104) — name, description and area in
           one panel, opened from `PlacePopover`. Mounted on `editingZone`
           rather than gated by an `isOpen` prop like its siblings above:
           those three act on the place currently *being viewed*, which never
           changes while they are open, whereas this one acts on a child the
           DM picked, and a fresh mount per child is what keeps the form
           seeded from the right one. */}
-      {editingZone && (
-        <ZoneEditPanel
-          placeId={editingZone.id}
-          isOpen
-          onClose={() => setEditingZone(null)}
-          title={editingZone.title}
-          description={editingZone.description}
-          imageId={editingZone.imageId}
-          hasFootprint={editingZone.footprint !== null}
-          onSaved={handleZoneEdited}
-          onRedrawArea={(title) => armAreaRedraw({ id: editingZone.id, title })}
-          onEditOutline={(title) => {
-            if (!editingZone.footprint) return;
-            armOutlineEdit({
-              id: editingZone.id,
-              title,
-              footprint: editingZone.footprint,
-              centre: [editingZone.lat, editingZone.lng],
-            });
-          }}
-        />
-      )}
+        {editingZone && (
+          <ZoneEditPanel
+            placeId={editingZone.id}
+            isOpen
+            onClose={() => setEditingZone(null)}
+            title={editingZone.title}
+            description={editingZone.description}
+            imageId={editingZone.imageId}
+            hasFootprint={editingZone.footprint !== null}
+            onSaved={handleZoneEdited}
+            onRedrawArea={(title) =>
+              armAreaRedraw({ id: editingZone.id, title })
+            }
+            onEditOutline={(title) => {
+              if (!editingZone.footprint) return;
+              armOutlineEdit({
+                id: editingZone.id,
+                title,
+                footprint: editingZone.footprint,
+                centre: [editingZone.lat, editingZone.lng],
+              });
+            }}
+          />
+        )}
 
-      {/* SPEC-024 T5 — the editor's visible way out and way to commit. */}
-      {editingOutline && (
-        <OutlineEditBar
-          title={editingOutline.title}
-          onSave={saveOutline}
-          onCancel={cancelOutline}
-        />
-      )}
+        {/* SPEC-024 T5 — the editor's visible way out and way to commit. */}
+        {editingOutline && (
+          <OutlineEditBar
+            title={editingOutline.title}
+            onSave={saveOutline}
+            onCancel={cancelOutline}
+          />
+        )}
 
-      {/* Click–track–click distance measurement in the map's own units
+        {/* Click–track–click distance measurement in the map's own units
           (SPEC-015 T7) — replaces the vendored panel flow, whose haversine
           arithmetic on pixel coordinates was TD-94. */}
-      <MapMeasureTool
-        isActive={isMeasuring}
-        gridColumns={gridColumns}
-        gridScale={gridScale}
-        imageSize={imageSize}
-        onExit={handleMeasureExit}
-      />
+        <MapMeasureTool
+          isActive={isMeasuring}
+          gridColumns={gridColumns}
+          gridScale={gridScale}
+          imageSize={imageSize}
+          onExit={handleMeasureExit}
+        />
 
-      {/* The place popover (SPEC-016 T2, widened to landmarks in T7) —
+        {/* The place popover (SPEC-016 T2, widened to landmarks in T7) —
           opened by a marker/rectangle click (`useNavigableChildren`) or a
           landmark marker click (`usePOIManager`), replacing the old
           click-to-descend/native-Leaflet-popup behaviour respectively.
           "Apri mappa" is the only path left into `onDescend`, zone only. */}
-      {popoverTarget && (
-        <PlacePopover
-          target={popoverTarget}
-          returnFocusTo={popoverReturnFocusTo}
-          parentId={parentId}
-          parentTitle={placeTitle}
-          onClose={handleClosePopover}
-          onOpenMap={handleOpenMap}
-          onUnplace={(child) => void handleUnplace(child)}
-          onDeleted={handlePopoverPlaceDeleted}
-          onEditZone={handleEditZone}
-          onEditLandmark={handleEditLandmark}
-          onUnplaceLandmark={(poi) => void handleUnplaceLandmark(poi)}
-          onDeleteLandmark={handleDeleteLandmark}
-          readOnly={readOnly}
-        />
-      )}
+        {popoverTarget && (
+          <PlacePopover
+            target={popoverTarget}
+            returnFocusTo={popoverReturnFocusTo}
+            parentId={parentId}
+            parentTitle={placeTitle}
+            onClose={handleClosePopover}
+            onOpenMap={handleOpenMap}
+            onUnplace={(child) => void handleUnplace(child)}
+            onDeleted={handlePopoverPlaceDeleted}
+            onEditZone={handleEditZone}
+            onEditLandmark={handleEditLandmark}
+            onUnplaceLandmark={(poi) => void handleUnplaceLandmark(poi)}
+            onDeleteLandmark={handleDeleteLandmark}
+            readOnly={readOnly}
+          />
+        )}
 
-      {/* Context Menu */}
-      <MapContextMenu
-        isOpen={isContextMenuOpen}
-        position={contextMenuPosition}
-        onClose={closeContextMenu}
-        onAddMarker={handleAddMarker}
-        onStartMeasurement={handleContextMenuMeasurement}
-        // A player keeps the temporary marker and measuring (TD-86: "for
-        // players too"); adding, drawing and positioning places are the
-        // DM's (SPEC-022 T7).
-        {...(!readOnly && {
-          onAddPOI: poiPanel.openAddAt,
-          onAddSubMap: handleToggleDrawArea,
-          onPositionPlace: (id: string, lat: number, lng: number) =>
-            void handleContextMenuPositionPlace(id, lat, lng),
-          onAddPlaceNamed: (title: string, lat: number, lng: number) =>
-            poiPanel.openAddAt(lat, lng, title),
-        })}
-        hideAddPlace={readOnly || !!contextMenuOverArea}
-        ariaLabel={tContextMenu("ariaLabel")}
-        addMarkerLabel={tContextMenu("addMarker.trigger")}
-        addMarkerSublabel={tContextMenu("addMarker.sublabel")}
-        measureLabel={tContextMenu("measure.trigger")}
-        measureSublabel={tContextMenu("measure.sublabel")}
-        addPlaceLabel={tContextMenu("addPlace.trigger")}
-        addPlaceSublabel={tContextMenu("addPlace.sublabel")}
-        addSubMapLabel={tDrawArea("trigger")}
-        unplacedHere={picker.here}
-        unplacedElsewhere={picker.elsewhere}
-        positionPlaceHereLabel={tContextMenu("positionPlace.here")}
-        positionPlaceElsewhereLabel={tContextMenu("positionPlace.elsewhere")}
-        positionPlaceFilterPlaceholder={tContextMenu("positionPlace.filter")}
-        positionPlaceNoMatchesLabel={tContextMenu("positionPlace.noMatches")}
-        positionPlaceCreateLabel={(title) =>
-          tContextMenu("positionPlace.createNamed", { title })
-        }
-        positionPlaceLabel={tContextMenu("positionPlace.trigger")}
-        positionPlaceSublabel={tGeography("unpositionedCount", {
-          count: unpositionedCount,
-          blocked: blockedUnpositionedCount,
-        })}
+        {/* Context Menu */}
+        <MapContextMenu
+          isOpen={isContextMenuOpen}
+          position={contextMenuPosition}
+          onClose={closeContextMenu}
+          onAddMarker={handleAddMarker}
+          onStartMeasurement={handleContextMenuMeasurement}
+          // A player keeps the temporary marker and measuring (TD-86: "for
+          // players too"); adding, drawing and positioning places are the
+          // DM's (SPEC-022 T7).
+          {...(!readOnly && {
+            onAddPOI: poiPanel.openAddAt,
+            onAddSubMap: handleToggleDrawArea,
+            onPositionPlace: (id: string, lat: number, lng: number) =>
+              void handleContextMenuPositionPlace(id, lat, lng),
+            onAddPlaceNamed: (title: string, lat: number, lng: number) =>
+              poiPanel.openAddAt(lat, lng, title),
+          })}
+          hideAddPlace={readOnly || !!contextMenuOverArea}
+          ariaLabel={tContextMenu("ariaLabel")}
+          addMarkerLabel={tContextMenu("addMarker.trigger")}
+          addMarkerSublabel={tContextMenu("addMarker.sublabel")}
+          measureLabel={tContextMenu("measure.trigger")}
+          measureSublabel={tContextMenu("measure.sublabel")}
+          addPlaceLabel={tContextMenu("addPlace.trigger")}
+          addPlaceSublabel={tContextMenu("addPlace.sublabel")}
+          addSubMapLabel={tDrawArea("trigger")}
+          unplacedHere={picker.here}
+          unplacedElsewhere={picker.elsewhere}
+          positionPlaceHereLabel={tContextMenu("positionPlace.here")}
+          positionPlaceElsewhereLabel={tContextMenu("positionPlace.elsewhere")}
+          positionPlaceFilterPlaceholder={tContextMenu("positionPlace.filter")}
+          positionPlaceNoMatchesLabel={tContextMenu("positionPlace.noMatches")}
+          positionPlaceCreateLabel={(title) =>
+            tContextMenu("positionPlace.createNamed", { title })
+          }
+          positionPlaceLabel={tContextMenu("positionPlace.trigger")}
+          positionPlaceSublabel={tGeography("unpositionedCount", {
+            count: unpositionedCount,
+            blocked: blockedUnpositionedCount,
+          })}
+        />
+
+        {/* POI Panel — the DM's alone (SPEC-022 T7). */}
+        {!readOnly && (
+          <MapPOIPanel
+            isOpen={poiPanel.isOpen}
+            onClose={poiPanel.close}
+            pois={pois}
+            filterCategory={poiPanel.filterCategory}
+            onAddPOI={addPOI}
+            onUpdatePOI={updatePOI}
+            onDeletePOI={deletePOI}
+            onClearAll={clearAllPOIs}
+            onExport={handlePOIExport}
+            onImport={(file) => void handlePOIImport(file)}
+            onFlyTo={flyToPOI}
+            onRequestLocation={handleRequestPOILocation}
+            onClearCoordinates={poiPanel.clearCoordinates}
+            onModeChange={poiPanel.changeMode}
+            isSelectingLocation={isSelectingPOILocation}
+            initialLat={poiPanel.initialCoords?.lat}
+            initialLng={poiPanel.initialCoords?.lng}
+            cursorLat={poiPanel.cursorCoords?.lat}
+            cursorLng={poiPanel.cursorCoords?.lng}
+            mode={poiPanel.mode}
+            onAddPlace={handleAddPlace}
+            pendingFootprint={poiPanel.pendingFootprint}
+            onFootprintConsumed={poiPanel.consumeFootprint}
+            editTarget={poiPanel.editTarget}
+            mapCorners={mapCorners}
+            onFormPositionChange={setFormPosition}
+            initialTitle={poiPanel.initialTitle}
+          />
+        )}
+      </div>
+      <MapPlaceList
+        places={placeListItems}
+        unplaced={readOnly ? [] : picker.here.map((row) => row.title)}
+        selectedKey={selectedMapKey}
+        onChoose={handleChoosePlace}
       />
-
-      {/* POI Panel — the DM's alone (SPEC-022 T7). */}
-      {!readOnly && (
-        <MapPOIPanel
-          isOpen={poiPanel.isOpen}
-          onClose={poiPanel.close}
-          pois={pois}
-          filterCategory={poiPanel.filterCategory}
-          onAddPOI={addPOI}
-          onUpdatePOI={updatePOI}
-          onDeletePOI={deletePOI}
-          onClearAll={clearAllPOIs}
-          onExport={handlePOIExport}
-          onImport={(file) => void handlePOIImport(file)}
-          onFlyTo={flyToPOI}
-          onRequestLocation={handleRequestPOILocation}
-          onClearCoordinates={poiPanel.clearCoordinates}
-          onModeChange={poiPanel.changeMode}
-          isSelectingLocation={isSelectingPOILocation}
-          initialLat={poiPanel.initialCoords?.lat}
-          initialLng={poiPanel.initialCoords?.lng}
-          cursorLat={poiPanel.cursorCoords?.lat}
-          cursorLng={poiPanel.cursorCoords?.lng}
-          mode={poiPanel.mode}
-          onAddPlace={handleAddPlace}
-          pendingFootprint={poiPanel.pendingFootprint}
-          onFootprintConsumed={poiPanel.consumeFootprint}
-          editTarget={poiPanel.editTarget}
-          mapCorners={mapCorners}
-          onFormPositionChange={setFormPosition}
-          initialTitle={poiPanel.initialTitle}
-        />
-      )}
     </div>
   );
 }

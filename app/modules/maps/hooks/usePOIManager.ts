@@ -820,6 +820,17 @@ export function usePOIManager(
     [map]
   );
 
+  /**
+   * Opens a landmark's popover as a click on its marker does (SPEC-038 T6,
+   * the map's place list), with the row id only this hook knows. A
+   * landmark whose create has not resolved yet has none, and is skipped.
+   */
+  const openPOI = useCallback((poi: POI) => {
+    const serverId = serverIdsRef.current.get(poi.id);
+    if (serverId === undefined) return;
+    onPOIClickRef.current?.(poi, serverId);
+  }, []);
+
   // Load POIs on mount
   useEffect(() => {
     void loadPOIs();
@@ -857,6 +868,7 @@ export function usePOIManager(
     exportGeoJSON,
     importGeoJSON,
     flyToPOI,
+    openPOI,
     poiCount: pois.length,
     // Re-runs the same load `loadPOIs` does on mount (TD-71, SPEC-005 §5.A)
     // — positioning a previously-unplaced `kind: "poi"` child happens

@@ -3,6 +3,10 @@ import messages from "@/messages/it.json";
 
 import { chooseFromContextMenu } from "./helpers/mapContextMenu";
 
+// The POI panel's rows, not the map's place list (SPEC-038 T6), which lists
+// the same title as a button too.
+const OUTSIDE_PLACE_LIST = "div:not([data-testid='map-place-list'] div)";
+
 /**
  * TD-46 (first sub-slice, see docs/TECH_DEBT.md): the "My Places" POI panel's
  * own add/edit/delete flow.
@@ -42,7 +46,7 @@ test.describe("POI panel CRUD", () => {
     await expect(listItem).toBeVisible();
 
     // Edit
-    const row = page.locator("div", { has: listItem }).last();
+    const row = page.locator(OUTSIDE_PLACE_LIST, { has: listItem }).last();
     await row.hover();
     await row.getByTitle(messages.geography.poiPanel.item.edit).click();
     const titleInput = page.getByPlaceholder(
@@ -62,7 +66,9 @@ test.describe("POI panel CRUD", () => {
     ).toHaveCount(0);
 
     // Delete
-    const updatedRow = page.locator("div", { has: updatedItem }).last();
+    const updatedRow = page
+      .locator(OUTSIDE_PLACE_LIST, { has: updatedItem })
+      .last();
     await updatedRow.hover();
     await updatedRow
       .getByTitle(messages.geography.poiPanel.item.delete)

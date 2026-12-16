@@ -34,16 +34,15 @@ import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
 import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
 import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import Select from "@/app/ui/forms/inputs/Select";
 import Ornament from "@/app/ui/typography/Ornament";
 import { MOON_GLYPHS, ZODIAC_GLYPHS } from "./calendarGlyphs";
 import TodayWeather from "./TodayWeather";
 import WorldDateInput from "./WorldDateInput";
 
-const CONTROL_BASE =
-  "h-[32px] rounded-md border border-rule-strong bg-surface-raised px-[5px] text-sm text-ink focus:outline-2 focus:outline-offset-1 focus:outline-focus";
-const CONTROL_CLASS = `${CONTROL_BASE} w-full`;
-
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
+/** The hour list's "no hour" entry; a listbox value cannot be `null`. */
+const NO_HOUR = -1;
 
 export interface TodayPanelProps {
   campaignId: number;
@@ -190,30 +189,27 @@ export default function TodayPanel({
             >
               <Minus aria-hidden="true" className="size-4" />
             </BaseButton>
-            <label htmlFor={`${id}-hour`} className="sr-only">
-              {t("hour")}
-            </label>
-            <select
-              id={`${id}-hour`}
-              className={`${CONTROL_BASE} w-24`}
-              value={currentHour ?? ""}
-              disabled={isSaving}
-              onChange={(event) =>
-                void save({
-                  currentHour:
-                    event.target.value === ""
-                      ? null
-                      : Number(event.target.value),
-                })
-              }
-            >
-              <option value="">—</option>
-              {HOURS.map((hour) => (
-                <option key={hour} value={hour}>
-                  {formatHour(hour)}
-                </option>
-              ))}
-            </select>
+            <div className="w-28">
+              <Select
+                ariaLabel={t("hour")}
+                buttonClassName="text-sm"
+                keepOrder
+                disabled={isSaving}
+                value={currentHour ?? NO_HOUR}
+                options={[
+                  { value: NO_HOUR, label: "—" },
+                  ...HOURS.map((hour) => ({
+                    value: hour,
+                    label: formatHour(hour),
+                  })),
+                ]}
+                onChange={(next) =>
+                  void save({
+                    currentHour: next === NO_HOUR ? null : Number(next),
+                  })
+                }
+              />
+            </div>
             <BaseButton
               variant={ButtonVariant.secondary}
               size={ButtonSize.small}
@@ -256,63 +252,45 @@ export default function TodayPanel({
       )}
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor={`${id}-temperature`}
-            className="mb-1 block text-sm font-medium"
-          >
-            {t("temperature.label")}
-          </label>
-          <select
-            id={`${id}-temperature`}
-            className={CONTROL_CLASS}
-            value={today.temperature}
-            disabled={isSaving}
-            onChange={(event) => {
-              const value = event.target.value;
-              if (isTemperatureBand(value)) void save({ temperature: value });
-            }}
-          >
-            {TEMPERATURE_BANDS.map((band) => (
-              <option key={band} value={band}>
-                {t(`temperature.options.${band}`)}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label
-            htmlFor={`${id}-environment`}
-            className="mb-1 block text-sm font-medium"
-          >
-            {t("environment.label")}
-          </label>
-          <select
-            id={`${id}-environment`}
-            className={CONTROL_CLASS}
-            value={today.environment}
-            disabled={isSaving}
-            onChange={(event) => {
-              const value = event.target.value;
-              if (isWorldEnvironment(value)) void save({ environment: value });
-            }}
-          >
-            <optgroup label={t("environment.common")}>
-              {COMMON_ENVIRONMENTS.map((environment) => (
-                <option key={environment} value={environment}>
-                  {t(`environment.options.${environment}`)}
-                </option>
-              ))}
-            </optgroup>
-            <optgroup label={t("environment.extreme")}>
-              {EXTREME_ENVIRONMENTS.map((environment) => (
-                <option key={environment} value={environment}>
-                  {t(`environment.options.${environment}`)}
-                </option>
-              ))}
-            </optgroup>
-          </select>
-        </div>
+        <Select
+          label={t("temperature.label")}
+          buttonClassName="text-sm"
+          keepOrder
+          disabled={isSaving}
+          value={today.temperature}
+          options={TEMPERATURE_BANDS.map((band) => ({
+            value: band,
+            label: t(`temperature.options.${band}`),
+          }))}
+          onChange={(next) => {
+            if (isTemperatureBand(next)) void save({ temperature: next });
+          }}
+        />
+        <Select
+          label={t("environment.label")}
+          buttonClassName="text-sm"
+          disabled={isSaving}
+          value={today.environment}
+          groups={[
+            {
+              label: t("environment.common"),
+              options: COMMON_ENVIRONMENTS.map((environment) => ({
+                value: environment,
+                label: t(`environment.options.${environment}`),
+              })),
+            },
+            {
+              label: t("environment.extreme"),
+              options: EXTREME_ENVIRONMENTS.map((environment) => ({
+                value: environment,
+                label: t(`environment.options.${environment}`),
+              })),
+            },
+          ]}
+          onChange={(next) => {
+            if (isWorldEnvironment(next)) void save({ environment: next });
+          }}
+        />
         <p
           className="text-sm text-ink-muted sm:col-span-2"
           data-testid="today-temperature-effect"

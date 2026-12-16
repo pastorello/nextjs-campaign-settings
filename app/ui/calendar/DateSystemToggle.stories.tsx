@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect } from "storybook/test";
+import { expect, screen } from "storybook/test";
 
 import { human, systems, universal } from "@/.storybook/fixtures/calendar";
 import DateSystemToggle from "./DateSystemToggle";
@@ -16,15 +16,25 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("combobox", { name: "Mostra le date in" })
-    ).toHaveValue(String(universal.id));
+      canvas.getByRole("button", { name: "Mostra le date in" })
+    ).toHaveTextContent(universal.name);
   },
 };
 
 export const Switch: Story = {
+  decorators: [
+    (Story) => (
+      <div className="pb-32">
+        <Story />
+      </div>
+    ),
+  ],
   play: async ({ canvas, userEvent }) => {
-    const select = canvas.getByRole("combobox", { name: "Mostra le date in" });
-    await userEvent.selectOptions(select, String(human.id));
-    await expect(select).toHaveValue(String(human.id));
+    const button = canvas.getByRole("button", { name: "Mostra le date in" });
+    await userEvent.click(button);
+    await userEvent.click(
+      await screen.findByRole("option", { name: human.name })
+    );
+    await expect(button).toHaveTextContent(human.name);
   },
 };

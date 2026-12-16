@@ -37,7 +37,11 @@ const GROUP_LABEL =
 /**
  * One filter of a list toolbar, from its field's `PageMeta` options: a row of
  * toggle chips (`aria-pressed`, TD-134), or a labelled select once the field
- * has more than `MAX_CHIP_OPTIONS` options. Either way the choice lives in the
+ * has more than `MAX_CHIP_OPTIONS` options. That select stays native,
+ * checked and kept by SPEC-038 T2: SPEC-037 T2 already drew it in the
+ * toolbar's own style (no browser arrow, the design system's chevron), and
+ * its options are a ladder in the field's own order — a spell's level — that
+ * the styled `Select` would alphabetize unless told not to. Either way the choice lives in the
  * URL through `useFilterController`, and "All" clears it.
  */
 const SelectButtonery = ({

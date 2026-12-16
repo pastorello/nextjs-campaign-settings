@@ -1,0 +1,137 @@
+"use client";
+
+import { DragEvent, ReactNode, useId, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+
+import { ALLOWED_IMAGE_CONTENT_TYPES } from "@/app/lib/storage/imageUploadRules";
+import isValidString from "@/app/lib/utils/validators/isValidString";
+import BaseButton from "@/app/ui/buttons/BaseButton";
+import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
+import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+
+interface FileDropZoneProps {
+  /** Called with the file chosen through the button or dropped on the zone. */
+  onFile: (file: File) => void;
+  label?: string | undefined;
+  /** The file input's id; the visible label points at it. */
+  id?: string | undefined;
+  /** A file is on its way somewhere: the button spins, drops are ignored. */
+  busy?: boolean | undefined;
+  /** The pick button's text; "Scegli un'immagine" when absent. */
+  buttonLabel?: string | undefined;
+  /** Buttons drawn after the pick button — an image field's "Rimuovi". */
+  actions?: ReactNode;
+  /** Drawn before the buttons — an image field's thumbnail. */
+  preview?: ReactNode;
+  /** The chosen file's name, for a form that keeps it until its own submit. */
+  fileName?: string | null | undefined;
+  /** Replaces the catalogue's "oppure trascinala qui…" hint. */
+  hint?: string | undefined;
+  /** An already-translated refusal, shown under the hint. */
+  error?: string | null | undefined;
+  testId?: string | undefined;
+}
+
+/**
+ * The one upload control (SPEC-038 T2): a dashed zone that takes a dropped
+ * image or opens the file picker from its button, so no page shows the
+ * browser's own file input ("Choose File — No file chosen"). The input is
+ * still there, visually hidden, so its label names it and a test can set
+ * its files.
+ *
+ * It only hands the file over. What happens next is the caller's: the image
+ * field uploads at once (`ImageInput`); the world form and the map upload
+ * keep it until their own submit and pass its name back as `fileName`.
+ */
+export default function FileDropZone({
+  onFile,
+  label,
+  id,
+  busy = false,
+  buttonLabel,
+  actions,
+  preview,
+  fileName,
+  hint,
+  error,
+  testId = "file-drop-zone",
+}: FileDropZoneProps) {
+  const t = useTranslations("common.fields.image");
+  const generatedId = useId();
+  const inputId = id ?? generatedId;
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [isDragOver, setIsDragOver] = useState(false);
+
+  function handleDrop(event: DragEvent<HTMLDivElement>) {
+    event.preventDefault();
+    setIsDragOver(false);
+    const file = event.dataTransfer.files[0];
+    if (file && !busy) onFile(file);
+  }
+
+  return (
+    <div className="w-full">
+      {isValidString(label) && (
+        <label
+          htmlFor={inputId}
+          className="mb-1.5 block text-sm font-semibold text-ink"
+        >
+          {label}
+        </label>
+      )}
+      <div
+        data-testid={testId}
+        onDragOver={(event) => {
+          event.preventDefault();
+          setIsDragOver(true);
+        }}
+        onDragLeave={() => setIsDragOver(false)}
+        onDrop={handleDrop}
+        className={`flex items-center gap-3 rounded-md border border-dashed p-3 ${
+          isDragOver ? "border-accent bg-surface-alt" : "border-rule-strong"
+        }`}
+      >
+        {preview}
+        <div className="flex min-w-0 flex-col gap-2">
+          <input
+            ref={fileInput}
+            id={inputId}
+            type="file"
+            accept={ALLOWED_IMAGE_CONTENT_TYPES.join(",")}
+            className="sr-only"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              // Cleared so choosing the same file again still fires.
+              event.target.value = "";
+              if (file) onFile(file);
+            }}
+          />
+          <div className="flex flex-wrap gap-2">
+            <BaseButton
+              onClick={() => fileInput.current?.click()}
+              variant={ButtonVariant.secondary}
+              buttonState={busy ? ButtonState.Loading : ButtonState.Default}
+            >
+              {buttonLabel ?? t("upload")}
+            </BaseButton>
+            {actions}
+          </div>
+          {isValidString(fileName) && (
+            <p
+              className="truncate text-sm text-ink"
+              data-testid={`${testId}-file-name`}
+            >
+              {fileName}
+            </p>
+          )}
+          <p className="text-sm text-ink-muted">{hint ?? t("dropHint")}</p>
+          {isValidString(error) && (
+            <p role="alert" className="text-sm text-danger">
+              {error}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,14 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Field, Input } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
-import { ALLOWED_IMAGE_CONTENT_TYPES } from "@/app/lib/storage/imageUploadRules";
 import updateZoneMap from "@/app/lib/data/maps/updateZoneMap";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
-import FormLabel from "@/app/ui/forms/inputs/FormLabel";
+import FileDropZone from "@/app/ui/forms/inputs/FileDropZone";
 import BaseButton from "@/app/ui/buttons/BaseButton";
 import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
 import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
@@ -109,9 +107,8 @@ export default function MapUploadControl({
         setIsOpen={(open) => {
           if (!open) reset();
         }}
-        // No `title` here on purpose: `FormLabel` below already gives the
-        // file input its own accessible name via `Field`/`Label`
-        // association. A Modal title would duplicate it — Headless UI's
+        // No `title` here on purpose: the drop zone's label below already
+        // gives the file input its own accessible name. A Modal title would duplicate it — Headless UI's
         // `Dialog` sets `aria-labelledby` on itself from the title, and an
         // identical accessible name on two elements (the dialog and the
         // input) makes `getByLabelText`-style lookups ambiguous.
@@ -119,15 +116,11 @@ export default function MapUploadControl({
         size="small"
       >
         <div className="flex flex-col gap-2">
-          <Field>
-            <FormLabel label={hasMap ? t("replaceLabel") : t("uploadLabel")} />
-            <Input
-              type="file"
-              accept={ALLOWED_IMAGE_CONTENT_TYPES.join(",")}
-              onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-              className="block w-full text-sm text-ink"
-            />
-          </Field>
+          <FileDropZone
+            label={hasMap ? t("replaceLabel") : t("uploadLabel")}
+            onFile={setFile}
+            fileName={file?.name}
+          />
           <BaseButton
             onClick={handleSubmitClick}
             buttonState={

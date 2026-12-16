@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, mocked, waitFor } from "storybook/test";
+import { expect, mocked, screen, waitFor } from "storybook/test";
 
 import { human, systems, today } from "@/.storybook/fixtures/calendar";
 import updateCampaignToday from "@/app/lib/data/calendar/updateCampaignToday";
@@ -101,5 +101,28 @@ export const Unset: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByTestId("today-unset")).toBeVisible();
     await expect(canvas.queryByTestId("today-weather")).not.toBeInTheDocument();
+  },
+};
+
+/** The environment list keeps its two headings in the styled select (SPEC-038 T2). */
+export const EnvironmentGroups: Story = {
+  decorators: [
+    (Story) => (
+      <div className="pb-64">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByLabelText("Ambiente"));
+    await expect(
+      await screen.findByRole("group", { name: "Ambienti estremi" })
+    ).toBeVisible();
+    await userEvent.click(screen.getByRole("option", { name: "Artico" }));
+    await waitFor(() =>
+      expect(updateCampaignToday).toHaveBeenCalledWith(1, {
+        environment: "arctic",
+      })
+    );
   },
 };

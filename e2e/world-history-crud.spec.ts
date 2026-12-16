@@ -2,6 +2,8 @@ import { test, expect, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
 
+import { chooseStyledOption } from "./helpers/styledSelect";
+
 /**
  * World history (SPEC-014 T5): create an event linked to a place, see it in
  * the list with the place as a link, edit it, delete it — through the UI,
@@ -43,9 +45,13 @@ test.describe("world history CRUD", () => {
     await page
       .getByLabel(messages.calendar.event.fields.title.label, { exact: true })
       .fill(title);
-    await page
-      .getByLabel(messages.calendar.input.system, { exact: true })
-      .selectOption({ index: 0 });
+    await chooseStyledOption(
+      page.locator("body"),
+      messages.calendar.input.system,
+      {
+        index: 0,
+      }
+    );
     await page
       .getByLabel(messages.calendar.input.year, { exact: true })
       .fill("0");

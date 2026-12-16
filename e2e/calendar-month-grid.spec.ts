@@ -2,6 +2,8 @@ import { test, expect, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
 
+import { chooseStyledOption } from "./helpers/styledSelect";
+
 /**
  * The month grid (SPEC-014 T7), on world history: an event created on a
  * known day shows on that day of its month's grid, the grid moves month by
@@ -47,9 +49,13 @@ test.describe("month grid", () => {
     await page
       .getByLabel(messages.calendar.event.fields.title.label, { exact: true })
       .fill(title);
-    await page
-      .getByLabel(messages.calendar.input.system, { exact: true })
-      .selectOption({ index: 0 });
+    await chooseStyledOption(
+      page.locator("body"),
+      messages.calendar.input.system,
+      {
+        index: 0,
+      }
+    );
     await page
       .getByLabel(messages.calendar.input.year, { exact: true })
       .fill("0");

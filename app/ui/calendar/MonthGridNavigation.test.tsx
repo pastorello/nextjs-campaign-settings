@@ -21,6 +21,15 @@ vi.mock("next/navigation", () => ({
 import CalendarViewSwitch from "./CalendarViewSwitch";
 import MonthGridNavigation from "./MonthGridNavigation";
 
+// Headless UI's Listbox measures itself with ResizeObserver on selection,
+// which jsdom does not implement — same gap and same fix as
+// `SortableHeader.test.tsx`.
+global.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+
 const PATH = "/it/dashboard/dnd5e/world/history";
 const systems = [universal, human];
 
@@ -93,9 +102,8 @@ describe("MonthGridNavigation (SPEC-014 T7)", () => {
     fireEvent.change(screen.getByLabelText("Year"), {
       target: { value: "-330" },
     });
-    fireEvent.change(screen.getByLabelText("Month"), {
-      target: { value: "5" },
-    });
+    fireEvent.click(screen.getByLabelText("Month"));
+    fireEvent.click(screen.getByRole("option", { name: human.monthNames[5]! }));
     fireEvent.click(screen.getByRole("button", { name: "Go" }));
 
     // Year −330 of the human count is universal year 5440.

@@ -13,9 +13,12 @@ import type WorldDateFields from "@/app/lib/calendar/WorldDateFields";
 import { worldDateFieldsFromDay } from "@/app/lib/calendar/worldDateFieldsFromDay";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
+import Select from "@/app/ui/forms/inputs/Select";
 import WorldDate from "./WorldDate";
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
+/** The hour list's "no hour" entry; a listbox value cannot be `null`. */
+const NO_HOUR = -1;
 
 const CONTROL_CLASS =
   "h-[32px] w-full rounded-md border border-rule-strong bg-surface-raised px-[5px] text-sm text-ink focus:outline-2 focus:outline-offset-1 focus:outline-focus aria-invalid:border-danger";
@@ -124,24 +127,23 @@ export default function WorldDateInput({
       </legend>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <div className="col-span-2 sm:col-span-5">
-          <label htmlFor={`${id}-system`} className="text-sm text-ink">
-            {t("calendar.input.system")}
-          </label>
-          <select
-            id={`${id}-system`}
-            className={CONTROL_CLASS}
+          <Select
+            label={t("calendar.input.system")}
+            buttonClassName="text-sm"
+            keepOrder
             value={system.id}
-            onChange={(event) => changeSystem(Number(event.target.value))}
-          >
-            {systems.map((candidate) => (
-              <option key={candidate.id} value={candidate.id}>
-                {candidate.name}
-              </option>
-            ))}
-          </select>
+            options={systems.map((candidate) => ({
+              value: candidate.id,
+              label: candidate.name,
+            }))}
+            onChange={(next) => changeSystem(Number(next))}
+          />
         </div>
         <div>
-          <label htmlFor={`${id}-year`} className="text-sm text-ink">
+          <label
+            htmlFor={`${id}-year`}
+            className="mb-1.5 block text-sm font-semibold text-ink"
+          >
             {t("calendar.input.year")}
           </label>
           <input
@@ -158,29 +160,25 @@ export default function WorldDateInput({
           {errorText("year")}
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor={`${id}-month`} className="text-sm text-ink">
-            {t("calendar.input.month")}
-          </label>
-          <select
-            id={`${id}-month`}
-            className={CONTROL_CLASS}
+          <Select
+            label={t("calendar.input.month")}
+            buttonClassName="text-sm"
+            keepOrder
             value={fields.monthIndex}
-            onChange={(event) =>
-              update(
-                { ...fields, monthIndex: Number(event.target.value) },
-                system
-              )
+            options={system.monthNames.map((name, index) => ({
+              value: index,
+              label: name,
+            }))}
+            onChange={(next) =>
+              update({ ...fields, monthIndex: Number(next) }, system)
             }
-          >
-            {system.monthNames.map((name, index) => (
-              <option key={index} value={index}>
-                {name}
-              </option>
-            ))}
-          </select>
+          />
         </div>
         <div>
-          <label htmlFor={`${id}-day`} className="text-sm text-ink">
+          <label
+            htmlFor={`${id}-day`}
+            className="mb-1.5 block text-sm font-semibold text-ink"
+          >
             {t("calendar.input.day")}
           </label>
           <input
@@ -199,33 +197,25 @@ export default function WorldDateInput({
           {errorText("day")}
         </div>
         <div>
-          <label htmlFor={`${id}-hour`} className="text-sm text-ink">
-            {t("calendar.input.hour")}
-          </label>
-          <select
-            id={`${id}-hour`}
-            className={CONTROL_CLASS}
-            value={fields.hour ?? ""}
-            onChange={(event) =>
+          <Select
+            label={t("calendar.input.hour")}
+            buttonClassName="text-sm"
+            keepOrder
+            value={fields.hour ?? NO_HOUR}
+            options={[
+              { value: NO_HOUR, label: t("calendar.input.noHour") },
+              ...HOURS.map((hour) => ({
+                value: hour,
+                label: formatHour(hour),
+              })),
+            ]}
+            onChange={(next) =>
               update(
-                {
-                  ...fields,
-                  hour:
-                    event.target.value === ""
-                      ? null
-                      : Number(event.target.value),
-                },
+                { ...fields, hour: next === NO_HOUR ? null : Number(next) },
                 system
               )
             }
-          >
-            <option value="">{t("calendar.input.noHour")}</option>
-            {HOURS.map((hour) => (
-              <option key={hour} value={hour}>
-                {formatHour(hour)}
-              </option>
-            ))}
-          </select>
+          />
         </div>
       </div>
       {/* Always mounted, so a screen reader announces the date as it forms. */}

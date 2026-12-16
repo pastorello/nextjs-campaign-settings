@@ -16,6 +16,15 @@ vi.mock("@/i18n/navigation", () => ({
   useRouter: () => ({ refresh }),
 }));
 
+// Headless UI's Listbox measures itself with ResizeObserver on selection,
+// which jsdom does not implement — same gap and same fix as
+// `SortableHeader.test.tsx`.
+global.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+
 function storedChoice(): number | null {
   const entry = document.cookie
     .split("; ")
@@ -37,9 +46,24 @@ describe("DateSystemToggle (SPEC-014 §5.2, T4)", () => {
       />
     );
 
-    const select = screen.getByRole("combobox", { name: "label" });
-    expect(select).toHaveValue(String(universal.id));
-    expect(screen.getAllByRole("option")).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "label" })).toHaveTextContent(
+      universal.name
+    );
+  });
+
+  it("lists the systems in their own order, not alphabetized", () => {
+    render(
+      <DateSystemToggle
+        systems={[universal, human]}
+        selectedId={universal.id}
+      />
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "label" }));
+
+    expect(
+      screen.getAllByRole("option").map((option) => option.textContent)
+    ).toEqual([universal.name, human.name]);
   });
 
   it("stores the viewer's choice in the cookie and re-renders the page", () => {
@@ -50,31 +74,13 @@ describe("DateSystemToggle (SPEC-014 §5.2, T4)", () => {
       />
     );
 
-    fireEvent.change(screen.getByRole("combobox"), {
-      target: { value: String(human.id) },
-    });
+    fireEvent.click(screen.getByRole("button", { name: "label" }));
+    fireEvent.click(screen.getByRole("option", { name: human.name }));
 
     expect(storedChoice()).toBe(human.id);
-    expect(screen.getByRole("combobox")).toHaveValue(String(human.id));
-    expect(refresh).toHaveBeenCalledOnce();
-  });
-
-  it("stores nothing for a system that is not in the list", () => {
-    render(
-      <DateSystemToggle
-        systems={[universal, human]}
-        selectedId={universal.id}
-      />
+    expect(screen.getByRole("button", { name: "label" })).toHaveTextContent(
+      human.name
     );
-
-    // A select only offers its options; this simulates a stale DOM value.
-    const select = screen.getByRole("combobox");
-    const stray = document.createElement("option");
-    stray.value = "99";
-    select.appendChild(stray);
-    fireEvent.change(select, { target: { value: "99" } });
-
-    expect(storedChoice()).toBeNull();
-    expect(refresh).not.toHaveBeenCalled();
+    expect(refresh).toHaveBeenCalledOnce();
   });
 });

@@ -3,6 +3,10 @@ import messages from "@/messages/it.json";
 
 import { chooseFromContextMenu } from "./helpers/mapContextMenu";
 
+// The POI panel's rows, not the map's place list (SPEC-038 T6), which lists
+// the same title as a button too.
+const OUTSIDE_PLACE_LIST = "div:not([data-testid='map-place-list'] div)";
+
 /**
  * TD-71 / SPEC-005 §5.B: a DM can drag an already-placed marker to a new
  * spot, and the new position persists. Writes through the same `updatePoi`
@@ -95,7 +99,9 @@ test.describe("place repositioning (TD-71, SPEC-005 §5.B)", () => {
     // some number.
     const initialListItem = page.locator("button", { hasText: title }).first();
     await expect(initialListItem).toBeVisible();
-    const initialRow = page.locator("div", { has: initialListItem }).last();
+    const initialRow = page
+      .locator(OUTSIDE_PLACE_LIST, { has: initialListItem })
+      .last();
     const initialCoords = initialRow
       .locator("div", { hasText: /-?\d+\.\d+, -?\d+\.\d+/ })
       .last();
@@ -188,7 +194,7 @@ test.describe("place repositioning (TD-71, SPEC-005 §5.B)", () => {
       .click();
 
     const listItem = page.locator("button", { hasText: title }).first();
-    const row = page.locator("div", { has: listItem }).last();
+    const row = page.locator(OUTSIDE_PLACE_LIST, { has: listItem }).last();
     const finalCoordsText = await row
       .locator("div", { hasText: /-?\d+\.\d+, -?\d+\.\d+/ })
       .last()

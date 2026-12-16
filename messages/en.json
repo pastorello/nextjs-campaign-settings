@@ -1139,6 +1139,18 @@
     "player": {
       "noCampaign": "You are not in a campaign yet: the DM will add you to a group.",
       "nothingRevealed": "The DM has not revealed any place to “{campaign}” yet."
+    },
+    "placeList": {
+      "title": "Places",
+      "filter": "Filter places",
+      "noMatches": "No place matches the filter.",
+      "empty": "No places on this map.",
+      "area": "Area",
+      "place": "Place",
+      "unplaced": "Not positioned",
+      "unplacedHint": "Position them by right-clicking the map, under “Position place”.",
+      "open": "Places ({count})",
+      "close": "Close the place list"
     }
   },
   "world": {

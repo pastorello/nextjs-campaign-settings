@@ -1139,6 +1139,18 @@
     "player": {
       "noCampaign": "Non fai ancora parte di una campagna: il DM ti aggiungerà a un gruppo.",
       "nothingRevealed": "Il DM non ha ancora rivelato nessun luogo a «{campaign}»."
+    },
+    "placeList": {
+      "title": "Luoghi",
+      "filter": "Filtra i luoghi",
+      "noMatches": "Nessun luogo corrisponde al filtro.",
+      "empty": "Nessun luogo su questa mappa.",
+      "area": "Area",
+      "place": "Luogo",
+      "unplaced": "Non posizionati",
+      "unplacedHint": "Posizionali con il tasto destro sulla mappa, da «Posiziona luogo».",
+      "open": "Luoghi ({count})",
+      "close": "Chiudi l'elenco dei luoghi"
     }
   },
   "world": {

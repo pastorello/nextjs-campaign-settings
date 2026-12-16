@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import renderSettingNotice, {
+  DPCGL_STATEMENT,
   SRD_5_2_1_STATEMENT,
   noticeReasons,
 } from "./settingNotice";
@@ -48,5 +49,15 @@ describe("settingNotice (SPEC-033 T3)", () => {
     expect(notice).toContain("- classes: Bard");
     expect(notice).not.toContain("Mine");
     expect(notice).not.toContain(SRD_5_2_1_STATEMENT);
+    // The DPCGL attribution (§4.1), with the licence's link.
+    expect(notice).toContain(DPCGL_STATEMENT);
+    expect(notice).toContain("https://darringtonpress.com/license/");
+  });
+
+  it("attributes nothing to Darrington Press for 5e records alone", () => {
+    const notice = renderSettingNotice(
+      domains({ [PageType.Spell]: [{ id: 1, name: "X" }] })
+    )!;
+    expect(notice).not.toContain(DPCGL_STATEMENT);
   });
 });

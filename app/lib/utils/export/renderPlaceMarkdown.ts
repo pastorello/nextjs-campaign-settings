@@ -1,4 +1,5 @@
 import type { TableRow } from "@/app/lib/definitions/interfaces/export/SettingData";
+import { POI_CATEGORIES } from "@/app/modules/maps/constants/poi-categories";
 import htmlToMarkdown from "./htmlToMarkdown";
 import { escapeInline } from "./markdownText";
 
@@ -6,6 +7,16 @@ type Translator = (key: string) => string;
 
 const text = (value: unknown) =>
   typeof value === "string" ? value.trim() : "";
+
+/**
+ * A landmark category's label key. The ids are kebab-case (`food-drink`)
+ * and the keys camelCase (`foodDrink`), so the key is looked up, never
+ * built from the id; an unknown id is written as it is.
+ */
+const categoryLabel = (category: string, t: Translator) => {
+  const known = POI_CATEGORIES.find(({ id }) => id === category);
+  return known === undefined ? category : t(known.labelKey);
+};
 
 export interface PlaceMarkdownInput {
   place: TableRow;
@@ -53,7 +64,7 @@ export default function renderPlaceMarkdown({
       blocks.push(
         `### ${escapeInline(text(landmark.title))}`,
         `- **${escapeInline(t("common.export.category"))}:** ${escapeInline(
-          t(`geography.poiCategories.${text(landmark.category)}`)
+          categoryLabel(text(landmark.category), t)
         )}`
       );
       const body = htmlToMarkdown(text(landmark.description));

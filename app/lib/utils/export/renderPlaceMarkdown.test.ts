@@ -18,7 +18,7 @@ describe("renderPlaceMarkdown (SPEC-033 T3)", () => {
         {
           id: 2,
           title: "Well",
-          category: "foodDrink",
+          category: "food-drink",
           description: "<p>Deep.</p>",
         },
       ],
@@ -36,6 +36,15 @@ describe("renderPlaceMarkdown (SPEC-033 T3)", () => {
         "Deep.",
       ].join("\n\n") + "\n"
     );
+  });
+
+  it("writes an unknown landmark category as it is", () => {
+    const markdown = renderPlaceMarkdown({
+      place: { id: 1, title: "Kang", kind: "region" },
+      landmarks: [{ id: 2, title: "Odd", category: "made-up" }],
+      t,
+    });
+    expect(markdown).toContain("- **common.export.category:** made-up");
   });
 
   it("leaves out the parent of a root and an empty description", () => {

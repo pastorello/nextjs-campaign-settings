@@ -91,7 +91,7 @@ const world = () =>
       {
         id: 2,
         title: "Well",
-        category: "foodDrink",
+        category: "food-drink",
         zoneId: 1,
         lat: 1,
         lng: 2,
@@ -171,7 +171,7 @@ describe("buildSettingArchive (SPEC-033 T3)", () => {
         id: 2,
         title: "Well",
         description: null,
-        category: "foodDrink",
+        category: "food-drink",
         zoneId: 1,
         lat: 1,
         lng: 2,

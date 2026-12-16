@@ -7,7 +7,7 @@ import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import DhArmorMetaField from "@/app/lib/definitions/enums/daggerheart/DhArmorMetaField";
 import DhArmor from "@/app/lib/definitions/interfaces/daggerheart/DhArmor";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
-import RecordThumbnail from "../components/RecordThumbnail";
+import LibraryRow from "../components/LibraryRow";
 import CardListViewSwitch, {
   cardListView,
   VIEW_PARAM,
@@ -36,27 +36,28 @@ export default function DhArmorLibrary(props: { items: DhArmor[] }) {
           ))}
         </div>
       ) : (
-        <ul
-          data-testid="dh-armor-rows"
-          className="divide-y divide-rule rounded-lg border border-rule bg-surface-raised"
-        >
+        <ul data-testid="dh-armor-rows" className="list-none">
           {props.items.map((item) => (
-            <li
-              key={item.id}
-              className="flex flex-wrap items-center gap-x-6 gap-y-1 px-4 py-3 text-sm"
-            >
-              <RecordThumbnail image={item.image} name={item.name} />
-              <span className="min-w-40 flex-1 font-display font-semibold">
-                {item.name}
-              </span>
-              <span>{show(DhArmorMetaField.tier, item.tier)}</span>
-              <span>
-                {item.armorMajor}/{item.armorSevere}
-              </span>
-              <span>
-                {t("dhArmor.fields.armorScore.label")} {item.armorScore}
-              </span>
-              <span>{show(DhArmorMetaField.origin, item.origin)}</span>
+            <li key={item.id}>
+              <LibraryRow
+                name={item.name}
+                image={item.image}
+                headingLevel="h2"
+                subtitle={show(DhArmorMetaField.tier, item.tier)}
+                meta={
+                  <span className="flex flex-wrap justify-end gap-x-3">
+                    <span>
+                      {item.armorMajor}/{item.armorSevere}
+                    </span>
+                    <span>
+                      {t("dhArmor.fields.armorScore.label")} {item.armorScore}
+                    </span>
+                    <span>{show(DhArmorMetaField.origin, item.origin)}</span>
+                  </span>
+                }
+              >
+                <DhArmorCard armor={item} headingLevel="h3" />
+              </LibraryRow>
             </li>
           ))}
         </ul>

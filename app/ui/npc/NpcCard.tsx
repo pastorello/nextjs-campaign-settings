@@ -1,17 +1,9 @@
-import {
-  Disclosure,
-  DisclosureButton,
-  DisclosurePanel,
-} from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
-import Card from "../containers/Card";
-import Icon from "../components/Icon";
-import IconType from "../buttons/BaseButton/IconType";
-import RecordThumbnail from "../components/RecordThumbnail";
+import LibraryRow from "../components/LibraryRow";
 import RecordDisplayImage from "../components/RecordDisplayImage";
 import AssignLocationButton from "../buttons/AssignLocationButton";
 import PlaceMapLink from "@/app/ui/geography/PlaceMapLink";
@@ -40,45 +32,17 @@ const NpcCard = (props: {
   );
 
   return (
-    <Disclosure>
-      <Card compact className="my-2 w-full gap-x-4 text-sm">
-        <div className="mb-2 flex w-full flex-wrap items-center gap-x-4 gap-y-1 md:flex-nowrap">
-          {/* Beside the button, not inside it: the thumbnail's alt text
-              would otherwise join the button's accessible name. */}
-          <RecordThumbnail
-            image={props.cardItem.image}
-            name={props.cardItem.name}
-            size="md"
-          />
-          <DisclosureButton className="flex min-w-0 flex-1 flex-col gap-1 text-left md:flex-row">
-            <div className="text-left md:w-48 md:shrink-0">
-              <h3 className="font-display text-xl font-bold">
-                {pageMetaFields[NpcMetaField.name].getDatum(
-                  props.cardItem[NpcMetaField.name]
-                )}
-              </h3>
-              <p className="text-ink-muted">
-                {pageMetaFields[NpcMetaField.title].getDatum(
-                  props.cardItem[NpcMetaField.title]
-                )}
-              </p>
-              <p className="text-ink-muted">
-                {pageMetaFields[NpcMetaField.position].getDatum(
-                  props.cardItem[NpcMetaField.position]
-                )}
-              </p>
-            </div>
-            {/* The name block has a fixed width and this takes the rest
-                (TD-118). With the widths the other way round — a fixed
-                600px, then 360px, here and flex-1 on the name — the name was
-                squeezed until "Aldric Valmonte" and its subtitle wrapped over
-                four lines. Stacked below `md` (TD-114). */}
-            <div className="min-w-0 flex-1 text-left italic text-ink-muted">
-              {pageMetaFields[NpcMetaField.appearance].getDatum(
-                props.cardItem[NpcMetaField.appearance]
-              )}
-            </div>
-          </DisclosureButton>
+    <LibraryRow
+      name={props.cardItem.name}
+      image={props.cardItem.image}
+      subtitle={[
+        props.cardItem[NpcMetaField.title],
+        props.cardItem[NpcMetaField.position],
+      ]
+        .filter((part) => typeof part === "string" && part.length > 0)
+        .join(" · ")}
+      actions={
+        <>
           {/* A link, so — like `AssignLocationButton` below it — a sibling of
               `DisclosureButton` rather than nested inside it: an `<a>` inside
               a `<button>` is invalid HTML, and its click would also toggle
@@ -123,40 +87,38 @@ const NpcCard = (props: {
               />
             )}
           </div>
-          <DisclosureButton
-            className="group flex h-10 w-10 items-center justify-center"
-            aria-label={t("common.card.toggleDetails")}
-          >
-            <Icon
-              iconType={IconType.chevronDown}
-              className="transition-transform group-data-open:rotate-180"
-            />
-          </DisclosureButton>
+        </>
+      }
+    >
+      {/* The appearance was a column of the row; a row now holds the
+              name, its subtitle and the metadata (SPEC-038 T3), so it opens
+              the card instead. */}
+      <div className="w-full p-2 italic text-ink-muted">
+        {pageMetaFields[NpcMetaField.appearance].getDatum(
+          props.cardItem[NpcMetaField.appearance]
+        )}
+      </div>
+      {props.cardItem.image && (
+        <div className="flex justify-center p-2">
+          <RecordDisplayImage
+            image={props.cardItem.image}
+            name={props.cardItem.name}
+          />
         </div>
-        <DisclosurePanel>
-          {props.cardItem.image && (
-            <div className="flex justify-center p-2">
-              <RecordDisplayImage
-                image={props.cardItem.image}
-                name={props.cardItem.name}
-              />
-            </div>
+      )}
+      <div className="flex w-full p-2">
+        {pageMetaFields[NpcMetaField.personality].getDatum(
+          props.cardItem[NpcMetaField.personality]
+        )}
+      </div>
+      <div className="flex w-full p-2">
+        <div className="mb-1 p-3 text-base first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-5xl first-letter:font-bold first-letter:text-accent">
+          {pageMetaFields.description.getDatum(
+            props.cardItem.description ?? ""
           )}
-          <div className="flex w-full p-2">
-            {pageMetaFields[NpcMetaField.personality].getDatum(
-              props.cardItem[NpcMetaField.personality]
-            )}
-          </div>
-          <div className="flex w-full p-2">
-            <div className="mb-1 p-3 text-base first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-5xl first-letter:font-bold first-letter:text-accent">
-              {pageMetaFields.description.getDatum(
-                props.cardItem.description ?? ""
-              )}
-            </div>
-          </div>
-        </DisclosurePanel>
-      </Card>
-    </Disclosure>
+        </div>
+      </div>
+    </LibraryRow>
   );
 };
 

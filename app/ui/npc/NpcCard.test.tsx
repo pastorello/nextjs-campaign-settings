@@ -68,8 +68,10 @@ describe("NpcCard", () => {
     render(<NpcCard cardItem={item} />);
 
     expect(screen.getByText("Elminster")).toBeInTheDocument();
-    expect(screen.getByText("The Sage of Shadowdale")).toBeInTheDocument();
-    expect(screen.getByText("Advisor")).toBeInTheDocument();
+    // One subtitle line under the name (SPEC-038 T3).
+    expect(
+      screen.getByText("The Sage of Shadowdale · Advisor")
+    ).toBeInTheDocument();
   });
 
   it("shows the tree-derived place, and the ids the modal needs to reassign it", () => {

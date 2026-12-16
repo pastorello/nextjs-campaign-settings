@@ -6,6 +6,8 @@ import { recordImageUrl } from "@/app/lib/utils/images/recordImageUrls";
 
 const SIZES = {
   sm: { px: 40, className: "h-10 w-10" },
+  /** A compendium row's image (SPEC-038 T3, `LibraryRow`). */
+  row: { px: 48, className: "h-12 w-12" },
   md: { px: 56, className: "h-14 w-14" },
 } as const;
 

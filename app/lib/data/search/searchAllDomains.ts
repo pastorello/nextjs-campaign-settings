@@ -18,6 +18,7 @@ import { fetchFilteredDhLoot } from "@/app/lib/data/dhLoot/fetchFilteredDhLoot";
 import getVisibilityScope from "@/app/lib/data/visibility/getVisibilityScope";
 import { PLAYER_PAGES } from "@/app/lib/auth/playerPages";
 import isValidString from "@/app/lib/utils/validators/isValidString";
+import searchExcerpt from "@/app/lib/utils/search/searchExcerpt";
 import isPageInSystem from "@/app/lib/config/isPageInSystem";
 import PageType from "@/app/lib/definitions/types/PageType";
 
@@ -51,10 +52,15 @@ export const SEARCH_DOMAINS = [
 
 export type SearchDomain = (typeof SEARCH_DOMAINS)[number];
 
-/** The name/title-only shape every domain's result is reduced to for this page. */
+/**
+ * The shape every domain's result is reduced to for this page: the name or
+ * title it matched on, and a preview of its description (SPEC-038 T3), read
+ * for display and never searched.
+ */
 export interface SearchResultItem {
   id: number;
   name: string;
+  excerpt?: string | undefined;
 }
 
 /**
@@ -146,9 +152,18 @@ export function isPlayerSearchDomain(domain: SearchDomain): boolean {
   return page === null || PLAYER_PAGES.includes(`/${page}`);
 }
 
-const pickIdName = ({ id, name }: SearchResultItem): SearchResultItem => ({
+const pickIdName = ({
   id,
   name,
+  description,
+}: {
+  id: number;
+  name: string;
+  description?: string | null | undefined;
+}): SearchResultItem => ({
+  id,
+  name,
+  excerpt: searchExcerpt(description),
 });
 
 /**

@@ -7,7 +7,7 @@ import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import DhAdversaryMetaField from "@/app/lib/definitions/enums/daggerheart/DhAdversaryMetaField";
 import DhAdversary from "@/app/lib/definitions/interfaces/daggerheart/DhAdversary";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
-import RecordThumbnail from "../components/RecordThumbnail";
+import LibraryRow from "../components/LibraryRow";
 import CardListViewSwitch, {
   cardListView,
   VIEW_PARAM,
@@ -40,27 +40,34 @@ export default function DhAdversaryLibrary(props: { items: DhAdversary[] }) {
           ))}
         </div>
       ) : (
-        <ul
-          data-testid="dh-adversary-rows"
-          className="divide-y divide-rule rounded-lg border border-rule bg-surface-raised"
-        >
+        <ul data-testid="dh-adversary-rows" className="list-none">
           {props.items.map((item) => (
-            <li
-              key={item.id}
-              className="flex flex-wrap items-center gap-x-6 gap-y-1 px-4 py-3 text-sm"
-            >
-              <RecordThumbnail image={item.image} name={item.name} />
-              <span className="min-w-40 flex-1 font-display font-semibold">
-                {item.name}
-              </span>
-              <span>{show(DhAdversaryMetaField.tier, item.tier)}</span>
-              <span>
-                {show(DhAdversaryMetaField.adversaryType, item.adversaryType)}
-              </span>
-              <span>
-                {t("daggerheart.fields.difficulty.label")} {item.difficulty}
-              </span>
-              <span>{show(DhAdversaryMetaField.origin, item.origin)}</span>
+            <li key={item.id}>
+              <LibraryRow
+                name={item.name}
+                image={item.image}
+                headingLevel="h2"
+                subtitle={show(DhAdversaryMetaField.tier, item.tier)}
+                meta={
+                  <span className="flex flex-wrap justify-end gap-x-3">
+                    <span>
+                      {show(
+                        DhAdversaryMetaField.adversaryType,
+                        item.adversaryType
+                      )}
+                    </span>
+                    <span>
+                      {t("daggerheart.fields.difficulty.label")}{" "}
+                      {item.difficulty}
+                    </span>
+                    <span>
+                      {show(DhAdversaryMetaField.origin, item.origin)}
+                    </span>
+                  </span>
+                }
+              >
+                <DhAdversaryStatBlock adversary={item} headingLevel="h3" />
+              </LibraryRow>
             </li>
           ))}
         </ul>

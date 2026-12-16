@@ -1,9 +1,9 @@
 # SPEC-034: Lighthouse (Core Web Vitals) checks in CI
 
-- **Status:** Agreed 2026-10-15 — written 2026-10-15 from the ROADMAP's Phase 5 entry of the same name. The maintainer answered every question the same day (§9, _Answered_): every recommendation was taken, and the page set was cut from five to three. Nothing is implemented yet: the tasks in §10 wait to be started, each as its own PR.
+- **Status:** Agreed 2026-10-15 — written 2026-10-15 from the ROADMAP's Phase 5 entry of the same name. The maintainer answered every question the same day (§9, _Answered_): every recommendation was taken, and the page set was cut from five to three. T1 (ADR-0023) shipped 2026-12-16; T2–T5 follow in §10, each as its own PR.
 - **Date:** 2026-10-15
 - **Phase:** 5
-- **Related:** `.github/workflows/ci.yml` (the `build` and `e2e` jobs this one borrows from) · `e2e/a11y.spec.ts` (TD-15/TD-24, the accessibility gate this does not replace) · `e2e/auth.setup.ts` and `e2e/fixtures/testUser.ts` (the seeded account and the login flow) · [ADR-0020](../adr/0020-roles-in-the-session-and-four-guards.md) (what a valid session carries) · `docs/AGENT_WORKFLOW.md` _Ratchet, do not flip_ · ADR-0021 (to be written in T1)
+- **Related:** `.github/workflows/ci.yml` (the `build` and `e2e` jobs this one borrows from) · `e2e/a11y.spec.ts` (TD-15/TD-24, the accessibility gate this does not replace) · `e2e/auth.setup.ts` and `e2e/fixtures/testUser.ts` (the seeded account and the login flow) · [ADR-0020](../adr/0020-roles-in-the-session-and-four-guards.md) (what a valid session carries) · `docs/AGENT_WORKFLOW.md` _Ratchet, do not flip_ · [ADR-0023](../adr/0023-lighthouse-ci-with-lhci.md) (the runner choice; this spec called it ADR-0021 until 2026-12-16, but that number went to Storybook first)
 
 ---
 
@@ -47,7 +47,7 @@ Every pull request into `main` runs Lighthouse against a production build of the
 
 **Pages audited** (§9 Q2)
 
-Three, chosen because each exercises a different heavy part of the app; all three render inside the dashboard layout and sidebar, so those are measured on every one. `/login` and `/dashboard/dnd5e` were in the first draft and were cut by the maintainer on cost (roughly a minute of CI per page): the login page is a small public form, and the dashboard home adds nothing the layout does not already bring to the other three.
+Three, chosen because each exercises a different heavy part of the app; all three render inside the dashboard layout and its navigation (a sidebar when this was written, the two-row top header since SPEC-037), so those are measured on every one. `/login` and `/dashboard/dnd5e` were in the first draft and were cut by the maintainer on cost (roughly a minute of CI per page): the login page is a small public form, and the dashboard home adds nothing the layout does not already bring to the other three.
 
 | Page                                | Why this one                                                                     |
 | ----------------------------------- | -------------------------------------------------------------------------------- |
@@ -98,7 +98,7 @@ None.
 
 | #   | File                                        | Change                                                                                                      |
 | --- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 1   | `docs/adr/0021-lighthouse-ci.md`            | The runner choice and the rejected alternatives (below)                                                     |
+| 1   | `docs/adr/0023-lighthouse-ci-with-lhci.md`  | The runner choice and the rejected alternatives (below)                                                     |
 | 2   | `package.json`                              | `@lhci/cli` as a dev dependency; `lighthouse` script                                                        |
 | 3   | `scripts/lighthouse/login.ts`               | Sign in with Playwright's library API, write storage state                                                  |
 | 4   | `scripts/lighthouse/cookieHeader.ts`        | Pure: storage state → `Cookie` header; throws without the Auth.js session cookie                            |
@@ -108,7 +108,7 @@ None.
 | 8   | `.gitignore`                                | `.lighthouseci/` and the cookie file                                                                        |
 | 9   | `docs/TESTING.md`, `CLAUDE.md`, `README.md` | How to run it; the command in the commands table; one line in the engineering highlights, worded as §3 says |
 
-**The runner, and what was weighed** (for ADR-0021)
+**The runner, and what was weighed** (for ADR-0023)
 
 - **Chosen: `@lhci/cli`** in its own job. It already does what would otherwise be written by hand: several runs per URL, the median, declarative assertions with `error`/`warn` levels, and a report directory to upload.
 - **Rejected: Lighthouse driven from a Playwright test.** It would reuse `auth.setup.ts` as-is, but the median, the assertions and the report would all be hand-written, and the E2E config's `webServer` starts `pnpm dev` — the one server this must not audit.
@@ -132,7 +132,7 @@ None.
 
 ## 10. Task breakdown
 
-- [ ] **T1** — ADR-0021: Lighthouse CI with `@lhci/cli`, the login through Playwright's library, reports as an artifact only; the rejected alternatives above. _(test: none — a document)_
+- [x] **T1** — ADR-0023 _(shipped 2026-12-16; numbered 0023, not the 0021 first planned)_: Lighthouse CI with `@lhci/cli`, the login through Playwright's library, reports as an artifact only; the rejected alternatives above. _(test: none — a document)_
 - [ ] **T2** — `cookieHeader.ts` and `checkFinalUrls.ts`, test first. _(test: unit — a storage state without the session cookie throws; a report fixture whose final URL is `/login` fails the check)_
 - [ ] **T3** — `login.ts`, `lighthouserc.cjs` with every assertion at `warn`, `pnpm lighthouse`; run locally against `pnpm build && pnpm start` on `.env.test`'s database. _(test: the local run produces three reports, none on `/login`)_
 - [ ] **T4** — The `lighthouse` job in `ci.yml`, still `warn`-only, with the artifact upload. Record the first CI runs' medians per page in §11 as the baseline. _(test: the job is green on the PR and the artifact holds 9 reports)_

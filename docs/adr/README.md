@@ -46,3 +46,4 @@ Do **not** write one for routine implementation choices, naming, or anything a c
 | [0020](./0020-roles-in-the-session-and-four-guards.md)          | Carry the role in the session, check it fresh, guard at four boundaries | Accepted | 2026-09-30 |
 | [0021](./0021-storybook-for-ui-components.md)                   | Storybook for the UI components, run as Vitest browser tests            | Accepted | 2026-11-05 |
 | [0022](./0022-semantic-colour-tokens-in-theme.md)               | Semantic colour tokens in `@theme`, enforced by a ratcheting lint rule  | Accepted | 2026-12-08 |
+| [0023](./0023-lighthouse-ci-with-lhci.md)                       | Lighthouse in CI with `@lhci/cli`, signed in through Playwright         | Accepted | 2026-12-16 |

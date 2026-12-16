@@ -379,6 +379,13 @@ jobs:
       - name: Run Lighthouse
         run: pnpm lighthouse
 
+      # Medians per page in the log and the job summary, so a run (and the
+      # SPEC-034 baseline) reads without downloading the artifact.
+      - name: Summarise the medians
+        if: always()
+        continue-on-error: true
+        run: pnpm exec tsx scripts/lighthouse/summary.ts
+
       - name: Show the server log
         if: failure()
         run: tail -n 200 /tmp/next-start.log

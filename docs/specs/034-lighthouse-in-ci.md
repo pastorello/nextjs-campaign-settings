@@ -148,5 +148,6 @@ _Fill in at close._
   - **`lighthouserc.js`, not `lighthouserc.cjs`** (T3). `eslint-config-next`'s file glob leaves `.cjs` out, so its `react-hooks` rule crashed `pnpm lint` on the file; `package.json` has no `"type": "module"`, so `.js` is CommonJS already. `eslint.config.mjs` turns `no-require-imports` off for that one file.
   - **`next start` needs `AUTH_TRUST_HOST=true`** (T3). Auth.js rejects a production server on `localhost` as an untrusted host, and the login never reaches the dashboard. Found on the first local run; the login script failed at its "wait for the dashboard" step, as §5 says it should.
   - **`scripts/lighthouse/paths.ts`** holds the cookie file's path and the base URL (`LIGHTHOUSE_BASE_URL`, default `http://localhost:3000`) for `login.ts`; `lighthouserc.js` repeats the literal path because it is CommonJS and cannot import TypeScript.
+  - **`scripts/lighthouse/summary.ts`** (T4) prints each page's per-metric medians to the job log and the job summary: a cloud session cannot download the artifact (the egress proxy refuses it), so without it the baseline could not be read.
   - **Chromium:** `PLAYWRIGHT_CHROMIUM_EXECUTABLE` overrides Playwright's own `executablePath()` in both `login.ts` and `chromePath`, the variable `scripts/cloud-setup.sh` already writes when the Playwright download is blocked.
 - Follow-up debt created: …

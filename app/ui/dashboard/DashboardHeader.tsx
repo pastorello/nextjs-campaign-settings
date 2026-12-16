@@ -36,21 +36,24 @@ export default async function DashboardHeader({
   // system switch, the campaign they are viewing, which decides the system.
   const player = viewer.kind === "player";
 
-  const switcher = (tone: SelectTone) =>
+  // Native on a phone (the drawer), styled on a desktop: the DM's choice,
+  // 2026-12-16 (`HeaderSelect`).
+  const switcher = (tone: SelectTone, native: boolean) =>
     viewer.kind === "dm" ? (
-      <SystemSwitcher tone={tone} />
+      <SystemSwitcher tone={tone} native={native} />
     ) : (
       viewer.campaigns.length > 1 && (
         <CampaignSelector
           campaigns={viewer.campaigns}
           currentId={viewer.campaign?.id ?? null}
           tone={tone}
+          native={native}
         />
       )
     );
-  const accountFooter = (
+  const accountFooter = (native: boolean) => (
     <>
-      <LocaleSwitcher />
+      <LocaleSwitcher native={native} />
       <div className="mt-2">
         <SignOutButton />
       </div>
@@ -63,8 +66,8 @@ export default async function DashboardHeader({
         <div className="md:hidden">
           <MobileNav
             player={player}
-            switcher={switcher("panel")}
-            footer={accountFooter}
+            switcher={switcher("panel", true)}
+            footer={accountFooter(true)}
           />
         </div>
         <Link
@@ -79,9 +82,9 @@ export default async function DashboardHeader({
         <div className="hidden md:block">
           <HeaderSearch />
         </div>
-        <div className="hidden md:block md:w-44">{switcher("band")}</div>
+        <div className="hidden md:block md:w-44">{switcher("band", false)}</div>
         <div className="hidden md:block">
-          <AccountMenu player={player}>{accountFooter}</AccountMenu>
+          <AccountMenu player={player}>{accountFooter(false)}</AccountMenu>
         </div>
         <Link
           href={dashboardPath(system, "/search")}

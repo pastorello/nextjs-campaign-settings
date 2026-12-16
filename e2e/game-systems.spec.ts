@@ -55,9 +55,13 @@ test.describe("the daggerheart system", () => {
   }) => {
     await page.goto("/dashboard/dnd5e/spells");
 
+    // Styled on a desktop (the DM's choice, 2026-12-16), so a listbox.
     await page
-      .getByRole("combobox", { name: messages.common.nav.gameSystem })
-      .selectOption("daggerheart");
+      .getByRole("button", { name: messages.common.nav.gameSystem })
+      .click();
+    await page
+      .getByRole("option", { name: messages.gameSystems.daggerheart })
+      .click();
 
     await expect(page).toHaveURL(/\/dashboard\/daggerheart$/);
     await expect(page.getByTestId("dashboard-page")).toBeVisible();

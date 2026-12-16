@@ -46,15 +46,14 @@ export const DungeonMaster: Story = {
       canvas.getByRole("link", { name: "Incantesimi" })
     ).toHaveAttribute("aria-current", "page");
     await expect(
-      canvas.getByRole("combobox", { name: /sistema/i })
+      // Styled on a desktop (the DM's choice, 2026-12-16).
+      canvas.getByRole("button", { name: /sistema/i })
     ).toBeVisible();
 
     await userEvent.click(
       canvas.getByRole("button", { name: /account, lingua/i })
     );
-    await expect(
-      canvas.getByRole("combobox", { name: "Lingua" })
-    ).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "Lingua" })).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Esci" })).toBeVisible();
     await expect(
       canvas.getByRole("link", { name: "Il mio account" })
@@ -90,11 +89,9 @@ export const Player: Story = {
   args: { viewer: player },
   play: async ({ canvas }) => {
     await expect(
-      await canvas.findByRole("combobox", { name: /campagna/i })
+      await canvas.findByRole("button", { name: /campagna/i })
     ).toBeVisible();
-    await expect(
-      canvas.queryByRole("combobox", { name: /sistema/i })
-    ).toBeNull();
+    await expect(canvas.queryByRole("button", { name: /sistema/i })).toBeNull();
     await expect(canvas.queryByRole("link", { name: "Gestione" })).toBeNull();
   },
 };

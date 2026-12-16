@@ -21,7 +21,7 @@ vi.mock("@/i18n/navigation", () => ({
 
 describe("LocaleSwitcher", () => {
   it("lists both locales by their own endonym", () => {
-    render(<LocaleSwitcher />);
+    render(<LocaleSwitcher native />);
 
     expect(
       screen.getByRole("option", { name: "Italiano" })
@@ -30,13 +30,13 @@ describe("LocaleSwitcher", () => {
   });
 
   it("defaults to the active locale", () => {
-    render(<LocaleSwitcher />);
+    render(<LocaleSwitcher native />);
 
     expect(screen.getByRole("combobox")).toHaveValue("it");
   });
 
   it("navigates to the same path under the chosen locale", () => {
-    render(<LocaleSwitcher />);
+    render(<LocaleSwitcher native />);
 
     fireEvent.change(screen.getByRole("combobox"), {
       target: { value: "en" },

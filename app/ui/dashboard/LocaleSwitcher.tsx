@@ -1,6 +1,7 @@
 "use client";
 
-import { SELECT_TONE_CLASSES, type SelectTone } from "./selectTone";
+import HeaderSelect from "./HeaderSelect";
+import type { SelectTone } from "./selectTone";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 
@@ -16,8 +17,11 @@ const localeNames: Record<(typeof routing.locales)[number], string> = {
 
 export default function LocaleSwitcher({
   tone = "panel",
+  native = false,
 }: {
   tone?: SelectTone;
+  /** The phone drawer's native control (`HeaderSelect`). */
+  native?: boolean;
 }) {
   const t = useTranslations("common.nav");
   const locale = useLocale();
@@ -26,22 +30,21 @@ export default function LocaleSwitcher({
   const router = useRouter();
 
   return (
-    <select
-      aria-label={t("language")}
+    <HeaderSelect
+      label={t("language")}
       value={locale}
-      className={SELECT_TONE_CLASSES[tone]}
-      onChange={(event) => {
+      tone={tone}
+      native={native}
+      options={routing.locales.map((availableLocale) => ({
+        value: availableLocale,
+        label: localeNames[availableLocale],
+      }))}
+      onChange={(value) => {
         router.replace(
           { pathname, query: Object.fromEntries(searchParams) },
-          { locale: event.target.value }
+          { locale: value }
         );
       }}
-    >
-      {routing.locales.map((availableLocale) => (
-        <option key={availableLocale} value={availableLocale}>
-          {localeNames[availableLocale]}
-        </option>
-      ))}
-    </select>
+    />
   );
 }

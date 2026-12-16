@@ -1,6 +1,7 @@
 "use client";
 
-import { SELECT_TONE_CLASSES, type SelectTone } from "./selectTone";
+import HeaderSelect from "./HeaderSelect";
+import type { SelectTone } from "./selectTone";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 import { useSearchParams } from "next/navigation";
@@ -29,8 +30,11 @@ const HAS_COMPATIBILITY_LINE: ReadonlySet<GameSystem> = new Set([
  */
 export default function SystemSwitcher({
   tone = "panel",
+  native = false,
 }: {
   tone?: SelectTone;
+  /** The phone drawer's native control (`HeaderSelect`). */
+  native?: boolean;
 }) {
   const t = useTranslations("common.nav");
   const tSystems = useTranslations("gameSystems");
@@ -45,25 +49,24 @@ export default function SystemSwitcher({
 
   return (
     <div className="w-full">
-      <select
-        aria-label={t("gameSystem")}
-        aria-describedby={compatible ? compatibilityId : undefined}
+      <HeaderSelect
+        label={t("gameSystem")}
+        describedBy={compatible ? compatibilityId : undefined}
         value={system}
-        className={SELECT_TONE_CLASSES[tone]}
-        onChange={(event) => {
-          const target = GAME_SYSTEMS.find((s) => s === event.target.value);
+        tone={tone}
+        native={native}
+        options={GAME_SYSTEMS.map((availableSystem) => ({
+          value: availableSystem,
+          label: tSystems(availableSystem),
+        }))}
+        onChange={(value) => {
+          const target = GAME_SYSTEMS.find((s) => s === value);
           if (!target) return;
           router.push(
             switchSystemPath(pathname, searchParams.toString(), target)
           );
         }}
-      >
-        {GAME_SYSTEMS.map((availableSystem) => (
-          <option key={availableSystem} value={availableSystem}>
-            {tSystems(availableSystem)}
-          </option>
-        ))}
-      </select>
+      />
       {compatible && (
         <p
           id={compatibilityId}

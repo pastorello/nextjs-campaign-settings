@@ -1,0 +1,7 @@
+{
+  "lighthouseVersion": "13.8.0",
+  "requestedUrl": "http://localhost:3000/dashboard/dnd5e/spells",
+  "mainDocumentUrl": "http://localhost:3000/login?callbackUrl=%2Fdashboard%2Fdnd5e%2Fspells",
+  "finalDisplayedUrl": "http://localhost:3000/login?callbackUrl=%2Fdashboard%2Fdnd5e%2Fspells",
+  "categories": { "performance": { "score": 1 } }
+}

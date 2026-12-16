@@ -1,6 +1,6 @@
 # SPEC-034: Lighthouse (Core Web Vitals) checks in CI
 
-- **Status:** Agreed 2026-10-15 — written 2026-10-15 from the ROADMAP's Phase 5 entry of the same name. The maintainer answered every question the same day (§9, _Answered_): every recommendation was taken, and the page set was cut from five to three. T1 (ADR-0023) shipped 2026-12-16; T2–T5 follow in §10, each as its own PR.
+- **Status:** Agreed 2026-10-15 — written 2026-10-15 from the ROADMAP's Phase 5 entry of the same name. The maintainer answered every question the same day (§9, _Answered_): every recommendation was taken, and the page set was cut from five to three. T1 (ADR-0023) and T2 (the two guards) shipped 2026-12-16; T3–T5 follow in §10, each as its own PR.
 - **Date:** 2026-10-15
 - **Phase:** 5
 - **Related:** `.github/workflows/ci.yml` (the `build` and `e2e` jobs this one borrows from) · `e2e/a11y.spec.ts` (TD-15/TD-24, the accessibility gate this does not replace) · `e2e/auth.setup.ts` and `e2e/fixtures/testUser.ts` (the seeded account and the login flow) · [ADR-0020](../adr/0020-roles-in-the-session-and-four-guards.md) (what a valid session carries) · `docs/AGENT_WORKFLOW.md` _Ratchet, do not flip_ · [ADR-0023](../adr/0023-lighthouse-ci-with-lhci.md) (the runner choice; this spec called it ADR-0021 until 2026-12-16, but that number went to Storybook first)
@@ -133,7 +133,7 @@ None.
 ## 10. Task breakdown
 
 - [x] **T1** — ADR-0023 _(shipped 2026-12-16; numbered 0023, not the 0021 first planned)_: Lighthouse CI with `@lhci/cli`, the login through Playwright's library, reports as an artifact only; the rejected alternatives above. _(test: none — a document)_
-- [ ] **T2** — `cookieHeader.ts` and `checkFinalUrls.ts`, test first. _(test: unit — a storage state without the session cookie throws; a report fixture whose final URL is `/login` fails the check)_
+- [x] **T2** _(shipped 2026-12-16)_ — `cookieHeader.ts` and `checkFinalUrls.ts`, test first. _(test: unit — a storage state without the session cookie throws; a report fixture whose final URL is `/login` fails the check)_
 - [ ] **T3** — `login.ts`, `lighthouserc.cjs` with every assertion at `warn`, `pnpm lighthouse`; run locally against `pnpm build && pnpm start` on `.env.test`'s database. _(test: the local run produces three reports, none on `/login`)_
 - [ ] **T4** — The `lighthouse` job in `ci.yml`, still `warn`-only, with the artifact upload. Record the first CI runs' medians per page in §11 as the baseline. _(test: the job is green on the PR and the artifact holds 9 reports)_
 - [ ] **T5** — Assertions to `error` at the baseline with the margins of Q4; `docs/TESTING.md`, `CLAUDE.md` commands, `README.md` highlight; ROADMAP entry ✅. _(test: a throwaway commit that adds a 2 s artificial delay to `/dashboard/dnd5e/spells` fails the job; reverted before merge)_

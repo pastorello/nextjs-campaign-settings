@@ -3,6 +3,7 @@ import { test, expect, type Locator, type Page } from "@playwright/test";
 import messages from "@/messages/it.json";
 
 import { ensureCampaignPath } from "./helpers/ensureCampaign";
+import { chooseStyledOption } from "./helpers/styledSelect";
 
 /**
  * The campaign calendar (SPEC-014 T6): set the campaign's "today", add an
@@ -27,13 +28,9 @@ const settle = (page: Page) => page.waitForLoadState("networkidle");
 
 /** Types day `day` of January, year 0 of the universal count. */
 async function fillDate(scope: Locator, day: number) {
-  await scope.getByLabel(input.system, { exact: true }).selectOption({
-    index: 0,
-  });
+  await chooseStyledOption(scope, input.system, { index: 0 });
   await scope.getByLabel(input.year, { exact: true }).fill("0");
-  await scope.getByLabel(input.month, { exact: true }).selectOption({
-    index: 0,
-  });
+  await chooseStyledOption(scope, input.month, { index: 0 });
   await scope.getByLabel(input.day, { exact: true }).fill(String(day));
 }
 

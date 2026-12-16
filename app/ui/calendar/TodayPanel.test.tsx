@@ -26,6 +26,21 @@ vi.mock("@/app/lib/data/calendar/updateCampaignToday", () => ({
 
 import TodayPanel from "./TodayPanel";
 
+// Headless UI's Listbox measures itself with ResizeObserver on selection,
+// which jsdom does not implement — same gap and same fix as
+// `SortableHeader.test.tsx`.
+global.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+
+/** Opens the styled select labelled `name` and picks `option` (SPEC-038 T2). */
+function choose(name: string, option: string) {
+  fireEvent.click(screen.getByLabelText(name));
+  fireEvent.click(screen.getByRole("option", { name: option }));
+}
+
 /** 21 March of universal year 100: equinox, a 12-hour day. */
 const EQUINOX = dateToUniversalDay({
   universalYear: 100,
@@ -109,9 +124,7 @@ describe("TodayPanel (SPEC-036)", () => {
   it("sets the hour from the select, and the light follows", async () => {
     renderPanel();
 
-    fireEvent.change(screen.getByLabelText(today.hour), {
-      target: { value: "6" },
-    });
+    choose(today.hour, "06:00");
     await waitFor(() =>
       expect(updateToday).toHaveBeenCalledWith(7, { currentHour: 6 })
     );
@@ -123,9 +136,7 @@ describe("TodayPanel (SPEC-036)", () => {
   it("saves the temperature and shows what it does", async () => {
     renderPanel();
 
-    fireEvent.change(screen.getByLabelText(today.temperature.label), {
-      target: { value: "severeHeat" },
-    });
+    choose(today.temperature.label, today.temperature.options.severeHeat);
     await waitFor(() =>
       expect(updateToday).toHaveBeenCalledWith(7, { temperature: "severeHeat" })
     );
@@ -137,15 +148,26 @@ describe("TodayPanel (SPEC-036)", () => {
   it("saves the environment", async () => {
     renderPanel();
 
-    fireEvent.change(screen.getByLabelText(today.environment.label), {
-      target: { value: "underground" },
-    });
+    choose(today.environment.label, today.environment.options.underground);
     await waitFor(() =>
       expect(updateToday).toHaveBeenCalledWith(7, {
         environment: "underground",
       })
     );
     expect(screen.getByText(today.light.underground)).toBeInTheDocument();
+  });
+
+  it("lists the environments under their two headings", () => {
+    renderPanel();
+
+    fireEvent.click(screen.getByLabelText(today.environment.label));
+
+    expect(
+      screen.getByRole("group", { name: today.environment.common })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("group", { name: today.environment.extreme })
+    ).toHaveTextContent(today.environment.options.underground);
   });
 
   it("re-rolls the weather", async () => {

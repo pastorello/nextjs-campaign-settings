@@ -1,15 +1,13 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { Field, Input } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { useRouter } from "@/i18n/navigation";
 import createRootPlace from "@/app/lib/data/maps/createRootPlace";
-import { ALLOWED_IMAGE_CONTENT_TYPES } from "@/app/lib/storage/imageUploadRules";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
-import FormLabel from "@/app/ui/forms/inputs/FormLabel";
+import FileDropZone from "@/app/ui/forms/inputs/FileDropZone";
 import BaseButton from "@/app/ui/buttons/BaseButton";
 import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
 
@@ -87,15 +85,11 @@ export default function CreateWorldForm() {
       </div>
 
       <div className="mb-4">
-        <Field>
-          <FormLabel label={t("form.mapLabel")} />
-          <Input
-            type="file"
-            accept={ALLOWED_IMAGE_CONTENT_TYPES.join(",")}
-            onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-            className="block w-full text-sm"
-          />
-        </Field>
+        <FileDropZone
+          label={t("form.mapLabel")}
+          onFile={setFile}
+          fileName={file?.name}
+        />
         {fieldError === "map" && (
           <p className="mt-1 text-sm text-danger">{t("errors.mapRequired")}</p>
         )}

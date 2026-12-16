@@ -1,6 +1,6 @@
 "use client";
 
-import { DragEvent, useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
@@ -12,11 +12,11 @@ import {
   ALLOWED_IMAGE_CONTENT_TYPES,
   MAX_IMAGE_BYTES,
 } from "@/app/lib/storage/imageUploadRules";
-import isValidString from "@/app/lib/utils/validators/isValidString";
 import { recordImageByIdUrl } from "@/app/lib/utils/images/recordImageUrls";
 import BaseButton from "@/app/ui/buttons/BaseButton";
 import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
 import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+import FileDropZone from "./FileDropZone";
 
 const UPLOAD_ROUTE = "/api/record-images";
 
@@ -76,10 +76,8 @@ export default function ImageInput({
   const t = useTranslations();
   const generatedId = useId();
   const inputId = id ?? generatedId;
-  const fileInput = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<FieldErrorKey | null>(null);
-  const [isDragOver, setIsDragOver] = useState(false);
 
   const imageId = typeof value === "number" && value > 0 ? value : null;
 
@@ -113,39 +111,20 @@ export default function ImageInput({
     }
   }
 
-  function handleDrop(event: DragEvent<HTMLDivElement>) {
-    event.preventDefault();
-    setIsDragOver(false);
-    const file = event.dataTransfer.files[0];
-    if (file && !isUploading) void upload(file);
-  }
-
-  const pick = () => fileInput.current?.click();
-  const busy = isUploading ? ButtonState.Loading : ButtonState.Default;
-
   return (
-    <div className="w-full">
-      {isValidString(label) && (
-        <label
-          htmlFor={inputId}
-          className="mb-1.5 block text-sm font-semibold text-ink"
-        >
-          {label}
-        </label>
-      )}
-      <div
-        data-testid="image-drop-zone"
-        onDragOver={(event) => {
-          event.preventDefault();
-          setIsDragOver(true);
-        }}
-        onDragLeave={() => setIsDragOver(false)}
-        onDrop={handleDrop}
-        className={`flex items-center gap-3 rounded-md border border-dashed p-3 ${
-          isDragOver ? "border-accent bg-surface-alt" : "border-rule-strong"
-        }`}
-      >
-        {imageId !== null && (
+    <FileDropZone
+      id={inputId}
+      label={label}
+      testId="image-drop-zone"
+      busy={isUploading}
+      onFile={(file) => void upload(file)}
+      buttonLabel={
+        imageId === null
+          ? t("common.fields.image.upload")
+          : t("common.fields.image.replace")
+      }
+      preview={
+        imageId !== null && (
           <Image
             src={recordImageByIdUrl(imageId)}
             alt={t("common.fields.image.previewAlt")}
@@ -154,66 +133,26 @@ export default function ImageInput({
             unoptimized
             className="h-24 w-24 shrink-0 rounded-md object-cover"
           />
-        )}
-        <div className="flex flex-col gap-2">
-          <input
-            ref={fileInput}
-            id={inputId}
-            type="file"
-            accept={ALLOWED_IMAGE_CONTENT_TYPES.join(",")}
-            className="sr-only"
-            onChange={(event) => {
-              const file = event.target.files?.[0];
-              // Cleared so choosing the same file again still fires.
-              event.target.value = "";
-              if (file) void upload(file);
+        )
+      }
+      actions={
+        imageId !== null && (
+          <BaseButton
+            onClick={() => {
+              setError(null);
+              onChange(null as unknown as MetaValue);
             }}
-          />
-          <div className="flex gap-2">
-            {imageId === null ? (
-              <BaseButton
-                onClick={pick}
-                variant={ButtonVariant.secondary}
-                buttonState={busy}
-              >
-                {t("common.fields.image.upload")}
-              </BaseButton>
-            ) : (
-              <>
-                <BaseButton
-                  onClick={pick}
-                  variant={ButtonVariant.secondary}
-                  buttonState={busy}
-                >
-                  {t("common.fields.image.replace")}
-                </BaseButton>
-                <BaseButton
-                  onClick={() => {
-                    setError(null);
-                    onChange(null as unknown as MetaValue);
-                  }}
-                  variant={ButtonVariant.secondary}
-                  buttonState={
-                    isUploading ? ButtonState.Disabled : ButtonState.Default
-                  }
-                >
-                  {t("common.fields.image.remove")}
-                </BaseButton>
-              </>
-            )}
-          </div>
-          <p className="text-sm text-ink-muted">
-            {isUploading
-              ? t("common.fields.image.uploading")
-              : t("common.fields.image.dropHint")}
-          </p>
-          {error !== null && (
-            <p role="alert" className="text-sm text-danger">
-              {t(`common.fieldErrors.${error}`)}
-            </p>
-          )}
-        </div>
-      </div>
-    </div>
+            variant={ButtonVariant.secondary}
+            buttonState={
+              isUploading ? ButtonState.Disabled : ButtonState.Default
+            }
+          >
+            {t("common.fields.image.remove")}
+          </BaseButton>
+        )
+      }
+      hint={isUploading ? t("common.fields.image.uploading") : undefined}
+      error={error === null ? null : t(`common.fieldErrors.${error}`)}
+    />
   );
 }

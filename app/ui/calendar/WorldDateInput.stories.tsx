@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, fn, waitFor } from "storybook/test";
+import { expect, fn, screen, waitFor } from "storybook/test";
 
-import { day, human, systems } from "@/.storybook/fixtures/calendar";
+import { day, human, month, systems } from "@/.storybook/fixtures/calendar";
+import { dateToUniversalDay } from "@/app/lib/calendar/dateToUniversalDay";
 import WorldDateInput from "./WorldDateInput";
 
 /** Entering a date in any date system (SPEC-014 §5.8). */
@@ -51,5 +52,30 @@ export const WithError: Story = {
   args: { error: "La fine precede l'inizio." },
   play: async ({ canvas }) => {
     await expect(canvas.getByText("La fine precede l'inizio.")).toBeVisible();
+  },
+};
+
+/** The month is the styled select, in the system's own order (SPEC-038 T2). */
+export const ChooseMonth: Story = {
+  decorators: [
+    (Story) => (
+      <div className="pb-64">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByLabelText("Mese"));
+    const months = await screen.findAllByRole("option");
+    await expect(months.map((option) => option.textContent)).toEqual(
+      human.monthNames
+    );
+    await userEvent.click(months[1]!);
+    await waitFor(() =>
+      expect(args.onChange).toHaveBeenLastCalledWith({
+        universalDay: dateToUniversalDay({ ...month, monthIndex: 1, day: 3 }),
+        hour: null,
+      })
+    );
   },
 };

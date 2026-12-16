@@ -36,15 +36,30 @@ function renderInput(value: WorldDateValue, error?: string) {
 
 const field = (name: string) => screen.getByLabelText(name);
 
+/** Opens the styled select labelled `name` and picks `option` (SPEC-038 T2). */
+function choose(name: string, option: string) {
+  fireEvent.click(field(name));
+  fireEvent.click(screen.getByRole("option", { name: option }));
+}
+
+// Headless UI's Listbox measures itself with ResizeObserver on selection,
+// which jsdom does not implement — same gap and same fix as
+// `SortableHeader.test.tsx`.
+global.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+
 describe("WorldDateInput (SPEC-014 §5.8, T4)", () => {
   it("groups its labelled fields under the legend, in the default system", () => {
     renderInput({ universalDay: null, hour: null });
 
     expect(screen.getByRole("group", { name: "Start" })).toBeInTheDocument();
-    expect(field("Date system")).toHaveValue(String(human.id));
+    expect(field("Date system")).toHaveTextContent(human.name);
     expect(field("Year")).toHaveValue(null);
-    expect(field("Month")).toHaveDisplayValue("Brumaio");
-    expect(field("Hour")).toHaveDisplayValue("No hour");
+    expect(field("Month")).toHaveTextContent("Brumaio");
+    expect(field("Hour")).toHaveTextContent("No hour");
   });
 
   it("shows a stored day through the same conversion it was typed through", () => {
@@ -55,9 +70,9 @@ describe("WorldDateInput (SPEC-014 §5.8, T4)", () => {
     });
 
     expect(field("Year")).toHaveValue(-330);
-    expect(field("Month")).toHaveDisplayValue("Piovoso");
+    expect(field("Month")).toHaveTextContent("Piovoso");
     expect(field("Day")).toHaveValue(3);
-    expect(field("Hour")).toHaveDisplayValue("14:00");
+    expect(field("Hour")).toHaveTextContent("14:00");
     expect(screen.getByText(/3 Piovoso 330 a\.C\., 14:00/)).toBeInTheDocument();
   });
 
@@ -72,9 +87,9 @@ describe("WorldDateInput (SPEC-014 §5.8, T4)", () => {
     });
 
     fireEvent.change(field("Year"), { target: { value: "-1" } });
-    fireEvent.change(field("Month"), { target: { value: "11" } });
+    choose("Month", human.monthNames[11]!);
     fireEvent.change(field("Day"), { target: { value: "31" } });
-    fireEvent.change(field("Hour"), { target: { value: "9" } });
+    choose("Hour", "09:00");
     expect(onChange).toHaveBeenLastCalledWith({
       universalDay: ANCHOR * 365 - 1,
       hour: 9,
@@ -86,12 +101,10 @@ describe("WorldDateInput (SPEC-014 §5.8, T4)", () => {
     const universalDay = (ANCHOR + 12) * 365 + 5;
     const onChange = renderInput({ universalDay, hour: null });
 
-    fireEvent.change(field("Date system"), {
-      target: { value: String(plainUniversal.id) },
-    });
+    choose("Date system", plainUniversal.name);
 
     expect(field("Year")).toHaveValue(ANCHOR + 12);
-    expect(field("Month")).toHaveDisplayValue("Gennaio");
+    expect(field("Month")).toHaveTextContent("Gennaio");
     expect(field("Day")).toHaveValue(6);
     expect(onChange).toHaveBeenLastCalledWith({ universalDay, hour: null });
   });
@@ -100,7 +113,7 @@ describe("WorldDateInput (SPEC-014 §5.8, T4)", () => {
     const onChange = renderInput({ universalDay: null, hour: null });
 
     fireEvent.change(field("Year"), { target: { value: "3" } });
-    fireEvent.change(field("Month"), { target: { value: "3" } });
+    choose("Month", human.monthNames[3]!);
     fireEvent.change(field("Day"), { target: { value: "31" } });
 
     expect(field("Day")).toHaveAttribute("aria-invalid", "true");

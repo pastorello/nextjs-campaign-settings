@@ -21,7 +21,11 @@ export type ArchiveProblemCode =
   | "invalidFile"
   | "invalidRecord"
   | "duplicateId"
-  | "countMismatch";
+  | "countMismatch"
+  | "missingReference"
+  | "placeCycle"
+  | "locationMismatch"
+  | "sharedImage";
 
 interface ArchiveProblem {
   entry: string;

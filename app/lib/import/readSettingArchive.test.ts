@@ -254,6 +254,19 @@ describe("readSettingArchive (SPEC-033 T4)", () => {
     expect(problemsOf(landmarks)[0]).toMatchObject({ code: "invalidRecord" });
   });
 
+  it("refuses a relation to a row the archive does not hold", async () => {
+    const zip = await editJson("data/landmarks.json", (json) => {
+      (json.records as Record<string, unknown>[])[0]!.zoneId = 99;
+    });
+    expect(problemsOf(zip)).toEqual([
+      {
+        entry: "data/landmarks.json › id 3 › zoneId",
+        code: "missingReference",
+        detail: "places 99",
+      },
+    ]);
+  });
+
   it("refuses a map key that is a path", async () => {
     const zip = await editJson("data/places.json", (json) => {
       (json.records as Record<string, unknown>[])[0]!.mapImage =

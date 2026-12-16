@@ -1,0 +1,105 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import type { ExportDomain } from "@/app/lib/utils/export/exportManifest";
+import ImportSettingForm from "./ImportSettingForm";
+
+// vitest.setup.ts's next-intl mock returns each key as its own text.
+
+const domainLabels = { factions: "Fazioni", npc: "PNG" } as Record<
+  ExportDomain,
+  string
+>;
+const summary = {
+  counts: { factions: 2, npc: 0 } as Record<ExportDomain, number>,
+  collisions: {},
+  missingImages: [],
+};
+
+const choose = () =>
+  fireEvent.change(screen.getByLabelText("archive"), {
+    target: {
+      files: [new File(["zip"], "a.zip", { type: "application/zip" })],
+    },
+  });
+
+describe("ImportSettingForm (SPEC-033 T6)", () => {
+  it("writes nothing until the DM confirms the summary, and sends the same file", async () => {
+    const preview = vi.fn().mockResolvedValue({ ok: true, summary });
+    const run = vi.fn().mockResolvedValue({ ok: true, summary });
+    render(
+      <ImportSettingForm
+        preview={preview}
+        run={run}
+        domainLabels={domainLabels}
+      />
+    );
+
+    choose();
+    expect(
+      await screen.findByText("summaryTitle", undefined, { timeout: 5000 })
+    ).toBeInTheDocument();
+    expect(run).not.toHaveBeenCalled();
+    const sent = (preview.mock.calls[0]![0] as FormData).get("archive");
+    expect(sent).toBeInstanceOf(File);
+    expect(screen.getByText("Fazioni")).toBeInTheDocument();
+    expect(screen.queryByText("PNG")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "confirm" }));
+    expect(
+      await screen.findByText("done", undefined, { timeout: 5000 })
+    ).toBeInTheDocument();
+    expect((run.mock.calls[0]![0] as FormData).get("archive")).toBe(sent);
+  });
+
+  it("lists every problem, worded by its code, and offers no import", async () => {
+    const preview = vi.fn().mockResolvedValue({
+      ok: false,
+      problems: [
+        { entry: "manifest.json", code: "newerFormat", detail: "2" },
+        { entry: "data/npc.json", code: "missingData" },
+      ],
+    });
+    render(
+      <ImportSettingForm
+        preview={preview}
+        run={vi.fn()}
+        domainLabels={domainLabels}
+      />
+    );
+
+    choose();
+    expect(
+      await screen.findByText("problemsTitle", undefined, { timeout: 5000 })
+    ).toBeInTheDocument();
+    expect(screen.getByText("problems.newerFormat")).toBeInTheDocument();
+    expect(screen.getByText("(2)")).toBeInTheDocument();
+    expect(screen.getByText("problems.missingData")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "confirm" })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "chooseAnother" }));
+    expect(screen.getByLabelText("archive")).toBeInTheDocument();
+  });
+
+  it("says nothing was written when the import fails", async () => {
+    const preview = vi.fn().mockResolvedValue({ ok: true, summary });
+    const run = vi.fn().mockRejectedValue(new Error("db"));
+    render(
+      <ImportSettingForm
+        preview={preview}
+        run={run}
+        domainLabels={domainLabels}
+      />
+    );
+
+    choose();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "confirm" }, { timeout: 5000 })
+    );
+    // Two transitions in a row: slow under the full suite's load.
+    await waitFor(
+      () => expect(screen.getByRole("alert")).toHaveTextContent("failed"),
+      { timeout: 5000 }
+    );
+  });
+});

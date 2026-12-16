@@ -1,8 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { test, expect, type Locator, type Page } from "@playwright/test";
-import { strFromU8, unzipSync } from "fflate";
+import { strFromU8, strToU8, unzipSync, zipSync, type Zippable } from "fflate";
 
 import messages from "@/messages/it.json";
+import { portraitPng } from "./helpers/portraitPng";
 import {
   chooseRowAction,
   ROW_ACTION,
@@ -143,5 +144,149 @@ test.describe("Setting archive (SPEC-033 T3)", () => {
     for (const name of Object.keys(files)) {
       expect(name).not.toMatch(/campaign|adventure|scene|user/i);
     }
+  });
+});
+
+type Row = Record<string, unknown> & { id: number };
+type Archive = Record<string, Uint8Array>;
+
+const downloadSetting = async (page: Page): Promise<Archive> => {
+  await page.goto("/dashboard/dnd5e");
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("link", { name: messages.common.export.setting }).click(),
+  ]);
+  return unzipSync(new Uint8Array(await readFile(await file.path())));
+};
+
+const rowsOf = (archive: Archive, domain: string) =>
+  (JSON.parse(strFromU8(archive[`data/${domain}.json`]!)) as { records: Row[] })
+    .records;
+
+const deleteRow = async (page: Page, path: string, name: string) => {
+  await page.goto(`${path}?query=${encodeURIComponent(name)}`);
+  await page.waitForLoadState("networkidle");
+  const row = page.getByRole("row").filter({ hasText: name });
+  await chooseRowAction(page, row, ROW_ACTION.delete);
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: messages.common.form.delete })
+    .click();
+  await expect(row).toHaveCount(0);
+};
+
+test.describe("Setting import (SPEC-033 T6)", () => {
+  test("an exported faction and NPC import with new ids and come back out the same", async ({
+    page,
+  }) => {
+    const stamp = Date.now();
+    const factionName = `E2E Importa fazione ${stamp}`;
+    const npcName = `E2E Importa ${stamp}`;
+
+    // --- Export, then cut the archive down to one faction and one NPC -------
+    // The whole setting would import a second copy of every seeded record,
+    // which later specs, finding each name twice, would trip over.
+    const exported = await downloadSetting(page);
+    const manifest = JSON.parse(strFromU8(exported["manifest.json"]!)) as {
+      counts: Record<string, number>;
+      missingImages: string[];
+    };
+    const faction: Row = {
+      ...rowsOf(exported, "factions")[0]!,
+      name: factionName,
+      imageId: null,
+    };
+    const npc: Row = {
+      ...rowsOf(exported, "npc")[0]!,
+      name: npcName,
+      faction: faction.id,
+      imageId: 900,
+      zoneId: null,
+      poiId: null,
+      description: `<p>Della <a data-record-domain="factions" data-record-id="${faction.id}">fazione</a>.</p>`,
+    };
+    const portrait = await portraitPng();
+    const files: Zippable = {
+      "images/records/portrait.png": new Uint8Array(portrait.buffer),
+    };
+    for (const domain of Object.keys(manifest.counts)) {
+      const records =
+        domain === "factions" ? [faction] : domain === "npc" ? [npc] : [];
+      manifest.counts[domain] = records.length;
+      files[`data/${domain}.json`] = strToU8(
+        JSON.stringify({ domain, records })
+      );
+    }
+    files["data/images.json"] = strToU8(
+      JSON.stringify({
+        domain: "images",
+        records: [
+          {
+            id: 900,
+            file: "images/records/portrait.png",
+            mimeType: "image/png",
+            width: 64,
+            height: 48,
+          },
+        ],
+      })
+    );
+    manifest.missingImages = [];
+    files["manifest.json"] = strToU8(JSON.stringify(manifest));
+
+    // --- Import: the summary first, then the write --------------------------
+    await page
+      .getByRole("link", { name: messages.common.import.action })
+      .click();
+    await page.getByLabel(messages.common.import.archive).setInputFiles({
+      name: "ambientazione.zip",
+      mimeType: "application/zip",
+      buffer: Buffer.from(zipSync(files)),
+    });
+    const summary = page.getByTestId("import-summary");
+    await expect(
+      summary.getByRole("heading", {
+        name: messages.common.import.summaryTitle,
+      })
+    ).toBeVisible();
+    await expect(
+      summary.getByRole("row").filter({ hasText: messages.factions.page.title })
+    ).toContainText("1");
+    await summary
+      .getByRole("button", { name: messages.common.import.confirm })
+      .click();
+    await expect(
+      summary.getByRole("heading", { name: messages.common.import.done })
+    ).toBeVisible();
+
+    // --- Export again: the same records, under new ids ----------------------
+    const again = await downloadSetting(page);
+    const newFaction = rowsOf(again, "factions").find(
+      (r) => r.name === factionName
+    )!;
+    const newNpc = rowsOf(again, "npc").find((r) => r.name === npcName)!;
+    expect(newFaction.id).not.toBe(faction.id);
+    expect(newNpc.faction).toBe(newFaction.id);
+    expect(newNpc.description).toBe(
+      `<p>Della <a data-record-domain="factions" data-record-id="${newFaction.id}">fazione</a>.</p>`
+    );
+    const strip = ({
+      id: _id,
+      imageId: _image,
+      faction: _f,
+      description: _d,
+      ...rest
+    }: Row) => rest;
+    expect(strip(newNpc)).toEqual(strip(npc));
+    expect(strip(newFaction)).toEqual(strip(faction));
+
+    // The portrait went through the upload pipeline: re-encoded, new key.
+    const image = rowsOf(again, "images").find((r) => r.id === newNpc.imageId)!;
+    expect(image.mimeType).toBe("image/webp");
+    expect(again[image.file as string]).toBeDefined();
+
+    // --- Clean up ------------------------------------------------------------
+    await deleteRow(page, ADMIN_NPC, npcName);
+    await deleteRow(page, "/dashboard/dnd5e/admin/factions", factionName);
   });
 });

@@ -28,6 +28,21 @@ vi.mock("@/app/ui/dashboard/NextSessionCard", () => ({
   ),
 }));
 
+// SPEC-038 T4: "Modificati di recente", a DM's only.
+const fetchRecentlyUpdated = vi.fn<(system: string) => Promise<unknown[]>>();
+vi.mock("@/app/lib/data/search/fetchRecentlyUpdated", () => ({
+  default: (system: string) => fetchRecentlyUpdated(system),
+}));
+vi.mock("@/app/ui/dashboard/RecentlyUpdated", () => ({
+  default: ({ items }: { items: { name: string }[] }) => (
+    <ul data-testid="recently-updated">
+      {items.map((item) => (
+        <li key={item.name}>{item.name}</li>
+      ))}
+    </ul>
+  ),
+}));
+
 const getViewer = vi.fn<() => Promise<unknown>>();
 vi.mock("@/app/lib/auth/getViewer", () => ({
   default: () => getViewer(),
@@ -37,6 +52,9 @@ const redirect = vi.fn((..._args: unknown[]) => {
 });
 vi.mock("@/i18n/navigation", () => ({
   redirect: (...args: unknown[]) => redirect(...args),
+  // localePrefix "as-needed": the default locale is unprefixed.
+  getPathname: ({ href, locale }: { href: string; locale: string }) =>
+    locale === "it" ? href : `/${locale}${href}`,
 }));
 
 import Page, { dynamic } from "./page";
@@ -60,6 +78,18 @@ describe("dashboard overview Page", () => {
     vi.clearAllMocks();
     getViewer.mockResolvedValue({ kind: "dm", userId: "1" });
     fetchNextSession.mockResolvedValue(null);
+    fetchRecentlyUpdated.mockResolvedValue([]);
+  });
+
+  it("lists the DM's recently updated records of the route system (SPEC-038 T4)", async () => {
+    fetchRecentlyUpdated.mockResolvedValue([{ name: "Merla la Rossa" }]);
+
+    render(await Page(props("daggerheart")));
+
+    expect(fetchRecentlyUpdated).toHaveBeenCalledWith("daggerheart");
+    expect(screen.getByTestId("recently-updated")).toHaveTextContent(
+      "Merla la Rossa"
+    );
   });
 
   it("is force-dynamic, so the live counts are never build-time frozen", () => {
@@ -93,6 +123,15 @@ describe("dashboard overview Page", () => {
     expect(link).toHaveAttribute("download");
   });
 
+  it("offers the DM the import page (SPEC-033 T6)", async () => {
+    render(await Page(props()));
+
+    expect(screen.getByRole("link", { name: "action" })).toHaveAttribute(
+      "href",
+      "/dashboard/dnd5e/import"
+    );
+  });
+
   it("offers a player no setting export", async () => {
     getViewer.mockResolvedValue(
       player({ id: 4, title: "Rovine", system: "dnd5e" })
@@ -102,6 +141,9 @@ describe("dashboard overview Page", () => {
 
     expect(
       screen.queryByRole("link", { name: "setting" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "action" })
     ).not.toBeInTheDocument();
   });
 
@@ -114,6 +156,7 @@ describe("dashboard overview Page", () => {
 
     expect(screen.queryByTestId("next-session")).not.toBeInTheDocument();
     expect(fetchNextSession).not.toHaveBeenCalled();
+    expect(fetchRecentlyUpdated).not.toHaveBeenCalled();
   });
 
   // SPEC-022 T8c: a player's overview counts their campaign's share

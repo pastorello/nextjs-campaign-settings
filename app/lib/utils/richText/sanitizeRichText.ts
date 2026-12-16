@@ -1,5 +1,6 @@
 import sanitizeHtml from "sanitize-html";
 
+import type RecordLinkDomain from "@/app/lib/definitions/types/RecordLinkDomain";
 import parseRecordLink from "./parseRecordLink";
 import recordLinkKey from "./recordLinkKey";
 import {
@@ -92,6 +93,39 @@ export default function sanitizeRichText(
     transformTags: {
       ...OPTIONS.transformTags,
       a: (_tagName, attribs) => transformAnchor(attribs, unlink),
+    },
+  });
+}
+
+/**
+ * Sanitises formatted text and points each record link at another record
+ * (SPEC-033 T5, §5 Import step 5): `remap` answers the new id for a link's
+ * domain and old id, or `null` to turn the link into its plain text — the
+ * import's rule for a link whose target is not in the file, so it never
+ * points at someone else's row. Same allowlist as every other write.
+ */
+export function remapRecordLinks(
+  html: string,
+  remap: (domain: RecordLinkDomain, id: number) => number | null
+): string {
+  return sanitizeHtml(html, {
+    ...OPTIONS,
+    transformTags: {
+      ...OPTIONS.transformTags,
+      a: (_tagName, attribs) => {
+        const link = parseRecordLink(attribs);
+        const id = link === null ? null : remap(link.domain, link.id);
+        if (link === null || id === null) {
+          return { tagName: UNWRAP, attribs: {} };
+        }
+        return transformAnchor(
+          {
+            [RECORD_DOMAIN_ATTRIBUTE]: link.domain,
+            [RECORD_ID_ATTRIBUTE]: String(id),
+          },
+          NO_UNLINK
+        );
+      },
     },
   });
 }

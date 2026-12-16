@@ -1,6 +1,6 @@
 # SPEC-033: Export and import the setting — a zip of Markdown, structured data and images
 
-- **Status:** In progress — T1 shipped 2026-11-04 (the DM said go the same day), T2, T3 and T4 2026-12-16; T5–T6 open. Agreed 2026-10-15 — written 2026-10-15 from the ROADMAP's Phase 5 entries "Export" and "Import". The DM answered the first round of product questions the same day (§9, _Answered_); every question is answered (§9) and the spec is agreed as written.
+- **Status:** Shipped 2026-12-16 — T1 shipped 2026-11-04 (the DM said go the same day), T2–T6 2026-12-16. Agreed 2026-10-15 — written 2026-10-15 from the ROADMAP's Phase 5 entries "Export" and "Import". The DM answered the first round of product questions the same day (§9, _Answered_); every question is answered (§9) and the spec is agreed as written.
 - **Date:** 2026-10-15
 - **Phase:** 5
 - **Related:** [ADR-0003](../adr/0003-metadata-driven-domain-configuration.md) (the metadata layer both directions are driven by) · [ADR-0008](../adr/0008-map-image-storage.md) and [ADR-0017](../adr/0017-record-images.md) (where images live and how they are validated) · [ADR-0016](../adr/0016-formatted-text-as-sanitised-html.md) (descriptions, and the record links inside them) · [SPEC-022](./022-accounts-roles-and-party-visibility.md) (`dmOnly`, reveals) · [SPEC-018](./018-game-systems.md) §5 and [`licensing.md`](../domain/licensing.md) (what carrying content out of the app requires) · `app/seed/importLibrary.ts` (the existing `pnpm db:import`, which this supersedes for new exports)
@@ -87,16 +87,16 @@ Probably none. The one candidate is a per-field `exportable?: false` for a field
 
 ## 8. Acceptance criteria
 
-- [ ] Exporting then importing into an empty database, then exporting again, produces the same `data/` files up to ids (the round-trip test, in E2E)
-- [ ] The Markdown and the JSON of a record contain every non-empty field of its page in `pagesConfig` order; adding a field to a meta adds it to both (test over `pageMetaFields`)
-- [ ] A place's tree, its landmarks and every NPC/deity/faction relation survive the round trip; a rich-text record link points at the imported record
-- [ ] Every place map image and record image is in the zip and comes back attached to its record after import
-- [ ] No campaign, adventure, scene, user, member or reveal is in the zip, and an import creates none
-- [ ] An import that contains one invalid record changes nothing (all-or-nothing)
-- [ ] The dry run writes nothing, to the database or to the upload directory
-- [ ] A hostile zip (path traversal, bomb, wrong content types, oversized image) is refused; each has a test
-- [ ] Both directions reject an unauthenticated request and a `player`
-- [ ] Coverage has not dropped
+- [x] Exporting then importing into an empty database, then exporting again, produces the same `data/` files up to ids (the round-trip test, in E2E) — _met on a cut-down archive (one faction, one NPC with a portrait and a link); a whole-setting copy would duplicate every seeded name for later specs (T6)_
+- [x] The Markdown and the JSON of a record contain every non-empty field of its page in `pagesConfig` order; adding a field to a meta adds it to both (test over `pageMetaFields`)
+- [x] A place's tree, its landmarks and every NPC/deity/faction relation survive the round trip; a rich-text record link points at the imported record — _the tree and the existing-world case against Postgres and in `writeSetting.test.ts`, the link in the E2E round trip_
+- [x] Every place map image and record image is in the zip and comes back attached to its record after import
+- [x] No campaign, adventure, scene, user, member or reveal is in the zip, and an import creates none
+- [x] An import that contains one invalid record changes nothing (all-or-nothing)
+- [x] The dry run writes nothing, to the database or to the upload directory
+- [x] A hostile zip (path traversal, bomb, wrong content types, oversized image) is refused; each has a test
+- [x] Both directions reject an unauthenticated request and a `player`
+- [x] Coverage has not dropped
 
 ## 9. Implementation plan
 
@@ -158,9 +158,19 @@ One task, one PR, merged before the next. **Started by the DM on 2026-11-04.**
   - **Images** that are missing or over the cap do not refuse the import: they are listed in `missingImages` (§9, answer 10).
   - **The dry run** is `previewSettingImport(formData)`, a DM-only Server Action: it reads the archive and returns the counts per domain, the names each domain already has (`fetchExistingNames`, one read per domain) and the missing images, or the problems. It writes nothing; its test mocks Prisma with reads only and the image stores' `put`. The page that calls it is T6.
   - **Left for T5:** relations between rows (a parent, a faction or a domain id that no row of the file has) are checked where the id remap table is built.
-- [ ] **T5** — `writeSetting`: records in dependency order with id remapping and rich-text link rewriting, one transaction. _(test: tree and relations survive; a failure part-way leaves nothing)_
-- [ ] **T6** — Images through the existing pipelines, the import page, and the E2E round trip. _(test: export → import into the empty E2E world → export, compared up to ids)_
+- [x] **T5** — `writeSetting`: records in dependency order with id remapping and rich-text link rewriting, one transaction. _(test: tree and relations survive; a failure part-way leaves nothing)_
+  - _Done 2026-12-16._ `readSettingArchive` now also runs `checkArchiveRelations`: every relation field (`relationFields`, from each field's `optionTable` through `RELATION_TARGETS`), an NPC's or deity's place and landmark, a place's parent and a landmark's place must name a row of the archive (`missingReference`), the place tree must have no cycle (`placeCycle`), and a record's landmark must be in its place (`locationMismatch`, ADR-0010). `importRelations.test.ts` fails for a page field whose table is neither mapped nor known to be unexported (the reveal campaigns), so a new relation cannot import pointing at the old ids.
+  - **`importSetting(formData)`**, a DM-only Server Action, reads and validates the archive again (nothing the dry run returned is trusted) and runs `writeSetting` in one `prisma.$transaction` (120 s timeout, to be timed in T6): any failure rolls the whole import back. Records are always created, never matched (§9, answer 8).
+  - **`writeSetting`** creates places by depth (`placesByDepth`), then landmarks, then the domains in `IMPORT_ORDER` (each after the domains its relations point into; `importOrder.test.ts` checks it), keeping an old-id → new-id map per domain that every relation is rewritten through; many-to-many relations connect the new rows, an environment's adversaries get their join rows. A second pass rewrites each formatted field's record links through the same maps (`remapRecordLinks`; a link to a row the file does not hold keeps its text and loses the link) and creates the ADR-0011 inline rows.
+  - **An install that already has a world:** the archive's root is created as a child of the existing root, unpositioned, so the app keeps its one root (the DM chose this on 2026-12-16, over a second root or refusing the import).
+  - **Not written here:** images (`imageId`, `mapImage`) are T6, through the existing upload pipelines; reveals never travel (§3).
+  - **Checked against Postgres** with a throwaway database: an archive exported from the seeded and E2E databases imported whole, twice, the second time under the first one's root.
+- [x] **T6** — Images through the existing pipelines, the import page, and the E2E round trip. _(test: export → import into the empty E2E world → export, compared up to ids)_
+  - _Done 2026-12-16._ **Images:** `storeArchiveImages` runs before the transaction opens, since files are not transactional. A record image goes through `storeRecordImage` (re-encoded to WebP, new keys). A map is sniffed by its bytes, as the map upload's content types and 10 MB cap allow, and stored as uploaded under a new key (ADR-0008). Anything the pipelines refuse is left out, its record imported without it, and listed in the result's `missingImages` (§9, answer 10). If the transaction fails, `discardArchiveImages` deletes what was stored. `writeSetting` gives each stored image a new `recordImage` row and each map its new key. One image named by two rows is refused (`sharedImage`): `imageId` is unique.
+  - **The page** is `/dashboard/<system>/import`, linked from the overview's header beside the export, the DM's alone (the proxy's player allow-list, then `requireDmPage`). `ImportSettingForm` takes the archive through `FileDropZone` (which gained `accept`), shows the dry run's counts, the names that will exist twice and the images left out, or every problem worded from its code (`common.import.problems`), and writes only on "Importa". The dry run does not decode images, so an image the pipeline refuses is named after the import, not before.
+  - **The E2E round trip** (`e2e/export.spec.ts`) cuts the downloaded zip down to one faction and one NPC with a portrait and a record link, imports it through the page, exports again and compares the rows up to ids: new ids, the NPC's faction and link pointing at the new faction, the portrait re-encoded. Not the whole setting: a second copy of every seeded record would leave later specs finding each name twice. Places and the existing-world case were checked against Postgres in T5 and are covered by `writeSetting.test.ts`.
+  - **Timing:** 2,700 rows (300 places, 600 landmarks, 300 factions, 1,500 NPCs with links) wrote in 3.9 s against local Postgres, far inside the 120 s bound.
 
 ## 11. Outcome
 
-_Fill in at close._
+Shipped 2026-12-16 as specified. Export: a record or list as Markdown (T1), the whole setting as one zip (T3, ADR-0024). Import: read safely with a dry run (T4), written in one transaction that always creates (T5), images through the upload pipelines and a page for it (T6). Two things were left for the DM: the DPCGL attribution wording for Daggerheart SRD references in `NOTICE.md` (T3), and whether the dry run should decode images to name refused ones before the import rather than after (T6).

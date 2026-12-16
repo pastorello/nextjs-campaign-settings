@@ -2,7 +2,10 @@ import { test, expect, type Locator, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
 
-import { ensureCampaignPath } from "./helpers/ensureCampaign";
+import {
+  createCampaignInDialog,
+  ensureCampaignPath,
+} from "./helpers/ensureCampaign";
 import { chooseStyledOption } from "./helpers/styledSelect";
 
 /**
@@ -81,11 +84,17 @@ test.describe("campaign calendar", () => {
     ).toBeVisible();
 
     // --- Set today: 10 January, year 0 ------------------------------------
-    const currentDay = page.getByTestId("current-day");
+    // SPEC-038 T4: the date is set in a dialog, the page shows a box.
+    await page
+      .getByTestId("current-day")
+      .getByRole("button", { name: messages.calendar.setDateButton })
+      .click();
+    const currentDay = page.getByTestId("current-day-dialog");
     await fillDate(currentDay, 10);
     await currentDay
       .getByRole("button", { name: messages.common.form.save })
       .click();
+    await expect(currentDay).toHaveCount(0);
     await expect(page.getByTestId("current-day-value")).not.toHaveText(
       today.unset
     );
@@ -132,12 +141,7 @@ test.describe("campaign calendar", () => {
     ].entries()) {
       await page.goto("/dashboard/dnd5e/campaign");
       await settle(page);
-      await page
-        .getByLabel(messages.campaign.fields.title.label, { exact: true })
-        .fill(`E2E Calendario ${index} ${stamp}`);
-      await page
-        .getByRole("button", { name: messages.campaign.form.createButton })
-        .click();
+      await createCampaignInDialog(page, `E2E Calendario ${index} ${stamp}`);
       await page.waitForURL(/\/dashboard\/dnd5e\/campaign\/\d+$/);
       const path = new URL(page.url()).pathname;
       calendars.push({ title, path });

@@ -59,9 +59,14 @@ test.describe("date systems panel", () => {
       // Universal year 5; with the new system anchored on year 3 it reads as
       // year 2 there. Only set when unset, so the DM's own value survives.
       if (await page.getByText(copy.moon.notSet).isVisible()) {
-        await fill(page, copy.input.year, "5");
-        await fill(page, copy.input.day, "1");
+        // SPEC-038 T4: the reference is set in a dialog.
         await page
+          .getByRole("button", { name: copy.setDateButton, exact: true })
+          .click();
+        const dialog = page.getByTestId("moon-reference-dialog");
+        await dialog.getByLabel(copy.input.year, { exact: true }).fill("5");
+        await dialog.getByLabel(copy.input.day, { exact: true }).fill("1");
+        await dialog
           .getByRole("button", { name: messages.common.form.save, exact: true })
           .click();
         await expect(page.getByText(copy.moon.notSet)).toHaveCount(0);

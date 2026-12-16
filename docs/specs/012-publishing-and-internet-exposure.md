@@ -1,6 +1,6 @@
 # SPEC-012: Publishing this app on a public domain
 
-- **Status:** **Deferred by the DM, 2026-09-30** — "not now": no publication and no production files are prepared yet. Previously: Draft — the audit in §5 is verified against the repo; every choice in §9 needs the DM's agreement before anything is bought. SPEC-022 is a prerequisite either way.
+- **Status:** **Deferred by the DM, 2026-09-30; host chosen 2026-12-16** — publication waits for an MVP the DM considers working; the host will be the DM's existing OVH VPS, and the domain is undecided (§9). No production files are prepared yet. Previously: Draft — the audit in §5 is verified against the repo; every choice in §9 needs the DM's agreement before anything is bought. SPEC-022 is a prerequisite either way.
 - **Date:** 2026-08-18
 - **Phase:** 4
 - **Related:** [ADR-0008](../adr/0008-map-image-storage.md) (map image storage — its access rule is one of the findings), the accounts/roles/visibility block in [`ROADMAP.md`](../ROADMAP.md), [`PROJECT_STATE.md`](../PROJECT_STATE.md) §5
@@ -74,6 +74,14 @@ app becomes publicly reachable_ — most are harmless today.
 | **F4** | **Map images are gated on a session, not on a role** ([ADR-0008](../adr/0008-map-image-storage.md), `app/api/maps/[id]/image/route.ts`). The ADR's stated purpose is keeping secret maps from players. Once players have accounts, **every player can fetch every map by URL** — the check passes. Already annotated in the ADR; repeated here because it is the one finding that silently defeats a protection the DM believes exists. |
 | **F5** | **No rate limiting anywhere.** Not on login (credential stuffing against a Credentials provider), not on the sign-up form the DM asked for (their own worry — "mi potrebbero creare 10000 account"), not on upload. Nothing in the app counts attempts, and there is no reverse proxy in front to do it.                                                                                                                                |
 
+**Re-checked 2026-12-16.** F3 and F4 are closed by SPEC-022: writes check the
+role through `requireDm()` / `requireApiDm()`
+([ADR-0020](../adr/0020-roles-in-the-session-and-four-guards.md)), and the map
+image route checks the viewer's campaign visibility (`isMapImageVisible`). F1, F2
+and F5 stand: `docker-compose.yaml` still publishes Postgres and Adminer, and
+nothing in `app/` or `proxy.ts` limits attempts. F7 stands too (`next.config.ts`
+sets no headers); F6 and F8–F10 were not re-checked.
+
 ### Important — before the app carries anything the DM would miss
 
 | #      | Finding                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
@@ -131,6 +139,31 @@ None.
 
 **Recommended: one small VPS running the existing `docker-compose`, behind a
 reverse proxy that terminates TLS.**
+
+**Chosen by the DM, 2026-12-16: the VPS path, on the OVH VPS the DM already
+pays for.** The facts below are as the DM stated them, not yet checked on the
+host:
+
+- Ubuntu, 4 GB of RAM, already serving another of the DM's sites in Docker;
+  ports 80 and 443 are believed to be answered by a Docker container.
+- No added monthly cost — the VPS is paid for regardless — which meets §2's
+  target outright. A managed pair (Vercel plus Supabase) was weighed and set
+  aside on cost, and Vercel's ephemeral filesystem would lose uploads anyway
+  (below).
+
+Still open, deliberately:
+
+- **The domain.** Not bought, not chosen.
+- **How the app shares 80/443 with the other site.** If a Docker reverse proxy
+  already holds those ports, this app joins it as one more host rather than
+  adding a second proxy; P0 step 2's Caddy is a default, not a requirement.
+- **Where the image is built.** `next build` on a 4 GB machine that is already
+  serving a site may run out of memory; building elsewhere and pulling the image
+  is the likely answer.
+
+**What un-defers this spec:** an MVP the DM considers working. Then, before T1:
+check the host facts above on the machine, and write the ADR that `ROADMAP.md`
+asks for once the hosting shape is chosen.
 
 The reason is [ADR-0008](../adr/0008-map-image-storage.md). Uploaded maps live on
 a filesystem path (`UPLOAD_DIR`). **On a platform with an ephemeral filesystem —

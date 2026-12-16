@@ -16,7 +16,14 @@ type Story = StoryObj<typeof meta>;
 export const Grouped: Story = {
   args: {
     results: searchResult({
-      spells: [{ id: 3, name: "Richiamo del corvo" }],
+      spells: [
+        {
+          id: 3,
+          name: "Richiamo del corvo",
+          excerpt:
+            "Un corvo d'ombra risponde al richiamo e porta un messaggio di poche parole a una creatura che l'incantatore conosce…",
+        },
+      ],
       npc: [
         { id: 4, name: "Mirela la Cartografa" },
         { id: 5, name: "Aldric Valmonte" },
@@ -29,6 +36,10 @@ export const Grouped: Story = {
       canvas.getByRole("link", { name: "Taverna del Corvo" })
     ).toBeVisible();
     await expect(canvas.getAllByRole("heading", { level: 2 })).toHaveLength(3);
+    // SPEC-038 T3: an excerpt where there is a description, none otherwise.
+    await expect(canvas.getAllByTestId("search-result-excerpt")).toHaveLength(
+      1
+    );
   },
 };
 

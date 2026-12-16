@@ -7,7 +7,7 @@ import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import DhAncestryMetaField from "@/app/lib/definitions/enums/daggerheart/DhAncestryMetaField";
 import DhAncestry from "@/app/lib/definitions/interfaces/daggerheart/DhAncestry";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
-import RecordThumbnail from "../components/RecordThumbnail";
+import LibraryRow from "../components/LibraryRow";
 import CardListViewSwitch, {
   cardListView,
   VIEW_PARAM,
@@ -38,29 +38,32 @@ export default function DhAncestryLibrary(props: { items: DhAncestry[] }) {
           ))}
         </div>
       ) : (
-        <ul
-          data-testid="dh-ancestry-rows"
-          className="divide-y divide-rule rounded-lg border border-rule bg-surface-raised"
-        >
+        <ul data-testid="dh-ancestry-rows" className="list-none">
           {props.items.map((item) => (
-            <li
-              key={item.id}
-              className="flex flex-wrap items-center gap-x-6 gap-y-1 px-4 py-3 text-sm"
-            >
-              <RecordThumbnail image={item.image} name={item.name} />
-              <span className="min-w-40 flex-1 font-display font-semibold">
-                {item.name}
-              </span>
-              <span>
-                {item.ancestryFeatureAName} · {item.ancestryFeatureBName}
-              </span>
-              <span>
-                {resolveFieldValue(
-                  pageMetaFields[DhAncestryMetaField.origin],
-                  item.origin,
-                  t
-                )}
-              </span>
+            <li key={item.id}>
+              <LibraryRow
+                name={item.name}
+                image={item.image}
+                headingLevel="h2"
+                subtitle={
+                  <>
+                    {item.ancestryFeatureAName} · {item.ancestryFeatureBName}
+                  </>
+                }
+                meta={
+                  <span className="flex flex-wrap justify-end gap-x-3">
+                    <span>
+                      {resolveFieldValue(
+                        pageMetaFields[DhAncestryMetaField.origin],
+                        item.origin,
+                        t
+                      )}
+                    </span>
+                  </span>
+                }
+              >
+                <DhAncestryCardView ancestry={item} headingLevel="h3" />
+              </LibraryRow>
             </li>
           ))}
         </ul>

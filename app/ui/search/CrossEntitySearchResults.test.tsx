@@ -239,6 +239,33 @@ describe("CrossEntitySearchResults (SPEC-011 T2)", () => {
     );
   });
 
+  it("draws each result as a row with its domain's icon and label, and an excerpt when there is one (SPEC-038 T3)", () => {
+    render(
+      <CrossEntitySearchResults
+        term="Fire"
+        results={makeResults({
+          spells: {
+            total: 2,
+            items: [
+              { id: 1, name: "Fireball", excerpt: "Una sfera di fuoco…" },
+              { id: 2, name: "Fire Bolt" },
+            ],
+          },
+        })}
+      />
+    );
+
+    const rows = screen.getAllByRole("listitem");
+    expect(rows).toHaveLength(2);
+    expect(screen.getAllByTestId("search-result-icon")).toHaveLength(2);
+    expect(rows[0]).toHaveTextContent("spells");
+    expect(rows[0]).toHaveTextContent("Una sfera di fuoco…");
+    // No blank line for a record with no description.
+    expect(screen.getAllByTestId("search-result-excerpt")).toHaveLength(1);
+    // The link's name is still the record's name alone.
+    expect(screen.getByRole("link", { name: "Fireball" })).toBeInTheDocument();
+  });
+
   it("links a place result to the geography page with a place id", () => {
     render(
       <CrossEntitySearchResults

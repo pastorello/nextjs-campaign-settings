@@ -41,6 +41,7 @@ vi.mock(
     }) as never
 );
 
+import magicColors from "@/app/lib/config/deity/magicColors";
 import DeityCard from "./DeityCard";
 
 const item: Deity = {
@@ -100,6 +101,19 @@ describe("DeityCard", () => {
     expect(screen.getByTestId("assign-location-trigger")).toHaveTextContent(
       "common.location.unknown"
     );
+  });
+
+  it("puts the magic colour on the portrait and a dot, not on the card's frame (SPEC-038 T3)", () => {
+    render(<DeityCard cardItem={item} />);
+
+    // color 1 is "blu" in `magicColors`.
+    const blue = magicColors.find((magic) => magic.value === 1)!.colorClass;
+    expect(screen.getByTestId("deity-portrait")).toHaveClass(blue);
+    expect(screen.getByTestId("deity-magic-dot")).toHaveClass(blue);
+    const row = screen.getByTestId("library-row");
+    expect(row).toHaveClass("border-rule");
+    expect(row).not.toHaveClass("border-8");
+    expect(row).not.toHaveClass(blue);
   });
 
   it("rotates the chevron icon in a square box, not the wrapper itself (TD-90)", () => {

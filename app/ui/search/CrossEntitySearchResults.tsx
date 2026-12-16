@@ -13,6 +13,7 @@ import type {
   SearchDomain,
   SearchDomainGroup,
 } from "@/app/lib/data/search/searchAllDomains";
+import SEARCH_DOMAIN_ICONS from "./searchDomainIcons";
 
 /**
  * One entry per domain, in the spec's fixed render order (SPEC-011 §5.3):
@@ -96,23 +97,47 @@ function DomainGroup({
   const t = useTranslations("search.page");
   const system = useGameSystem();
   const listPath = RECORD_LIST_PATH[domain];
+  const Icon = SEARCH_DOMAIN_ICONS[domain];
 
   if (group.total === 0) return null;
 
   return (
     <section className="mb-6">
-      <h2 className="mb-2 text-lg font-semibold">
+      <h2 className="mb-2 font-display text-lg font-semibold">
         {heading} (<span role="status">{group.total}</span>)
       </h2>
-      <ul className="list-disc pl-5">
+      <ul
+        data-testid={`search-group-${domain}`}
+        className="divide-y divide-rule rounded-lg border border-rule bg-surface-raised"
+      >
         {group.items.map((item) => (
-          <li key={item.id}>
-            <Link
-              href={recordHref(system, domain, item)}
-              className="text-accent hover:underline"
-            >
-              {item.name}
-            </Link>
+          <li key={item.id} className="flex gap-3 px-4 py-3">
+            <Icon
+              aria-hidden="true"
+              data-testid="search-result-icon"
+              className="mt-0.5 size-5 shrink-0 text-ornament"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="flex flex-wrap items-baseline gap-x-2">
+                {/* Only the name is the link, so its accessible name stays
+                    the record's name, as before the row grew. */}
+                <Link
+                  href={recordHref(system, domain, item)}
+                  className="font-display font-semibold text-accent hover:underline"
+                >
+                  {item.name}
+                </Link>
+                <span className="text-sm text-ink-muted">{heading}</span>
+              </p>
+              {item.excerpt !== undefined && (
+                <p
+                  className="text-sm text-ink-muted"
+                  data-testid="search-result-excerpt"
+                >
+                  {item.excerpt}
+                </p>
+              )}
+            </div>
           </li>
         ))}
       </ul>

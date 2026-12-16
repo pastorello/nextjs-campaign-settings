@@ -7,7 +7,7 @@ import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import DhCommunityMetaField from "@/app/lib/definitions/enums/daggerheart/DhCommunityMetaField";
 import DhCommunity from "@/app/lib/definitions/interfaces/daggerheart/DhCommunity";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
-import RecordThumbnail from "../components/RecordThumbnail";
+import LibraryRow from "../components/LibraryRow";
 import CardListViewSwitch, {
   cardListView,
   VIEW_PARAM,
@@ -38,30 +38,33 @@ export default function DhCommunityLibrary(props: { items: DhCommunity[] }) {
           ))}
         </div>
       ) : (
-        <ul
-          data-testid="dh-community-rows"
-          className="divide-y divide-rule rounded-lg border border-rule bg-surface-raised"
-        >
+        <ul data-testid="dh-community-rows" className="list-none">
           {props.items.map((item) => (
-            <li
-              key={item.id}
-              className="flex flex-wrap items-center gap-x-6 gap-y-1 px-4 py-3 text-sm"
-            >
-              <RecordThumbnail image={item.image} name={item.name} />
-              <span className="min-w-40 flex-1 font-display font-semibold">
-                {item.name}
-              </span>
-              <span>{item.communityFeatureName}</span>
-              <span>
-                {(item.places ?? []).map((place) => place.name).join(", ")}
-              </span>
-              <span>
-                {resolveFieldValue(
-                  pageMetaFields[DhCommunityMetaField.origin],
-                  item.origin,
-                  t
-                )}
-              </span>
+            <li key={item.id}>
+              <LibraryRow
+                name={item.name}
+                image={item.image}
+                headingLevel="h2"
+                subtitle={item.communityFeatureName}
+                meta={
+                  <span className="flex flex-wrap justify-end gap-x-3">
+                    <span>
+                      {(item.places ?? [])
+                        .map((place) => place.name)
+                        .join(", ")}
+                    </span>
+                    <span>
+                      {resolveFieldValue(
+                        pageMetaFields[DhCommunityMetaField.origin],
+                        item.origin,
+                        t
+                      )}
+                    </span>
+                  </span>
+                }
+              >
+                <DhCommunityCardView community={item} headingLevel="h3" />
+              </LibraryRow>
             </li>
           ))}
         </ul>

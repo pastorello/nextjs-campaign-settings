@@ -10,6 +10,7 @@ import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import SelectButtonery from "../buttons/SelectButtonery";
 import FilterBar from "../containers/FilterBar";
 import DhDomainCardView from "./DhDomainCardView";
+import LibraryRow from "../components/LibraryRow";
 import CardListViewSwitch, {
   cardListView,
   VIEW_PARAM,
@@ -47,32 +48,40 @@ export default function DhDomainCardLibrary(props: { items: DhDomainCard[] }) {
           )}
         </div>
       ) : (
-        <ul
-          data-testid="dh-domain-card-rows"
-          className="divide-y divide-rule rounded-lg border border-rule bg-surface-raised"
-        >
+        <ul data-testid="dh-domain-card-rows" className="list-none">
           {props.items.map((item) => (
-            <li
-              key={item.id}
-              className="flex flex-wrap items-center gap-x-6 gap-y-1 px-4 py-3 text-sm"
-            >
-              <span className="min-w-40 flex-1 font-display font-semibold">
-                {item.name}
-              </span>
-              <span>{item.domain?.name}</span>
-              <span>
-                {t("dhDomainCards.card.level", { level: item.cardLevel })}
-              </span>
-              <span>
-                {resolveFieldValue(
-                  pageMetaFields[DhDomainCardMetaField.cardType],
-                  item.cardType,
-                  t
+            <li key={item.id}>
+              <LibraryRow
+                name={item.name}
+                headingLevel="h2"
+                subtitle={item.domain?.name}
+                meta={
+                  <span className="flex flex-wrap justify-end gap-x-3">
+                    <span>
+                      {t("dhDomainCards.card.level", { level: item.cardLevel })}
+                    </span>
+                    <span>
+                      {resolveFieldValue(
+                        pageMetaFields[DhDomainCardMetaField.cardType],
+                        item.cardType,
+                        t
+                      )}
+                    </span>
+                    <span>
+                      {t("dhDomainCards.fields.recallCost.label")}:{" "}
+                      {item.recallCost}
+                    </span>
+                  </span>
+                }
+              >
+                {item.domain && (
+                  <DhDomainCardView
+                    card={item}
+                    domain={item.domain}
+                    headingLevel="h3"
+                  />
                 )}
-              </span>
-              <span>
-                {t("dhDomainCards.fields.recallCost.label")}: {item.recallCost}
-              </span>
+              </LibraryRow>
             </li>
           ))}
         </ul>

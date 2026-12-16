@@ -1,0 +1,122 @@
+import {
+  Disclosure,
+  DisclosureButton,
+  DisclosurePanel,
+} from "@headlessui/react";
+import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
+
+import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
+import Icon from "./Icon";
+import IconType from "../buttons/BaseButton/IconType";
+import RecordThumbnail from "./RecordThumbnail";
+
+interface LibraryRowProps {
+  /** The record's name, drawn in Cinzel; also the thumbnail's alt text. */
+  name: string;
+  /** Drawn after the name inside the heading — a spell's "(rituale)". */
+  nameSuffix?: ReactNode;
+  /** The record's image; its absence draws the placeholder. */
+  image?: RecordImageKeys | null | undefined;
+  /**
+   * Replaces the thumbnail in the 48px slot, for a domain whose records have
+   * no image: a spell's level. Wrapped around the thumbnail for a deity's
+   * portrait border, which is why it receives it.
+   */
+  leading?: (thumbnail: ReactNode) => ReactNode;
+  /** One line under the name, in muted ink. */
+  subtitle?: ReactNode;
+  /** Right-aligned beside the name; hidden on a phone, where it would wrap. */
+  meta?: ReactNode;
+  /**
+   * Controls of their own — a link, an "assign a place" button — drawn after
+   * the row's button, never inside it: an `<a>` or a `<button>` inside a
+   * `<button>` is invalid HTML and its click would toggle the row too.
+   */
+  actions?: ReactNode;
+  /** The record's card, shown when the row is expanded. */
+  children: ReactNode;
+  headingLevel?: "h2" | "h3";
+  "data-testid"?: string;
+}
+
+/**
+ * The one compendium row (SPEC-038 T3): a 48px image or the domain's
+ * placeholder, the name left-aligned with a subtitle under it, the metadata
+ * right-aligned, and a chevron that expands the record's card below. Every
+ * public list's row view draws it, so a spell, an item and a deity scan the
+ * same way. Which fields are the subtitle and the metadata is the domain's
+ * choice, read from its own `PageMeta`s by the caller.
+ *
+ * The thumbnail sits beside the button, not inside it, so its alt text
+ * never joins the button's accessible name (SPEC-020 T4).
+ */
+export default function LibraryRow({
+  name,
+  nameSuffix,
+  image,
+  leading,
+  subtitle,
+  meta,
+  actions,
+  children,
+  headingLevel: Heading = "h3",
+  "data-testid": testId = "library-row",
+}: LibraryRowProps) {
+  const t = useTranslations();
+  const thumbnail = <RecordThumbnail image={image} name={name} size="row" />;
+  const icon = (
+    <Icon
+      iconType={IconType.chevronDown}
+      className="transition-transform group-data-open:rotate-180"
+    />
+  );
+  const chevron = (
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center">
+      {icon}
+    </span>
+  );
+
+  return (
+    <Disclosure
+      as="div"
+      data-testid={testId}
+      className="my-2 w-full rounded-lg border border-rule bg-surface-raised text-sm text-ink"
+    >
+      <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 md:flex-nowrap">
+        <div className="flex size-12 shrink-0 items-center justify-center">
+          {leading ? leading(thumbnail) : thumbnail}
+        </div>
+        <DisclosureButton className="group flex min-w-0 flex-1 items-center gap-4 text-left">
+          <span className="min-w-0 flex-1">
+            <Heading className="font-display text-lg font-bold">
+              {name}
+              {nameSuffix}
+            </Heading>
+            {subtitle !== undefined && subtitle !== null && (
+              <span className="block text-ink-muted">{subtitle}</span>
+            )}
+          </span>
+          {meta !== undefined && meta !== null && (
+            <span className="hidden shrink-0 text-right sm:block">{meta}</span>
+          )}
+          {actions === undefined && chevron}
+        </DisclosureButton>
+        {actions !== undefined && (
+          <>
+            {actions}
+            <DisclosureButton
+              className="group flex h-10 w-10 shrink-0 items-center justify-center"
+              aria-label={t("common.card.toggleDetails")}
+            >
+              {icon}
+            </DisclosureButton>
+          </>
+        )}
+      </div>
+      <DisclosurePanel className="border-t border-rule px-4 py-3">
+        {children}
+      </DisclosurePanel>
+    </Disclosure>
+  );
+}

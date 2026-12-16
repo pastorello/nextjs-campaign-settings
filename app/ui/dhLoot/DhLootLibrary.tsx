@@ -7,7 +7,7 @@ import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import DhLootMetaField from "@/app/lib/definitions/enums/daggerheart/DhLootMetaField";
 import DhLoot from "@/app/lib/definitions/interfaces/daggerheart/DhLoot";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
-import RecordThumbnail from "../components/RecordThumbnail";
+import LibraryRow from "../components/LibraryRow";
 import CardListViewSwitch, {
   cardListView,
   VIEW_PARAM,
@@ -36,23 +36,24 @@ export default function DhLootLibrary(props: { items: DhLoot[] }) {
           ))}
         </div>
       ) : (
-        <ul
-          data-testid="dh-loot-rows"
-          className="divide-y divide-rule rounded-lg border border-rule bg-surface-raised"
-        >
+        <ul data-testid="dh-loot-rows" className="list-none">
           {props.items.map((item) => (
-            <li
-              key={item.id}
-              className="flex flex-wrap items-center gap-x-6 gap-y-1 px-4 py-3 text-sm"
-            >
-              <RecordThumbnail image={item.image} name={item.name} />
-              <span className="min-w-40 flex-1 font-display font-semibold">
-                {item.name}
-              </span>
-              <span>{item.rollValue ?? "—"}</span>
-              <span>{show(DhLootMetaField.kind, item.lootKind)}</span>
-              <span>{show(DhLootMetaField.rarity, item.lootRarity)}</span>
-              <span>{show(DhLootMetaField.origin, item.origin)}</span>
+            <li key={item.id}>
+              <LibraryRow
+                name={item.name}
+                image={item.image}
+                headingLevel="h2"
+                subtitle={item.rollValue ?? "—"}
+                meta={
+                  <span className="flex flex-wrap justify-end gap-x-3">
+                    <span>{show(DhLootMetaField.kind, item.lootKind)}</span>
+                    <span>{show(DhLootMetaField.rarity, item.lootRarity)}</span>
+                    <span>{show(DhLootMetaField.origin, item.origin)}</span>
+                  </span>
+                }
+              >
+                <DhLootCard loot={item} headingLevel="h3" />
+              </LibraryRow>
             </li>
           ))}
         </ul>

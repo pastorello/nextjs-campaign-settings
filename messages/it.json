@@ -54,6 +54,7 @@
       }
     },
     "dashboard": {
+      "recentlyUpdated": "Modificati di recente",
       "title": "Dashboard",
       "subtitle": "Tutto quello che serve per preparare la prossima sessione.",
       "world": "Il tuo mondo",
@@ -1341,6 +1342,7 @@
       }
     },
     "emptyState": {
+      "title": "Nessuna campagna",
       "description": "Non hai ancora una campagna. Creane una per iniziare a costruire la scaletta delle avventure."
     },
     "form": {
@@ -1708,6 +1710,7 @@
     "daggerheart": "Daggerheart™ Compatible"
   },
   "calendar": {
+    "setDateButton": "Imposta data",
     "date": {
       "full": "{weekday} {day} {month} {year}",
       "fullWithHour": "{weekday} {day} {month} {year}, {hour}"

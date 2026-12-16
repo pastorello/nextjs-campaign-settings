@@ -20,8 +20,8 @@ vi.mock("@/app/ui/campaigns/ArchivedCampaigns", () => ({
   ),
 }));
 
-vi.mock("@/app/ui/campaigns/CampaignForm", () => ({
-  default: () => <div data-testid="campaign-form" />,
+vi.mock("@/app/ui/campaigns/NewCampaignButton", () => ({
+  default: () => <button data-testid="new-campaign" />,
 }));
 
 vi.mock("@/app/ui/campaigns/CampaignList", () => ({
@@ -59,23 +59,27 @@ describe("Campaign list page (SPEC-032 T2)", () => {
     expect((await generateMetadata()).title).toBe("title");
   });
 
-  it("shows the empty-state sentence and the create form with no campaign", async () => {
+  it('shows the empty state, carrying the one "Nuova campagna" button, with no campaign (SPEC-038 T4)', async () => {
     fetchCampaigns.mockResolvedValue([]);
 
     render(await CampaignListPage(routeProps()));
 
-    expect(screen.getByText("emptyState.description")).toBeInTheDocument();
+    const empty = screen.getByTestId("empty-state");
+    expect(empty).toHaveTextContent("emptyState.description");
     expect(screen.queryByTestId("campaign-list")).not.toBeInTheDocument();
-    expect(screen.getByTestId("campaign-form")).toBeInTheDocument();
+    expect(screen.getAllByTestId("new-campaign")).toHaveLength(1);
+    expect(empty).toContainElement(screen.getByTestId("new-campaign"));
   });
 
-  it("lists every campaign, and still offers the form", async () => {
+  it('lists every campaign, with "Nuova campagna" in the header and no form on the page (SPEC-038 T4)', async () => {
     fetchCampaigns.mockResolvedValue([{ id: 1 }, { id: 2 }]);
 
     render(await CampaignListPage(routeProps()));
 
     expect(screen.getAllByRole("listitem")).toHaveLength(2);
-    expect(screen.getByTestId("campaign-form")).toBeInTheDocument();
+    expect(screen.getAllByTestId("new-campaign")).toHaveLength(1);
+    expect(screen.queryByRole("form")).not.toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
 
   it("does not open a lone campaign on its own", async () => {

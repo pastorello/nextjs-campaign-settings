@@ -10,6 +10,7 @@ import setMoonReferenceDay from "@/app/lib/data/calendar/setMoonReferenceDay";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import Modal from "@/app/ui/components/Modal";
 import BaseButton from "@/app/ui/buttons/BaseButton";
 import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
@@ -28,6 +29,9 @@ interface MoonReferenceFormProps {
  * through `WorldDateInput` like every other date, from which every phase is
  * counted. "Clear" sets it back to `null` — no phase shown anywhere. The
  * input's hour is ignored: a phase belongs to a whole day.
+ *
+ * The page shows the saved reference as read-only text; the input opens in
+ * a dialog from "Imposta data" (SPEC-038 T4).
  */
 export default function MoonReferenceForm({
   systems,
@@ -42,11 +46,23 @@ export default function MoonReferenceForm({
     hour: null,
   });
 
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [inputKey, setInputKey] = useState(0);
+
   async function save(day: number | null) {
     const saved = await submit(() =>
       setMoonReferenceDay({ moonNewMoonDay: day })
     );
-    if (saved) router.refresh();
+    if (!saved) return;
+    setIsDialogOpen(false);
+    router.refresh();
+  }
+
+  /** Closing unsaved keeps the old reference, and drops the draft (§5.4). */
+  function closeDialog() {
+    setIsDialogOpen(false);
+    setValue({ universalDay: moonNewMoonDay, hour: null });
+    setInputKey((key) => key + 1);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -57,38 +73,71 @@ export default function MoonReferenceForm({
     void save(value.universalDay);
   }
 
+  const idle = isSaving ? ButtonState.Disabled : ButtonState.Default;
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-3">
-      <BespokeFormErrorSummary errors={errors} meta={calendarSettingsMeta} />
-      <WorldDateInput
-        legend={t(calendarSettingsMeta.moonNewMoonDay.labelKey)}
-        systems={systems}
-        value={value}
-        onChange={setValue}
-        initialSystemId={displaySystemId}
-      />
-      <div className="flex justify-end gap-2">
+    <>
+      <div className="flex flex-wrap gap-2">
         <BaseButton
-          buttonState={
-            isSaving
-              ? ButtonState.Loading
-              : value.universalDay === null
-                ? ButtonState.Disabled
-                : ButtonState.Default
-          }
+          onClick={() => setIsDialogOpen(true)}
+          variant={ButtonVariant.secondary}
+          buttonState={idle}
         >
-          {t("common.form.save")}
+          {t("calendar.setDateButton")}
         </BaseButton>
         {moonNewMoonDay !== null && (
           <BaseButton
             onClick={() => void save(null)}
             variant={ButtonVariant.secondary}
-            buttonState={isSaving ? ButtonState.Disabled : ButtonState.Default}
+            buttonState={idle}
           >
             {t("calendar.moon.clearButton")}
           </BaseButton>
         )}
       </div>
-    </form>
+      <Modal
+        isOpen={isDialogOpen}
+        setIsOpen={(open) => {
+          if (!open) closeDialog();
+        }}
+        title={t("calendar.moon.title")}
+        size="small"
+      >
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-3"
+          data-testid="moon-reference-dialog"
+        >
+          <BespokeFormErrorSummary
+            errors={errors}
+            meta={calendarSettingsMeta}
+          />
+          <WorldDateInput
+            key={inputKey}
+            legend={t(calendarSettingsMeta.moonNewMoonDay.labelKey)}
+            systems={systems}
+            value={value}
+            onChange={setValue}
+            initialSystemId={displaySystemId}
+          />
+          <div className="flex justify-end gap-2">
+            <BaseButton onClick={closeDialog} variant={ButtonVariant.neutral}>
+              {t("common.form.cancel")}
+            </BaseButton>
+            <BaseButton
+              buttonState={
+                isSaving
+                  ? ButtonState.Loading
+                  : value.universalDay === null
+                    ? ButtonState.Disabled
+                    : ButtonState.Default
+              }
+            >
+              {t("common.form.save")}
+            </BaseButton>
+          </div>
+        </form>
+      </Modal>
+    </>
   );
 }

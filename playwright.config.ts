@@ -147,7 +147,10 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: "pnpm dev",
+    // CI builds first and sets E2E_WEB_SERVER=start, so the specs hit a
+    // production server instead of paying a cold Turbopack compile per route
+    // on every run (ADR-0025). Locally it stays `pnpm dev`.
+    command: process.env.E2E_WEB_SERVER === "start" ? "pnpm start" : "pnpm dev",
     url: "http://localhost:3000",
     reuseExistingServer: false,
     timeout: 120_000,

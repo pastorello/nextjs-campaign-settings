@@ -13,7 +13,57 @@ concurrency:
 env:
   NODE_VERSION: "24"
 
+# Layout (ADR-0025). Every job starts at once — no job waits for another to
+# pass first, so the wall-clock time of a run is its slowest job, not the sum
+# of a chain. The two slow suites are split across runners (`test` into
+# UNIT_SHARDS, `e2e` into E2E_SHARDS), and a small gate job under the old name
+# turns the shards back into the one status check the `main` ruleset requires
+# ("Unit & integration tests", "E2E tests"). A pull request that touches only
+# documentation runs `static` and skips the rest: a skipped required check
+# counts as passed, and the gates pass on skipped shards on purpose.
+#
+# Pushes to `main` always run everything, whatever changed.
+
 jobs:
+  # ---------------------------------------------------------------------------
+  # What the pull request touches. `code` is "false" only when every changed
+  # file is documentation: Markdown anywhere (except NOTICE.md, which the app
+  # renders on the credits page and a unit test reads), anything under docs/,
+  # or LICENSE. Anything else — a workflow, a config, a catalogue, a lockfile —
+  # is code and runs the whole pipeline. When in doubt the answer is "true".
+  # ---------------------------------------------------------------------------
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.classify.outputs.code }}
+    steps:
+      # On a pull request the checkout is GitHub's merge commit, whose first
+      # parent is the base branch: `HEAD^1..HEAD` is exactly the PR's change
+      # against today's `main`, and depth 2 is all it needs.
+      - uses: actions/checkout@v7
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 2
+
+      - name: Classify the changed files
+        id: classify
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff --name-only HEAD^1 HEAD > /tmp/changed.txt
+          echo "Changed files:"; cat /tmp/changed.txt
+          code_files=$(grep -vE '^docs/|\.md$|^LICENSE$' /tmp/changed.txt || true)
+          if grep -qx 'NOTICE.md' /tmp/changed.txt; then code_files="$code_files NOTICE.md"; fi
+          if [ -z "$(echo "$code_files" | tr -d '[:space:]')" ] && [ -s /tmp/changed.txt ]; then
+            echo "Documentation only: the test, build and browser jobs are skipped."
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          fi
+
   # ---------------------------------------------------------------------------
   # Static analysis — fast, no database. Fails the PR before anything expensive.
   # ---------------------------------------------------------------------------
@@ -55,10 +105,21 @@ jobs:
   # ---------------------------------------------------------------------------
   # Unit and integration tests against a real Postgres.
   # Mocking Prisma would test the mock, not the query. See docs/TESTING.md.
+  #
+  # Split across runners with Vitest's `--shard`. Each shard writes a blob
+  # report carrying its coverage, with the thresholds switched off — a third of
+  # the suite cannot reach a whole-suite threshold. `test-report` merges the
+  # blobs and enforces the real thresholds from vitest.config.ts on the total.
   # ---------------------------------------------------------------------------
   test:
-    name: Unit & integration tests
+    name: Unit tests (${{ matrix.shard }}/${{ strategy.job-total }})
     runs-on: ubuntu-latest
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     services:
       postgres:
         image: postgres:16-alpine
@@ -99,11 +160,83 @@ jobs:
       - name: Apply migrations
         run: pnpm prisma migrate deploy
 
-      - name: Run tests with coverage
-        run: pnpm test:coverage
+      - name: Run this shard with coverage
+        run: >-
+          pnpm exec vitest run --project unit --coverage
+          --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+          --reporter=default --reporter=blob
+          --coverage.thresholds.lines=0 --coverage.thresholds.functions=0
+          --coverage.thresholds.branches=0 --coverage.thresholds.statements=0
+
+      - name: Upload the blob report
+        uses: actions/upload-artifact@v7
+        with:
+          name: vitest-blob-${{ matrix.shard }}
+          path: .vitest/blob/
+          retention-days: 1
+          include-hidden-files: true
+
+  # ---------------------------------------------------------------------------
+  # The required "Unit & integration tests" check. Merges the shards' blob
+  # reports into one coverage report and enforces the thresholds on it, so the
+  # gate is the same as `pnpm test:coverage` was on one runner.
+  # ---------------------------------------------------------------------------
+  test-report:
+    name: Unit & integration tests
+    runs-on: ubuntu-latest
+    needs: [changes, test]
+    if: always()
+    env:
+      DATABASE_URL: postgresql://admin:postgres@localhost:5432/placeholder
+    steps:
+      - name: Check the shards
+        id: shards
+        run: |
+          if [ "${{ needs.changes.result }}" != "success" ]; then
+            echo "Change detection did not succeed (${{ needs.changes.result }})." >&2
+            exit 1
+          fi
+          if [ "${{ needs.changes.outputs.code }}" != "true" ]; then
+            echo "Documentation only: no unit tests to run."
+            echo "merge=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "${{ needs.test.result }}" != "success" ]; then
+            echo "A unit-test shard did not pass (${{ needs.test.result }})." >&2
+            exit 1
+          fi
+          echo "merge=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        if: steps.shards.outputs.merge == 'true'
+
+      - uses: pnpm/action-setup@v6
+        if: steps.shards.outputs.merge == 'true'
+
+      - uses: actions/setup-node@v7
+        if: steps.shards.outputs.merge == 'true'
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        if: steps.shards.outputs.merge == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Download the blob reports
+        if: steps.shards.outputs.merge == 'true'
+        uses: actions/download-artifact@v7
+        with:
+          pattern: vitest-blob-*
+          path: .vitest/blob/
+          merge-multiple: true
+
+      - name: Merge coverage and enforce the thresholds
+        if: steps.shards.outputs.merge == 'true'
+        run: pnpm exec vitest run --project unit --merge-reports --coverage
 
       - name: Upload coverage
-        if: always()
+        if: always() && steps.shards.outputs.merge == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: coverage
@@ -119,6 +252,8 @@ jobs:
   storybook:
     name: Story tests
     runs-on: ubuntu-latest
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     env:
       # prisma.config.ts reads this at `prisma generate`; never connected to.
       DATABASE_URL: postgresql://admin:postgres@localhost:5432/placeholder
@@ -168,7 +303,8 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
-    needs: static
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     env:
       DATABASE_URL: postgresql://admin:postgres@localhost:5432/placeholder
       AUTH_SECRET: ci-only-secret-not-used-in-production
@@ -195,7 +331,17 @@ jobs:
         run: pnpm build
 
   # ---------------------------------------------------------------------------
-  # End-to-end. Slowest job, so it runs only once the cheaper ones are green.
+  # End-to-end. The slowest suite, so it no longer waits for the cheaper jobs
+  # (ADR-0025): it starts with them and is split across E2E shards, each with
+  # its own Postgres, its own seed and its own production server. Within a
+  # shard the specs still run serially on one worker (playwright.config.ts
+  # note 1); Playwright shards by file and runs the `setup` and `world-setup`
+  # projects on every shard, so no spec shares a database with another shard.
+  #
+  # The specs run against `next start` on a production build, not `next dev`
+  # (E2E_WEB_SERVER=start): the dev server compiled every route on its first
+  # visit, on every run, and that compile — not the tests — was most of the
+  # job's sixteen minutes. It also means E2E now exercises what ships.
   #
   # BLOCKING since 2026-07-26. This job spent its whole life as
   # `continue-on-error`: first because Playwright was not installed (TD-24),
@@ -209,9 +355,14 @@ jobs:
   # against a freshly migrated database must say "No difference detected".
   # ---------------------------------------------------------------------------
   e2e:
-    name: E2E tests
+    name: E2E (${{ matrix.shard }}/${{ strategy.job-total }})
     runs-on: ubuntu-latest
-    needs: [static, test]
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     services:
       postgres:
         image: postgres:16-alpine
@@ -230,7 +381,12 @@ jobs:
       POSTGRES_URL: postgres://admin:postgres@localhost:5432/campaign_settings_e2e
       DATABASE_URL: postgresql://admin:postgres@localhost:5432/campaign_settings_e2e
       AUTH_SECRET: ci-only-secret-not-used-in-production
+      # Auth.js rejects `next start` on localhost as an untrusted host
+      # without it (same as the Lighthouse job).
+      AUTH_TRUST_HOST: "true"
       UPLOAD_DIR: /tmp/campaign-settings-maps-e2e
+      # playwright.config.ts: serve the build below with `pnpm start`.
+      E2E_WEB_SERVER: start
     steps:
       - uses: actions/checkout@v7
 
@@ -277,16 +433,44 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: pnpm exec playwright install chromium
 
-      - name: Run E2E tests
-        run: pnpm test:e2e
+      - name: Build
+        run: pnpm build
+
+      - name: Run this shard's E2E tests
+        run: pnpm test:e2e --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: playwright-report/
           retention-days: 7
+
+  # ---------------------------------------------------------------------------
+  # The required "E2E tests" check: green when every shard passed, or when the
+  # pull request is documentation only and the shards were skipped.
+  # ---------------------------------------------------------------------------
+  e2e-report:
+    name: E2E tests
+    runs-on: ubuntu-latest
+    needs: [changes, e2e]
+    if: always()
+    steps:
+      - name: Check the shards
+        run: |
+          if [ "${{ needs.changes.result }}" != "success" ]; then
+            echo "Change detection did not succeed (${{ needs.changes.result }})." >&2
+            exit 1
+          fi
+          if [ "${{ needs.changes.outputs.code }}" != "true" ]; then
+            echo "Documentation only: no E2E tests to run."
+            exit 0
+          fi
+          if [ "${{ needs.e2e.result }}" != "success" ]; then
+            echo "An E2E shard did not pass (${{ needs.e2e.result }})." >&2
+            exit 1
+          fi
 
   # ---------------------------------------------------------------------------
   # Lighthouse (SPEC-034, ADR-0023). Lab performance on three pages of a
@@ -303,7 +487,8 @@ jobs:
   lighthouse:
     name: Lighthouse
     runs-on: ubuntu-latest
-    needs: build
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     services:
       postgres:
         image: postgres:16-alpine
@@ -359,8 +544,9 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: pnpm exec playwright install chromium
 
-      # A second production build. Reusing the `build` job's `.next` through
-      # an artifact is a later optimisation (SPEC-034 §9 Risks).
+      # Its own production build. Reusing the `build` job's `.next` through
+      # an artifact would put this job back behind `build` (ADR-0025), and
+      # the build is about a minute of a job that now starts at once.
       - name: Build
         run: pnpm build
 

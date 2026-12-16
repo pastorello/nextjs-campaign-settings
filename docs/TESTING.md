@@ -34,7 +34,7 @@ Reach for these before rediscovering them. All are in use in the suites named.
 - **Repeated page shapes** — cover each shape once, not once per domain. `spells/page.tsx` stands in for `deities`/`magicitems`/`npc`; the same for the admin list and "new item" patterns. TD-45's ten files.
 - **A component whose children each have their own suite** — stub the children and test only this component's own logic. `WorldMap.test.tsx`.
 - **A hoisted mock reference, not `vi.mocked(prisma.x.y)`** — the latter trips `unbound-method` outside `__test__/**`, where the rule is off. `createPoi.test.ts` documents why; `fetchDerivedAncestry.test.ts` follows it.
-  **Playwright landed 2026-07-25 (TD-24).** `pnpm test:e2e` runs against a real database and a dev server it starts itself — a couple of minutes in CI, quicker locally once the dev server is warm. Nothing is skipped. The suite has grown steadily with the SPEC-004 map work; `pnpm test:e2e --list` is the honest way to see its current size (requires `.env.test`, see §2).
+  **Playwright landed 2026-07-25 (TD-24).** `pnpm test:e2e` runs against a real database and a dev server it starts itself. In CI it runs instead against a production build (`E2E_WEB_SERVER=start`) split across four shards, each with its own database ([ADR-0025](./adr/0025-parallel-sharded-ci-with-docs-only-skip.md)) — so a spec must not rely on rows another spec file created. Nothing is skipped. The suite has grown steadily with the SPEC-004 map work; `pnpm test:e2e --list` is the honest way to see its current size (requires `.env.test`, see §2).
 
 > **Two warnings before you run either suite.**
 >

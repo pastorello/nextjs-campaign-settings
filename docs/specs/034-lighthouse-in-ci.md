@@ -1,6 +1,6 @@
 # SPEC-034: Lighthouse (Core Web Vitals) checks in CI
 
-- **Status:** Agreed 2026-10-15 — written 2026-10-15 from the ROADMAP's Phase 5 entry of the same name. The maintainer answered every question the same day (§9, _Answered_): every recommendation was taken, and the page set was cut from five to three. T1 (ADR-0023), T2 (the two guards) and T3 (`pnpm lighthouse`, warn-only) shipped 2026-12-16; T4–T5 follow in §10, each as its own PR.
+- **Status:** Agreed 2026-10-15 — written 2026-10-15 from the ROADMAP's Phase 5 entry of the same name. The maintainer answered every question the same day (§9, _Answered_): every recommendation was taken, and the page set was cut from five to three. T1 (ADR-0023), T2 (the two guards) T3 (`pnpm lighthouse`, warn-only) and T4 (the CI job, baseline in §11) shipped 2026-12-16; T5 follows in §10, each as its own PR.
 - **Date:** 2026-10-15
 - **Phase:** 5
 - **Related:** `.github/workflows/ci.yml` (the `build` and `e2e` jobs this one borrows from) · `e2e/a11y.spec.ts` (TD-15/TD-24, the accessibility gate this does not replace) · `e2e/auth.setup.ts` and `e2e/fixtures/testUser.ts` (the seeded account and the login flow) · [ADR-0020](../adr/0020-roles-in-the-session-and-four-guards.md) (what a valid session carries) · `docs/AGENT_WORKFLOW.md` _Ratchet, do not flip_ · [ADR-0023](../adr/0023-lighthouse-ci-with-lhci.md) (the runner choice; this spec called it ADR-0021 until 2026-12-16, but that number went to Storybook first)
@@ -135,7 +135,7 @@ None.
 - [x] **T1** — ADR-0023 _(shipped 2026-12-16; numbered 0023, not the 0021 first planned)_: Lighthouse CI with `@lhci/cli`, the login through Playwright's library, reports as an artifact only; the rejected alternatives above. _(test: none — a document)_
 - [x] **T2** _(shipped 2026-12-16)_ — `cookieHeader.ts` and `checkFinalUrls.ts`, test first. _(test: unit — a storage state without the session cookie throws; a report fixture whose final URL is `/login` fails the check)_
 - [x] **T3** _(shipped 2026-12-16; config is `lighthouserc.js`, see §11)_ — `login.ts`, `lighthouserc.cjs` with every assertion at `warn`, `pnpm lighthouse`; run locally against `pnpm build && pnpm start` on `.env.test`'s database. _(test: the local run produces three reports, none on `/login`)_
-- [ ] **T4** — The `lighthouse` job in `ci.yml`, still `warn`-only, with the artifact upload. Record the first CI runs' medians per page in §11 as the baseline. _(test: the job is green on the PR and the artifact holds 9 reports)_
+- [x] **T4** _(shipped 2026-12-16; baseline in §11)_ — The `lighthouse` job in `ci.yml`, still `warn`-only, with the artifact upload. Record the first CI runs' medians per page in §11 as the baseline. _(test: the job is green on the PR and the artifact holds 9 reports)_
 - [ ] **T5** — Assertions to `error` at the baseline with the margins of Q4; `docs/TESTING.md`, `CLAUDE.md` commands, `README.md` highlight; ROADMAP entry ✅. _(test: a throwaway commit that adds a 2 s artificial delay to `/dashboard/dnd5e/spells` fails the job; reverted before merge)_
 
 ## 11. Outcome
@@ -143,10 +143,18 @@ None.
 _Fill in at close._
 
 - Shipped: YYYY-MM-DD
-- Baseline (CI median, per page): …
+- Baseline (CI median, per page): first CI run, PR #485, 2026-12-16 (ubuntu-latest, desktop preset, Lantern throttling; the job took 2 min 30 s, under the 4–6 min estimate). The artifact held 19 files: 9 reports as JSON and HTML, plus `assertion-results.json`.
+
+  | Page                                | Perf | Best practices | A11y (reported) | LCP ms | CLS   | TBT ms |
+  | ----------------------------------- | ---- | -------------- | --------------- | ------ | ----- | ------ |
+  | `/dashboard/dnd5e/spells`           | 1    | 1              | 0.98            | 268    | 0.000 | 0      |
+  | `/dashboard/dnd5e/admin/spells/new` | 1    | 1              | 0.98            | 227    | 0.000 | 0      |
+  | `/dashboard/dnd5e/geography`        | 1    | 1              | 0.98            | 226    | 0.000 | 0      |
+
 - Deviations from spec and why:
   - **`lighthouserc.js`, not `lighthouserc.cjs`** (T3). `eslint-config-next`'s file glob leaves `.cjs` out, so its `react-hooks` rule crashed `pnpm lint` on the file; `package.json` has no `"type": "module"`, so `.js` is CommonJS already. `eslint.config.mjs` turns `no-require-imports` off for that one file.
   - **`next start` needs `AUTH_TRUST_HOST=true`** (T3). Auth.js rejects a production server on `localhost` as an untrusted host, and the login never reaches the dashboard. Found on the first local run; the login script failed at its "wait for the dashboard" step, as §5 says it should.
   - **`scripts/lighthouse/paths.ts`** holds the cookie file's path and the base URL (`LIGHTHOUSE_BASE_URL`, default `http://localhost:3000`) for `login.ts`; `lighthouserc.js` repeats the literal path because it is CommonJS and cannot import TypeScript.
+  - **`scripts/lighthouse/summary.ts`** (T4) prints each page's per-metric medians to the job log and the job summary: a cloud session cannot download the artifact (the egress proxy refuses it), so without it the baseline could not be read.
   - **Chromium:** `PLAYWRIGHT_CHROMIUM_EXECUTABLE` overrides Playwright's own `executablePath()` in both `login.ts` and `chromePath`, the variable `scripts/cloud-setup.sh` already writes when the Playwright download is blocked.
 - Follow-up debt created: …

@@ -3,6 +3,7 @@ import { test, expect, type Browser, type Page } from "@playwright/test";
 import messages from "@/messages/it.json";
 
 import { ensureCampaignPath } from "./ensureCampaign";
+import { chooseRowAction } from "./rowActions";
 
 const t = messages.accounts.page;
 
@@ -29,9 +30,8 @@ export async function deleteAccountIfPresent(page: Page, name: string) {
   await page.goto("/dashboard/dnd5e/admin/accounts");
   const row = page.getByRole("row", { name: new RegExp(name) });
   if (!(await row.count())) return;
-  await row
-    .getByRole("button", { name: fillTemplate(t.delete, { name }) })
-    .click();
+  // SPEC-038 T5: "Elimina…" sits in the row's "⋯" menu.
+  await chooseRowAction(page, row, t.menu.delete);
   await page
     .getByRole("dialog")
     .getByRole("button", { name: t.confirmDelete })

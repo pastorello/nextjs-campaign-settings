@@ -61,8 +61,8 @@ module.exports = {
       },
     },
     assert: {
-      // Budgets from SPEC-034 §11's CI baseline (the higher of the first two
-      // runs' medians, PR #485) with §9 Q4's margins: category scores at the
+      // Budgets from SPEC-034 §11's CI baseline (the highest median of six
+      // CI runs, PRs #485 and #489) with §9 Q4's margins: category scores at the
       // baseline − 0.05, LCP at the baseline + 20%, CLS at the baseline + 0.02.
       // TBT's baseline is 0 ms, where + 20% is still 0, so it has a 50 ms
       // floor instead (§11). Tighten through a debt item; loosen only in the
@@ -90,14 +90,14 @@ module.exports = {
           matchingUrlPattern: "/dashboard/dnd5e/spells$",
           aggregationMethod: "median-run",
           assertions: {
-            "largest-contentful-paint": ["error", { maxNumericValue: 322 }],
+            "largest-contentful-paint": ["error", { maxNumericValue: 337 }],
           },
         },
         {
           matchingUrlPattern: "/dashboard/dnd5e/admin/spells/new$",
           aggregationMethod: "median-run",
           assertions: {
-            "largest-contentful-paint": ["error", { maxNumericValue: 277 }],
+            "largest-contentful-paint": ["error", { maxNumericValue: 332 }],
           },
         },
         {

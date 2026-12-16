@@ -24,6 +24,8 @@ export interface PageSummary {
   lcp: number;
   cls: number;
   tbt: number;
+  /** Server response time (TTFB) of the document, ms: observed, not simulated. */
+  ttfb: number;
 }
 
 function median(values: number[]): number {
@@ -55,16 +57,17 @@ export function medianSummary(reports: readonly ScoredReport[]): PageSummary[] {
       lcp: value(runs, "largest-contentful-paint"),
       cls: value(runs, "cumulative-layout-shift"),
       tbt: value(runs, "total-blocking-time"),
+      ttfb: value(runs, "server-response-time"),
     }));
 }
 
 export function summaryTable(rows: readonly PageSummary[]): string {
   const lines = [
-    "| Page | Runs | Perf | Best practices | A11y (reported) | LCP ms | CLS | TBT ms |",
-    "| --- | --- | --- | --- | --- | --- | --- | --- |",
+    "| Page | Runs | Perf | Best practices | A11y (reported) | LCP ms | CLS | TBT ms | TTFB ms |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ...rows.map(
       (row) =>
-        `| ${row.path} | ${row.runs} | ${row.performance} | ${row.bestPractices} | ${row.accessibility} | ${Math.round(row.lcp)} | ${row.cls.toFixed(3)} | ${Math.round(row.tbt)} |`
+        `| ${row.path} | ${row.runs} | ${row.performance} | ${row.bestPractices} | ${row.accessibility} | ${Math.round(row.lcp)} | ${row.cls.toFixed(3)} | ${Math.round(row.tbt)} | ${Math.round(row.ttfb)} |`
     ),
   ];
   return lines.join("\n");

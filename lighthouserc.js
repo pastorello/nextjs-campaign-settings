@@ -78,6 +78,12 @@ module.exports = {
             "categories:best-practices": ["error", { minScore: 0.95 }],
             "cumulative-layout-shift": ["error", { maxNumericValue: 0.02 }],
             "total-blocking-time": ["error", { maxNumericValue: 50 }],
+            // Simulated LCP is blind to the server: a 2 s delay in a Server
+            // Component left it at ~265 ms while the document's TTFB was
+            // 2 s (SPEC-034 §11). This observed TTFB is what catches a slow
+            // server render. 600 ms is Lighthouse's own pass line; TD-170
+            // ratchets it down to the CI baseline.
+            "server-response-time": ["error", { maxNumericValue: 600 }],
           },
         },
         {

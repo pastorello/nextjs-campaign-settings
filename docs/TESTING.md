@@ -257,7 +257,7 @@ A server module that exports something other than a function or a literal cannot
 
 ### Performance — Lighthouse CI
 
-[SPEC-034](./specs/034-lighthouse-in-ci.md), [ADR-0023](./adr/0023-lighthouse-ci-with-lhci.md). The `lighthouse` CI job audits three pages of a production build — the spells list, the new-spell form and the map — three times each with Lighthouse's desktop preset, and `lhci assert` checks the median run against the budgets in `lighthouserc.js`: performance and best-practices scores, LCP, CLS and TBT. Accessibility is reported, not asserted: `e2e/a11y.spec.ts` is the gate. INP needs a real interaction, so this is "LCP, CLS and TBT", never "all three Core Web Vitals".
+[SPEC-034](./specs/034-lighthouse-in-ci.md), [ADR-0023](./adr/0023-lighthouse-ci-with-lhci.md). The `lighthouse` CI job audits three pages of a production build — the spells list, the new-spell form and the map — three times each with Lighthouse's desktop preset, and `lhci assert` checks the median run against the budgets in `lighthouserc.js`: performance and best-practices scores, LCP, CLS, TBT and the document's server response time (TTFB). The TTFB budget is there because simulated LCP does not see server render time: a 2 s delay in a Server Component left LCP at ~265 ms (SPEC-034 §11, TD-170). Accessibility is reported, not asserted: `e2e/a11y.spec.ts` is the gate. INP needs a real interaction, so this is "LCP, CLS and TBT", never "all three Core Web Vitals".
 
 **Run it locally**, against the E2E database (TD-65), with nothing else on :3000:
 

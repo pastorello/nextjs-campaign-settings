@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { medianSummary, summaryTable } from "./summary";
 
-function lhr(url: string, perf: number, lcp: number, tbt: number) {
+function lhr(url: string, perf: number, lcp: number, tbt: number, ttfb = 20) {
   return {
     requestedUrl: url,
     categories: {
@@ -13,6 +13,7 @@ function lhr(url: string, perf: number, lcp: number, tbt: number) {
       "largest-contentful-paint": { numericValue: lcp },
       "cumulative-layout-shift": { numericValue: 0 },
       "total-blocking-time": { numericValue: tbt },
+      "server-response-time": { numericValue: ttfb },
     },
   };
 }
@@ -38,6 +39,7 @@ describe("medianSummary (SPEC-034)", () => {
         lcp: 400,
         cls: 0,
         tbt: 30,
+        ttfb: 20,
       },
     ]);
   });
@@ -56,5 +58,6 @@ describe("medianSummary (SPEC-034)", () => {
 
     expect(table).toContain("| /dashboard/dnd5e/spells | 1 |");
     expect(table).toContain("| 413 |");
+    expect(table).toContain("| 7 | 20 |");
   });
 });

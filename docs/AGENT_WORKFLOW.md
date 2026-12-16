@@ -90,7 +90,7 @@ the same rules apply there.
   In the desktop app, turn on the PR's Auto-fix monitor after opening it and
   act on its events. In a cloud session, subscribe to the PR's activity and
   act on its events. Elsewhere, stop after pushing and say CI is pending.
-- **Diagnosing a CI-only E2E failure:** the run's `playwright-report` artifact
+- **Diagnosing a CI-only E2E failure:** the failing shard's `playwright-report-<n>` artifact (one per E2E shard since ADR-0025)
   (ask before downloading it — name, source, size). `data/` holds one
   `error-context` `.md` per attempt (cheap to read) and the trace `.zip`, kept
   only for the first retry. In the trace, `*-trace.trace` has the actions and

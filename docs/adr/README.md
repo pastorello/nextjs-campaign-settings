@@ -48,3 +48,4 @@ Do **not** write one for routine implementation choices, naming, or anything a c
 | [0022](./0022-semantic-colour-tokens-in-theme.md)               | Semantic colour tokens in `@theme`, enforced by a ratcheting lint rule  | Accepted | 2026-12-08 |
 | [0023](./0023-lighthouse-ci-with-lhci.md)                       | Lighthouse in CI with `@lhci/cli`, signed in through Playwright         | Accepted | 2026-12-16 |
 | [0024](./0024-fflate-for-the-setting-archive.md)                | `fflate` writes and reads the setting archive                           | Accepted | 2026-12-16 |
+| [0025](./0025-parallel-sharded-ci-with-docs-only-skip.md)       | A parallel, sharded CI pipeline that skips documentation-only PRs       | Accepted | 2026-12-16 |

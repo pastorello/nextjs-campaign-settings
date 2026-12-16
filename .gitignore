@@ -5,6 +5,8 @@
 
 # testing
 /coverage
+# Vitest blob reports from a sharded run (ADR-0025)
+/.vitest/
 
 # next.js
 /.next/

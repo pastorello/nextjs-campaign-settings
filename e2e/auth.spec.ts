@@ -82,4 +82,13 @@ test.describe("authentication", () => {
 
     expect(response.status()).toBe(401);
   });
+
+  // SPEC-033 T3: the whole setting, likewise.
+  test("GET on the setting export without a session returns 401", async ({
+    request,
+  }) => {
+    const response = await request.get("/api/export");
+
+    expect(response.status()).toBe(401);
+  });
 });

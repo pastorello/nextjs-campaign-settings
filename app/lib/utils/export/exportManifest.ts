@@ -17,19 +17,46 @@ import GameSystem, { GAME_SYSTEMS } from "@/app/lib/definitions/GameSystem";
  */
 export const EXPORT_FORMAT_VERSION = 1;
 
-const PAGE_TYPES = Object.values(PageType) as [PageType, ...PageType[]];
+const PAGE_TYPES = Object.values(PageType);
+
+/**
+ * Every `data/<domain>.json` an archive holds: each metadata domain, plus
+ * places and landmarks, which are edited on the map rather than through a
+ * page of their own (SPEC-033 §5.5).
+ */
+export const EXPORT_DOMAINS: [ExportDomain, ...ExportDomain[]] = [
+  "places",
+  "landmarks",
+  ...PAGE_TYPES,
+];
+
+export type ExportDomain = PageType | "places" | "landmarks";
+
+/**
+ * Why an archive carries `NOTICE.md` (SPEC-033 §5.6): it holds records of a
+ * 5e SRD catalogue (spells, magic items, treasures — the catalogues SRD text
+ * would come from), or records the DM marked as SRD references.
+ */
+export const NOTICE_REASONS = ["dnd5eCatalogue", "srdReference"] as const;
+
+export type NoticeReason = (typeof NOTICE_REASONS)[number];
 
 /**
  * `manifest.json`, as written and as read back. The reader (T4) parses an
  * uploaded manifest with this schema before trusting anything else in the
  * archive; a count is the number of records in `data/<domain>.json`, every
- * domain listed, an empty one as `0` (§5 edge cases).
+ * domain listed, an empty one as `0` (§5 edge cases). `notice` says why
+ * `NOTICE.md` is there (empty: it is not); `missingImages` names the image
+ * files the export could not find on disk, whose records travel without
+ * them.
  */
 export const exportManifestSchema = z.object({
   formatVersion: z.number().int().positive(),
   exportedAt: z.iso.datetime(),
   systems: z.array(z.enum(GAME_SYSTEMS)),
-  counts: z.record(z.enum(PAGE_TYPES), z.number().int().nonnegative()),
+  counts: z.record(z.enum(EXPORT_DOMAINS), z.number().int().nonnegative()),
+  notice: z.array(z.enum(NOTICE_REASONS)),
+  missingImages: z.array(z.string()),
 });
 
 export type ExportManifest = z.infer<typeof exportManifestSchema>;
@@ -37,7 +64,9 @@ export type ExportManifest = z.infer<typeof exportManifestSchema>;
 export interface ManifestInput {
   exportedAt: Date;
   /** Records per domain; a domain left out counts as empty. */
-  counts: Partial<Record<PageType, number>>;
+  counts: Partial<Record<ExportDomain, number>>;
+  notice?: readonly NoticeReason[];
+  missingImages?: readonly string[];
 }
 
 /**
@@ -49,10 +78,12 @@ export interface ManifestInput {
 export default function buildManifest({
   exportedAt,
   counts,
+  notice = [],
+  missingImages = [],
 }: ManifestInput): ExportManifest {
   const allCounts = Object.fromEntries(
-    PAGE_TYPES.map((pageType) => [pageType, counts[pageType] ?? 0])
-  ) as Record<PageType, number>;
+    EXPORT_DOMAINS.map((domain) => [domain, counts[domain] ?? 0])
+  ) as Record<ExportDomain, number>;
 
   const present = new Set<GameSystem>();
   for (const pageType of PAGE_TYPES) {
@@ -65,6 +96,8 @@ export default function buildManifest({
     exportedAt: exportedAt.toISOString(),
     systems: GAME_SYSTEMS.filter((system) => present.has(system)),
     counts: allCounts,
+    notice: NOTICE_REASONS.filter((reason) => notice.includes(reason)),
+    missingImages: [...missingImages],
   };
 }
 

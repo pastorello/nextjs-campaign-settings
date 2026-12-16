@@ -85,6 +85,26 @@ describe("dashboard overview Page", () => {
     );
   });
 
+  it("offers the DM the whole setting as a zip, in their locale (SPEC-033 T3)", async () => {
+    render(await Page(props()));
+
+    const link = screen.getByRole("link", { name: "setting" });
+    expect(link).toHaveAttribute("href", "/api/export?locale=it");
+    expect(link).toHaveAttribute("download");
+  });
+
+  it("offers a player no setting export", async () => {
+    getViewer.mockResolvedValue(
+      player({ id: 4, title: "Rovine", system: "dnd5e" })
+    );
+
+    render(await Page(props("dnd5e")));
+
+    expect(
+      screen.queryByRole("link", { name: "setting" })
+    ).not.toBeInTheDocument();
+  });
+
   it("shows a player no next-session card and reads no campaign", async () => {
     getViewer.mockResolvedValue(
       player({ id: 4, title: "Rovine", system: "dnd5e" })

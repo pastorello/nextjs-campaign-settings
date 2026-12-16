@@ -106,8 +106,10 @@ difficulty follows them.
 **Export has started (SPEC-033).** [SPEC-033](./specs/033-export.md) is export
 and import in one spec, a zip of Markdown, structured data and images. T1
 shipped 2026-11-04: a DM downloads a single record or a whole list as Markdown
-from the admin list. The archive and import (T2–T6) are open; the spec's status
-line is the current state.
+from the admin list. T2 and T3 shipped 2026-12-16: the DM downloads the whole
+setting as one zip from the overview (`GET /api/export`, written with `fflate`,
+[ADR-0024](./adr/0024-fflate-for-the-setting-archive.md)). Import (T4–T6) is
+open; the spec's status line is the current state.
 
 **The look and the navigation (SPEC-035, SPEC-037) shipped 2026-12-09 and
 2026-12-11.** [SPEC-035](./specs/035-design-system.md) is the "Pergamena e

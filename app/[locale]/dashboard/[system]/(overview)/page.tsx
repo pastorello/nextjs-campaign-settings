@@ -14,6 +14,10 @@ import fetchDateSystems from "@/app/lib/data/calendar/fetchDateSystems";
 import readDisplayDateSystemId from "@/app/lib/data/calendar/readDisplayDateSystemId";
 import { resolveDisplayDateSystem } from "@/app/lib/calendar/resolveDisplayDateSystem";
 import NextSessionCard from "@/app/ui/dashboard/NextSessionCard";
+import BaseButton from "@/app/ui/buttons/BaseButton";
+import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
+import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+import { ArrowDownTrayIcon } from "@heroicons/react/24/outline";
 
 // The cards below are live record counts. Without this the page has no dynamic
 // input — no searchParams, no cookies — so Next prerenders it at build time and
@@ -44,6 +48,7 @@ export default async function Page(
   }
 
   const t = await getTranslations("common.dashboard");
+  const tExport = await getTranslations("common.export");
 
   // SPEC-037 T5: the overview leads with the next session of the most
   // recently updated campaign. Campaigns are the DM's working material, so a
@@ -53,7 +58,25 @@ export default async function Page(
 
   return (
     <main data-testid="dashboard-page" className="flex flex-col gap-8">
-      <PageHeader subtitle={t("subtitle")}>{t("title")}</PageHeader>
+      <PageHeader
+        subtitle={t("subtitle")}
+        actions={
+          // SPEC-033 T3: the whole setting as one zip, the DM's alone.
+          viewer?.kind === "dm" && (
+            <BaseButton
+              to={`/api/export?locale=${locale}`}
+              download
+              size={ButtonSize.small}
+              variant={ButtonVariant.secondary}
+            >
+              <ArrowDownTrayIcon className="mr-1 h-4 w-4" aria-hidden="true" />
+              {tExport("setting")}
+            </BaseButton>
+          )
+        }
+      >
+        {t("title")}
+      </PageHeader>
       {lead && (
         <NextSessionCard
           session={lead.session}

@@ -370,6 +370,16 @@
     },
     "detail": {
       "onThisPage": "In questa pagina"
+    },
+    "export": {
+      "setting": "Esporta l'ambientazione",
+      "indexTitle": "Ambientazione",
+      "places": "Luoghi",
+      "empty": "Nessun record.",
+      "kind": "Tipo",
+      "parent": "Si trova in",
+      "landmarks": "Luoghi di interesse",
+      "category": "Categoria"
     }
   },
   "spells": {

@@ -13,6 +13,7 @@ import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
 import BaseButton from "@/app/ui/buttons/BaseButton";
 import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
+import Modal from "@/app/ui/components/Modal";
 import WorldDate from "./WorldDate";
 import WorldDateInput from "./WorldDateInput";
 
@@ -31,6 +32,10 @@ interface CurrentDayFormProps {
  * day at a time — the DM moves it by hand as play goes on — or cleared,
  * after which nothing reads as past. The input's hour is ignored: today is
  * a whole day.
+ *
+ * The page shows a read-only box; the input opens in a dialog from
+ * "Imposta data" (SPEC-038 T4), since it is set far less often than the
+ * calendar under it is read.
  */
 export default function CurrentDayForm({
   campaignId,
@@ -45,9 +50,10 @@ export default function CurrentDayForm({
     universalDay: currentDay,
     hour: null,
   });
-  // Remounts the input on a save, so it shows the saved day rather than the
-  // draft it read once when it first rendered.
+  // Remounts the input on a save or a cancel, so it shows the saved day
+  // rather than the draft it read once when it first rendered.
   const [inputKey, setInputKey] = useState(0);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   async function save(day: number | null) {
     const saved = await submit(() =>
@@ -56,7 +62,15 @@ export default function CurrentDayForm({
     if (!saved) return;
     setValue({ universalDay: day, hour: null });
     setInputKey((key) => key + 1);
+    setIsDialogOpen(false);
     router.refresh();
+  }
+
+  /** Closing unsaved keeps the old date, and drops the draft (§5.4). */
+  function closeDialog() {
+    setIsDialogOpen(false);
+    setValue({ universalDay: currentDay, hour: null });
+    setInputKey((key) => key + 1);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -86,48 +100,76 @@ export default function CurrentDayForm({
           </>
         )}
       </p>
-      <form onSubmit={handleSubmit} className="space-y-3">
-        <BespokeFormErrorSummary errors={errors} meta={campaignCalendarMeta} />
-        <WorldDateInput
-          key={inputKey}
-          legend={t(campaignCalendarMeta.currentDay.labelKey)}
-          systems={systems}
-          value={value}
-          onChange={setValue}
-          initialSystemId={displaySystem.id}
-        />
-        <div className="flex flex-wrap justify-end gap-2">
-          <BaseButton
-            buttonState={
-              isSaving
-                ? ButtonState.Loading
-                : value.universalDay === null
-                  ? ButtonState.Disabled
-                  : ButtonState.Default
-            }
-          >
-            {t("common.form.save")}
-          </BaseButton>
-          {currentDay !== null && (
-            <>
-              <BaseButton
-                onClick={() => void save(currentDay + 1)}
-                variant={ButtonVariant.secondary}
-                buttonState={idle}
-              >
-                {t("calendar.campaign.today.advanceButton")}
-              </BaseButton>
-              <BaseButton
-                onClick={() => void save(null)}
-                variant={ButtonVariant.secondary}
-                buttonState={idle}
-              >
-                {t("calendar.campaign.today.clearButton")}
-              </BaseButton>
-            </>
-          )}
-        </div>
-      </form>
+      <div className="flex flex-wrap gap-2">
+        <BaseButton
+          onClick={() => setIsDialogOpen(true)}
+          variant={ButtonVariant.secondary}
+          buttonState={idle}
+        >
+          {t("calendar.setDateButton")}
+        </BaseButton>
+        {currentDay !== null && (
+          <>
+            <BaseButton
+              onClick={() => void save(currentDay + 1)}
+              variant={ButtonVariant.secondary}
+              buttonState={idle}
+            >
+              {t("calendar.campaign.today.advanceButton")}
+            </BaseButton>
+            <BaseButton
+              onClick={() => void save(null)}
+              variant={ButtonVariant.secondary}
+              buttonState={idle}
+            >
+              {t("calendar.campaign.today.clearButton")}
+            </BaseButton>
+          </>
+        )}
+      </div>
+      <Modal
+        isOpen={isDialogOpen}
+        setIsOpen={(open) => {
+          if (!open) closeDialog();
+        }}
+        title={t("calendar.campaign.today.label")}
+        size="small"
+      >
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-3"
+          data-testid="current-day-dialog"
+        >
+          <BespokeFormErrorSummary
+            errors={errors}
+            meta={campaignCalendarMeta}
+          />
+          <WorldDateInput
+            key={inputKey}
+            legend={t(campaignCalendarMeta.currentDay.labelKey)}
+            systems={systems}
+            value={value}
+            onChange={setValue}
+            initialSystemId={displaySystem.id}
+          />
+          <div className="flex flex-wrap justify-end gap-2">
+            <BaseButton onClick={closeDialog} variant={ButtonVariant.neutral}>
+              {t("common.form.cancel")}
+            </BaseButton>
+            <BaseButton
+              buttonState={
+                isSaving
+                  ? ButtonState.Loading
+                  : value.universalDay === null
+                    ? ButtonState.Disabled
+                    : ButtonState.Default
+              }
+            >
+              {t("common.form.save")}
+            </BaseButton>
+          </div>
+        </form>
+      </Modal>
     </section>
   );
 }

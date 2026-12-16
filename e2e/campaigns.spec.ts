@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
+import { createCampaignInDialog } from "./helpers/ensureCampaign";
 import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
 /**
@@ -11,7 +12,6 @@ import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
  * titles no other spec looks for.
  */
 const LIST = "/dashboard/dnd5e/campaign";
-const form = messages.campaign.form;
 const adventureFields = messages.adventure.fields;
 
 /** Creates a campaign from the list and returns the page it opens on. */
@@ -20,10 +20,7 @@ async function createCampaign(page: Page, title: string): Promise<string> {
   // The create button is client-side; a click that lands before hydration
   // is swallowed (seen on CI, 2026-09-18).
   await page.waitForLoadState("networkidle");
-  await page
-    .getByLabel(messages.campaign.fields.title.label, { exact: true })
-    .fill(title);
-  await page.getByRole("button", { name: form.createButton }).click();
+  await createCampaignInDialog(page, title);
   await page.waitForURL(/\/dashboard\/dnd5e\/campaign\/\d+$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
   return new URL(page.url()).pathname;

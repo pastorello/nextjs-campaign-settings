@@ -46,6 +46,7 @@ describe("MoonReferenceForm (SPEC-014 T3)", () => {
     );
 
     // Universal year 1, 1st of the first month: day 365.
+    fireEvent.click(screen.getByText("calendar.setDateButton"));
     fireEvent.change(screen.getByLabelText("calendar.input.year"), {
       target: { value: "1" },
     });
@@ -69,7 +70,26 @@ describe("MoonReferenceForm (SPEC-014 T3)", () => {
       />
     );
 
+    fireEvent.click(screen.getByText("calendar.setDateButton"));
     fireEvent.click(screen.getByText("common.form.save"));
+
+    expect(setMoonReferenceDay).not.toHaveBeenCalled();
+  });
+
+  it('keeps the input behind "Imposta data", and closing it unsaved saves nothing (SPEC-038 T4)', () => {
+    render(
+      <MoonReferenceForm
+        systems={systems}
+        moonNewMoonDay={null}
+        displaySystemId={1}
+      />
+    );
+
+    expect(
+      screen.queryByLabelText("calendar.input.year")
+    ).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText("calendar.setDateButton"));
+    fireEvent.click(screen.getByText("common.form.cancel"));
 
     expect(setMoonReferenceDay).not.toHaveBeenCalled();
   });

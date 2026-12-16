@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, mocked, waitFor } from "storybook/test";
+import { expect, mocked, screen, waitFor } from "storybook/test";
 
 import { human, systems, today } from "@/.storybook/fixtures/calendar";
 import setCampaignCurrentDay from "@/app/lib/data/calendar/setCampaignCurrentDay";
@@ -61,5 +61,19 @@ export const Clear: Story = {
         currentDay: null,
       })
     );
+  },
+};
+
+/** The input opens in a dialog from "Imposta data" (SPEC-038 T4). */
+export const SetDateInDialog: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.queryByLabelText("Giorno")).toBeNull();
+    await userEvent.click(canvas.getByRole("button", { name: "Imposta data" }));
+    const day = await screen.findByLabelText("Giorno");
+    await userEvent.clear(day);
+    await userEvent.type(day, "12");
+    await userEvent.click(screen.getByRole("button", { name: "Salva" }));
+    await waitFor(() => expect(setCampaignCurrentDay).toHaveBeenCalled());
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   },
 };

@@ -28,6 +28,21 @@ vi.mock("@/app/ui/dashboard/NextSessionCard", () => ({
   ),
 }));
 
+// SPEC-038 T4: "Modificati di recente", a DM's only.
+const fetchRecentlyUpdated = vi.fn<(system: string) => Promise<unknown[]>>();
+vi.mock("@/app/lib/data/search/fetchRecentlyUpdated", () => ({
+  default: (system: string) => fetchRecentlyUpdated(system),
+}));
+vi.mock("@/app/ui/dashboard/RecentlyUpdated", () => ({
+  default: ({ items }: { items: { name: string }[] }) => (
+    <ul data-testid="recently-updated">
+      {items.map((item) => (
+        <li key={item.name}>{item.name}</li>
+      ))}
+    </ul>
+  ),
+}));
+
 const getViewer = vi.fn<() => Promise<unknown>>();
 vi.mock("@/app/lib/auth/getViewer", () => ({
   default: () => getViewer(),
@@ -60,6 +75,18 @@ describe("dashboard overview Page", () => {
     vi.clearAllMocks();
     getViewer.mockResolvedValue({ kind: "dm", userId: "1" });
     fetchNextSession.mockResolvedValue(null);
+    fetchRecentlyUpdated.mockResolvedValue([]);
+  });
+
+  it("lists the DM's recently updated records of the route system (SPEC-038 T4)", async () => {
+    fetchRecentlyUpdated.mockResolvedValue([{ name: "Merla la Rossa" }]);
+
+    render(await Page(props("daggerheart")));
+
+    expect(fetchRecentlyUpdated).toHaveBeenCalledWith("daggerheart");
+    expect(screen.getByTestId("recently-updated")).toHaveTextContent(
+      "Merla la Rossa"
+    );
   });
 
   it("is force-dynamic, so the live counts are never build-time frozen", () => {
@@ -114,6 +141,7 @@ describe("dashboard overview Page", () => {
 
     expect(screen.queryByTestId("next-session")).not.toBeInTheDocument();
     expect(fetchNextSession).not.toHaveBeenCalled();
+    expect(fetchRecentlyUpdated).not.toHaveBeenCalled();
   });
 
   // SPEC-022 T8c: a player's overview counts their campaign's share

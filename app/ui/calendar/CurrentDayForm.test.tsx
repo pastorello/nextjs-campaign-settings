@@ -62,6 +62,8 @@ describe("CurrentDayForm (SPEC-014 T6)", () => {
   it("sets the day typed", async () => {
     renderForm(null);
 
+    // The input opens in a dialog from "Imposta data" (SPEC-038 T4).
+    fireEvent.click(button(en.calendar.setDateButton));
     fireEvent.change(screen.getByLabelText("Year"), { target: { value: "1" } });
     fireEvent.change(screen.getByLabelText("Day"), { target: { value: "3" } });
     fireEvent.click(button(en.common.form.save));

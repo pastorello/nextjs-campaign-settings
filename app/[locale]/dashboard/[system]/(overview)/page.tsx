@@ -14,6 +14,8 @@ import fetchDateSystems from "@/app/lib/data/calendar/fetchDateSystems";
 import readDisplayDateSystemId from "@/app/lib/data/calendar/readDisplayDateSystemId";
 import { resolveDisplayDateSystem } from "@/app/lib/calendar/resolveDisplayDateSystem";
 import NextSessionCard from "@/app/ui/dashboard/NextSessionCard";
+import RecentlyUpdated from "@/app/ui/dashboard/RecentlyUpdated";
+import fetchRecentlyUpdated from "@/app/lib/data/search/fetchRecentlyUpdated";
 import BaseButton from "@/app/ui/buttons/BaseButton";
 import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
 import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
@@ -53,8 +55,12 @@ export default async function Page(
   // SPEC-037 T5: the overview leads with the next session of the most
   // recently updated campaign. Campaigns are the DM's working material, so a
   // player's overview keeps only the counts.
-  const lead =
-    viewer?.kind === "dm" ? await readNextSession(system) : undefined;
+  // SPEC-038 T4: "Modificati di recente" can name records a player is not
+  // shown, so it is the DM's alone too.
+  const isDm = viewer?.kind === "dm";
+  const [lead, recent] = isDm
+    ? await Promise.all([readNextSession(system), fetchRecentlyUpdated(system)])
+    : [undefined, []];
 
   return (
     <main data-testid="dashboard-page" className="flex flex-col gap-8">
@@ -84,6 +90,7 @@ export default async function Page(
           dateSystem={lead.dateSystem}
         />
       )}
+      <RecentlyUpdated items={recent} now={new Date()} />
       <section aria-labelledby="overview-world" className="flex flex-col gap-3">
         <h2
           id="overview-world"

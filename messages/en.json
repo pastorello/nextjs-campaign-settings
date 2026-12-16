@@ -54,6 +54,7 @@
       }
     },
     "dashboard": {
+      "recentlyUpdated": "Recently updated",
       "title": "Dashboard",
       "subtitle": "Everything you need to prepare the next session.",
       "world": "Your world",
@@ -1341,6 +1342,7 @@
       }
     },
     "emptyState": {
+      "title": "No campaigns yet",
       "description": "You don't have a campaign yet. Create one to start building your adventure ladder."
     },
     "form": {
@@ -1708,6 +1710,7 @@
     "daggerheart": "Daggerheart™ Compatible"
   },
   "calendar": {
+    "setDateButton": "Set date",
     "date": {
       "full": "{weekday} {day} {month} {year}",
       "fullWithHour": "{weekday} {day} {month} {year}, {hour}"

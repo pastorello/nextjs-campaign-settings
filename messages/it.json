@@ -2885,7 +2885,13 @@
       "passwordSet": "Password impostata. Comunicala a {name}.",
       "disabled": "Account disattivato.",
       "activated": "Account attivato.",
-      "deleted": "Account eliminato."
+      "deleted": "Account eliminato.",
+      "menu": {
+        "setPassword": "Nuova password",
+        "disable": "Disattiva",
+        "activate": "Riattiva",
+        "delete": "Elimina…"
+      }
     },
     "roles": {
       "dm": "DM",
@@ -2897,7 +2903,7 @@
     },
     "failed": "Operazione non riuscita. Riprova.",
     "signUp": {
-      "title": "Richiedi un account da DM",
+      "title": "Account da DM",
       "intro": "Un DM già attivo deve attivare l'account prima che tu possa accedere.",
       "name": "Nome",
       "email": "Email",

@@ -38,3 +38,25 @@ export const Refused: Story = {
     await waitFor(() => expect(requestDmAccount).toHaveBeenCalled());
   },
 };
+
+/**
+ * At the sign-up page's width (a 400px column with 16px padding, SPEC-038
+ * T5) the title fits one line.
+ */
+export const TitleOnOneLine: Story = {
+  decorators: [
+    (Story) => (
+      <div className="w-100 p-4">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    const title = canvas.getByRole("heading", { level: 1 });
+    await document.fonts.ready;
+    const lineHeight = parseFloat(getComputedStyle(title).lineHeight);
+    await expect(title.getBoundingClientRect().height).toBeLessThan(
+      lineHeight * 1.5
+    );
+  },
+};

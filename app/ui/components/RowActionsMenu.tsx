@@ -3,20 +3,13 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import {
-  Menu,
-  MenuButton,
-  MenuItem,
-  MenuItems,
-  MenuSeparator,
-} from "@headlessui/react";
-import { EllipsisHorizontalIcon } from "@heroicons/react/24/outline";
 
 import PageType from "@/app/lib/definitions/types/PageType";
 import assignNpcLocation from "@/app/lib/data/npc/assignLocation";
 import assignDeityLocation from "@/app/lib/data/deities/assignLocation";
 import type DerivedPlacement from "@/app/lib/definitions/interfaces/maps/DerivedPlacement";
 import { useReadOnlyView } from "@/app/ui/dashboard/ReadOnlyView";
+import ActionsMenu from "./ActionsMenu";
 import AssignLocationModal from "./AssignLocationModal";
 import DeleteRecordDialog from "./DeleteRecordDialog";
 
@@ -34,14 +27,12 @@ interface RowActionsMenuProps {
     { current: DerivedPlacement | undefined; unknownLabel: string } | undefined;
 }
 
-const ITEM =
-  "block w-full rounded-md px-3 py-2.5 text-left text-base text-ink data-focus:bg-surface-alt";
-
 /**
  * An admin row's secondary actions behind one "⋯" button (SPEC-037 §5.6),
  * so a row shows "Modifica" and this, not four icon buttons. "Elimina…"
- * sits last, after a rule, in `danger`. The menu only opens the dialogs;
- * they live outside it so closing the menu does not unmount them.
+ * sits last, after a rule, in `danger` (`ActionsMenu`). The menu only opens
+ * the dialogs; they live outside it so closing the menu does not unmount
+ * them.
  */
 export default function RowActionsMenu({
   pageType,
@@ -67,47 +58,32 @@ export default function RowActionsMenu({
 
   return (
     <>
-      <Menu>
-        <MenuButton
-          aria-label={t("moreActions", { name })}
-          className="grid h-9 w-10 place-items-center rounded-md border border-rule-strong bg-surface-raised text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-open:bg-surface-alt"
-        >
-          <EllipsisHorizontalIcon aria-hidden="true" className="size-5" />
-        </MenuButton>
-        <MenuItems
-          anchor="bottom end"
-          className="z-[1100] w-56 rounded-lg border border-rule-strong bg-surface-raised p-1.5 shadow-lg [--anchor-gap:4px] focus:outline-none"
-        >
-          {canPlace && (
-            <MenuItem>
-              <button
-                type="button"
-                className={ITEM}
-                onClick={() => setIsAssigning(true)}
-              >
-                {t("placeOnMap")}
-              </button>
-            </MenuItem>
-          )}
-          <MenuItem>
-            {/* A plain `<a download>`, like `BaseButton`'s: `next/link`
-                would prefetch the file and route to it. */}
-            <a href={exportHref} download className={ITEM}>
-              {t("exportMarkdown")}
-            </a>
-          </MenuItem>
-          <MenuSeparator className="my-1.5 h-px bg-rule" />
-          <MenuItem>
-            <button
-              type="button"
-              className={`${ITEM} font-semibold text-danger`}
-              onClick={() => setIsDeleting(true)}
-            >
-              {t("deleteEllipsis")}
-            </button>
-          </MenuItem>
-        </MenuItems>
-      </Menu>
+      <ActionsMenu
+        label={t("moreActions", { name })}
+        items={[
+          ...(canPlace
+            ? [
+                {
+                  key: "place",
+                  label: t("placeOnMap"),
+                  onSelect: () => setIsAssigning(true),
+                },
+              ]
+            : []),
+          {
+            key: "export",
+            label: t("exportMarkdown"),
+            href: exportHref,
+            download: true,
+          },
+          {
+            key: "delete",
+            label: t("deleteEllipsis"),
+            onSelect: () => setIsDeleting(true),
+            danger: true,
+          },
+        ]}
+      />
       {canPlace && (
         <AssignLocationModal
           isOpen={isAssigning}

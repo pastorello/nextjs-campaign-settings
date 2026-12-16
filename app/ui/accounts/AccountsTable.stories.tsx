@@ -41,7 +41,7 @@ export const Default: Story = {
   play: async ({ canvas }) => {
     await expect(await canvas.findByText("(tu)")).toBeVisible();
     await expect(
-      canvas.getByRole("button", { name: "Attiva Selene Riva" })
+      canvas.getByRole("button", { name: "Altre azioni per Selene Riva" })
     ).toBeVisible();
   },
 };

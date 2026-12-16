@@ -43,6 +43,22 @@ const account = {
   active: true,
 };
 
+// The "⋯" menu is anchored by Headless UI, which measures itself with
+// ResizeObserver; jsdom does not implement it.
+global.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+
+/** Opens the row's "⋯" menu and picks an entry (SPEC-038 T5). */
+async function choose(item: string) {
+  fireEvent.click(
+    screen.getByRole("button", { name: "common.table.moreActions" })
+  );
+  fireEvent.click(await screen.findByRole("menuitem", { name: item }));
+}
+
 describe("AccountRowActions (SPEC-022 T3)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -56,17 +72,21 @@ describe("AccountRowActions (SPEC-022 T3)", () => {
     }
   });
 
-  it("names the account on every button", () => {
+  it("keeps Modifica a button and the rest in the menu, Elimina last", async () => {
     render(<AccountRowActions account={account} />);
 
-    for (const name of [
-      "page.edit",
-      "page.setPassword",
-      "page.disable",
-      "page.delete",
-    ]) {
-      expect(screen.getByRole("button", { name })).toBeInTheDocument();
-    }
+    expect(
+      screen.getByRole("button", { name: "page.edit" })
+    ).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", { name: "common.table.moreActions" })
+    );
+    const items = await screen.findAllByRole("menuitem");
+    expect(items.map((item) => item.textContent)).toEqual([
+      "page.menu.setPassword",
+      "page.menu.disable",
+      "page.menu.delete",
+    ]);
   });
 
   it("edits the name and role in a dialog", async () => {
@@ -111,7 +131,7 @@ describe("AccountRowActions (SPEC-022 T3)", () => {
   it("sets a new password", async () => {
     render(<AccountRowActions account={account} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "page.setPassword" }));
+    await choose("page.menu.setPassword");
     const input = await screen.findByLabelText("page.password");
     expect(input).toHaveAttribute("type", "password");
     fireEvent.change(input, { target: { value: "long enough" } });
@@ -133,7 +153,7 @@ describe("AccountRowActions (SPEC-022 T3)", () => {
     });
     render(<AccountRowActions account={account} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "page.disable" }));
+    await choose("page.menu.disable");
 
     await waitFor(() =>
       expect(mocks.setAccountActive).toHaveBeenCalledWith({
@@ -149,7 +169,7 @@ describe("AccountRowActions (SPEC-022 T3)", () => {
   it("offers to activate a disabled account", async () => {
     render(<AccountRowActions account={{ ...account, active: false }} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "page.activate" }));
+    await choose("page.menu.activate");
 
     await waitFor(() =>
       expect(mocks.setAccountActive).toHaveBeenCalledWith({
@@ -163,7 +183,7 @@ describe("AccountRowActions (SPEC-022 T3)", () => {
   it("deletes only after the confirmation", async () => {
     render(<AccountRowActions account={account} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "page.delete" }));
+    await choose("page.menu.delete");
     expect(mocks.deleteAccount).not.toHaveBeenCalled();
     fireEvent.click(
       await screen.findByRole("button", { name: "page.confirmDelete" })

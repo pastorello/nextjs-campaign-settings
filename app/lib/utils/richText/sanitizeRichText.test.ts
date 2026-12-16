@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import sanitizeRichText from "./sanitizeRichText";
+import sanitizeRichText, { remapRecordLinks } from "./sanitizeRichText";
 
 describe("sanitizeRichText — the allowlist (SPEC-019 T1)", () => {
   it("keeps every allowed element as written", () => {
@@ -159,5 +159,36 @@ describe("sanitizeRichText — record links (ADR-0016)", () => {
         '<a data-record-domain="npc" data-record-id="1&quot; onmouseover=&quot;alert(1)">x</a>'
       )
     ).toBe("x");
+  });
+});
+
+describe("remapRecordLinks (SPEC-033 T5)", () => {
+  const remap = (domain: string, id: number) =>
+    domain === "npc" && id === 42 ? 7 : null;
+
+  it("points a link at the record's new id", () => {
+    expect(
+      remapRecordLinks(
+        '<p>Ask <a data-record-domain="npc" data-record-id="42">Mira</a>.</p>',
+        remap
+      )
+    ).toBe(
+      '<p>Ask <a data-record-domain="npc" data-record-id="7">Mira</a>.</p>'
+    );
+  });
+
+  it("keeps the text of a link whose target is not in the file", () => {
+    expect(
+      remapRecordLinks(
+        '<p><a data-record-domain="deities" data-record-id="42">Aurel</a> and <a data-record-domain="npc" data-record-id="3">Tor</a></p>',
+        remap
+      )
+    ).toBe("<p>Aurel and Tor</p>");
+  });
+
+  it("still sanitises what it rewrites", () => {
+    expect(
+      remapRecordLinks('<p onclick="x()">Hi<script>bad()</script></p>', remap)
+    ).toBe("<p>Hi</p>");
   });
 });

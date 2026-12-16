@@ -255,6 +255,24 @@ A server module that exports something other than a function or a literal cannot
 - **"Vite unexpectedly reloaded a test"** on a first run means the dependency optimiser met a library late. Rerun, and add the library to `UI_DEPENDENCIES` in `.storybook/main.ts`.
 - **Headless UI's `Label` needs a `Field`** around it, or it throws. A story of `FormLabel` alone must wrap it.
 
+### Performance — Lighthouse CI
+
+[SPEC-034](./specs/034-lighthouse-in-ci.md), [ADR-0023](./adr/0023-lighthouse-ci-with-lhci.md). The `lighthouse` CI job audits three pages of a production build — the spells list, the new-spell form and the map — three times each with Lighthouse's desktop preset, and `lhci assert` checks the median run against the budgets in `lighthouserc.js`: performance and best-practices scores, LCP, CLS, TBT and the document's server response time (TTFB). The TTFB budget is there because simulated LCP does not see server render time: a 2 s delay in a Server Component left LCP at ~265 ms (SPEC-034 §11, TD-170). Accessibility is reported, not asserted: `e2e/a11y.spec.ts` is the gate. INP needs a real interaction, so this is "LCP, CLS and TBT", never "all three Core Web Vitals".
+
+**Run it locally**, against the E2E database (TD-65), with nothing else on :3000:
+
+```bash
+pnpm build
+AUTH_TRUST_HOST=true DATABASE_URL="<.env.test's DATABASE_URL>" pnpm start   # another terminal
+pnpm lighthouse
+```
+
+`AUTH_TRUST_HOST=true` is needed because Auth.js refuses `next start` on localhost otherwise, and the login never reaches the dashboard. In a cloud session, export `PLAYWRIGHT_CHROMIUM_EXECUTABLE` from `.env.test` (`scripts/cloud-setup.sh` writes it when the Playwright download is blocked). Laptop numbers are not CI's and never set a budget.
+
+**What runs, in order:** `scripts/lighthouse/login.ts` signs in through the real form with Playwright's library API and writes the session `Cookie` header to `.lighthouse-auth/` (git-ignored); `lhci collect` audits with that header; `scripts/lighthouse/checkFinalUrls.ts` fails any audit that did not end on the URL it asked for — an expired cookie would otherwise audit `/login` in every page's place and pass; `lhci assert` checks the budgets. In CI, `scripts/lighthouse/summary.ts` then prints each page's medians to the log and the job summary, and `.lighthouseci/` goes to the `lighthouse-report` artifact (7 days).
+
+**Budgets** come from the first CI baseline (SPEC-034 §11) with §9 Q4's margins. A PR that makes a page heavier on purpose raises that page's budget in `lighthouserc.js` and says why; a budget that flakes on `main` is widened through a named debt item that records the spread, never by deleting the assertion. The job is not a required status check yet: that waits for ~10 green runs on `main` and is a branch-protection setting.
+
 ### Explicitly out of scope
 
 - Visual regression testing (Percy/Chromatic, or Vitest screenshot assertions) — still not worth the setup cost; ADR-0021 says when stories make it worth revisiting.

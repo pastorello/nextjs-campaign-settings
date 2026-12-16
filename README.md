@@ -131,7 +131,9 @@ bespoke editor is correct is written down too, with the test for telling them ap
 - **CI has five jobs and they all block:** lint + typecheck + formatting, unit tests with coverage
   thresholds against a real Postgres, the story tests, production build, and the full E2E suite. `next`, `react` and
   `prisma` are pinned exactly; pnpm's version comes from `package.json` so CI and a laptop cannot
-  drift.
+  drift. A sixth job runs Lighthouse on three pages of a production build and fails on LCP, CLS
+  and TBT budgets ratcheted from its first CI baseline
+  ([SPEC-034](./docs/specs/034-lighthouse-in-ci.md)).
 - **Decisions are written down before the code, and corrected in public.** 20 ADRs, 33 specs. A
   spec is written from an interview with the person who will use the feature, carries the answers it
   was agreed on, and ends with an outcome section saying what actually shipped. When a decision was

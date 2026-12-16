@@ -1,6 +1,6 @@
 # SPEC-034: Lighthouse (Core Web Vitals) checks in CI
 
-- **Status:** Agreed 2026-10-15 — written 2026-10-15 from the ROADMAP's Phase 5 entry of the same name. The maintainer answered every question the same day (§9, _Answered_): every recommendation was taken, and the page set was cut from five to three. T1 (ADR-0023), T2 (the two guards) T3 (`pnpm lighthouse`, warn-only) and T4 (the CI job, baseline in §11) shipped 2026-12-16; T5 follows in §10, each as its own PR.
+- **Status:** Shipped 2026-12-16 — agreed 2026-10-15 (every §9 recommendation taken, the page set cut from five to three); T1–T5 landed 2026-12-16 as PRs #478, #481, #483, #485 and T5's. §11 has the baseline, the budgets and the deviations.
 - **Date:** 2026-10-15
 - **Phase:** 5
 - **Related:** `.github/workflows/ci.yml` (the `build` and `e2e` jobs this one borrows from) · `e2e/a11y.spec.ts` (TD-15/TD-24, the accessibility gate this does not replace) · `e2e/auth.setup.ts` and `e2e/fixtures/testUser.ts` (the seeded account and the login flow) · [ADR-0020](../adr/0020-roles-in-the-session-and-four-guards.md) (what a valid session carries) · `docs/AGENT_WORKFLOW.md` _Ratchet, do not flip_ · [ADR-0023](../adr/0023-lighthouse-ci-with-lhci.md) (the runner choice; this spec called it ADR-0021 until 2026-12-16, but that number went to Storybook first)
@@ -81,16 +81,16 @@ None.
 
 ## 8. Acceptance criteria
 
-- [ ] A PR into `main` runs a `lighthouse` job against a production build; a PR that breaks a budget fails it
-- [ ] Each page in §5 is audited three times and asserted on its median run
-- [ ] Assertions cover the performance and best-practices category scores, LCP, CLS and TBT; accessibility is reported, not asserted
-- [ ] The job fails if any audit's final URL differs from the one requested (`checkFinalUrls` has a unit test that fails without it, on a report fixture redirected to `/login`)
-- [ ] The cookie-header builder has a unit test (storage state in, `Cookie` header out; no session cookie → throws)
-- [ ] The `lighthouse-report` artifact is uploaded on success and on failure
-- [ ] No report is uploaded anywhere outside GitHub Actions artifacts
-- [ ] Budgets start at the level `main` passes (the ratchet rule), measured from CI runs, not from a laptop
-- [ ] `pnpm lighthouse` works locally against a running production build, documented in `docs/TESTING.md`
-- [ ] Coverage has not dropped
+- [x] A PR into `main` runs a `lighthouse` job against a production build; a PR that breaks a budget fails it
+- [x] Each page in §5 is audited three times and asserted on its median run
+- [x] Assertions cover the performance and best-practices category scores, LCP, CLS and TBT; accessibility is reported, not asserted
+- [x] The job fails if any audit's final URL differs from the one requested (`checkFinalUrls` has a unit test that fails without it, on a report fixture redirected to `/login`)
+- [x] The cookie-header builder has a unit test (storage state in, `Cookie` header out; no session cookie → throws)
+- [x] The `lighthouse-report` artifact is uploaded on success and on failure
+- [x] No report is uploaded anywhere outside GitHub Actions artifacts
+- [x] Budgets start at the level `main` passes (the ratchet rule), measured from CI runs, not from a laptop
+- [x] `pnpm lighthouse` works locally against a running production build, documented in `docs/TESTING.md`
+- [x] Coverage has not dropped
 
 ## 9. Implementation plan
 
@@ -136,13 +136,11 @@ None.
 - [x] **T2** _(shipped 2026-12-16)_ — `cookieHeader.ts` and `checkFinalUrls.ts`, test first. _(test: unit — a storage state without the session cookie throws; a report fixture whose final URL is `/login` fails the check)_
 - [x] **T3** _(shipped 2026-12-16; config is `lighthouserc.js`, see §11)_ — `login.ts`, `lighthouserc.cjs` with every assertion at `warn`, `pnpm lighthouse`; run locally against `pnpm build && pnpm start` on `.env.test`'s database. _(test: the local run produces three reports, none on `/login`)_
 - [x] **T4** _(shipped 2026-12-16; baseline in §11)_ — The `lighthouse` job in `ci.yml`, still `warn`-only, with the artifact upload. Record the first CI runs' medians per page in §11 as the baseline. _(test: the job is green on the PR and the artifact holds 9 reports)_
-- [ ] **T5** — Assertions to `error` at the baseline with the margins of Q4; `docs/TESTING.md`, `CLAUDE.md` commands, `README.md` highlight; ROADMAP entry ✅. _(test: a throwaway commit that adds a 2 s artificial delay to `/dashboard/dnd5e/spells` fails the job; reverted before merge)_
+- [x] **T5** _(shipped 2026-12-16)_ — Assertions to `error` at the baseline with the margins of Q4; `docs/TESTING.md`, `CLAUDE.md` commands, `README.md` highlight; ROADMAP entry ✅. _(test: a throwaway commit that adds a 2 s artificial delay to `/dashboard/dnd5e/spells` fails the job; reverted before merge)_
 
 ## 11. Outcome
 
-_Fill in at close._
-
-- Shipped: YYYY-MM-DD
+- Shipped: 2026-12-16
 - Baseline (CI median, per page): first CI run, PR #485, 2026-12-16 (ubuntu-latest, desktop preset, Lantern throttling; the job took 2 min 30 s, under the 4–6 min estimate). The artifact held 19 files: 9 reports as JSON and HTML, plus `assertion-results.json`.
 
   | Page                                | Perf | Best practices | A11y (reported) | LCP ms | CLS   | TBT ms |
@@ -151,10 +149,19 @@ _Fill in at close._
   | `/dashboard/dnd5e/admin/spells/new` | 1    | 1              | 0.98            | 227    | 0.000 | 0      |
   | `/dashboard/dnd5e/geography`        | 1    | 1              | 0.98            | 226    | 0.000 | 0      |
 
+  The second run (PR #485's next push) gave LCP 264 / 231 / 256 ms in the same order, spells' accessibility 0.97, everything else equal.
+
+- Budgets (T5, `lighthouserc.js`, all `error`): the baseline is the highest median of six CI runs (two on PR #485, four on PR #489, the delay runs' other pages included), so the gate does not start on a lucky run. Performance and best practices ≥ 0.95 (1 − 0.05); CLS ≤ 0.02 (0 + 0.02); LCP ≤ 337 ms on the spells list, 332 ms on the new-spell form, 307 ms on the map (+ 20%); TBT ≤ 50 ms on every page (see deviations); the document's server response time (TTFB) ≤ 600 ms on every page (see deviations, TD-170).
+
 - Deviations from spec and why:
   - **`lighthouserc.js`, not `lighthouserc.cjs`** (T3). `eslint-config-next`'s file glob leaves `.cjs` out, so its `react-hooks` rule crashed `pnpm lint` on the file; `package.json` has no `"type": "module"`, so `.js` is CommonJS already. `eslint.config.mjs` turns `no-require-imports` off for that one file.
   - **`next start` needs `AUTH_TRUST_HOST=true`** (T3). Auth.js rejects a production server on `localhost` as an untrusted host, and the login never reaches the dashboard. Found on the first local run; the login script failed at its "wait for the dashboard" step, as §5 says it should.
   - **`scripts/lighthouse/paths.ts`** holds the cookie file's path and the base URL (`LIGHTHOUSE_BASE_URL`, default `http://localhost:3000`) for `login.ts`; `lighthouserc.js` repeats the literal path because it is CommonJS and cannot import TypeScript.
   - **`scripts/lighthouse/summary.ts`** (T4) prints each page's per-metric medians to the job log and the job summary: a cloud session cannot download the artifact (the egress proxy refuses it), so without it the baseline could not be read.
   - **Chromium:** `PLAYWRIGHT_CHROMIUM_EXECUTABLE` overrides Playwright's own `executablePath()` in both `login.ts` and `chromePath`, the variable `scripts/cloud-setup.sh` already writes when the Playwright download is blocked.
-- Follow-up debt created: …
+  - **TBT has a 50 ms floor, not baseline + 20%** (T5). The baseline TBT is 0 ms on all three pages, and 20% of 0 is 0: any main-thread task over 50 ms would fail the job, which is noise rather than a regression. 50 ms is still a third of Lighthouse's desktop "good" line (150 ms); local runs saw up to 70 ms on slower hardware.
+  - **A TTFB budget (`server-response-time` ≤ 600 ms), which §8 did not list** (T5). T5's own test showed it is needed: the throwaway 2 s delay in the spells page's Server Component left the job green. Lighthouse's simulated throttling (Lantern) computed LCP at ~265 ms while the observed TTFB and LCP were both ~2 s, so the lab metrics §8 names are blind to server render time — the very regression §1 opens with ("a Server Component that now blocks the first paint"). `server-response-time` is observed, not simulated, and catches it. 600 ms is Lighthouse's own pass line, not a baseline + margin, because the baseline was not measured yet; [TD-170](../TECH_DEBT.md) ratchets it to the CI baseline.
+  - **T5's test, run twice on PR #489.** With only §8's budgets, the throwaway 2 s delay passed (spells LCP 265 ms). With the TTFB budget it failed: `server-response-time` found 2021 ms against ≤ 600 ms on the spells list only, while the other two pages read 31 and 22 ms. The failed run still uploaded `lighthouse-report` (19 files), which is §8's "on failure" criterion. The delay was reverted before merge.
+  - **LCP budgets re-baselined from six runs, not two** (T5). The first budgets used the higher of PR #485's two runs. PR #489's fourth run, after merging `main`, failed on the new-spell form at 277.4 ms against 277: within the spread, not a regression. LCP medians across the six runs were 264–281 ms (spells list), 223–277 ms (new-spell form) and 222–256 ms (map), so two runs had under-sampled a ±25 ms spread. The budgets are now the highest of the six + 20%. If one still flakes on `main`, §5's rule applies: widen it through a named debt item.
+  - **Per-page LCP budgets through `assertMatrix`** (T5). LCP differs per page, so one `assertions` block cannot hold the three budgets; `lhci` then wants `aggregationMethod: "median-run"` on every matrix entry, since it allows no top-level option beside the matrix.
+- Follow-up debt created: [TD-170](../TECH_DEBT.md), ratchet the TTFB budget from Lighthouse's 600 ms pass line to the CI baseline. Two more follow-ups are already written into the spec: making the job a required status check after ~10 green runs on `main` (a branch-protection setting the maintainer changes by hand, §9 Q3), and reusing the `build` job's `.next` instead of building twice (§9 Risks).

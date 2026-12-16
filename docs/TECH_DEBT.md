@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-15
 **What this file is for:** deciding what to work on next. It carries the summary table and the write-ups of items that are **still open** — nothing else. Every closed item's full write-up lives in [`TECH_DEBT_ARCHIVE.md`](./TECH_DEBT_ARCHIVE.md), which is where to look for whether something was already tried and rejected.
 
-**Eight items are open: TD-161 – TD-167**, filed 2026-11-05 with Storybook (ADR-0021) by the last batches of TD-156 (archived), which found them as axe findings. TD-168, found on 2026-12-15 by SPEC-038 T1's phone-width check, was fixed the same day and is archived. Every item the earlier batches found, TD-157 to TD-159, and the two found beside them, TD-155 and TD-160 (an E2E time budget), was filed and closed the same day and is archived with the rest. TD-157, found by batch 1, undid half of TD-155. TD-169 was filed on 2026-12-16 by SPEC-038 T2. The next thing found goes in as TD-170.
+**Nine items are open: TD-161 – TD-167, TD-169 and TD-170**, filed 2026-11-05 with Storybook (ADR-0021) by the last batches of TD-156 (archived), which found them as axe findings. TD-168, found on 2026-12-15 by SPEC-038 T1's phone-width check, was fixed the same day and is archived. Every item the earlier batches found, TD-157 to TD-159, and the two found beside them, TD-155 and TD-160 (an E2E time budget), was filed and closed the same day and is archived with the rest. TD-157, found by batch 1, undid half of TD-155. TD-169 was filed on 2026-12-16 by SPEC-038 T2. TD-170 was filed on 2026-12-16 by SPEC-034 T5. The next thing found goes in as TD-171.
 
 **Scope note.** TD-01 – TD-22 came out of the 2026-07-22 audit; TD-23 onward were found while doing the work, which is why the numbering is chronological rather than thematic. Each item is sized to be completable in one focused session.
 
@@ -103,6 +103,12 @@ Those stories carry `todo`. **Decide** whether each is fixed, or the component i
 **Filed 2026-11-05** by TD-156 batch 4. In `MapPOIPanel`'s form the kind and category `<select>`s sit under a `<label>` with no `htmlFor` (`select-name`), and the empty state's subtitle is `text-gray-400`, 2.6:1. The `Add`, `Edit` and `Empty` stories carry `todo`.
 
 **Fix:** associate the labels (`htmlFor`/`id`), `text-gray-600` on the subtitle.
+
+### TD-170 🟢 The Lighthouse TTFB budget is Lighthouse's pass line, not the CI baseline
+
+**Filed 2026-12-16** by SPEC-034 T5. Simulated LCP turned out blind to server render time (a 2 s delay in a Server Component left it at ~265 ms), so `lighthouserc.js` asserts the document's observed `server-response-time` too. Its budget is 600 ms, Lighthouse's own pass line, because no baseline existed when it was added; the other budgets follow SPEC-034 §9 Q4 (baseline + margin). The job summary's "TTFB ms" column now records the baseline on every run.
+
+**Fix:** after a few green runs on `main`, set `server-response-time` per page to the highest CI median + 20% (with a floor if the medians are a few milliseconds, as TBT has), and record the numbers in SPEC-034 §11.
 
 ### TD-169 🟢 Two filter and attach selects are still the browser's
 

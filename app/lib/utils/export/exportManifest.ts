@@ -24,11 +24,11 @@ const PAGE_TYPES = Object.values(PageType);
  * places and landmarks, which are edited on the map rather than through a
  * page of their own (SPEC-033 §5.5).
  */
-export const EXPORT_DOMAINS: [ExportDomain, ...ExportDomain[]] = [
+export const EXPORT_DOMAINS = [
+  ...PAGE_TYPES,
   "places",
   "landmarks",
-  ...PAGE_TYPES,
-];
+] as ExportDomain[] as [ExportDomain, ...ExportDomain[]];
 
 export type ExportDomain = PageType | "places" | "landmarks";
 

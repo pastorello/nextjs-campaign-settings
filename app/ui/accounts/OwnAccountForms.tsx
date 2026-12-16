@@ -77,7 +77,8 @@ export default function OwnAccountForms({
   };
 
   return (
-    <div className="max-w-lg space-y-8">
+    // SPEC-038 T5: the two cards side by side from `lg`, stacked below.
+    <div className="grid max-w-lg grid-cols-1 items-start gap-8 lg:max-w-5xl lg:grid-cols-2">
       <form
         aria-labelledby="own-account-name"
         className="space-y-3 rounded-lg border border-rule bg-surface-raised p-4"

@@ -2,11 +2,8 @@ import { test, expect } from "@playwright/test";
 
 import messages from "@/messages/it.json";
 
-import {
-  fillTemplate as fill,
-  signIn,
-  signedOutPage,
-} from "./helpers/accounts";
+import { signIn, signedOutPage } from "./helpers/accounts";
+import { chooseRowAction } from "./helpers/rowActions";
 
 const t = messages.accounts;
 
@@ -62,9 +59,7 @@ test.describe("accounts", () => {
       expect(domains?.status()).toBe(200);
 
       // The hand-performed reset (SPEC-022 §9).
-      await row
-        .getByRole("button", { name: fill(t.page.setPassword, { name }) })
-        .click();
+      await chooseRowAction(page, row, t.page.menu.setPassword);
       await page
         .getByRole("dialog")
         .getByLabel(t.page.password, { exact: true })
@@ -79,9 +74,7 @@ test.describe("accounts", () => {
       await expect(player).toHaveURL(/\/dashboard\/dnd5e$/);
 
       // Disabled: the open session ends, and signing in again fails.
-      await row
-        .getByRole("button", { name: fill(t.page.disable, { name }) })
-        .click();
+      await chooseRowAction(page, row, t.page.menu.disable);
       await expect(row).toContainText(t.statuses.inactive);
       await player.goto("/dashboard/dnd5e");
       await expect(player).toHaveURL(/\/login/);
@@ -94,9 +87,7 @@ test.describe("accounts", () => {
       await page.goto("/dashboard/dnd5e/admin/accounts");
       const leftover = page.getByRole("row", { name: new RegExp(name) });
       if (await leftover.count()) {
-        await leftover
-          .getByRole("button", { name: fill(t.page.delete, { name }) })
-          .click();
+        await chooseRowAction(page, leftover, t.page.menu.delete);
         await page
           .getByRole("dialog")
           .getByRole("button", { name: t.page.confirmDelete })
@@ -141,9 +132,7 @@ test.describe("accounts", () => {
       const row = page.getByRole("row", { name: new RegExp(name) });
       await expect(row).toContainText(messages.accounts.roles.dm);
       await expect(row).toContainText(t.statuses.inactive);
-      await row
-        .getByRole("button", { name: fill(t.page.activate, { name }) })
-        .click();
+      await chooseRowAction(page, row, t.page.menu.activate);
       await expect(row).toContainText(t.statuses.active);
 
       await signIn(newcomer, email, password);
@@ -153,9 +142,7 @@ test.describe("accounts", () => {
       await page.goto("/dashboard/dnd5e/admin/accounts");
       const leftover = page.getByRole("row", { name: new RegExp(name) });
       if (await leftover.count()) {
-        await leftover
-          .getByRole("button", { name: fill(t.page.delete, { name }) })
-          .click();
+        await chooseRowAction(page, leftover, t.page.menu.delete);
         await page
           .getByRole("dialog")
           .getByRole("button", { name: t.page.confirmDelete })
@@ -170,13 +157,7 @@ test.describe("accounts", () => {
     const self = page.getByRole("row", {
       name: new RegExp(t.page.you.replace(/[()]/g, "\\$&")),
     });
-    const selfName = (await self.getByRole("rowheader").innerText())
-      .replace(t.page.you, "")
-      .trim();
-
-    await self
-      .getByRole("button", { name: fill(t.page.disable, { name: selfName }) })
-      .click();
+    await chooseRowAction(page, self, t.page.menu.disable);
 
     await expect(
       page.getByText(messages.common.fieldErrors.lastActiveDm)

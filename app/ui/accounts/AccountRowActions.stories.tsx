@@ -9,7 +9,8 @@ import AccountRowActions from "./AccountRowActions";
 
 /**
  * One account's actions: edit, set a password, disable or activate, delete
- * (SPEC-022 T3). Each button names the account.
+ * (SPEC-022 T3). "Modifica" is a button, the rest sit in the "⋯" menu
+ * (SPEC-038 T5); both name the account.
  */
 const meta = {
   component: AccountRowActions,
@@ -27,6 +28,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** "Modifica" stays a button; the rest open from the "⋯" menu (SPEC-038 T5). */
+async function choose(
+  userEvent: { click: (element: Element) => Promise<void> },
+  item: string
+) {
+  await userEvent.click(
+    screen.getByRole("button", { name: "Altre azioni per Tobia Ferri" })
+  );
+  await userEvent.click(await screen.findByRole("menuitem", { name: item }));
+}
+
 export const Active: Story = {};
 
 export const Inactive: Story = {
@@ -34,8 +46,8 @@ export const Inactive: Story = {
   beforeEach: () => {
     mocked(setAccountActive).mockResolvedValue({ ok: true });
   },
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: /Attiva/ }));
+  play: async ({ userEvent }) => {
+    await choose(userEvent, "Riattiva");
     await waitFor(() =>
       expect(setAccountActive).toHaveBeenCalledWith({
         id: "player-1",
@@ -70,10 +82,8 @@ export const PasswordDialogRefused: Story = {
       errors: { password: [{ key: "tooShort", values: { minimum: 8 } }] },
     });
   },
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: /Nuova password per/ })
-    );
+  play: async ({ userEvent }) => {
+    await choose(userEvent, "Nuova password");
     await userEvent.type(await screen.findByLabelText("Password"), "x");
     await userEvent.click(screen.getByRole("button", { name: "Salva" }));
     await waitFor(() => expect(setAccountPassword).toHaveBeenCalled());
@@ -84,8 +94,8 @@ export const DeleteDialog: Story = {
   beforeEach: () => {
     mocked(deleteAccount).mockResolvedValue({ ok: true });
   },
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: /Elimina/ }));
+  play: async ({ userEvent }) => {
+    await choose(userEvent, "Elimina…");
     await expect(await screen.findByRole("dialog")).toBeVisible();
   },
 };

@@ -17,6 +17,7 @@ import { useRouter } from "@/i18n/navigation";
 import BaseButton from "@/app/ui/buttons/BaseButton";
 import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
 import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+import ActionsMenu from "@/app/ui/components/ActionsMenu";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import Modal from "@/app/ui/components/Modal";
 import Select from "@/app/ui/forms/inputs/Select";
@@ -27,8 +28,10 @@ type Dialog = "edit" | "password" | "delete" | null;
 /**
  * One account's actions on the accounts page (SPEC-022 T3): edit its name
  * and role, set its password (the hand-performed reset, §9), disable or
- * activate it, and delete it. Each button names the account, since a row of
- * identical "Edit" buttons tells a screen reader nothing. The last-DM
+ * activate it, and delete it. "Modifica" stays a button; the rest sit in the
+ * row's "⋯" menu, "Elimina…" last in `danger` (SPEC-038 T5). The button and
+ * the menu both name the account, since a row of identical "Edit" buttons
+ * tells a screen reader nothing. The last-DM
  * refusals come back from the server and are shown as they are.
  */
 export default function AccountRowActions({ account }: { account: Account }) {
@@ -88,7 +91,7 @@ export default function AccountRowActions({ account }: { account: Account }) {
   };
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex items-center gap-2">
       <BaseButton
         size={ButtonSize.small}
         variant={ButtonVariant.secondary}
@@ -96,36 +99,36 @@ export default function AccountRowActions({ account }: { account: Account }) {
       >
         {t("page.edit", { name: account.name })}
       </BaseButton>
-      <BaseButton
-        size={ButtonSize.small}
-        variant={ButtonVariant.secondary}
-        onClick={() => open("password")}
-      >
-        {t("page.setPassword", { name: account.name })}
-      </BaseButton>
-      <BaseButton
-        size={ButtonSize.small}
-        variant={ButtonVariant.secondary}
-        disabled={busy}
-        onClick={() =>
-          void run(
-            () => setAccountActive({ id: account.id, active: !account.active }),
-            account.active ? t("page.disabled") : t("page.activated"),
-            { inDialog: false }
-          )
-        }
-      >
-        {account.active
-          ? t("page.disable", { name: account.name })
-          : t("page.activate", { name: account.name })}
-      </BaseButton>
-      <BaseButton
-        size={ButtonSize.small}
-        variant={ButtonVariant.ghostDanger}
-        onClick={() => open("delete")}
-      >
-        {t("page.delete", { name: account.name })}
-      </BaseButton>
+      <ActionsMenu
+        label={tRoot("common.table.moreActions", { name: account.name })}
+        items={[
+          {
+            key: "password",
+            label: t("page.menu.setPassword"),
+            onSelect: () => open("password"),
+          },
+          {
+            key: "active",
+            label: account.active
+              ? t("page.menu.disable")
+              : t("page.menu.activate"),
+            disabled: busy,
+            onSelect: () =>
+              void run(
+                () =>
+                  setAccountActive({ id: account.id, active: !account.active }),
+                account.active ? t("page.disabled") : t("page.activated"),
+                { inDialog: false }
+              ),
+          },
+          {
+            key: "delete",
+            label: t("page.menu.delete"),
+            onSelect: () => open("delete"),
+            danger: true,
+          },
+        ]}
+      />
 
       <Modal
         isOpen={dialog === "edit"}

@@ -2843,7 +2843,13 @@
       "passwordSet": "Password set. Tell it to {name}.",
       "disabled": "Account disabled.",
       "activated": "Account activated.",
-      "deleted": "Account deleted."
+      "deleted": "Account deleted.",
+      "menu": {
+        "setPassword": "New password",
+        "disable": "Disable",
+        "activate": "Reactivate",
+        "delete": "Delete…"
+      }
     },
     "roles": {
       "dm": "DM",
@@ -2855,7 +2861,7 @@
     },
     "failed": "That did not work. Try again.",
     "signUp": {
-      "title": "Request a DM account",
+      "title": "DM account",
       "intro": "An active DM has to activate the account before you can sign in.",
       "name": "Name",
       "email": "Email",

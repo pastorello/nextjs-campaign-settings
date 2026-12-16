@@ -1,3 +1,5 @@
+import type { ZodType } from "zod";
+
 import PageType from "@/app/lib/definitions/types/PageType";
 import dhClassFeatureMeta from "@/app/lib/config/daggerheart/dhClassFeatureMeta";
 import dhSubclassFeatureMeta from "@/app/lib/config/daggerheart/dhSubclassFeatureMeta";
@@ -18,11 +20,19 @@ export interface InlineCollection {
   key: string;
   /** The row's columns, from its meta. */
   fields: string[];
+  /** Each column's validator, from the same meta: what an import checks. */
+  validators: Record<string, ZodType>;
 }
 
-const collection = (key: string, meta: object): InlineCollection => ({
+const collection = (
+  key: string,
+  meta: Record<string, { validator: ZodType }>
+): InlineCollection => ({
   key,
   fields: Object.keys(meta),
+  validators: Object.fromEntries(
+    Object.entries(meta).map(([field, { validator }]) => [field, validator])
+  ),
 });
 
 /**

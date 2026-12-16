@@ -65,5 +65,7 @@ test("a place chosen in the side list opens its popover", async ({ page }) => {
     .getByRole("button", { name: messages.geography.removeLandmark.confirm })
     .click();
   await expect(popover).not.toBeVisible();
-  await expect(placeList.getByText(list.noMatches)).toBeVisible();
+  // The list no longer holds it ("no match", or "no places" on a map that
+  // had only this one).
+  await expect(row).toHaveCount(0);
 });

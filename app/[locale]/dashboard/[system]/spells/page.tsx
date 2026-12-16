@@ -19,6 +19,8 @@ export default async function Page(props: {
   searchParams?: Promise<SearchParams>;
 }) {
   const { system } = await props.params;
+  // THROWAWAY (SPEC-034 T5 test): a 2 s delay that the Lighthouse job must fail on. Reverted before merge.
+  await new Promise((resolve) => setTimeout(resolve, 2000));
   const t = await getTranslations("spells.page");
   const searchParams = await props.searchParams;
   const itemCount = await getSpellsCount(searchParams ?? {});

@@ -100,6 +100,17 @@ export default tseslint.config(
     extends: [tseslint.configs.disableTypeChecked],
   },
 
+  // `lhci` loads its config with `require()`, so lighthouserc.js is CommonJS
+  // and reads Node built-ins and Playwright's Chromium path the same way
+  // (SPEC-034). It is `.js`, not `.cjs`, because eslint-config-next's file
+  // glob leaves `.cjs` out and its rules then crash on a missing plugin.
+  {
+    files: ["lighthouserc.js"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+    },
+  },
+
   // `vi.mocked(prisma.spells.findUnique)` and `expect(prisma.spells.delete)`
   // tear a method off its object, which is exactly what `unbound-method`
   // exists to catch — for a *real* class instance, losing that receiver loses

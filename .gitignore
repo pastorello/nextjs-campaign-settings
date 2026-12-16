@@ -57,3 +57,7 @@ export-*.json
 
 # Storybook (ADR-0021)
 /storybook-static
+
+# Lighthouse CI (SPEC-034): reports, and the session cookie login.ts writes
+/.lighthouseci/
+/.lighthouse-auth/

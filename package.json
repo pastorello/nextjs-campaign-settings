@@ -22,6 +22,7 @@
     "test:storybook": "vitest run --project storybook",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
+    "lighthouse": "tsx scripts/lighthouse/login.ts && lhci collect && tsx scripts/lighthouse/checkFinalUrls.ts && lhci assert",
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build",
     "db:import": "tsx --env-file-if-exists=.env app/seed/importLibrary.ts"
@@ -73,6 +74,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.17.0",
     "@playwright/test": "^1.66.0",
     "@storybook/addon-a11y": "11.0.4",
     "@storybook/addon-docs": "11.0.4",

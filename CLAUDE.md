@@ -60,6 +60,7 @@ pnpm storybook          # Storybook on :6006 (ADR-0021)
 pnpm format:check       # prettier --check .    — MUST pass
 pnpm test:e2e           # playwright test       — MUST pass
 pnpm test:e2e:ui        # playwright test --ui
+pnpm lighthouse         # Lighthouse budgets against a running production build (SPEC-034)
 pnpm db:seed            # prisma db seed
 pnpm db:studio          # prisma studio
 docker-compose up       # Postgres on :5432

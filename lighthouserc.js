@@ -11,9 +11,8 @@
 // AUTH_TRUST_HOST: Auth.js refuses `next start` on localhost without it
 // (UntrustedHost), and the login then never reaches the dashboard.
 //
-// Every assertion is `warn` until SPEC-034 T5 sets budgets from the first CI
-// baseline (the ratchet rule). Accessibility is reported, never asserted:
-// e2e/a11y.spec.ts is the gate (SPEC-034 §9 Q5).
+// Budgets are `error` since SPEC-034 T5 (see `assert` below). Accessibility
+// is reported, never asserted: e2e/a11y.spec.ts is the gate (SPEC-034 §9 Q5).
 const { readFileSync } = require("node:fs");
 
 const BASE_URL = (
@@ -62,15 +61,47 @@ module.exports = {
       },
     },
     assert: {
-      // Median of the three runs per URL.
-      aggregationMethod: "median-run",
-      assertions: {
-        "categories:performance": ["warn", { minScore: 0.9 }],
-        "categories:best-practices": ["warn", { minScore: 0.9 }],
-        "largest-contentful-paint": ["warn", { maxNumericValue: 2500 }],
-        "cumulative-layout-shift": ["warn", { maxNumericValue: 0.1 }],
-        "total-blocking-time": ["warn", { maxNumericValue: 200 }],
-      },
+      // Budgets from SPEC-034 §11's CI baseline (the higher of the first two
+      // runs' medians, PR #485) with §9 Q4's margins: category scores at the
+      // baseline − 0.05, LCP at the baseline + 20%, CLS at the baseline + 0.02.
+      // TBT's baseline is 0 ms, where + 20% is still 0, so it has a 50 ms
+      // floor instead (§11). Tighten through a debt item; loosen only in the
+      // PR that makes a page heavier, saying why.
+      assertMatrix: [
+        {
+          matchingUrlPattern: ".*",
+          // Median of the three runs per URL. lhci takes no top-level option
+          // beside assertMatrix, so each entry names it.
+          aggregationMethod: "median-run",
+          assertions: {
+            "categories:performance": ["error", { minScore: 0.95 }],
+            "categories:best-practices": ["error", { minScore: 0.95 }],
+            "cumulative-layout-shift": ["error", { maxNumericValue: 0.02 }],
+            "total-blocking-time": ["error", { maxNumericValue: 50 }],
+          },
+        },
+        {
+          matchingUrlPattern: "/dashboard/dnd5e/spells$",
+          aggregationMethod: "median-run",
+          assertions: {
+            "largest-contentful-paint": ["error", { maxNumericValue: 322 }],
+          },
+        },
+        {
+          matchingUrlPattern: "/dashboard/dnd5e/admin/spells/new$",
+          aggregationMethod: "median-run",
+          assertions: {
+            "largest-contentful-paint": ["error", { maxNumericValue: 277 }],
+          },
+        },
+        {
+          matchingUrlPattern: "/dashboard/dnd5e/geography$",
+          aggregationMethod: "median-run",
+          assertions: {
+            "largest-contentful-paint": ["error", { maxNumericValue: 307 }],
+          },
+        },
+      ],
     },
     // No `upload`: reports stay in .lighthouseci/ and, in CI, the
     // lighthouse-report artifact — never temporary-public-storage (ADR-0023).

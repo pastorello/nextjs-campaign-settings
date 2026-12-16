@@ -126,6 +126,7 @@ pnpm test:coverage  # vitest run --project unit --coverage
 pnpm test:storybook # every story as a browser test (ADR-0021)
 pnpm test:e2e       # playwright test
 pnpm test:e2e:ui    # playwright test --ui
+pnpm lighthouse     # Lighthouse budgets against a running production build (docs/TESTING.md)
 pnpm storybook      # Storybook on http://localhost:6006
 pnpm storybook:build # static Storybook in storybook-static/
 pnpm db:seed        # seed demo data

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { strToU8, zipSync } from "fflate";
+import sharp from "sharp";
 
 import { auth } from "@/auth";
 import { UnauthorizedError } from "@/app/lib/auth/requireDm";
@@ -35,14 +36,24 @@ const empty = <T>(value: () => T) =>
     Object.values(PageType).map((p) => [p, value()])
   ) as Record<PageType, T>;
 
-const archive = () =>
+const archive = (withImages = false) =>
   buildSettingArchive({
     data: {
       domains: {
         ...empty(() => []),
         [PageType.Faction]: [
-          { id: 1, name: "Gilda", description: "", imageId: null },
-          { id: 2, name: "Mano", description: "", imageId: null },
+          {
+            id: 1,
+            name: "Gilda",
+            description: "",
+            imageId: withImages ? 7 : null,
+          },
+          {
+            id: 2,
+            name: "Mano",
+            description: "",
+            imageId: withImages ? 8 : null,
+          },
         ],
       },
       places: [
@@ -56,12 +67,29 @@ const archive = () =>
         },
       ],
       landmarks: [],
-      images: [],
+      images: withImages
+        ? [7, 8].map((id) => ({
+            id,
+            displayKey: id === 7 ? "good.webp" : "bad.webp",
+            mimeType: "image/webp",
+            width: 8,
+            height: 8,
+          }))
+        : [],
       bundles: empty(() => ({})),
     },
     t: (key) => key,
     exportedAt: new Date("2026-12-16T18:00:00Z"),
-    readRecordImage: () => Promise.resolve(null),
+    readRecordImage: async (key) =>
+      key === "good.webp"
+        ? new Uint8Array(
+            await sharp({
+              create: { width: 8, height: 8, channels: 3, background: "#468" },
+            })
+              .png()
+              .toBuffer()
+          )
+        : new TextEncoder().encode("not an image"),
     readMapImage: () => Promise.resolve(null),
   });
 
@@ -113,6 +141,15 @@ describe("previewSettingImport (SPEC-033 T4)", () => {
       where: { name: { in: ["Gilda", "Mano"] } },
       select: { name: true },
     });
+  });
+
+  it("names the image the import would refuse, before anything is written", async () => {
+    const result = await previewSettingImport(form(await archive(true)));
+
+    expect(result.ok && result.summary.missingImages).toEqual([
+      "images/records/bad.webp",
+    ]);
+    expect(put).not.toHaveBeenCalled();
   });
 
   it("writes nothing: no image is stored", async () => {

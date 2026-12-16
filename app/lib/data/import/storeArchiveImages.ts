@@ -3,6 +3,7 @@ import sharp from "sharp";
 import type StoredRecordImage from "@/app/lib/definitions/interfaces/images/StoredRecordImage";
 import type ImageStore from "@/app/lib/storage/ImageStore";
 import storeRecordImage from "@/app/lib/storage/storeRecordImage";
+import processRecordImage from "@/app/lib/storage/processRecordImage";
 import { MAX_IMAGE_BYTES } from "@/app/lib/storage/imageUploadRules";
 import type { SettingArchive } from "@/app/lib/import/readSettingArchive";
 
@@ -40,6 +41,37 @@ async function mapContentType(bytes: Buffer): Promise<string | null> {
   }
 }
 
+/** A map's content type if the map upload would take it, else `null`. */
+async function acceptedMapType(bytes: Buffer): Promise<string | null> {
+  return bytes.byteLength > MAX_IMAGE_BYTES ? null : mapContentType(bytes);
+}
+
+/**
+ * The archive paths of the images the import would refuse, found without
+ * storing anything (the dry run, §5 Import step 1): each record image is run
+ * through `processRecordImage` — decoded and re-encoded in memory, exactly
+ * as the import will — and each map is sniffed as the map upload does. So
+ * the summary names a broken image before the DM confirms. It costs one
+ * decode per image; the DM chose that over finding out afterwards.
+ */
+export async function checkArchiveImages(
+  archive: SettingArchive
+): Promise<string[]> {
+  const rejected: string[] = [];
+  for (const image of archive.images) {
+    const bytes = archive.imageFiles.get(image.file);
+    if (bytes === undefined) continue;
+    const result = await processRecordImage(Buffer.from(bytes));
+    if (!result.ok) rejected.push(image.file);
+  }
+  for (const [key, bytes] of archive.mapFiles) {
+    if ((await acceptedMapType(Buffer.from(bytes))) === null) {
+      rejected.push(`images/maps/${key}`);
+    }
+  }
+  return rejected;
+}
+
 /**
  * Stores an archive's images through the upload pipelines (SPEC-033 T6, §5
  * Import step 6), before the import's transaction opens: a record image is
@@ -74,10 +106,7 @@ export default async function storeArchiveImages(
     }
     for (const [key, bytes] of archive.mapFiles) {
       const buffer = Buffer.from(bytes);
-      const contentType =
-        buffer.byteLength > MAX_IMAGE_BYTES
-          ? null
-          : await mapContentType(buffer);
+      const contentType = await acceptedMapType(buffer);
       if (contentType === null) {
         stored.rejected.push(`images/maps/${key}`);
         continue;

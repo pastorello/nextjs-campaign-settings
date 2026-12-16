@@ -173,4 +173,4 @@ One task, one PR, merged before the next. **Started by the DM on 2026-11-04.**
 
 ## 11. Outcome
 
-Shipped 2026-12-16 as specified. Export: a record or list as Markdown (T1), the whole setting as one zip (T3, ADR-0024). Import: read safely with a dry run (T4), written in one transaction that always creates (T5), images through the upload pipelines and a page for it (T6). Two things were left for the DM: the DPCGL attribution wording for Daggerheart SRD references in `NOTICE.md` (T3). The DM later chose (2026-12-16) to have the dry run decode images too, so a refused image is named before the import.
+Shipped 2026-12-16 as specified. Export: a record or list as Markdown (T1), the whole setting as one zip (T3, ADR-0024). Import: read safely with a dry run (T4), written in one transaction that always creates (T5), images through the upload pipelines and a page for it (T6). Two things were left for the DM, both settled on 2026-12-16: the DPCGL attribution in `NOTICE.md` for Daggerheart SRD references (T3) is the licence's standard statement, and the dry run decodes images too, so a refused image is named before the import.

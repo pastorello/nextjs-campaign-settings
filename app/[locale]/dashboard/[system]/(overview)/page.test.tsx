@@ -37,6 +37,9 @@ const redirect = vi.fn((..._args: unknown[]) => {
 });
 vi.mock("@/i18n/navigation", () => ({
   redirect: (...args: unknown[]) => redirect(...args),
+  // localePrefix "as-needed": the default locale is unprefixed.
+  getPathname: ({ href, locale }: { href: string; locale: string }) =>
+    locale === "it" ? href : `/${locale}${href}`,
 }));
 
 import Page, { dynamic } from "./page";
@@ -93,6 +96,15 @@ describe("dashboard overview Page", () => {
     expect(link).toHaveAttribute("download");
   });
 
+  it("offers the DM the import page (SPEC-033 T6)", async () => {
+    render(await Page(props()));
+
+    expect(screen.getByRole("link", { name: "action" })).toHaveAttribute(
+      "href",
+      "/dashboard/dnd5e/import"
+    );
+  });
+
   it("offers a player no setting export", async () => {
     getViewer.mockResolvedValue(
       player({ id: 4, title: "Rovine", system: "dnd5e" })
@@ -102,6 +114,9 @@ describe("dashboard overview Page", () => {
 
     expect(
       screen.queryByRole("link", { name: "setting" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "action" })
     ).not.toBeInTheDocument();
   });
 

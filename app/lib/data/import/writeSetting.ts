@@ -18,6 +18,7 @@ import {
   relationFields,
 } from "@/app/lib/import/importRelations";
 import IMPORT_ORDER, { placesByDepth } from "@/app/lib/import/importOrder";
+import type { StoredArchiveImages } from "./storeArchiveImages";
 
 type Tx = Prisma.TransactionClient;
 type Data = Record<string, unknown>;
@@ -234,6 +235,13 @@ export interface WriteSettingOptions {
    * could not show.
    */
   existingRootId: number | null;
+  /**
+   * The archive's images, already through the upload pipelines
+   * (`storeArchiveImages`): a record's or place's image gets a new
+   * `recordImage` row from its stored keys, a place's map its new key. An
+   * image not here — missing, refused — leaves the field empty.
+   */
+  images?: Pick<StoredArchiveImages, "records" | "maps">;
 }
 
 const hasLinks = (value: unknown): value is string =>
@@ -252,7 +260,8 @@ const richTextKeys = (pageType: PageType) =>
  * then `IMPORT_ORDER`. A second pass, once every row exists, creates the
  * inline collections and rewrites the record links inside formatted text
  * to the new ids — a link to a record that is not in the file becomes its
- * plain text. Images are not written here (T6): records arrive without them.
+ * plain text. Images were stored before the transaction (T6); here each
+ * gets its `recordImage` row, and each map its new key.
  *
  * Assumes `checkArchiveRelations` passed: every id it remaps is in the
  * table, so a lookup that misses is a bug, and throws, rolling back.
@@ -260,7 +269,7 @@ const richTextKeys = (pageType: PageType) =>
 export default async function writeSetting(
   tx: Tx,
   archive: SettingArchive,
-  { existingRootId }: WriteSettingOptions
+  { existingRootId, images }: WriteSettingOptions
 ): Promise<IdMaps> {
   const maps: IdMaps = new Map();
   const mapOf = (domain: ExportDomain) => {
@@ -277,6 +286,18 @@ export default async function writeSetting(
       throw new Error(`writeSetting: ${domain} ${id} has not been created`);
     }
     return next;
+  };
+
+  /** A new `recordImage` row for an archive image id, if it was stored. */
+  const imageFor = async (oldId: unknown): Promise<number | null> => {
+    const image =
+      typeof oldId === "number" ? images?.records.get(oldId) : undefined;
+    if (image === undefined) return null;
+    const { id } = await tx.recordImage.create({
+      data: image,
+      select: { id: true },
+    });
+    return id;
   };
 
   // --- Pass 1: every row, in dependency order -----------------------------
@@ -302,6 +323,11 @@ export default async function writeSetting(
         mapInitialZoom: place.mapInitialZoom,
         gridColumns: place.gridColumns,
         gridScale: place.gridScale,
+        imageId: await imageFor(place.imageId),
+        mapImage:
+          place.mapImage === null
+            ? null
+            : (images?.maps.get(place.mapImage) ?? null),
       },
       select: { id: true },
     });
@@ -323,10 +349,10 @@ export default async function writeSetting(
   }
   for (const pageType of IMPORT_ORDER) {
     for (const record of archive.records[pageType]) {
-      const { id } = await CREATE[pageType](
-        tx,
-        recordData(pageType, record, remap)
-      );
+      const data = recordData(pageType, record, remap);
+      const imageId = await imageFor(record.fields.imageId);
+      if (imageId !== null) data.imageId = imageId;
+      const { id } = await CREATE[pageType](tx, data);
       mapOf(pageType).set(record.id, id);
     }
   }

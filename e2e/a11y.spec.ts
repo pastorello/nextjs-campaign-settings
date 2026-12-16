@@ -115,6 +115,8 @@ const PAGES = [
   // always lists at least the signed-in DM.
   "/dashboard/dnd5e/account",
   "/dashboard/dnd5e/admin/accounts",
+  // SPEC-033 T6: the setting import, before an archive is chosen.
+  "/dashboard/dnd5e/import",
   // SPEC-022 T4: the logged-out DM sign-up, reachable signed in as well.
   "/signup",
 ];

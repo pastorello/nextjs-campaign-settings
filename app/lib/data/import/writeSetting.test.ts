@@ -244,10 +244,41 @@ describe("writeSetting (SPEC-033 T5)", () => {
     for (const [name, rows] of tables) {
       for (const row of rows) {
         expect(row.id, name).toBeGreaterThanOrEqual(1000);
-        expect(row, name).not.toHaveProperty("imageId");
-        expect(row, name).not.toHaveProperty("mapImage");
+        expect(row.imageId ?? null, name).toBeNull();
+        expect(row.mapImage ?? null, name).toBeNull();
       }
     }
+  });
+
+  it("gives a stored image a new row and a map its new key (T6)", async () => {
+    const { tx, table } = fakeTx();
+    const stored = {
+      displayKey: "d.webp",
+      thumbKey: "t.webp",
+      mimeType: "image/webp",
+      width: 4,
+      height: 4,
+    };
+    const value = archive();
+    value.places[0]!.imageId = 12;
+    await writeSetting(tx, value, {
+      existingRootId: null,
+      images: {
+        records: new Map([[11, stored]]),
+        maps: new Map([["kang.png", "new-key.png"]]),
+      },
+    });
+
+    const images = table("recordImage");
+    expect(images).toEqual([{ ...stored, id: expect.any(Number) as number }]);
+    expect(table("npc")[0]!.imageId).toBe(images[0]!.id);
+    const [kang, citta] = [
+      table("zone").find((z) => z.title === "Kang")!,
+      table("zone").find((z) => z.title === "Città")!,
+    ];
+    expect(kang.mapImage).toBe("new-key.png");
+    // Image 12 was not stored (missing or refused): the place has none.
+    expect(citta.imageId).toBeNull();
   });
 
   it("rewrites record links to the new ids, and a link out of the file to plain text", async () => {

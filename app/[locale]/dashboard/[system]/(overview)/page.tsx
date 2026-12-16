@@ -8,7 +8,7 @@ import { isGameSystem } from "@/app/lib/definitions/GameSystem";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
 import getViewer from "@/app/lib/auth/getViewer";
 import { dashboardPath } from "@/i18n/dashboardPath";
-import { redirect } from "@/i18n/navigation";
+import { getPathname, redirect } from "@/i18n/navigation";
 import fetchNextSession from "@/app/lib/data/campaigns/fetchNextSession";
 import fetchDateSystems from "@/app/lib/data/calendar/fetchDateSystems";
 import readDisplayDateSystemId from "@/app/lib/data/calendar/readDisplayDateSystemId";
@@ -17,7 +17,10 @@ import NextSessionCard from "@/app/ui/dashboard/NextSessionCard";
 import BaseButton from "@/app/ui/buttons/BaseButton";
 import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
 import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
-import { ArrowDownTrayIcon } from "@heroicons/react/24/outline";
+import {
+  ArrowDownTrayIcon,
+  ArrowUpTrayIcon,
+} from "@heroicons/react/24/outline";
 
 // The cards below are live record counts. Without this the page has no dynamic
 // input — no searchParams, no cookies — so Next prerenders it at build time and
@@ -49,6 +52,7 @@ export default async function Page(
 
   const t = await getTranslations("common.dashboard");
   const tExport = await getTranslations("common.export");
+  const tImport = await getTranslations("common.import");
 
   // SPEC-037 T5: the overview leads with the next session of the most
   // recently updated campaign. Campaigns are the DM's working material, so a
@@ -61,17 +65,34 @@ export default async function Page(
       <PageHeader
         subtitle={t("subtitle")}
         actions={
-          // SPEC-033 T3: the whole setting as one zip, the DM's alone.
+          // SPEC-033: the whole setting as one zip, out (T3) and in (T6),
+          // the DM's alone.
           viewer?.kind === "dm" && (
-            <BaseButton
-              to={`/api/export?locale=${locale}`}
-              download
-              size={ButtonSize.small}
-              variant={ButtonVariant.secondary}
-            >
-              <ArrowDownTrayIcon className="mr-1 h-4 w-4" aria-hidden="true" />
-              {tExport("setting")}
-            </BaseButton>
+            <>
+              <BaseButton
+                to={getPathname({
+                  href: dashboardPath(system, "/import"),
+                  locale,
+                })}
+                size={ButtonSize.small}
+                variant={ButtonVariant.secondary}
+              >
+                <ArrowUpTrayIcon className="mr-1 h-4 w-4" aria-hidden="true" />
+                {tImport("action")}
+              </BaseButton>
+              <BaseButton
+                to={`/api/export?locale=${locale}`}
+                download
+                size={ButtonSize.small}
+                variant={ButtonVariant.secondary}
+              >
+                <ArrowDownTrayIcon
+                  className="mr-1 h-4 w-4"
+                  aria-hidden="true"
+                />
+                {tExport("setting")}
+              </BaseButton>
+            </>
           )
         }
       >

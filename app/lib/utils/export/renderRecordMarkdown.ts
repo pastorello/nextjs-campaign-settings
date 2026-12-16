@@ -1,49 +1,32 @@
 import { ReactNode } from "react";
 
-import pagesConfig from "@/app/lib/config/pagesConfig";
 import { fieldMeta } from "@/app/lib/config/pageMetaFields";
 import PageType from "@/app/lib/definitions/types/PageType";
 import ControlType from "@/app/lib/definitions/types/ControlType";
 import ListItem from "@/app/lib/definitions/interfaces/ListItem";
 import type OptionBundle from "@/app/lib/definitions/types/OptionBundle";
-import type {
-  MetaDisplayValue,
-  OptionTableName,
-} from "@/app/lib/definitions/interfaces/meta/PageMeta";
+import type { MetaDisplayValue } from "@/app/lib/definitions/interfaces/meta/PageMeta";
 import resolveFieldValue from "../data/resolveFieldValue";
 import htmlToMarkdown, { plainTextToMarkdown } from "./htmlToMarkdown";
 import { escapeInline } from "./markdownText";
+import exportFields from "./exportFields";
 
 // A translator, as returned by next-intl's `getTranslations`.
 type Translator = (key: string) => string;
-
-/**
- * The fields a reveal reads its campaigns from. Campaigns are campaign
- * material and a reveal is about who sees what: both stay out of an export
- * (SPEC-033 §3).
- */
-const CAMPAIGN_TABLES: ReadonlySet<OptionTableName> = new Set([
-  "campaign",
-  "dnd5eCampaign",
-]);
 
 /** The id names nothing outside the install; the name is the title. */
 const NOT_A_FIELD: ReadonlySet<string> = new Set(["id", "name"]);
 
 /**
- * The fields of a record's Markdown, in its page's order (`pagesConfig`) —
+ * The fields of a record's Markdown, in its page's order (`exportFields`) —
  * so a field added to a page is exported with no change here (SPEC-033 §5.3).
  * The image is left out: it travels as a file in the setting's archive (T3).
  */
 export function markdownFields(pageType: PageType): string[] {
-  return pagesConfig[pageType].fields.filter((key) => {
-    const meta = fieldMeta[key];
-    if (meta === undefined || NOT_A_FIELD.has(key)) return false;
-    if (meta.controlType === ControlType.Image) return false;
-    return (
-      meta.optionTable === undefined || !CAMPAIGN_TABLES.has(meta.optionTable)
-    );
-  });
+  return exportFields(pageType).filter(
+    (key) =>
+      !NOT_A_FIELD.has(key) && fieldMeta[key]?.controlType !== ControlType.Image
+  );
 }
 
 /** A record's name, its title in every export. */

@@ -4,7 +4,10 @@ import { describe, expect, it, vi } from "vitest";
 import type ImageStore from "@/app/lib/storage/ImageStore";
 import type { SettingArchive } from "@/app/lib/import/readSettingArchive";
 import PageType from "@/app/lib/definitions/types/PageType";
-import storeArchiveImages, { discardArchiveImages } from "./storeArchiveImages";
+import storeArchiveImages, {
+  checkArchiveImages,
+  discardArchiveImages,
+} from "./storeArchiveImages";
 
 function memoryStore() {
   const files = new Map<string, string>();
@@ -110,5 +113,13 @@ describe("storeArchiveImages (SPEC-033 T6)", () => {
     map.remove.mockRejectedValueOnce(new Error("gone"));
     await expect(discardArchiveImages(stored, stores)).resolves.toBeUndefined();
     expect(record.files.size).toBe(0);
+  });
+});
+
+describe("checkArchiveImages (the dry run)", () => {
+  it("names the image that will be refused, the good one not, storing nothing", async () => {
+    const value = await archive();
+    value.mapFiles = new Map(); // one valid image, one not: nothing else
+    expect(await checkArchiveImages(value)).toEqual(["images/records/b.webp"]);
   });
 });

@@ -373,7 +373,7 @@ as work, not as a wish: [`docs/SETUP.md`](./SETUP.md) (`README.md`'s quickstart
 until 2026-10-15) and `docker-compose.yaml` are the whole deployment story today,
 and every doc that says "self-hosted" means "on the DM's machine".
 
-**Now specified: [SPEC-012](./specs/012-publishing-and-internet-exposure.md)** — _deferred by the DM on 2026-09-30 ("not now")_ —
+**Now specified: [SPEC-012](./specs/012-publishing-and-internet-exposure.md)** — _deferred by the DM on 2026-09-30 ("not now"); on 2026-12-16 the DM chose their existing OVH VPS as the host and tied publication to a working MVP (SPEC-012 §9)_ —
 written 2026-08-18 at the DM's request, carrying a ten-finding security audit
 verified against the repo, a recommended stack with costs, and the ordering that
 makes roles a prerequisite of publication rather than a follow-up.

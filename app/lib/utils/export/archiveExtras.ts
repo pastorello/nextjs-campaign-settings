@@ -1,6 +1,7 @@
 import type { ZodType } from "zod";
 
 import PageType from "@/app/lib/definitions/types/PageType";
+import ControlType from "@/app/lib/definitions/types/ControlType";
 import dhClassFeatureMeta from "@/app/lib/config/daggerheart/dhClassFeatureMeta";
 import dhSubclassFeatureMeta from "@/app/lib/config/daggerheart/dhSubclassFeatureMeta";
 import {
@@ -22,17 +23,22 @@ export interface InlineCollection {
   fields: string[];
   /** Each column's validator, from the same meta: what an import checks. */
   validators: Record<string, ZodType>;
+  /** The formatted-text columns, whose record links an import rewrites. */
+  richText: string[];
 }
 
 const collection = (
   key: string,
-  meta: Record<string, { validator: ZodType }>
+  meta: Record<string, { validator: ZodType; controlType: ControlType }>
 ): InlineCollection => ({
   key,
   fields: Object.keys(meta),
   validators: Object.fromEntries(
     Object.entries(meta).map(([field, { validator }]) => [field, validator])
   ),
+  richText: Object.entries(meta)
+    .filter(([, { controlType }]) => controlType === ControlType.RichText)
+    .map(([field]) => field),
 });
 
 /**

@@ -10,6 +10,7 @@ import {
 import archiveLimits, { type ArchiveLimits } from "./archiveLimits";
 import type ArchiveProblem from "./ArchiveProblem";
 import unzipEntries from "./unzipEntries";
+import checkArchiveRelations from "./checkArchiveRelations";
 import {
   dataFileSchema,
   imageRowSchema,
@@ -102,8 +103,9 @@ const where = (file: string, index: number, row: unknown, path = "") => {
  * anything else are never read. An image that is too large or missing does
  * not refuse the archive: it is listed in `missingImages`.
  *
- * Relations between records (a parent that is not in the file, a faction id
- * no row has) are T5's to check, where the id remap table is built.
+ * - a relation points at an id the file does not hold, the place tree has a
+ *   cycle, or a record's landmark is not in its place
+ *   (`checkArchiveRelations`).
  */
 export default function readSettingArchive(
   zip: Uint8Array,
@@ -242,6 +244,16 @@ export default function readSettingArchive(
   const allImages = parseRows("images", (row) => imageRowSchema.safeParse(row));
 
   if (problems.length > 0) return { ok: false, problems };
+
+  // --- Relations between the rows (T5) ------------------------------------
+  const relationProblems = checkArchiveRelations({
+    records,
+    places,
+    landmarks,
+  });
+  if (relationProblems.length > 0) {
+    return { ok: false, problems: relationProblems };
+  }
 
   // --- Images: what is there, and what is named but missing ---------------
   const missing = new Set(manifest.missingImages);

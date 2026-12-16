@@ -13,7 +13,12 @@ import readSettingArchive from "@/app/lib/import/readSettingArchive";
 import summarizeArchive, {
   type ImportSummary,
 } from "@/app/lib/import/summarizeArchive";
+import defaultRecordImageStore from "@/app/lib/storage/defaultRecordImageStore";
+import defaultMapImageStore from "@/app/lib/storage/defaultMapImageStore";
 import writeSetting from "./writeSetting";
+import storeArchiveImages, { discardArchiveImages } from "./storeArchiveImages";
+
+const STORES = { record: defaultRecordImageStore, map: defaultMapImageStore };
 
 export type ImportSettingResult =
   | { ok: true; summary: ImportSummary }
@@ -85,6 +90,9 @@ export default async function importSetting(
   if (!read.ok) return read;
   const { archive } = read;
 
+  // Files are not transactional: stored first, deleted again if the
+  // transaction rolls back, so a failed import leaves no orphan.
+  const images = await storeArchiveImages(archive, STORES);
   try {
     await prisma.$transaction(
       async (tx) => {
@@ -93,14 +101,25 @@ export default async function importSetting(
           select: { id: true },
           orderBy: { id: "asc" },
         });
-        await writeSetting(tx, archive, { existingRootId: root?.id ?? null });
+        await writeSetting(tx, archive, {
+          existingRootId: root?.id ?? null,
+          images,
+        });
       },
       { timeout: TRANSACTION_TIMEOUT_MS, maxWait: 10_000 }
     );
   } catch (error) {
+    await discardArchiveImages(images, STORES);
     throw toDatabaseError("importing a setting", error);
   }
 
   for (const page of PAGES) revalidateDashboard(page);
-  return { ok: true, summary: summarizeArchive(archive, {}) };
+  const summary = summarizeArchive(archive, {});
+  return {
+    ok: true,
+    summary: {
+      ...summary,
+      missingImages: [...summary.missingImages, ...images.rejected],
+    },
+  };
 }

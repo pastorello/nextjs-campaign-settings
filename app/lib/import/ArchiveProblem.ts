@@ -24,7 +24,8 @@ export type ArchiveProblemCode =
   | "countMismatch"
   | "missingReference"
   | "placeCycle"
-  | "locationMismatch";
+  | "locationMismatch"
+  | "sharedImage";
 
 interface ArchiveProblem {
   entry: string;

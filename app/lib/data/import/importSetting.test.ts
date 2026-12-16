@@ -9,17 +9,29 @@ import PageType from "@/app/lib/definitions/types/PageType";
 
 vi.mock("@/auth", () => ({ auth: vi.fn() }));
 
-const { transaction, findFirst, writeSetting, revalidateDashboard } =
-  vi.hoisted(() => ({
-    transaction: vi.fn(),
-    findFirst: vi.fn(),
-    writeSetting: vi.fn(),
-    revalidateDashboard: vi.fn(),
-  }));
+const {
+  transaction,
+  findFirst,
+  writeSetting,
+  revalidateDashboard,
+  storeImages,
+  discardImages,
+} = vi.hoisted(() => ({
+  transaction: vi.fn(),
+  findFirst: vi.fn(),
+  writeSetting: vi.fn(),
+  revalidateDashboard: vi.fn(),
+  storeImages: vi.fn(),
+  discardImages: vi.fn(),
+}));
 vi.mock("@/app/lib/connections/prisma", () => ({
   default: { $transaction: transaction },
 }));
 vi.mock("./writeSetting", () => ({ default: writeSetting }));
+vi.mock("./storeArchiveImages", () => ({
+  default: storeImages,
+  discardArchiveImages: discardImages,
+}));
 vi.mock("@/app/lib/utils/revalidateDashboard", () => ({
   revalidateDashboard,
 }));
@@ -51,13 +63,19 @@ const archive = () =>
     readMapImage: () => Promise.resolve(null),
   });
 
+const stored = {
+  records: new Map(),
+  maps: new Map([["kang.png", "new.png"]]),
+  rejected: ["images/records/bad.webp"],
+};
+
 const form = (bytes: Uint8Array | null) => {
   const data = new FormData();
   if (bytes) data.set("archive", new Blob([bytes as BlobPart]), "setting.zip");
   return data;
 };
 
-describe("importSetting (SPEC-033 T5)", () => {
+describe("importSetting (SPEC-033 T5, T6)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(auth).mockResolvedValue({
@@ -69,6 +87,8 @@ describe("importSetting (SPEC-033 T5)", () => {
     );
     findFirst.mockResolvedValue(null);
     writeSetting.mockResolvedValue(new Map());
+    storeImages.mockResolvedValue(stored);
+    discardImages.mockResolvedValue(undefined);
   });
 
   it("refuses an unauthenticated request and a player, writing nothing", async () => {
@@ -96,9 +116,10 @@ describe("importSetting (SPEC-033 T5)", () => {
     expect(writeSetting).toHaveBeenCalledWith(
       { zone: { findFirst } },
       expect.objectContaining({ manifest: expect.anything() as unknown }),
-      { existingRootId: null }
+      { existingRootId: null, images: stored }
     );
     expect(revalidateDashboard).toHaveBeenCalledWith("factions");
+    expect(discardImages).not.toHaveBeenCalled();
   });
 
   it("puts the archive under the install's existing world", async () => {
@@ -110,7 +131,7 @@ describe("importSetting (SPEC-033 T5)", () => {
     expect(writeSetting).toHaveBeenCalledWith(
       expect.anything(),
       expect.anything(),
-      { existingRootId: 12 }
+      { existingRootId: 12, images: stored }
     );
   });
 
@@ -120,6 +141,25 @@ describe("importSetting (SPEC-033 T5)", () => {
       DatabaseError
     );
     expect(revalidateDashboard).not.toHaveBeenCalled();
+    // The files stored before the transaction are deleted again (T6).
+    expect(discardImages).toHaveBeenCalledWith(stored, expect.anything());
+  });
+
+  it("stores the images before the transaction, and lists the ones refused (T6)", async () => {
+    const order: string[] = [];
+    storeImages.mockImplementation(() => {
+      order.push("images");
+      return Promise.resolve(stored);
+    });
+    transaction.mockImplementation((run: (tx: unknown) => Promise<unknown>) => {
+      order.push("transaction");
+      return run({ zone: { findFirst } });
+    });
+    const result = await importSetting(form(await archive()));
+    expect(order).toEqual(["images", "transaction"]);
+    expect(result.ok && result.summary.missingImages).toEqual([
+      "images/records/bad.webp",
+    ]);
   });
 
   it("answers the archive's problems and opens no transaction", async () => {
@@ -134,5 +174,6 @@ describe("importSetting (SPEC-033 T5)", () => {
       problems: [{ entry: "(archive)", code: "notAZip" }],
     });
     expect(transaction).not.toHaveBeenCalled();
+    expect(storeImages).not.toHaveBeenCalled();
   });
 });

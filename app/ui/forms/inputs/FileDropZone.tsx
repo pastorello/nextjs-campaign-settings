@@ -30,6 +30,8 @@ interface FileDropZoneProps {
   /** An already-translated refusal, shown under the hint. */
   error?: string | null | undefined;
   testId?: string | undefined;
+  /** The picker's file types; the accepted image types when absent. */
+  accept?: string | undefined;
 }
 
 /**
@@ -55,6 +57,7 @@ export default function FileDropZone({
   hint,
   error,
   testId = "file-drop-zone",
+  accept = ALLOWED_IMAGE_CONTENT_TYPES.join(","),
 }: FileDropZoneProps) {
   const t = useTranslations("common.fields.image");
   const generatedId = useId();
@@ -97,7 +100,7 @@ export default function FileDropZone({
             ref={fileInput}
             id={inputId}
             type="file"
-            accept={ALLOWED_IMAGE_CONTENT_TYPES.join(",")}
+            accept={accept}
             className="sr-only"
             onChange={(event) => {
               const file = event.target.files?.[0];

@@ -18,6 +18,17 @@ describe("FileDropZone (SPEC-038 T2)", () => {
     expect(screen.getByText("dropHint")).toBeInTheDocument();
   });
 
+  it("accepts images unless told which files to take", () => {
+    const { unmount } = render(<FileDropZone label="Mappa" onFile={vi.fn()} />);
+    expect(screen.getByLabelText("Mappa")).toHaveAttribute(
+      "accept",
+      "image/png,image/jpeg,image/webp"
+    );
+    unmount();
+    render(<FileDropZone label="Archivio" accept=".zip" onFile={vi.fn()} />);
+    expect(screen.getByLabelText("Archivio")).toHaveAttribute("accept", ".zip");
+  });
+
   it("hands over a chosen file", () => {
     const onFile = vi.fn();
     render(<FileDropZone label="Mappa" onFile={onFile} />);

@@ -25,8 +25,9 @@ const at = (domain: string, id: number, field: string) =>
  * id the file does not hold refuses the import — remapped, it would point at
  * nothing, or at someone else's row. Also refused: a place tree with a cycle
  * (no order could create it), and a record whose landmark is not in its
- * place (ADR-0010's `zoneId := poi.zoneId`). Pure; the dry run reports what
- * this finds, and the write checks again before writing.
+ * place (ADR-0010's `zoneId := poi.zoneId`), or one image named by two rows
+ * (T6). Pure; the dry run reports what this finds, and the write checks
+ * again before writing.
  */
 export default function checkArchiveRelations(
   rows: ArchiveRows
@@ -98,6 +99,24 @@ export default function checkArchiveRelations(
         landmark.zoneId
       );
     }
+  }
+
+  // An image belongs to one record (`imageId` is unique): a second user
+  // could not be written.
+  const imageUsers = new Map<number, string>();
+  const claimImage = (imageId: unknown, entry: string) => {
+    if (typeof imageId !== "number") return;
+    const first = imageUsers.get(imageId);
+    if (first === undefined) imageUsers.set(imageId, entry);
+    else problems.push({ entry, code: "sharedImage", detail: first });
+  };
+  for (const pageType of Object.values(PageType)) {
+    for (const record of rows.records[pageType]) {
+      claimImage(record.fields.imageId, at(pageType, record.id, "imageId"));
+    }
+  }
+  for (const place of rows.places) {
+    claimImage(place.imageId, at("places", place.id, "imageId"));
   }
 
   // A cycle: walking up from a place comes back to it.

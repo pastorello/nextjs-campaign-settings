@@ -119,4 +119,20 @@ describe("checkArchiveRelations (SPEC-033 T5)", () => {
       ["data/places.json › id 2 › parentId", "placeCycle"],
     ]);
   });
+
+  it("refuses one image named by two rows (T6)", () => {
+    const problems = checkArchiveRelations(
+      rows((r) => {
+        r.records[PageType.Faction][0]!.fields.imageId = 11;
+        r.places[1]!.imageId = 11;
+      })
+    );
+    expect(problems).toEqual([
+      {
+        entry: "data/places.json › id 2 › imageId",
+        code: "sharedImage",
+        detail: "data/factions.json › id 4 › imageId",
+      },
+    ]);
+  });
 });

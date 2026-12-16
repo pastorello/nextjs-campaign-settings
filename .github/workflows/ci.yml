@@ -287,3 +287,107 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  # ---------------------------------------------------------------------------
+  # Lighthouse (SPEC-034, ADR-0023). Lab performance on three pages of a
+  # production build: three desktop runs each, asserted on the median.
+  #
+  # Not a required status check yet: that waits for ~10 green runs on `main`
+  # with no flake, and is a branch-protection setting changed by hand
+  # (SPEC-034 §9 Q3). A budget that flaps is widened through a named debt
+  # item, never by deleting the assertion or turning this job off.
+  #
+  # Reports go to the `lighthouse-report` artifact only, never to
+  # temporary-public-storage: they show authenticated pages.
+  # ---------------------------------------------------------------------------
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    needs: build
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: admin
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: campaign_settings_lighthouse
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://admin:postgres@localhost:5432/campaign_settings_lighthouse
+      AUTH_SECRET: ci-only-secret-not-used-in-production
+      # Auth.js rejects `next start` on localhost as an untrusted host
+      # without it, and the login never reaches the dashboard.
+      AUTH_TRUST_HOST: "true"
+      UPLOAD_DIR: /tmp/campaign-settings-maps-lighthouse
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm prisma generate
+
+      # The seeded rows are the workload: every run measures the same data.
+      - name: Apply migrations and seed
+        run: |
+          pnpm prisma migrate deploy
+          pnpm db:seed
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v6
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+      # No `--with-deps`, as in the e2e job (TD-32).
+      - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install chromium
+
+      # A second production build. Reusing the `build` job's `.next` through
+      # an artifact is a later optimisation (SPEC-034 §9 Risks).
+      - name: Build
+        run: pnpm build
+
+      - name: Start the production server
+        run: |
+          pnpm start > /tmp/next-start.log 2>&1 &
+          for _ in $(seq 1 60); do
+            if curl -sf -o /dev/null http://localhost:3000/login; then exit 0; fi
+            sleep 1
+          done
+          echo "next start did not answer on :3000 within 60 s" >&2
+          cat /tmp/next-start.log >&2
+          exit 1
+
+      # login.ts → lhci collect → checkFinalUrls.ts → lhci assert
+      - name: Run Lighthouse
+        run: pnpm lighthouse
+
+      - name: Show the server log
+        if: failure()
+        run: tail -n 200 /tmp/next-start.log
+
+      - name: Upload Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-report
+          path: .lighthouseci/
+          retention-days: 7
+          include-hidden-files: true

@@ -370,6 +370,16 @@
     },
     "detail": {
       "onThisPage": "On this page"
+    },
+    "export": {
+      "setting": "Export setting",
+      "indexTitle": "Setting",
+      "places": "Places",
+      "empty": "No records.",
+      "kind": "Kind",
+      "parent": "Inside",
+      "landmarks": "Landmarks",
+      "category": "Category"
     }
   },
   "spells": {

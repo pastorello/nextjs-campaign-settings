@@ -22,8 +22,9 @@ describe("buildManifest (SPEC-033 T2)", () => {
       counts: { [PageType.Npc]: 3 },
     });
     expect(Object.keys(manifest.counts).sort()).toEqual(
-      Object.values(PageType).sort()
+      [...Object.values(PageType), "places", "landmarks"].sort()
     );
+    expect(manifest.counts.places).toBe(0);
     expect(manifest.counts[PageType.Npc]).toBe(3);
     expect(manifest.counts[PageType.Spell]).toBe(0);
   });
@@ -61,6 +62,34 @@ describe("buildManifest (SPEC-033 T2)", () => {
   });
 });
 
+describe("buildManifest: notice and missing images (SPEC-033 T3)", () => {
+  it("is empty when nothing calls for a notice", () => {
+    const manifest = buildManifest({ exportedAt, counts: {} });
+    expect(manifest.notice).toEqual([]);
+    expect(manifest.missingImages).toEqual([]);
+  });
+
+  it("lists the notice's reasons once each, in a fixed order", () => {
+    expect(
+      buildManifest({
+        exportedAt,
+        counts: {},
+        notice: ["srdReference", "dnd5eCatalogue", "srdReference"],
+      }).notice
+    ).toEqual(["dnd5eCatalogue", "srdReference"]);
+  });
+
+  it("names the images it could not find", () => {
+    expect(
+      buildManifest({
+        exportedAt,
+        counts: {},
+        missingImages: ["images/maps/gone.webp"],
+      }).missingImages
+    ).toEqual(["images/maps/gone.webp"]);
+  });
+});
+
 describe("readManifest", () => {
   const valid = () =>
     JSON.parse(
@@ -92,6 +121,8 @@ describe("readManifest", () => {
     ["a date that is not ISO", { ...valid(), exportedAt: "yesterday" }],
     ["an unknown system", { ...valid(), systems: ["pf2e"] }],
     ["an unknown domain", { ...valid(), counts: { campaigns: 1 } }],
+    ["an unknown notice reason", { ...valid(), notice: ["ogl"] }],
+    ["no missing-images list", { ...valid(), missingImages: undefined }],
     [
       "a negative count",
       { ...valid(), counts: { ...(valid().counts as object), npc: -1 } },

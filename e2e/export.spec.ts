@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { test, expect, type Locator, type Page } from "@playwright/test";
+import { strFromU8, unzipSync } from "fflate";
 
 import messages from "@/messages/it.json";
 import {
@@ -99,5 +100,48 @@ test.describe("Markdown export (SPEC-033 T1)", () => {
     await expect(page.getByRole("row").filter({ hasText: name })).toHaveCount(
       0
     );
+  });
+});
+
+test.describe("Setting archive (SPEC-033 T3)", () => {
+  test("the DM downloads the whole setting as a zip from the overview", async ({
+    page,
+  }) => {
+    await page.goto("/dashboard/dnd5e");
+    const [file] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("link", { name: messages.common.export.setting }).click(),
+    ]);
+    expect(file.suggestedFilename()).toMatch(
+      /^setting-\d{4}-\d{2}-\d{2}\.zip$/
+    );
+
+    const files = unzipSync(new Uint8Array(await readFile(await file.path())));
+    const manifest = JSON.parse(strFromU8(files["manifest.json"]!)) as {
+      formatVersion: number;
+      counts: Record<string, number>;
+    };
+    expect(manifest.formatVersion).toBe(1);
+
+    // Every count matches its data file, and the seed's world is in it.
+    for (const [domain, count] of Object.entries(manifest.counts)) {
+      const data = JSON.parse(strFromU8(files[`data/${domain}.json`]!)) as {
+        records: unknown[];
+      };
+      expect(data.records, domain).toHaveLength(count);
+    }
+    expect(manifest.counts.npc).toBeGreaterThan(0);
+    expect(manifest.counts.places).toBeGreaterThan(0);
+
+    // The Markdown is written in the DM's language, not in message keys.
+    const index = strFromU8(files["markdown/index.md"]!);
+    expect(index).toContain(`# ${messages.common.export.indexTitle}`);
+    expect(index).toContain(`## ${messages.npc.page.title}`);
+    expect(index).not.toMatch(/\bnpc\.page\./);
+
+    // No campaign material, user or reveal (§3).
+    for (const name of Object.keys(files)) {
+      expect(name).not.toMatch(/campaign|adventure|scene|user/i);
+    }
   });
 });

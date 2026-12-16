@@ -40,6 +40,44 @@ const rowFor = (page: Page, name: string) =>
   page.getByRole("row").filter({ hasText: name });
 
 /**
+ * Selects `expected` with the keyboard — `anchorKey` (Home/End) to one end of
+ * the line, then `count` presses of `extendKey` (Shift+Arrow) — and retries
+ * until the editor's own state holds it. The link button is enabled only
+ * then, so it is the barrier.
+ *
+ * Why the retry: ProseMirror learns of a caret move from the asynchronous
+ * `selectionchange`, and the view update for the last typed character can
+ * land after the Home/End and write the old caret back into the DOM. Against
+ * a production build (CI since ADR-0025) keystrokes and that update are close
+ * enough that it happened on every attempt — the bold then toggled on an
+ * empty caret. Pressing the anchor key again collapses whatever is selected,
+ * so every attempt starts from the same place.
+ */
+const selectByKeyboard = async (
+  page: Page,
+  anchorKey: "Home" | "End",
+  extendKey: "Shift+ArrowRight" | "Shift+ArrowLeft",
+  count: number,
+  expected: string
+) => {
+  const linkButton = page.getByRole("button", {
+    name: messages.common.richText.link,
+  });
+  await expect(async () => {
+    await page.keyboard.press(anchorKey);
+    for (let i = 0; i < count; i += 1) {
+      await page.keyboard.press(extendKey);
+    }
+    expect(
+      await page.evaluate(() => window.getSelection()?.toString() ?? "")
+    ).toBe(expected);
+    await expect(linkButton).toHaveAttribute("aria-disabled", "false", {
+      timeout: 1_000,
+    });
+  }).toPass({ timeout: 15_000 });
+};
+
+/**
  * Deletes the row if it exists — a no-op otherwise, so the `finally` below can
  * run it whether or not the test got as far as creating the row.
  */
@@ -108,10 +146,13 @@ test("a formatted description keeps its bold text, its list and a working record
     // Bold the first word: select it by keyboard, not by position, since the
     // toolbar's own click handler (`onMouseDown` preventDefault) is what keeps
     // this selection alive through the click — see RichTextInput.tsx.
-    await page.keyboard.press("Home");
-    for (let i = 0; i < BOLD_WORD.length; i += 1) {
-      await page.keyboard.press("Shift+ArrowRight");
-    }
+    await selectByKeyboard(
+      page,
+      "Home",
+      "Shift+ArrowRight",
+      BOLD_WORD.length,
+      BOLD_WORD
+    );
     const boldButton = page.getByRole("button", {
       name: messages.common.richText.bold,
     });
@@ -139,16 +180,16 @@ test("a formatted description keeps its bold text, its list and a working record
     await page.keyboard.type(SECOND_ITEM);
 
     // Link the last word of the second item to the NPC created above.
-    for (let i = 0; i < LINKED_WORD.length; i += 1) {
-      await page.keyboard.press("Shift+ArrowLeft");
-    }
-    // The same barrier: the link button is enabled only once the editor's
-    // state holds a non-empty selection.
-    const linkButton = page.getByRole("button", {
-      name: messages.common.richText.link,
-    });
-    await expect(linkButton).toHaveAttribute("aria-disabled", "false");
-    await linkButton.click();
+    await selectByKeyboard(
+      page,
+      "End",
+      "Shift+ArrowLeft",
+      LINKED_WORD.length,
+      LINKED_WORD
+    );
+    await page
+      .getByRole("button", { name: messages.common.richText.link })
+      .click();
 
     const linkPicker = page.getByRole("dialog", {
       name: messages.common.richText.linkPicker.title,

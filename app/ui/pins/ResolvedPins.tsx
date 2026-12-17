@@ -13,20 +13,24 @@ import PinsProvider from "./PinsProvider";
  * whether the list is full, and mounts `PinsProvider` around `children`.
  * For a player, or a domain that cannot be pinned here, it reads nothing and
  * mounts nothing, so no row draws a toggle (§5.5).
+ *
+ * Without a `domain` — the search page, whose results span every domain
+ * (T5) — it mounts for a DM whatever the domain, and the rows decide which
+ * of them may draw a toggle (`PIN_DOMAIN_OF_SEARCH`).
  */
 export default async function ResolvedPins({
   domain,
   system,
   children,
 }: {
-  domain: string;
+  domain?: string | undefined;
   system: string;
   children: ReactNode;
 }) {
   if (
     !isGameSystem(system) ||
-    !isPinnableDomain(domain) ||
-    !isPinnableIn(domain, system)
+    (domain !== undefined &&
+      (!isPinnableDomain(domain) || !isPinnableIn(domain, system)))
   ) {
     return children;
   }

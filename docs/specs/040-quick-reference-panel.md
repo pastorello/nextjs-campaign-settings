@@ -122,6 +122,7 @@ model pin {
 }
 ```
 
+- **As built (T1, 2026-12-17):** `system` holds a `GAME_SYSTEMS` value (`dnd5e`, `daggerheart`), not `5e`; `domain` a `PINNABLE_DOMAINS` value (the `PageType` route segment); and an extra `(domain, recordId)` index serves `deletePinsOf`. Which system a domain may be pinned in is derived from `pagesConfig` (`isPageInSystem`), not restated. `validateAndReorder` became generic over the id type so `reorderPins` can pass uuid pin ids.
 - **Backfill:** none; the table starts empty.
 - **Reversible:** yes — dropping the table loses only pins.
 - **No foreign key to the record.** Integrity is kept in application code instead: each pinnable domain's delete deletes the record's pins in the same transaction (the setting import, SPEC-033, only creates and updates, so it never orphans a pin), and the panel's read skips a pin whose record is absent. A test per pinnable domain pins it, deletes it and asserts the pin is gone. No new ADR: [ADR-0026](../adr/0026-session-note-mentions-as-a-derived-table.md) already weighed one table per domain against a `(domain, recordId)` pair for exactly these tables and chose the pair; ADR-0028 stays unused (§9).
@@ -196,7 +197,7 @@ _Written 2026-12-17, after the DM agreed §1–§8._
 
 Each task is one PR, branched from `main` and merged before the next starts.
 
-- [ ] **T1 — The `pin` table and its actions.** Items 1–3 of §9: schema and migration, `PinnableDomain`, the five data functions and `deletePinsOf`. No UI. _(test: unit tests for each action — unauthenticated and player refused, a domain outside the list or the system refused with a field error, idempotent pin, 31st pin refused, unpin closes the gap, reorder rejects a foreign or duplicate id; `fetchPins` returns the DM's order and skips a missing record.)_
+- [x] **T1 — The `pin` table and its actions.** Items 1–3 of §9: schema and migration, `PinnableDomain`, the five data functions and `deletePinsOf`. No UI. _(test: unit tests for each action — unauthenticated and player refused, a domain outside the list or the system refused with a field error, idempotent pin, 31st pin refused, unpin closes the gap, reorder rejects a foreign or duplicate id; `fetchPins` returns the DM's order and skips a missing record.)_
 - [ ] **T2 — Deleting a record removes its pins.** Item 4. _(test: one per pinnable domain — pin, delete, no pin left; a delete that fails leaves the pin.)_
 - [ ] **T3 — The pin toggle on every list.** Items 5, 6 and the list half of 10. _(test: `PinToggle` story and play test; a player's list page renders no toggle; E2E: pin a spell, reload, still pinned.)_
 - [ ] **T4 — The panel, the header button and `p`.** Items 7, 8, the rest of 10, 11, 12: open, read, expand, unpin, move up/down, "Apri nell'elenco", empty state, system switch, focus return. _(test: stories with axe; unit test of the key guard; E2E for §8's panel criteria including unsaved form input surviving open/close; a11y spec on the open panel.)_

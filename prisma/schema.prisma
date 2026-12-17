@@ -298,6 +298,34 @@ model users {
   // players. Implicit many-to-many, like `calendarEvent`'s links: deleting
   // either side removes the membership.
   campaigns campaign[] @relation("campaignMembers")
+
+  // SPEC-040 — the DM's quick-reference pins.
+  pins pin[]
+}
+
+// SPEC-040 — a record the DM pinned to the quick-reference panel. Points at
+// the record by `(domain, recordId)` with no foreign key, like
+// `sessionNoteMention` (ADR-0026): the pinnable tables share no parent.
+// Each pinnable domain's delete removes its pins in the same transaction
+// (`deletePinsOf`), and every read skips a pin whose record is gone.
+model pin {
+  id     String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId String @db.Uuid
+  user   users  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // The game system whose list the pin is in: a `GAME_SYSTEMS` value.
+  system String
+  // A `PINNABLE_DOMAINS` value (a `PageType` route segment) — stored data.
+  domain String
+  // The record's id in its own table (every pinnable table has an Int id).
+  recordId Int
+  // The DM's order within (userId, system), 1-indexed like every reorder
+  // action. No unique index on it, for TD-125's reason.
+  position  Int
+  createdAt DateTime @default(now())
+
+  @@unique([userId, system, domain, recordId])
+  @@index([userId, system, position])
+  @@index([domain, recordId])
 }
 
 // SPEC-013 T2 — campaign management. Six tables: a campaign groups

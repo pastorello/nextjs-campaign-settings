@@ -94,4 +94,4 @@ place aliases are SPEC-043.
 | 039 | [Session notes and the campaign's notes](./039-session-and-campaign-notes.md) | Shipped 2026-12-17 | 4–5 |
 | 040 | [The quick-reference panel](./040-quick-reference-panel.md) | Shipped 2026-12-17 | 4 |
 | 041 | [Search aliases](./041-search-aliases.md) | Shipped 2026-12-17 | 5 |
-| 043 | [Search aliases for places](./043-place-search-aliases.md) | Agreed 2026-12-17 | 5 |
+| 043 | [Search aliases for places](./043-place-search-aliases.md) | Shipped 2026-12-17 | 5 |

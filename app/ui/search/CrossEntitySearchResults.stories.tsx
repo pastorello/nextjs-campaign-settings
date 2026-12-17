@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
 import { searchResult } from "@/.storybook/fixtures/search";
+import PinsProvider from "../pins/PinsProvider";
 import CrossEntitySearchResults from "./CrossEntitySearchResults";
 
 /** The search page's results, grouped by domain in the spec's fixed order. */
@@ -85,3 +86,33 @@ export const FoundByAlias: Story = {
 export const NoMatches: Story = {};
 
 export const NoTerm: Story = { args: { term: "" } };
+
+/**
+ * A DM's search (SPEC-040 T5): a result of a pinnable domain carries the
+ * pin toggle, pressed when pinned; a place's does not (§5.1).
+ */
+export const PinnableForADm: Story = {
+  args: {
+    results: searchResult({
+      spells: [{ id: 3, name: "Richiamo del corvo" }],
+      npc: [{ id: 4, name: "Mirela la Cartografa" }],
+      places: [{ id: 9, name: "Taverna del Corvo" }],
+    }),
+  },
+  decorators: [
+    (Story) => (
+      <PinsProvider system="dnd5e" keys={["npc:4"]} full={false}>
+        <Story />
+      </PinsProvider>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByTestId("pin-toggle")).toHaveLength(2);
+    await expect(
+      canvas.getByRole("button", { name: "Togli dal riferimento rapido" })
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      canvas.getByRole("button", { name: "Fissa nel riferimento rapido" })
+    ).toHaveAttribute("aria-pressed", "false");
+  },
+};

@@ -24,6 +24,7 @@ vi.mock("@/i18n/navigation", () => ({
 }));
 
 import CrossEntitySearchResults from "./CrossEntitySearchResults";
+import PinsContext, { type RenderPinToggle } from "@/app/ui/pins/PinsContext";
 import type { SearchAllDomainsResult } from "@/app/lib/data/search/searchAllDomains";
 
 const emptyGroup = { total: 0, items: [] };
@@ -311,6 +312,65 @@ describe("CrossEntitySearchResults (SPEC-011 T2)", () => {
     );
 
     expect(screen.queryByText(/seeAll/)).not.toBeInTheDocument();
+  });
+
+  describe("pin toggles (SPEC-040 T5)", () => {
+    const one = (id: number, name: string) => ({
+      total: 1,
+      items: [{ id, name }],
+    });
+    const everyGroup = makeResults({
+      spells: one(1, "Spell"),
+      magicItems: one(2, "Item"),
+      npc: one(3, "Npc"),
+      deities: one(4, "Deity"),
+      factions: one(5, "Faction"),
+      places: one(6, "Place"),
+      dhDomains: one(7, "Domain"),
+      dhDomainCards: one(8, "Card"),
+      dhClasses: one(9, "Class"),
+      dhSubclasses: one(10, "Subclass"),
+      dhAncestries: one(11, "Ancestry"),
+      dhCommunities: one(12, "Community"),
+      dhAdversaries: one(13, "Adversary"),
+      dhEnvironments: one(14, "Environment"),
+      dhWeapons: one(15, "Weapon"),
+      dhArmor: one(16, "Armor"),
+      dhLoot: one(17, "Loot"),
+    });
+    const renderPin: RenderPinToggle = (domain, id) => (
+      <span data-testid="pin-toggle">{`${domain}:${id}`}</span>
+    );
+
+    it("draws the toggle on the results of pinnable domains only, as their list page's domain", () => {
+      render(
+        <PinsContext.Provider value={renderPin}>
+          <CrossEntitySearchResults term="x" results={everyGroup} />
+        </PinsContext.Provider>
+      );
+
+      expect(
+        screen.getAllByTestId("pin-toggle").map((el) => el.textContent)
+      ).toEqual([
+        "spells:1",
+        "magicitems:2",
+        "npc:3",
+        "deities:4",
+        "factions:5",
+        "domain-cards:8",
+        "adversaries:13",
+        "environments:14",
+        "weapons:15",
+        "armor:16",
+        "loot:17",
+      ]);
+    });
+
+    it("draws no toggle without pins in context — a player (§5.5)", () => {
+      render(<CrossEntitySearchResults term="x" results={everyGroup} />);
+
+      expect(screen.queryByTestId("pin-toggle")).not.toBeInTheDocument();
+    });
   });
 
   it("shows the alias a record was found by beside its name (SPEC-041 T4)", () => {

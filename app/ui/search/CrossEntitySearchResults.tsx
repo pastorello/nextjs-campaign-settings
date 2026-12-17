@@ -1,5 +1,6 @@
 "use client";
 
+import { useContext } from "react";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
@@ -13,6 +14,8 @@ import type {
   SearchDomain,
   SearchDomainGroup,
 } from "@/app/lib/data/search/searchAllDomains";
+import { PIN_DOMAIN_OF_SEARCH } from "@/app/lib/config/pins/pinnableDomains";
+import PinsContext from "@/app/ui/pins/PinsContext";
 import SEARCH_DOMAIN_ICONS from "./searchDomainIcons";
 import MatchedAliasHint from "./MatchedAliasHint";
 
@@ -99,6 +102,10 @@ function DomainGroup({
   const system = useGameSystem();
   const listPath = RECORD_LIST_PATH[domain];
   const Icon = SEARCH_DOMAIN_ICONS[domain];
+  // SPEC-040 §5.2.3: a DM's result of a pinnable domain carries the pin
+  // toggle; the context is absent for a player (§5.5).
+  const renderPin = useContext(PinsContext);
+  const pinDomain = PIN_DOMAIN_OF_SEARCH[domain];
 
   if (group.total === 0) return null;
 
@@ -142,6 +149,9 @@ function DomainGroup({
                 </p>
               )}
             </div>
+            {pinDomain && renderPin && (
+              <div className="shrink-0">{renderPin(pinDomain, item.id)}</div>
+            )}
           </li>
         ))}
       </ul>

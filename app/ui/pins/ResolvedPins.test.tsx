@@ -29,7 +29,7 @@ function Probe() {
   return renderPin ? renderPin(PageType.Spell, 7) : <p>no pins</p>;
 }
 
-const resolve = async (domain: string, system: string) =>
+const resolve = async (domain: string | undefined, system: string) =>
   render(await ResolvedPins({ domain, system, children: <Probe /> }));
 
 beforeEach(() => {
@@ -72,5 +72,25 @@ describe("ResolvedPins (SPEC-040 T3)", () => {
 
     expect(screen.getByText("no pins")).toBeInTheDocument();
     expect(fetchPinnedKeys).not.toHaveBeenCalled();
+  });
+
+  it("mounts for a DM whatever the domain when none is given — the search page (T5)", async () => {
+    await resolve(undefined, "dnd5e");
+
+    expect(fetchPinnedKeys).toHaveBeenCalledWith("dnd5e");
+    expect(screen.getByText("dnd5e spells:7 true false")).toBeInTheDocument();
+  });
+
+  it("mounts nothing on the search page for a player", async () => {
+    getViewer.mockResolvedValue({
+      kind: "player",
+      userId: "p-1",
+      campaigns: [],
+      campaign: null,
+    });
+
+    await resolve(undefined, "dnd5e");
+
+    expect(screen.getByText("no pins")).toBeInTheDocument();
   });
 });

@@ -3,6 +3,7 @@ import { Metadata } from "next";
 
 import Search from "@/app/ui/search";
 import PageHeader from "@/app/ui/typography/PageHeader";
+import ResolvedPins from "@/app/ui/pins/ResolvedPins";
 import CrossEntitySearchResults from "@/app/ui/search/CrossEntitySearchResults";
 import searchAllDomains from "@/app/lib/data/search/searchAllDomains";
 import SearchParams from "@/app/lib/definitions/interfaces/pages/SearchParams";
@@ -41,7 +42,10 @@ export default async function SearchPage(props: {
       <div className="mb-6">
         <Search placeholder={t("searchPlaceholder")} />
       </div>
-      <CrossEntitySearchResults term={term} results={results} />
+      {/* SPEC-040 T5: a DM can pin a result without opening its list. */}
+      <ResolvedPins system={system}>
+        <CrossEntitySearchResults term={term} results={results} />
+      </ResolvedPins>
     </div>
   );
 }

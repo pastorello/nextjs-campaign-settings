@@ -1,6 +1,8 @@
 import isPageInSystem from "@/app/lib/config/isPageInSystem";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
+import PageType from "@/app/lib/definitions/types/PageType";
 import type PinnableDomain from "@/app/lib/definitions/types/PinnableDomain";
+import type { SearchDomain } from "@/app/lib/data/search/searchAllDomains";
 
 /** At most this many pins per DM account per game system (SPEC-040 §5.4). */
 export const PIN_CAP = 30;
@@ -22,3 +24,26 @@ export function isPinnableIn(
 export function pinKey(domain: PinnableDomain, recordId: number): string {
   return `${domain}:${recordId}`;
 }
+
+/**
+ * The pinnable domain each search group's records belong to (SPEC-040
+ * §5.2.3): a search result carries the pin toggle when its group is here.
+ * Search names its groups apart from the list pages' `PageType`, hence the
+ * map; the groups left out (places, Daggerheart domains, classes,
+ * subclasses, ancestries, communities) cannot be pinned (§5.1).
+ */
+export const PIN_DOMAIN_OF_SEARCH: Partial<
+  Record<SearchDomain, PinnableDomain>
+> = {
+  spells: PageType.Spell,
+  magicItems: PageType.MagicItem,
+  npc: PageType.Npc,
+  deities: PageType.Deity,
+  factions: PageType.Faction,
+  dhDomainCards: PageType.DhDomainCard,
+  dhAdversaries: PageType.DhAdversary,
+  dhEnvironments: PageType.DhEnvironment,
+  dhWeapons: PageType.DhWeapon,
+  dhArmor: PageType.DhArmor,
+  dhLoot: PageType.DhLoot,
+};

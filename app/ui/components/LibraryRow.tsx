@@ -65,6 +65,11 @@ interface LibraryRowProps {
  *
  * The thumbnail sits beside the button, not inside it, so its alt text
  * never joins the button's accessible name (SPEC-020 T4).
+ *
+ * It lays itself out by its own width, not the viewport's (a container
+ * query): the same row sits in a list page and in the 28rem quick-reference
+ * panel (SPEC-040 §5.3), where its controls wrap under the name and the
+ * metadata is left to the card, as on a phone.
  */
 export default function LibraryRow({
   name,
@@ -108,9 +113,9 @@ export default function LibraryRow({
     <Disclosure
       as="div"
       data-testid={testId}
-      className="my-2 w-full rounded-lg border border-rule bg-surface-raised text-sm text-ink"
+      className="@container my-2 w-full rounded-lg border border-rule bg-surface-raised text-sm text-ink"
     >
-      <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 md:flex-nowrap">
+      <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 @2xl:flex-nowrap">
         <div className="flex size-12 shrink-0 items-center justify-center">
           {leading ? leading(thumbnail) : thumbnail}
         </div>
@@ -125,7 +130,7 @@ export default function LibraryRow({
             )}
           </span>
           {meta !== undefined && meta !== null && (
-            <span className="hidden shrink-0 text-right sm:block">{meta}</span>
+            <span className="hidden shrink-0 text-right @lg:block">{meta}</span>
           )}
           {controls === undefined && chevron}
         </DisclosureButton>

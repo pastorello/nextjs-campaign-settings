@@ -94,6 +94,10 @@ test("a player sees the NPCs revealed to their campaign, and not the others", as
     // The quick-reference panel is the DM's alone: no pin toggle on a
     // player's list (SPEC-040 §5.5).
     await expect(player.getByTestId("pin-toggle")).toHaveCount(0);
+    // Nor a header button, and `p` opens nothing (T4).
+    await expect(player.getByTestId("quick-reference-button")).toHaveCount(0);
+    await player.keyboard.press("p");
+    await expect(player.getByRole("dialog")).toHaveCount(0);
 
     // A player reads where an NPC is; assigning it is the DM's.
     await expect(

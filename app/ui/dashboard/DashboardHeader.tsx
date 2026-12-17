@@ -1,5 +1,6 @@
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 
 import type Viewer from "@/app/lib/auth/Viewer";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
@@ -27,9 +28,15 @@ import type { SelectTone } from "./selectTone";
 export default async function DashboardHeader({
   viewer,
   system,
+  quickReference,
 }: {
   viewer: Viewer;
   system: GameSystem;
+  /**
+   * The quick-reference panel's button and drawer (SPEC-040 §5.3), beside
+   * the search on every width; the layout passes it for a DM only.
+   */
+  quickReference?: ReactNode;
 }) {
   const t = await getTranslations("common.nav");
   // SPEC-022 T7: a player gets the pages open to them, and in place of the
@@ -82,6 +89,7 @@ export default async function DashboardHeader({
         <div className="hidden md:block">
           <HeaderSearch />
         </div>
+        {quickReference}
         <div className="hidden md:block md:w-44">{switcher("band", false)}</div>
         <div className="hidden md:block">
           <AccountMenu player={player}>{accountFooter(false)}</AccountMenu>

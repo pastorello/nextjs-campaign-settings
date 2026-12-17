@@ -752,3 +752,29 @@ test("the Daggerheart card view and class page have no accessibility violations"
     await deleteDaggerheartFixture(page, names);
   }
 });
+
+/**
+ * SPEC-040 T4 (§8): axe at zero on the open quick-reference panel — a modal
+ * dialog named by its heading, opened here with `p` as a DM would. What it
+ * lists depends on the account's pins, so this scans whatever is there, the
+ * empty state included.
+ */
+test("the quick-reference panel has no accessibility violations", async ({
+  page,
+}) => {
+  await page.goto("/dashboard/dnd5e");
+  await page.waitForLoadState("networkidle");
+  await page.keyboard.press("p");
+  const heading = page
+    .getByRole("dialog")
+    .getByRole("heading", { name: messages.quickReference.panel.title });
+  await expect(heading).toBeFocused();
+
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  const summary = results.violations.map(
+    (violation) => `${violation.id} (${violation.nodes.length} nodes)`
+  );
+  expect(summary, "axe violations on the quick-reference panel").toEqual([]);
+});

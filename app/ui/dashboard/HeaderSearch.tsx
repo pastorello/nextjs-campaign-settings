@@ -5,17 +5,9 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
+import isEditable from "@/app/lib/utils/keyboard/isEditable";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { useRouter } from "@/i18n/navigation";
-
-// Typing "/" in one of these is text, not the shortcut.
-function isEditable(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  return (
-    target.isContentEditable ||
-    ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
-  );
-}
 
 /**
  * The header's search box (SPEC-037 §5.1). It does not search as you type:

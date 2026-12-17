@@ -1,14 +1,9 @@
 "use client";
 
-import PageType from "@/app/lib/definitions/types/PageType";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
 
-import pageMetaFields from "@/app/lib/config/pageMetaFields";
-import DhLootMetaField from "@/app/lib/definitions/enums/daggerheart/DhLootMetaField";
 import DhLoot from "@/app/lib/definitions/interfaces/daggerheart/DhLoot";
-import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
-import LibraryRow from "../components/LibraryRow";
+import DhLootRow from "./DhLootRow";
 import CardListViewSwitch, {
   cardListView,
   VIEW_PARAM,
@@ -20,10 +15,7 @@ import DhLootCard from "./DhLootCard";
  * `?view=cards`.
  */
 export default function DhLootLibrary(props: { items: DhLoot[] }) {
-  const t = useTranslations();
   const view = cardListView(useSearchParams().get(VIEW_PARAM));
-  const show = (field: DhLootMetaField, value: string | number) =>
-    resolveFieldValue(pageMetaFields[field], value, t);
 
   return (
     <div className="w-full pt-5">
@@ -40,23 +32,7 @@ export default function DhLootLibrary(props: { items: DhLoot[] }) {
         <ul data-testid="dh-loot-rows" className="list-none">
           {props.items.map((item) => (
             <li key={item.id}>
-              <LibraryRow
-                record={{ domain: "dhLoot", id: item.id }}
-                pin={{ domain: PageType.DhLoot, id: item.id }}
-                name={item.name}
-                image={item.image}
-                headingLevel="h2"
-                subtitle={item.rollValue ?? "—"}
-                meta={
-                  <span className="flex flex-wrap justify-end gap-x-3">
-                    <span>{show(DhLootMetaField.kind, item.lootKind)}</span>
-                    <span>{show(DhLootMetaField.rarity, item.lootRarity)}</span>
-                    <span>{show(DhLootMetaField.origin, item.origin)}</span>
-                  </span>
-                }
-              >
-                <DhLootCard loot={item} headingLevel="h3" />
-              </LibraryRow>
+              <DhLootRow item={item} headingLevel="h2" />
             </li>
           ))}
         </ul>

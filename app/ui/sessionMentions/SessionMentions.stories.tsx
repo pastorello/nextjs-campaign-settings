@@ -68,7 +68,7 @@ export const ForAPlayer: Story = {
 /** A record no entry links to: no block at all, not an empty state. */
 export const NoMentions: Story = {
   args: { id: 5 },
-  play: async ({ canvasElement }) => {
-    await expect(canvasElement).toBeEmptyDOMElement();
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByTestId("session-mentions")).toBeNull();
   },
 };

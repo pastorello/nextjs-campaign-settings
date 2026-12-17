@@ -55,7 +55,9 @@ export default function SessionMentionsProvider({
               <li key={mention.noteId} className="text-sm">
                 <Link
                   href={sessionNoteHref(system, reader, mention)}
-                  className="text-accent hover:underline"
+                  // Underlined: in a line of muted text, colour alone does not
+                  // mark a link (axe link-in-text-block).
+                  className="text-accent underline"
                 >
                   {mention.title}
                 </Link>

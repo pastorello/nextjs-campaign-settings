@@ -29,7 +29,8 @@ export default function PlaceSessionMentions({ zoneId }: { zoneId: number }) {
     const read = async () => {
       try {
         const result = await fetchPlaceSessionMentions(zoneId, system);
-        if (!cancelled) setLoaded({ zoneId, ...result });
+        // Defensive: a missing answer reads as no entry.
+        if (!cancelled && result) setLoaded({ zoneId, ...result });
       } catch (error) {
         console.error("Failed to read a place's session mentions:", error);
       }
@@ -40,7 +41,12 @@ export default function PlaceSessionMentions({ zoneId }: { zoneId: number }) {
     };
   }, [system, zoneId]);
 
-  if (!loaded || loaded.zoneId !== zoneId || loaded.mentions.length === 0) {
+  if (
+    !loaded ||
+    loaded.zoneId !== zoneId ||
+    !Array.isArray(loaded.mentions) ||
+    loaded.mentions.length === 0
+  ) {
     return null;
   }
   return (

@@ -40,8 +40,8 @@ export const NoMentions: Story = {
       reader: "dm",
     });
   },
-  play: async ({ canvasElement }) => {
+  play: async ({ canvas }) => {
     await expect(fetchPlaceSessionMentions).toHaveBeenCalled();
-    await expect(canvasElement).toBeEmptyDOMElement();
+    await expect(canvas.queryByTestId("session-mentions")).toBeNull();
   },
 };

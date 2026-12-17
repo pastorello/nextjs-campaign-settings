@@ -91,6 +91,10 @@ test("a player sees the NPCs revealed to their campaign, and not the others", as
       `/dashboard/dnd5e/npc?query=${encodeURIComponent(`E2E`)}`
     );
 
+    // The quick-reference panel is the DM's alone: no pin toggle on a
+    // player's list (SPEC-040 §5.5).
+    await expect(player.getByTestId("pin-toggle")).toHaveCount(0);
+
     // A player reads where an NPC is; assigning it is the DM's.
     await expect(
       player.getByRole("button", {

@@ -11,6 +11,10 @@ const { findUnique, findManyNpc, del } = vi.hoisted(() => ({
 }));
 vi.mock("@/app/lib/connections/prisma", () => ({
   default: {
+    // The delete and its pins run as one array transaction (SPEC-040 T2).
+    $transaction: (ops: unknown[]) => Promise.all(ops),
+    pin: { deleteMany: () => Promise.resolve({ count: 0 }) },
+
     faction: { findUnique, delete: del },
     npc: { findMany: findManyNpc },
   },

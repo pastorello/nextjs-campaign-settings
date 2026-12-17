@@ -1,5 +1,6 @@
 "use client";
 
+import PageType from "@/app/lib/definitions/types/PageType";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -47,6 +48,7 @@ export default function DhEnvironmentLibrary(props: {
             <li key={item.id}>
               <LibraryRow
                 record={{ domain: "dhEnvironments", id: item.id }}
+                pin={{ domain: PageType.DhEnvironment, id: item.id }}
                 name={item.name}
                 image={item.image}
                 headingLevel="h2"

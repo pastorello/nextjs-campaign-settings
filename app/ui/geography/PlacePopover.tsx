@@ -25,6 +25,7 @@ import renderRichText from "@/app/lib/utils/data/renderRichText";
 import { recordImageByIdUrl } from "@/app/lib/utils/images/recordImageUrls";
 import ClientResolvedRecordLinks from "@/app/ui/richText/ClientResolvedRecordLinks";
 import Ornament from "@/app/ui/typography/Ornament";
+import AlsoKnownAs from "@/app/ui/components/AlsoKnownAs";
 
 /**
  * What the popover is anchored to (T7) — a navigable zone (marker or drawn
@@ -330,6 +331,9 @@ export default function PlacePopover({
       <div className="mb-2 flex items-start justify-between gap-2">
         <div>
           <h3 className="font-display text-base font-bold">{title}</h3>
+          {/* The place's other names (SPEC-043 §5.2), shown to whoever sees
+              the place, as on a record page. Landmarks have none. */}
+          <AlsoKnownAs aliases={place?.searchAliases} />
           <Ornament className="mt-1" />
         </div>
         <button

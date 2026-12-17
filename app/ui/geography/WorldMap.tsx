@@ -33,6 +33,7 @@ import RemovePlaceDialog from "@/app/ui/geography/RemovePlaceDialog";
 import PlaceRevealDialog from "@/app/ui/geography/PlaceRevealDialog";
 import MapOptionsButton from "@/app/ui/geography/MapOptionsButton";
 import MapGridConfigPanel from "@/app/ui/geography/MapGridConfigPanel";
+import { splitSearchAliases } from "@/app/lib/utils/validators/searchAliasesValidator";
 import ZoneEditPanel from "@/app/ui/geography/ZoneEditPanel";
 import OutlineEditBar from "@/app/ui/geography/OutlineEditBar";
 import MapGridToggle from "@/app/ui/geography/MapGridToggle";
@@ -547,6 +548,7 @@ function WorldMap({
           key: placeMapKey(child.id),
           title: child.title,
           kindLabel: tPlaceList(child.footprint ? "area" : "place"),
+          aliases: splitSearchAliases(child.searchAliases ?? ""),
         })),
         ...pois.map((poi) => {
           const category = getCategoryById(poi.category);

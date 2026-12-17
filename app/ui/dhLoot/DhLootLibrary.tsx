@@ -1,5 +1,6 @@
 "use client";
 
+import PageType from "@/app/lib/definitions/types/PageType";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -41,6 +42,7 @@ export default function DhLootLibrary(props: { items: DhLoot[] }) {
             <li key={item.id}>
               <LibraryRow
                 record={{ domain: "dhLoot", id: item.id }}
+                pin={{ domain: PageType.DhLoot, id: item.id }}
                 name={item.name}
                 image={item.image}
                 headingLevel="h2"

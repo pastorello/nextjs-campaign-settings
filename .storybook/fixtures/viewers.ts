@@ -22,3 +22,12 @@ export const playerInOneCampaign: Viewer = {
   campaigns: campaigns.slice(0, 1),
   campaign: campaigns[0] ?? null,
 };
+
+/**
+ * The DM's session, as `@/auth`'s `auth()` answers it: what a Server
+ * Action or a DM-only read checks through `requireDm` (SPEC-040's pins).
+ */
+export const dmSession = {
+  user: { id: dm.userId, name: "dm", role: "dm" },
+  expires: "2099-01-01T00:00:00.000Z",
+} as never;

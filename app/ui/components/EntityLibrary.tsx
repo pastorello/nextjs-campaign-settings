@@ -48,6 +48,7 @@ import ResolvedRecordLinks from "../richText/ResolvedRecordLinks";
 import richTextValuesOf from "@/app/lib/utils/richText/richTextValuesOf";
 import ResolvedSessionMentions from "../sessionMentions/ResolvedSessionMentions";
 import type RecordLinkDomain from "@/app/lib/definitions/types/RecordLinkDomain";
+import ResolvedPins from "../pins/ResolvedPins";
 
 /**
  * Where each record sits in the world tree (SPEC-004 T5a), resolved here
@@ -57,6 +58,13 @@ import type RecordLinkDomain from "@/app/lib/definitions/types/RecordLinkDomain"
  */
 const placementsFor = async (linkedType: LinkableEntityType) =>
   toDerivedPlacements(await fetchDerivedAncestry(linkedType));
+
+interface EntityLibraryProps {
+  pageType: PageType;
+  /** The route's game system: record links resolve within it (SPEC-019). */
+  system: string;
+  searchParams?: SearchParamsInput | undefined;
+}
 
 /**
  * Fetches a domain's rows and hands them to its card library (TD-30).
@@ -72,12 +80,17 @@ const placementsFor = async (linkedType: LinkableEntityType) =>
  * the query, and the client half renders once the rows land — the same split
  * `EntityList` already uses on the admin side.
  */
-export default async function EntityLibrary(props: {
-  pageType: PageType;
-  /** The route's game system: record links resolve within it (SPEC-019). */
-  system: string;
-  searchParams?: SearchParamsInput | undefined;
-}) {
+export default async function EntityLibrary(props: EntityLibraryProps) {
+  // A DM's list of a pinnable domain draws a pin toggle on every row
+  // (SPEC-040 T3); `ResolvedPins` decides, and mounts nothing otherwise.
+  return (
+    <ResolvedPins domain={props.pageType} system={props.system}>
+      {await libraryOf(props)}
+    </ResolvedPins>
+  );
+}
+
+async function libraryOf(props: EntityLibraryProps) {
   // The fetch happens inside each branch rather than once above it: the four
   // functions return four different domain types, and a single call site would
   // have to widen them to `ListItem[]` and cast back. This way every branch is

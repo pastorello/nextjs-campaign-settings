@@ -81,6 +81,10 @@ Feature ideas live in [`../ROADMAP.md`](../ROADMAP.md) until they are ready for 
 tools are out of scope (ROADMAP, _Explicitly not planned_). The number is not
 reused, so nothing that cites SPEC-001 in an older document points at a different
 feature.
+
+**042 was never used:** the PWA/offline draft that took the number was dropped
+by the DM on 2026-12-17 before merging (ROADMAP, _Explicitly not planned_), so
+place aliases are SPEC-043.
 | 033 | [Export and import the setting](./033-export.md) | Shipped 2026-12-16 | 5 |
 | 034 | [Lighthouse (Core Web Vitals) checks in CI](./034-lighthouse-in-ci.md) | Shipped 2026-12-16 | 5 |
 | 035 | [A design system: "Pergamena e inchiostro"](./035-design-system.md) | Shipped 2026-12-09 | 5 |
@@ -90,3 +94,4 @@ feature.
 | 039 | [Session notes and the campaign's notes](./039-session-and-campaign-notes.md) | Shipped 2026-12-17 | 4–5 |
 | 040 | [The quick-reference panel](./040-quick-reference-panel.md) | Shipped 2026-12-17 | 4 |
 | 041 | [Search aliases](./041-search-aliases.md) | Shipped 2026-12-17 | 5 |
+| 043 | [Search aliases for places](./043-place-search-aliases.md) | Agreed 2026-12-17 | 5 |

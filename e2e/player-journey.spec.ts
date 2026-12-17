@@ -144,7 +144,8 @@ test("a player in two campaigns switches between them and sees each one's share"
   try {
     await signIn(player, email, password);
     await expect(player).toHaveURL(/\/dashboard\/(dnd5e|daggerheart)$/);
-    const selector = player.getByRole("combobox", {
+    // Styled on a desktop (the DM's choice, 2026-12-16), so a listbox.
+    const selector = player.getByRole("button", {
       name: messages.common.nav.campaignSelector,
     });
     await expect(selector).toBeVisible();
@@ -157,7 +158,8 @@ test("a player in two campaigns switches between them and sees each one's share"
     expect(scan.violations.map((violation) => violation.id)).toEqual([]);
 
     // The 5e campaign: the landmark, not the NPC.
-    await selector.selectOption({ label: fiveE });
+    await selector.click();
+    await player.getByRole("option", { name: fiveE, exact: true }).click();
     await player.waitForURL("**/dashboard/dnd5e/geography");
     await expect(
       player.getByRole("button", { name: landmark, exact: true })
@@ -168,9 +170,10 @@ test("a player in two campaigns switches between them and sees each one's share"
     expect(await player.content()).not.toContain(npc);
 
     // The Daggerheart campaign: the NPC, and no place at all.
+    await selector.click();
     await player
-      .getByRole("combobox", { name: messages.common.nav.campaignSelector })
-      .selectOption({ label: daggerheart });
+      .getByRole("option", { name: daggerheart, exact: true })
+      .click();
     await player.waitForURL("**/dashboard/daggerheart/geography");
     await expect(
       player.getByText(

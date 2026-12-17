@@ -1,7 +1,8 @@
 "use client";
 
 import { useTransition } from "react";
-import { SELECT_TONE_CLASSES, type SelectTone } from "./selectTone";
+import HeaderSelect from "./HeaderSelect";
+import type { SelectTone } from "./selectTone";
 import { useTranslations } from "next-intl";
 
 import type { ViewerCampaign } from "@/app/lib/auth/Viewer";
@@ -21,10 +22,13 @@ export default function CampaignSelector({
   campaigns,
   currentId,
   tone = "panel",
+  native = false,
 }: {
   campaigns: ViewerCampaign[];
   currentId: number | null;
   tone?: SelectTone;
+  /** The phone drawer's native control (`HeaderSelect`). */
+  native?: boolean;
 }) {
   const t = useTranslations("common.nav");
   const router = useRouter();
@@ -32,13 +36,18 @@ export default function CampaignSelector({
 
   return (
     <div className="w-full">
-      <select
-        aria-label={t("campaignSelector")}
-        value={currentId ?? ""}
+      <HeaderSelect
+        label={t("campaignSelector")}
+        value={currentId === null ? "" : String(currentId)}
         disabled={isPending}
-        className={SELECT_TONE_CLASSES[tone]}
-        onChange={(event) => {
-          const campaignId = Number(event.target.value);
+        tone={tone}
+        native={native}
+        options={campaigns.map((campaign) => ({
+          value: String(campaign.id),
+          label: campaign.title,
+        }))}
+        onChange={(value) => {
+          const campaignId = Number(value);
           startTransition(async () => {
             const result = await selectCampaign({ campaignId });
             if (result.ok) {
@@ -51,13 +60,7 @@ export default function CampaignSelector({
             router.refresh();
           });
         }}
-      >
-        {campaigns.map((campaign) => (
-          <option key={campaign.id} value={campaign.id}>
-            {campaign.title}
-          </option>
-        ))}
-      </select>
+      />
     </div>
   );
 }

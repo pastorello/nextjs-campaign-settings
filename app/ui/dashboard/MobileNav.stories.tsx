@@ -16,8 +16,8 @@ const meta = {
   component: MobileNav,
   args: {
     player: false,
-    switcher: <SystemSwitcher />,
-    footer: <LocaleSwitcher />,
+    switcher: <SystemSwitcher native />,
+    footer: <LocaleSwitcher native />,
   },
   parameters: {
     layout: "fullscreen",

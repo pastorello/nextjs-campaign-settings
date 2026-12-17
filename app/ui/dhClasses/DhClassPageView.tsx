@@ -15,6 +15,7 @@ import DataCard from "../containers/DataCard";
 import OnThisPage from "../containers/OnThisPage";
 import DhDomainCardsByLevel from "../dhDomainCards/DhDomainCardsByLevel";
 import DhSubclassOnClassPage from "./DhSubclassOnClassPage";
+import SessionMentions from "../sessionMentions/SessionMentions";
 
 /** A titled section of the class page, named by its `h2`. */
 function Section({
@@ -49,7 +50,8 @@ function Section({
  * data card, with links to the sections under it.
  *
  * Not async: the route reads the data and mounts the record-link targets
- * above it (SPEC-019 T5), so every formatted text here renders its links.
+ * above it (SPEC-019 T5), so every formatted text here renders its links,
+ * and the session mentions of the class and its subclasses (SPEC-039 T4).
  */
 export default function DhClassPageView({
   page,
@@ -134,6 +136,8 @@ export default function DhClassPageView({
             {pageMetaFields.description.getDatum(dhClass.description)}
           </div>
         )}
+        {/* SPEC-039 T4: the diary entries linking to the class. */}
+        <SessionMentions domain="dhClasses" id={dhClass.id} headingLevel="h2" />
 
         <Section id="class-features" title={t("dhClasses.features.title")}>
           <ul className="flex flex-col gap-3">

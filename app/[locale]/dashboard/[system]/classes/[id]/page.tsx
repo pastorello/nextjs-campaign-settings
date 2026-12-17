@@ -6,6 +6,7 @@ import fetchDhClassPage from "@/app/lib/data/dhClasses/fetchDhClassPage";
 import { isGameSystem } from "@/app/lib/definitions/GameSystem";
 import DhClassPageView from "@/app/ui/dhClasses/DhClassPageView";
 import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
+import ResolvedSessionMentions from "@/app/ui/sessionMentions/ResolvedSessionMentions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("dhClasses.page");
@@ -45,7 +46,19 @@ export default async function DhClassRoutePage({
       ]}
       system={system}
     >
-      <DhClassPageView page={page} system={system} />
+      {/* SPEC-039 T4: the class's and its subclasses' session mentions. */}
+      <ResolvedSessionMentions
+        records={[
+          { domain: "dhClasses", id: dhClass.id },
+          ...subclasses.map(({ id }) => ({
+            domain: "dhSubclasses" as const,
+            id,
+          })),
+        ]}
+        system={system}
+      >
+        <DhClassPageView page={page} system={system} />
+      </ResolvedSessionMentions>
     </ResolvedRecordLinks>
   );
 }

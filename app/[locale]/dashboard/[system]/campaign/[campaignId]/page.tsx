@@ -67,7 +67,8 @@ export async function generateMetadata(): Promise<Metadata> {
  *
  * SPEC-039 T2 adds the "Note" tab (`?tab=notes`): the campaign's own
  * notes, DM-only like the whole page, edited in place. T3 puts the
- * session diary under them, paged through `?page=`.
+ * session diary under them, paged through `?page=`. T4's "Citato nelle
+ * sessioni" links to one entry with `?note=`: its page, shown open.
  */
 export default async function CampaignPage({
   params,
@@ -104,7 +105,11 @@ export default async function CampaignPage({
       // Reads through `activeCampaigns`: an archived campaign is no destination.
       fetchCampaigns(system),
       tab === "notes"
-        ? fetchSessionNotes(campaign.id, pageOf(query.page))
+        ? fetchSessionNotes(
+            campaign.id,
+            pageOf(query.page),
+            noteIdOf(query.note)
+          )
         : null,
     ]);
 
@@ -261,6 +266,7 @@ export default async function CampaignPage({
                   notes={sessionNotes.notes}
                   total={sessionNotes.total}
                   pageCount={sessionNotes.pageCount}
+                  openNoteId={sessionNotes.openNoteId}
                   currentDay={campaign.currentDay}
                   adventureOptions={campaign.adventures.map(
                     ({ id, title }) => ({ value: id, label: title })
@@ -291,6 +297,12 @@ function campaignTabOf(value: string | string[] | undefined): CampaignTab {
 }
 
 /** `?page=`, anything that is not a page number reading as the first. */
+/** `?note=`, a session note's id; anything else reads as none. */
+function noteIdOf(value: string | string[] | undefined): number | null {
+  const id = Number(Array.isArray(value) ? value[0] : value);
+  return Number.isInteger(id) && id > 0 ? id : null;
+}
+
 function pageOf(value: string | string[] | undefined): number {
   const page = Number(Array.isArray(value) ? value[0] : value);
   return Number.isInteger(page) && page > 0 ? page : 1;

@@ -38,6 +38,8 @@ interface SessionNoteListProps {
   systems: readonly DateSystem[];
   /** The system in-world days are read in; absent = none shown. */
   displaySystem?: DateSystem | undefined;
+  /** An entry to show open: the one a "Citato nelle sessioni" link named. */
+  openNoteId?: number | null | undefined;
 }
 
 /**
@@ -47,7 +49,8 @@ interface SessionNoteListProps {
  * first line; "Leggi" opens the whole entry, whose record links open the
  * records. "Nuova sessione", edit and delete (asking first) as for a scene.
  * An entry hidden from the players says so. Paged at `ListPage`'s size,
- * through `?page=`. The DM's view: the player's read-only "Diario" is T3b.
+ * through `?page=`; `openNoteId` opens one entry, reached at
+ * `#session-note-<id>` (T4). The DM's view: the player's read-only "Diario" is T3b.
  */
 export default function SessionNoteList({
   campaignId,
@@ -58,13 +61,16 @@ export default function SessionNoteList({
   adventureOptions,
   systems,
   displaySystem,
+  openNoteId = null,
 }: SessionNoteListProps) {
   const t = useTranslations();
   const format = useFormatter();
   const router = useRouter();
   const [isAdding, setIsAdding] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
-  const [openIds, setOpenIds] = useState<ReadonlySet<number>>(new Set());
+  const [openIds, setOpenIds] = useState<ReadonlySet<number>>(
+    () => new Set(openNoteId === null ? [] : [openNoteId])
+  );
   const [pendingDelete, setPendingDelete] = useState<SessionNote | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -153,7 +159,9 @@ export default function SessionNoteList({
             return (
               <li
                 key={note.id}
-                className="rounded-lg border border-rule bg-surface-raised p-4"
+                // The anchor "Citato nelle sessioni" links to (T4).
+                id={`session-note-${note.id}`}
+                className="scroll-mt-4 rounded-lg border border-rule bg-surface-raised p-4"
                 data-testid="session-note"
               >
                 {editingId === note.id ? (

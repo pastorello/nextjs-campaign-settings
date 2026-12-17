@@ -43,6 +43,7 @@ describe("fetchSessionNotes (SPEC-039 T3)", () => {
       page: 1,
       pageCount: 1,
       total: 1,
+      openNoteId: null,
     });
   });
 
@@ -69,6 +70,37 @@ describe("fetchSessionNotes (SPEC-039 T3)", () => {
       page: 1,
       pageCount: 1,
       total: 0,
+      openNoteId: null,
+    });
+  });
+
+  it("shows the page holding the entry asked for, open (SPEC-039 T4)", async () => {
+    sessionNote.count.mockResolvedValue(61);
+    const ids = Array.from({ length: 61 }, (_, index) => ({ id: 100 + index }));
+    sessionNote.findMany.mockImplementation((args: { select: object }) =>
+      Promise.resolve(
+        "id" in args.select && !("title" in args.select) ? ids : [row]
+      )
+    );
+
+    // The 45th entry, newest first: the second page of 30.
+    const result = await fetchSessionNotes(3, 1, 144);
+
+    expect(result).toMatchObject({ page: 2, openNoteId: 144 });
+    expect(sessionNote.findMany).toHaveBeenLastCalledWith(
+      expect.objectContaining({ skip: 30, take: 30 })
+    );
+  });
+
+  it("ignores an entry that is not the campaign's", async () => {
+    sessionNote.count.mockResolvedValue(61);
+    sessionNote.findMany.mockImplementation((args: { select: object }) =>
+      Promise.resolve("title" in args.select ? [row] : [{ id: 1 }])
+    );
+
+    expect(await fetchSessionNotes(3, 2, 999)).toMatchObject({
+      page: 2,
+      openNoteId: null,
     });
   });
 });

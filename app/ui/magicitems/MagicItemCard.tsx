@@ -13,6 +13,7 @@ const MagicItemCard = (props: { cardItem: MagicItem }) => {
 
   return (
     <LibraryRow
+      record={{ domain: "magicItems", id: props.cardItem.id }}
       name={props.cardItem.name}
       image={props.cardItem.image}
       subtitle={

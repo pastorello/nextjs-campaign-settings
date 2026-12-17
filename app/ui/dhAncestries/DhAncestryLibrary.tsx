@@ -42,6 +42,7 @@ export default function DhAncestryLibrary(props: { items: DhAncestry[] }) {
           {props.items.map((item) => (
             <li key={item.id}>
               <LibraryRow
+                record={{ domain: "dhAncestries", id: item.id }}
                 name={item.name}
                 image={item.image}
                 headingLevel="h2"

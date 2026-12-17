@@ -66,7 +66,8 @@ export interface RecordMarkdownInput {
  * One record as a readable Markdown document (SPEC-033 T1): the name as the
  * title, then each field in page order, labelled from the catalogues.
  * Short values are a list of `**Label:** value` lines; formatted and long
- * plain-text fields are a labelled block of their own. Option-backed values
+ * plain-text fields are a labelled block of their own (a plain-text field
+ * with a `getDatum` — the aliases — is a line, through it). Option-backed values
  * resolve to their labels, as on the record's page; an empty field is left
  * out. `dmOnly` fields are included — only the DM exports.
  */
@@ -89,9 +90,13 @@ export default function renderRecordMarkdown({
     if (meta === undefined || isEmpty(value)) continue;
     const label = escapeInline(t(meta.labelKey ?? key));
 
+    // A plain-text box is a block of its own unless its meta says how to
+    // show it on one line: the aliases' `getDatum` joins them with ", ", so
+    // they export as an "Altri nomi" line, as the record page shows them
+    // (SPEC-041 §5.6).
     if (
       meta.controlType === ControlType.RichText ||
-      meta.controlType === ControlType.Textarea
+      (meta.controlType === ControlType.Textarea && meta.getDatum === undefined)
     ) {
       const text = String(value);
       const body =

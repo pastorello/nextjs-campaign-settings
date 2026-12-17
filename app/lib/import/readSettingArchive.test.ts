@@ -357,3 +357,84 @@ describe("readSettingArchive (SPEC-033 T4)", () => {
     expect(problems.length).toBe(3);
   });
 });
+
+describe("search aliases through export and import (SPEC-041 T6)", () => {
+  /** The test setting, with aliases on its first faction. */
+  const withAliases = (searchAliases: string | null) => {
+    const data = setting();
+    const [gilda, ...rest] = data.domains[PageType.Faction];
+    data.domains[PageType.Faction] = [{ ...gilda!, searchAliases }, ...rest];
+    return buildSettingArchive({
+      data,
+      t,
+      exportedAt: new Date("2026-12-16T18:00:00Z"),
+      readRecordImage: () => Promise.resolve(new Uint8Array([1, 2, 3])),
+      readMapImage: () => Promise.resolve(new Uint8Array([4, 5])),
+    });
+  };
+
+  it("writes the aliases to the record's JSON and as a line of its Markdown", async () => {
+    const files = unzipSync(await withAliases("Guild\nGilde"));
+    const json = JSON.parse(strFromU8(files["data/factions.json"]!)) as {
+      records: Record<string, unknown>[];
+    };
+
+    expect(json.records[0]!.searchAliases).toBe("Guild\nGilde");
+    expect(strFromU8(files["markdown/factions/gilda.md"]!)).toContain(
+      "- **common.fields.searchAliases.label:** Guild, Gilde"
+    );
+  });
+
+  it("restores the aliases on import", async () => {
+    const result = readSettingArchive(await withAliases("Guild\nGilde"));
+    if (!result.ok) throw new Error(JSON.stringify(result.problems));
+
+    const [gilda, mano] = result.archive.records[PageType.Faction];
+    expect(gilda!.fields.searchAliases).toBe("Guild\nGilde");
+    expect(mano!.fields.searchAliases).toBeNull();
+  });
+
+  it("imports the aliases through the form's validator", async () => {
+    // Hand-edited: blanks, a repeat, and one equal to the name are dropped,
+    // as the form drops them on save (§5.1).
+    const zip = await editJson("data/factions.json", (json) => {
+      (json.records as Record<string, unknown>[])[0]!.searchAliases =
+        " Guild \n\nguild\nGILDA\nGilde";
+    });
+    const result = readSettingArchive(zip);
+    if (!result.ok) throw new Error(JSON.stringify(result.problems));
+
+    expect(
+      result.archive.records[PageType.Faction][0]!.fields.searchAliases
+    ).toBe("Guild\nGilde");
+  });
+
+  it("refuses an alias over the form's limit, naming the record", async () => {
+    const zip = await editJson("data/factions.json", (json) => {
+      (json.records as Record<string, unknown>[])[0]!.searchAliases =
+        "x".repeat(101);
+    });
+
+    expect(problemsOf(zip)).toEqual([
+      {
+        entry: "data/factions.json › #1 (id 4) › searchAliases.0",
+        code: "invalidRecord",
+        detail: "searchAliasTooLong",
+      },
+    ]);
+  });
+
+  it("imports an export made before aliases existed as records with none", async () => {
+    const zip = await editJson("data/factions.json", (json) => {
+      for (const record of json.records as Record<string, unknown>[]) {
+        delete record.searchAliases;
+      }
+    });
+    const result = readSettingArchive(zip);
+    if (!result.ok) throw new Error(JSON.stringify(result.problems));
+
+    for (const record of result.archive.records[PageType.Faction]) {
+      expect(record.fields.searchAliases).toBeNull();
+    }
+  });
+});

@@ -360,6 +360,15 @@ describe("recordData", () => {
       places: { connect: [] },
     });
   });
+
+  it("writes the aliases as their column (SPEC-041 T6)", () => {
+    const data = recordData(
+      PageType.Spell,
+      record(1, { name: "Palla di fuoco", searchAliases: "Fireball" }),
+      (_domain, id) => id
+    );
+    expect(data).toEqual({ name: "Palla di fuoco", searchAliases: "Fireball" });
+  });
 });
 
 describe("IMPORT_ORDER", () => {

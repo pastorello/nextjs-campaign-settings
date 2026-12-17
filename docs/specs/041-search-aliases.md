@@ -1,6 +1,6 @@
 # SPEC-041: Search aliases — "Fireball" finds "Palla di fuoco"
 
-- **Status:** In progress — agreed 2026-12-17 (the DM accepted all four §9 recommendations); T1–T5 done 2026-12-17
+- **Status:** Shipped 2026-12-17 — agreed the same day (the DM accepted all four §9 recommendations); T1–T6 in #503, #516, #519, #520, #522 and #523
 - **Date:** 2026-12-17
 - **Phase:** 5
 - **Related:** [ADR-0006](../adr/0006-bilingual-ui.md) (the rejected translation column, and the alias field it names instead) · [SPEC-011](./011-cross-entity-search.md) (cross-entity search) · [SPEC-019](./019-formatted-text.md) T6 / `searchIgnoresMarkup.test.ts` (search reads names, never descriptions) · [SPEC-022](./022-accounts-roles-and-party-visibility.md) (what a player may see) · [SPEC-033](./033-export.md) (export and import, metadata-driven) · [ADR-0003](../adr/0003-metadata-driven-domain-configuration.md) · ROADMAP Phase 5, "`searchAliases`"
@@ -114,19 +114,19 @@ Which domains carry it must be readable by `getQuery` without a hand-written lis
 
 ## 8. Acceptance criteria
 
-- [ ] On every §5.4 domain's form, "Altri nomi" saves one alias per line, normalised as in §5.1
-- [ ] The list search box finds a spell named "Palla di fuoco" by "fireball", "FIREBALL" and "fireb"
-- [ ] Cross-entity search finds it by "fireball" and shows "Fireball" beside its name; searching "palla" shows no alias hint
-- [ ] The record-link picker finds it by "fireball"
-- [ ] A record matching on name and alias appears once
-- [ ] The record page shows "Noto anche come: …" only when there are aliases, in both locales
-- [ ] A player finds a visible record by its alias and does not find a DM-only one by its alias
-- [ ] A domain without the field (places, campaign material) is searched exactly as before
-- [ ] An alias over 100 characters, or a 21st alias, is rejected with a field-level error
-- [ ] Export writes aliases to JSON and Markdown; importing that export restores them; an older export imports with none
-- [ ] Every new mutation path rejects an unauthenticated request (it rides the existing create/update actions)
-- [ ] `searchIgnoresMarkup.test.ts` still passes: no description is searched
-- [ ] Coverage has not dropped
+- [x] On every §5.4 domain's form, "Altri nomi" saves one alias per line, normalised as in §5.1 — `withSearchAliasesResolved.test.ts`, `createFaction`/`updateFaction` tests
+- [x] The list search box finds a spell named "Palla di fuoco" by "fireball", "FIREBALL" and "fireb" — `e2e/alias-search.spec.ts`, `aliasSearch.test.ts`
+- [x] Cross-entity search finds it by "fireball" and shows "Fireball" beside its name; searching "palla" shows no alias hint — `searchAllDomains.test.ts`, `CrossEntitySearchResults.test.tsx`
+- [x] The record-link picker finds it by "fireball" — `RecordLinkPicker.test.tsx` (it calls cross-entity search)
+- [x] A record matching on name and alias appears once — one `findMany` with the `OR` inside its `where` (`getQuery.test.ts`), so a row cannot repeat
+- [x] The record page shows "Noto anche come: …" only when there are aliases, in both locales — `AlsoKnownAs.test.tsx`, `alsoKnownAsCoverage.test.ts`, the e2e
+- [x] A player finds a visible record by its alias and does not find a DM-only one by its alias — `aliasSearch.test.ts`
+- [x] A domain without the field (places, campaign material) is searched exactly as before — `getQuery.test.ts`, `aliasSearch.test.ts` (treasures)
+- [x] An alias over 100 characters, or a 21st alias, is rejected with a field-level error — `searchAliasesValidator.test.ts`
+- [x] Export writes aliases to JSON and Markdown; importing that export restores them; an older export imports with none — `readSettingArchive.test.ts`, `writeSetting.test.ts`
+- [x] Every new mutation path rejects an unauthenticated request (it rides the existing create/update actions) — no new action was added
+- [x] `searchIgnoresMarkup.test.ts` still passes: no description is searched
+- [x] Coverage has not dropped — CI's `test-report` thresholds
 
 ## 9. Implementation plan
 
@@ -169,8 +169,20 @@ Which domains carry it must be readable by `getQuery` without a hand-written lis
 - [x] **T3** — `getQuery` alias `OR` and the 16 readers and counts _(test: `getQuery` builds the `OR` only when flagged; "fireball" finds "Palla di fuoco" in list and count; a player does not find a hidden record by alias)_ — done: `getQuery`'s third argument is now an options object (`{ itemsPerPage, searchAliases }`) and `getItemsCount`'s optional tail is one too (`{ applyWhere, scopeWhere, searchAliases }`); each reader and count passes `hasSearchAliases(PageType.X)`. The `OR` is nested as `AND: [{ OR: [name, searchAliases] }]`, not top-level, because `buildLocationWhere` spreads its own `OR` into a player's where and would have replaced it. `aliasSearch.test.ts` runs the 16 readers and counts and evaluates their `where` as Postgres would; `e2e/alias-search.spec.ts` covers the real list. Cross-entity search and the link picker already find by alias through the readers; their hint is T4.
 - [x] **T4** — `matchedAlias` in cross-entity search and the record-link picker _(test: hint present for an alias-only match, absent when the name matches; story for the results row)_ — done: `matchedAlias(term, name, searchAliases)` in `app/lib/utils/search/` mirrors `getQuery`'s clause (case-insensitive substring, one alias at a time, first in written order) and `searchAllDomains` sets it on each catalogue's result; places have no aliases yet. Both views draw it through `MatchedAliasHint` ("· _Fireball_", read as "trovato come Fireball"); the search page's link keeps the bare name as its accessible name.
 - [x] **T5** — "Noto anche come" on the 16 detail views _(test: shown with aliases in both locales, absent without; e2e on one spell)_ — done: one `AlsoKnownAs` component draws the line from the meta's `getDatum` and nothing when empty. The five 5e rows pass `aliases` to `LibraryRow`, which draws it as the expanded card's first line; the Daggerheart views draw it under their own title — `StatBlockView` (adversaries, environments, weapons, armor, loot) and `HeritageCardView` (ancestries, communities) take an `aliases` prop, and the domain header, domain card, class page (as `PageHeader`'s subtitle) and subclass section draw it directly, so the card grid and the row view agree. The 16 domain interfaces gained `searchAliases?`. `alsoKnownAsCoverage.test.ts` scans that every aliased domain's view passes the field
-- [ ] **T6** — Export/import round-trip _(test: aliases survive export → import; an export without the field imports with none)_
+- [x] **T6** — Export/import round-trip _(test: aliases survive export → import; an export without the field imports with none)_ — done: the metadata-driven export and import already carried the field (it is in each page's fields, so `exportFields`, `toRecordJson` and `parseRecordRow` pick it up). One change: `renderRecordMarkdown` wrote it as a multi-line block, like any plain-text box; a `Textarea` whose meta declares a `getDatum` is now a one-line fact through it, so the Markdown reads "Altri nomi: Fireball, Boule de feu" as §5.6 says. Tests: the round-trip, the form's normalisation and limit on import, and an archive without the key importing as `null`
 
 ## 11. Outcome
 
-_Fill in at close._
+Shipped on 2026-12-17, the day it was agreed, in six PRs, one per task:
+
+- **T1 (#503) — storage.** ADR-0029: one nullable text column per domain, one alias per line, over `String[]`. One migration of 16 `ADD COLUMN`s, and `searchAliasesValidator` with `splitSearchAliases`.
+- **T2 (#516) — the field.** The shared `searchAliases` `PageMeta` with a new `helpKey`, the field after the name in the 16 forms, and `hasSearchAliases(page)` derived from the page's fields. The alias equal to the name is dropped where both are known (`withSearchAliasesResolved`, and `dropAliasEqualToStoredName` for an update without the name).
+- **T3 (#519) — list search.** `getQuery` takes an options object and nests the alias `OR` under `AND`, so a player's location `OR` cannot replace it. The 16 readers and counts pass the flag.
+- **T4 (#520) — the hint.** `matchedAlias` and `MatchedAliasHint` in cross-entity search and the record-link picker.
+- **T5 (#522) — "Noto anche come".** One `AlsoKnownAs` line under the title on every view of the 16 domains: the 5e rows through `LibraryRow`, the Daggerheart views through `StatBlockView`, `HeritageCardView` and their own headers. Both the card grid and the row view show it.
+- **T6 (#523) — export and import.** Already carried by the metadata layer. The only change is that the Markdown writes the aliases as one line.
+
+Deviations and things left out:
+
+- On a 5e row the line is the expanded card's first line, not part of the collapsed row. Inside the row's button it would have joined the button's accessible name.
+- Places have no aliases. §9 decision 3 leaves them to a follow-up spec, which is not yet written. The ROADMAP keeps it.

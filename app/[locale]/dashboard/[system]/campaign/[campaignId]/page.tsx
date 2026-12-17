@@ -20,6 +20,8 @@ import CampaignHeader from "@/app/ui/campaigns/CampaignHeader";
 import AdventureLadder from "@/app/ui/campaigns/AdventureLadder";
 import CampaignPlayersSection from "@/app/ui/campaigns/CampaignPlayers";
 import CampaignNotes from "@/app/ui/campaigns/CampaignNotes";
+import SessionNoteList from "@/app/ui/campaigns/SessionNoteList";
+import fetchSessionNotes from "@/app/lib/data/campaigns/fetchSessionNotes";
 import UpcomingEvents from "@/app/ui/calendar/UpcomingEvents";
 import TodayWidget from "@/app/ui/calendar/TodayWidget";
 import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
@@ -64,7 +66,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * every tab.
  *
  * SPEC-039 T2 adds the "Note" tab (`?tab=notes`): the campaign's own
- * notes, DM-only like the whole page, edited in place.
+ * notes, DM-only like the whole page, edited in place. T3 puts the
+ * session diary under them, paged through `?page=`.
  */
 export default async function CampaignPage({
   params,
@@ -87,18 +90,23 @@ export default async function CampaignPage({
     });
   }
 
-  const tab = campaignTabOf((await searchParams).tab);
+  const query = await searchParams;
+  const tab = campaignTabOf(query.tab);
   const t = await getTranslations();
 
-  const [progress, calendar, players, destinations] = await Promise.all([
-    fetchAdventureSceneProgress(
-      campaign.adventures.map((adventure) => adventure.id)
-    ),
-    readCalendar(campaign.id, campaign.currentDay),
-    fetchCampaignPlayers(campaign.id),
-    // Reads through `activeCampaigns`: an archived campaign is no destination.
-    fetchCampaigns(system),
-  ]);
+  const [progress, calendar, players, destinations, sessionNotes] =
+    await Promise.all([
+      fetchAdventureSceneProgress(
+        campaign.adventures.map((adventure) => adventure.id)
+      ),
+      readCalendar(campaign.id, campaign.currentDay),
+      fetchCampaignPlayers(campaign.id),
+      // Reads through `activeCampaigns`: an archived campaign is no destination.
+      fetchCampaigns(system),
+      tab === "notes"
+        ? fetchSessionNotes(campaign.id, pageOf(query.page))
+        : null,
+    ]);
 
   const pagePath = dashboardPath(system, `/campaign/${campaign.id}`);
   const tabHref = (key: CampaignTab) =>
@@ -154,7 +162,11 @@ export default async function CampaignPage({
   // titles only.
   return (
     <ResolvedRecordLinks
-      values={[campaign.synopsis, campaign.notes]}
+      values={[
+        campaign.synopsis,
+        campaign.notes,
+        ...(sessionNotes?.notes.map((note) => note.body) ?? []),
+      ]}
       system={system}
     >
       <div className="flex flex-col gap-6">
@@ -236,7 +248,28 @@ export default async function CampaignPage({
             />
           )}
           {tab === "notes" && (
-            <CampaignNotes campaignId={campaign.id} notes={campaign.notes} />
+            <div className="flex flex-col gap-8">
+              <div data-testid="campaign-notes-section">
+                <CampaignNotes
+                  campaignId={campaign.id}
+                  notes={campaign.notes}
+                />
+              </div>
+              {sessionNotes && (
+                <SessionNoteList
+                  campaignId={campaign.id}
+                  notes={sessionNotes.notes}
+                  total={sessionNotes.total}
+                  pageCount={sessionNotes.pageCount}
+                  currentDay={campaign.currentDay}
+                  adventureOptions={campaign.adventures.map(
+                    ({ id, title }) => ({ value: id, label: title })
+                  )}
+                  systems={calendar?.systems ?? []}
+                  displaySystem={calendar?.displaySystem}
+                />
+              )}
+            </div>
           )}
         </DetailLayout>
       </div>
@@ -255,6 +288,12 @@ type CampaignTab = (typeof CAMPAIGN_TABS)[number];
 function campaignTabOf(value: string | string[] | undefined): CampaignTab {
   const single = Array.isArray(value) ? value[0] : value;
   return CAMPAIGN_TABS.find((tab) => tab === single) ?? "adventures";
+}
+
+/** `?page=`, anything that is not a page number reading as the first. */
+function pageOf(value: string | string[] | undefined): number {
+  const page = Number(Array.isArray(value) ? value[0] : value);
+  return Number.isInteger(page) && page > 0 ? page : 1;
 }
 
 /**

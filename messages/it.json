@@ -293,6 +293,7 @@
       "wrongPassword": "La password attuale non è corretta.",
       "lastActiveDm": "È l'ultimo DM attivo: deve restarne almeno uno.",
       "campaignNotFound": "Questa campagna non esiste più.",
+      "sessionNoteNotFound": "Questa nota di sessione non esiste più.",
       "notAPlayer": "Solo un account da giocatore può far parte di una campagna.",
       "revealWrongSystem": "Questa campagna è di un altro sistema di gioco.",
       "adventureNotFound": "Questa avventura non esiste più.",
@@ -2933,6 +2934,44 @@
       "doneTitle": "Richiesta inviata",
       "doneBody": "Se l'indirizzo non è già in uso, l'account aspetta che un DM lo attivi. Potrai accedere da allora.",
       "backToLogin": "Torna all'accesso"
+    }
+  },
+  "sessionNote": {
+    "fields": {
+      "playedOn": {
+        "label": "Data della sessione"
+      },
+      "title": {
+        "label": "Titolo"
+      },
+      "worldDay": {
+        "label": "Giorno nel mondo"
+      },
+      "adventureId": {
+        "label": "Avventura",
+        "noneOption": "Nessuna avventura"
+      },
+      "body": {
+        "label": "Cosa è successo"
+      },
+      "visibleToPlayers": {
+        "label": "Visibile ai giocatori"
+      }
+    },
+    "form": {
+      "defaultTitle": "Sessione {number}",
+      "hasWorldDay": "Indica il giorno nel mondo",
+      "createButton": "Aggiungi sessione",
+      "editButton": "Salva sessione"
+    },
+    "list": {
+      "title": "Diario delle sessioni",
+      "addButton": "Nuova sessione",
+      "emptyTitle": "Nessuna sessione annotata",
+      "emptyDescription": "Dopo ogni sessione annota cosa è successo al tavolo: chi hanno incontrato i giocatori, cosa hanno promesso, quale indizio hanno perso.",
+      "hidden": "Nascosta ai giocatori",
+      "open": "Leggi",
+      "close": "Chiudi"
     }
   }
 }

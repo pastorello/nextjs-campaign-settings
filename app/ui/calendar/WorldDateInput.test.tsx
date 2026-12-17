@@ -151,4 +151,27 @@ describe("WorldDateInput (SPEC-014 §5.8, T4)", () => {
       screen.getByRole("group", { name: "Start" })
     ).toHaveAccessibleDescription("Must not be before the start.");
   });
+
+  it("asks for no hour, and reports none, with withHour off (SPEC-039)", () => {
+    const onChange = vi.fn<(value: WorldDateValue) => void>();
+    render(
+      <NextIntlClientProvider locale="en" messages={en}>
+        <WorldDateInput
+          legend="In-world day"
+          systems={systems}
+          value={{ universalDay: ANCHOR * 365, hour: 14 }}
+          onChange={onChange}
+          withHour={false}
+        />
+      </NextIntlClientProvider>
+    );
+
+    expect(screen.queryByLabelText("Hour")).not.toBeInTheDocument();
+    expect(screen.queryByText(/14:00/)).not.toBeInTheDocument();
+    fireEvent.change(field("Day"), { target: { value: "2" } });
+    expect(onChange).toHaveBeenLastCalledWith({
+      universalDay: ANCHOR * 365 + 1,
+      hour: null,
+    });
+  });
 });

@@ -3,7 +3,7 @@
 - **Status:** Draft 2026-12-17 — every question in §9 needs the DM's answer before this is agreed.
 - **Date:** 2026-12-17
 - **Phase:** 5 (`docs/ROADMAP.md`, "PWA / offline for table use without reliable wifi")
-- **Related:** [SPEC-012](./012-publishing-and-internet-exposure.md) (publishing on the DM's VPS — deferred, and the likely prerequisite, §9 Q1) · [SPEC-022](./022-accounts-roles-and-party-visibility.md) / [ADR-0020](../adr/0020-roles-in-the-session-and-four-guards.md) (who may read what; a cache must not widen it) · [ADR-0008](../adr/0008-map-image-storage.md) and [ADR-0017](../adr/0017-record-images.md) (map and record images behind authenticated routes) · [SPEC-034](./034-lighthouse-in-ci.md) / [ADR-0023](../adr/0023-lighthouse-ci-with-lhci.md) (the performance budgets a service worker must not break) · [SPEC-013](./013-campaign-management.md) (the adventure, the natural unit to take to the table) · a new ADR on the service worker and its caching strategy (T1; the next free number, 0026 at the time of writing)
+- **Related:** [SPEC-012](./012-publishing-and-internet-exposure.md) (publishing on the DM's VPS — deferred, and the likely prerequisite, §9 Q1) · [SPEC-022](./022-accounts-roles-and-party-visibility.md) / [ADR-0020](../adr/0020-roles-in-the-session-and-four-guards.md) (who may read what; a cache must not widen it) · [ADR-0008](../adr/0008-map-image-storage.md) and [ADR-0017](../adr/0017-record-images.md) (map and record images behind authenticated routes) · [SPEC-034](./034-lighthouse-in-ci.md) / [ADR-0023](../adr/0023-lighthouse-ci-with-lhci.md) (the performance budgets a service worker must not break) · [SPEC-013](./013-campaign-management.md) (the adventure, the natural unit to take to the table) · a new ADR on the service worker and its caching strategy (T1; ADR-0027, reserved for it since ADR-0026 goes to SPEC-039)
 
 ---
 
@@ -136,7 +136,7 @@ _To be confirmed once §9 is answered. Each task is one PR (`docs/AGENT_WORKFLOW
 
 | #   | File                                                | Change                                                                                                                                                                                                        |
 | --- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `docs/adr/00NN-service-worker-and-offline-cache.md` | The ADR: tooling (Serwist, or a hand-written worker; whether it works with Turbopack builds), strategy per request kind (HTML documents, RSC payloads, static chunks, images), account isolation, update flow |
+| 1   | `docs/adr/0027-service-worker-and-offline-cache.md` | The ADR: tooling (Serwist, or a hand-written worker; whether it works with Turbopack builds), strategy per request kind (HTML documents, RSC payloads, static chunks, images), account isolation, update flow |
 | 2   | `app/manifest.ts`, icons under `public/`            | The web app manifest and icons                                                                                                                                                                                |
 | 3   | the service worker and its registration             | Cache-as-you-browse, offline page, sign-out purge                                                                                                                                                             |
 | 4   | an offline-status provider in the dashboard layout  | The offline band and the disabled write controls                                                                                                                                                              |
@@ -153,7 +153,7 @@ _To be confirmed once §9 is answered. Each task is one PR (`docs/AGENT_WORKFLOW
 
 ## 11. Task breakdown (provisional)
 
-- [ ] **T1** — The ADR for the service worker and the caching strategy, with a spike that proves the RSC-payload case on `next start`. _(test: the spike's own Playwright check, kept as the first case of `e2e/offline.spec.ts`)_
+- [ ] **T1** — ADR-0027 for the service worker and the caching strategy, with a spike that proves the RSC-payload case on `next start`. _(test: the spike's own Playwright check, kept as the first case of `e2e/offline.spec.ts`)_
 - [ ] **T2** — Manifest and icons; the app is installable. _(test: manifest route unit test; Lighthouse installability)_
 - [ ] **T3** — The service worker: network-first with timeout, cache-as-you-browse, the offline page, per-account keys and sign-out purge. _(test: reload-offline, uncached-page, sign-out and account-switch E2E cases)_
 - [ ] **T4** — The offline band and disabled write controls. _(test: component tests with a mocked `navigator.onLine`; E2E that a submit sends no request)_

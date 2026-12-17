@@ -2,8 +2,10 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, mocked } from "storybook/test";
 
 import { spells } from "@/.storybook/fixtures/spells";
-import { dm } from "@/.storybook/fixtures/viewers";
+import { dm, dmSession } from "@/.storybook/fixtures/viewers";
+import { auth } from "@/auth";
 import getViewer from "@/app/lib/auth/getViewer";
+import fetchLivePins from "@/app/lib/data/pins/fetchLivePins";
 import fetchRecordLinkTargets from "@/app/lib/data/richText/fetchRecordLinkTargets";
 import { fetchFilteredSpells } from "@/app/lib/data/spells/fetchFilteredSpells";
 import PageType from "@/app/lib/definitions/types/PageType";
@@ -20,6 +22,9 @@ const meta = {
   parameters: { layout: "fullscreen" },
   beforeEach: () => {
     mocked(getViewer).mockResolvedValue(dm);
+    // The DM's list reads its pins (SPEC-040 T3) behind `requireDm`.
+    mocked(auth).mockResolvedValue(dmSession);
+    mocked(fetchLivePins).mockResolvedValue([]);
     mocked(fetchRecordLinkTargets).mockResolvedValue({});
   },
 } satisfies Meta<typeof EntityLibrary>;
@@ -33,6 +38,10 @@ export const Spells: Story = {
   },
   play: async ({ canvas }) => {
     await expect(await canvas.findByText("Lama di brina")).toBeVisible();
+    // The DM's list: every row has its pin toggle (SPEC-040 T3).
+    await expect(canvas.getAllByTestId("pin-toggle")).toHaveLength(
+      spells.length
+    );
   },
 };
 

@@ -5,7 +5,7 @@ import { auth } from "@/auth";
 import getViewer from "@/app/lib/auth/getViewer";
 import fetchLivePins from "@/app/lib/data/pins/fetchLivePins";
 import PageType from "@/app/lib/definitions/types/PageType";
-import { dm, player } from "@/.storybook/fixtures/viewers";
+import { dm, dmSession, player } from "@/.storybook/fixtures/viewers";
 import LibraryRow from "../components/LibraryRow";
 import ResolvedPins from "./ResolvedPins";
 
@@ -32,10 +32,7 @@ const meta = {
   },
   beforeEach: () => {
     // `fetchPinnedKeys` checks the session through `requireDm`.
-    mocked(auth).mockResolvedValue({
-      user: { id: "dm-1", name: "dm", role: "dm" },
-      expires: "2099-01-01T00:00:00.000Z",
-    } as never);
+    mocked(auth).mockResolvedValue(dmSession);
     mocked(getViewer).mockResolvedValue(dm);
     mocked(fetchLivePins).mockResolvedValue([
       {

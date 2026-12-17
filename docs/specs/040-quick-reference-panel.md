@@ -186,7 +186,7 @@ _Written 2026-12-17, after the DM agreed §1–§8._
 
 **Decisions — the DM's answers, 2026-12-17**
 
-1. **Domains:** spells, magic items, NPCs, deities, factions, the four Daggerheart catalogues, adversaries and environments (§5.1). _The answer read "PNG di vita"; this spec reads it as "PNG, divinità" (NPCs and deities). Correct it here if that was wrong._
+1. **Domains:** spells, magic items, NPCs, deities, factions, the four Daggerheart catalogues, adversaries and environments (§5.1). _The answer read "PNG di vita"; the DM confirmed on 2026-12-17 that it meant "PNG, divinità" (NPCs and deities)._
 2. **Key:** `p`, single key, no modifier (§5.3). The proposal was `.`; the DM preferred a letter that says what it opens.
 3. **Storage:** on the DM's account, server-side (§5.4).
 4. **Order:** by hand, with up/down controls, one list across domains (§5.2).
@@ -217,4 +217,4 @@ Deviations and things left out:
 
 - The drawer is a modal dialog, so while it is open the page behind is inert: "stays open across navigation" (§5.3.5) holds for back and forward, not for clicking the page through it (T4).
 - The panel reads each pin's record with one query per pin, not one per domain as §9 planned, bounded at 30 (T4).
-- §9 decision 1 still reads the DM's "PNG di vita" as "PNG, divinità"; nobody has corrected it.
+- §9 decision 1's reading of "PNG di vita" as "PNG, divinità" was confirmed by the DM on 2026-12-17.

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import PageType from "@/app/lib/definitions/types/PageType";
 import formFields from "./formFields";
-import pagesConfig from "./pagesConfig";
+import pagesConfig, { hasSearchAliases } from "./pagesConfig";
 
 describe("formFields", () => {
   // A form field the page does not declare is never read back nor written by
@@ -17,6 +17,17 @@ describe("formFields", () => {
       );
 
       expect(undeclared).toEqual([]);
+    }
+  );
+
+  // SPEC-041 T2: a form whose layout renders the aliases box must hold its
+  // state, or `usePageManager.getField` throws on the first render.
+  it.each(Object.values(PageType))(
+    "%s edits its search aliases when its page declares them",
+    (pageType) => {
+      expect(formFields[pageType].includes("searchAliases")).toBe(
+        hasSearchAliases(pageType)
+      );
     }
   );
 });

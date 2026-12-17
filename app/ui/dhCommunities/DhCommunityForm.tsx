@@ -53,6 +53,7 @@ export default function DhCommunityForm({
           <FormSection title={s("identity")} columns={2}>
             <div>{field(DhCommunityMetaField.name)}</div>
             <div>{field(DhCommunityMetaField.origin)}</div>
+            <div className="sm:col-span-2">{field("searchAliases")}</div>
             <div className="sm:col-span-2">
               {field(DhCommunityMetaField.adjectives)}
             </div>

@@ -1,6 +1,6 @@
 import MetaValue from "@/app/lib/definitions/types/MetaValue";
 import { Fragment } from "react";
-import { Field, Textarea } from "@headlessui/react";
+import { Description, Field, Textarea } from "@headlessui/react";
 
 import FormLabel from "./FormLabel";
 import isValidString from "@/app/lib/utils/validators/isValidString";
@@ -14,6 +14,8 @@ interface TextareaInputProps {
   placeholder?: string;
   /** See `PageMeta.tall` (TD-120) — a taller box for long-form content. */
   tall?: boolean;
+  /** A line of help under the box (`PageMeta.helpKey`, SPEC-041). */
+  help?: string;
 }
 const TextareaInput = ({
   value,
@@ -21,6 +23,7 @@ const TextareaInput = ({
   onChange,
   placeholder,
   tall,
+  help,
 }: TextareaInputProps) => {
   return (
     <Field className="w-full">
@@ -44,6 +47,11 @@ const TextareaInput = ({
           )}
         </Textarea>
       </div>
+      {isValidString(help) && (
+        <Description className="mt-1 text-sm text-ink-muted">
+          {help}
+        </Description>
+      )}
     </Field>
   );
 };

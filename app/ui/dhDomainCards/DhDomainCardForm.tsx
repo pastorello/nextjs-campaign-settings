@@ -51,6 +51,7 @@ export default function DhDomainCardForm({
             <div className="sm:col-span-2">
               {field(DhDomainCardMetaField.name)}
             </div>
+            <div className="sm:col-span-2">{field("searchAliases")}</div>
             <div>{field(DhDomainCardMetaField.domainId)}</div>
             <div>{field(DhDomainCardMetaField.cardType)}</div>
             <div>{field(DhDomainCardMetaField.cardLevel)}</div>

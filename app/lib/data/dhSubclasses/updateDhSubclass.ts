@@ -7,6 +7,7 @@ import PageType from "@/app/lib/definitions/types/PageType";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import DhSubclass from "@/app/lib/definitions/interfaces/daggerheart/DhSubclass";
 import { buildUpdateSchema } from "../validation/buildEntitySchema";
+import dropAliasEqualToStoredName from "@/app/lib/data/validation/dropAliasEqualToStoredName";
 import { revalidateDashboard } from "@/app/lib/utils/revalidateDashboard";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 
@@ -23,9 +24,19 @@ export default async function updateDhSubclass(
     return { ok: false, errors: toFieldErrors(parsed.error) };
   }
 
+  // SPEC-041 §5.1: an update posting only the aliases is checked against
+  // the stored name, which the schema could not see.
+  const resolved = await dropAliasEqualToStoredName(
+    parsed.data,
+    "subclass",
+    (id) =>
+      prisma.dhSubclass
+        .findUnique({ where: { id }, select: { name: true } })
+        .then((row) => row?.name)
+  );
   // Written from `parsed.data` (TD-122): only the declared keys the payload
   // carried, already coerced.
-  const { id, spellcastTrait, ...data } = parsed.data as Partial<
+  const { id, spellcastTrait, ...data } = resolved as Partial<
     Omit<DhSubclass, "features" | "classId">
   > & { id: number; classId?: number };
 

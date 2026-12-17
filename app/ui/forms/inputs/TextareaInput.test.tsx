@@ -59,4 +59,25 @@ describe("TextareaInput", () => {
 
     expect(screen.getByRole("textbox")).toHaveClass("h-[280px]");
   });
+
+  it("describes the box with the given help text (SPEC-041)", () => {
+    render(
+      <TextareaInput
+        value=""
+        onChange={vi.fn()}
+        label="Altri nomi"
+        help="Uno per riga"
+      />
+    );
+
+    expect(screen.getByRole("textbox")).toHaveAccessibleDescription(
+      "Uno per riga"
+    );
+  });
+
+  it("renders no help line without help text", () => {
+    render(<TextareaInput value="" onChange={vi.fn()} label="Note" />);
+
+    expect(screen.getByRole("textbox")).not.toHaveAccessibleDescription();
+  });
 });

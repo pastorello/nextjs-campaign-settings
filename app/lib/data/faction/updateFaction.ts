@@ -10,6 +10,7 @@ import requireDm from "@/app/lib/auth/requireDm";
 import PageType from "@/app/lib/definitions/types/PageType";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import { buildUpdateSchema } from "../validation/buildEntitySchema";
+import dropAliasEqualToStoredName from "@/app/lib/data/validation/dropAliasEqualToStoredName";
 import { revalidateDashboard } from "@/app/lib/utils/revalidateDashboard";
 import Faction from "../../definitions/interfaces/faction/Faction";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
@@ -24,11 +25,21 @@ export default async function updateFaction(
     return { ok: false, errors: toFieldErrors(parsed.error) };
   }
 
+  // SPEC-041 §5.1: an update posting only the aliases is checked against
+  // the stored name, which the schema could not see.
+  const resolved = await dropAliasEqualToStoredName(
+    parsed.data,
+    "faction",
+    (id) =>
+      prisma.faction
+        .findUnique({ where: { id }, select: { name: true } })
+        .then((row) => row?.name)
+  );
   // Written from `parsed.data`, never the raw payload: it holds only the
   // declared keys the payload carried, already coerced (TD-122). The schema is
   // built from a runtime field list, so its output type is widened; this is
   // the one assertion that narrows it back.
-  const { id, ...data } = parsed.data as Partial<Omit<Faction, "image">> & {
+  const { id, ...data } = resolved as Partial<Omit<Faction, "image">> & {
     id: number;
   };
 

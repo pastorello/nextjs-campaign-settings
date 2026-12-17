@@ -35,11 +35,15 @@ export default async function createDhDomain(
   });
   if (imageErrors) return { ok: false, errors: imageErrors };
 
+  // SPEC-041: the aliases as the schema resolved them (`null` for none).
+  const { searchAliases } = parsed.data as { searchAliases?: string | null };
+
   try {
     await prisma.dhDomain.create({
       data: {
         ...(imageId != null && { imageId }),
         name,
+        ...(searchAliases !== undefined && { searchAliases }),
         description,
         colour,
         origin,

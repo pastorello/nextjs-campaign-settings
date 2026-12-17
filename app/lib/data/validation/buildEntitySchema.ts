@@ -4,6 +4,7 @@ import PageType from "@/app/lib/definitions/types/PageType";
 import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import pagesConfig from "@/app/lib/config/pagesConfig";
 import recordImageKeysSchema from "./recordImageKeysSchema";
+import withSearchAliasesResolved from "./withSearchAliasesResolved";
 
 // `id` is excluded here: the database generates it on create, and it is added
 // back, required, on update.
@@ -21,9 +22,17 @@ function fieldValidators(pageType: PageType): ZodRawShape {
 /**
  * Full-object schema for a create payload: every declared field present and
  * valid. Unknown keys (e.g. a stray `id`) are stripped, not rejected.
+ * Search aliases leave it as they are written (`withSearchAliasesResolved`).
  */
-export function buildCreateSchema(pageType: PageType) {
-  return z.object(fieldValidators(pageType));
+export function buildCreateSchema(
+  pageType: PageType,
+  // Fields a create posts beside the page's own — a Daggerheart class's
+  // first feature — validated in the same pass, before the transform.
+  extraFields: ZodRawShape = {}
+) {
+  return z
+    .object({ ...fieldValidators(pageType), ...extraFields })
+    .transform(withSearchAliasesResolved);
 }
 
 /**
@@ -34,7 +43,8 @@ export function buildUpdateSchema(pageType: PageType) {
   return z
     .object(fieldValidators(pageType))
     .partial()
-    .extend({ id: z.coerce.number().int().positive() });
+    .extend({ id: z.coerce.number().int().positive() })
+    .transform(withSearchAliasesResolved);
 }
 
 function resultFieldValidators(pageType: PageType): ZodRawShape {

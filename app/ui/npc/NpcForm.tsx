@@ -49,6 +49,7 @@ export default function NpcForm({
           <FormSection title={s("identity")} columns={2}>
             <div>{field(NpcMetaField.name)}</div>
             <div>{field(NpcMetaField.title)}</div>
+            <div className="sm:col-span-2">{field("searchAliases")}</div>
             <div className="sm:col-span-2">{field(NpcMetaField.position)}</div>
           </FormSection>
           <FormSection title={s("allegiance")} columns={2}>

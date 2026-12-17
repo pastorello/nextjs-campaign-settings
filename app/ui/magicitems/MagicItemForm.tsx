@@ -54,6 +54,7 @@ export default function MagicItemForm({
             <div className="sm:col-span-2">
               {field(MagicItemMetaField.name)}
             </div>
+            <div className="sm:col-span-2">{field("searchAliases")}</div>
             <div>{field(MagicItemMetaField.type)}</div>
             <div>{field(MagicItemMetaField.rarity)}</div>
             <div>{field(MagicItemMetaField.attuned)}</div>

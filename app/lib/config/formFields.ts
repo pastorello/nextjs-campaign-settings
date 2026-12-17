@@ -35,6 +35,7 @@ import DhLootMetaField from "../definitions/enums/daggerheart/DhLootMetaField";
 const formFields: Record<PageType, MetaConfigKey[]> = {
   [PageType.Spell]: [
     SpellMetaField.name,
+    "searchAliases",
     SpellMetaField.description,
     SpellMetaField.level,
     SpellMetaField.circle,
@@ -49,6 +50,7 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
 
   [PageType.MagicItem]: [
     MagicItemMetaField.name,
+    "searchAliases",
     MagicItemMetaField.description,
     MagicItemMetaField.rarity,
     MagicItemMetaField.type,
@@ -61,6 +63,7 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
 
   [PageType.Npc]: [
     NpcMetaField.name,
+    "searchAliases",
     NpcMetaField.description,
     NpcMetaField.title,
     NpcMetaField.alignment,
@@ -80,6 +83,7 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
   // no descrizione column for them.
   [PageType.Deity]: [
     DeityMetaField.name,
+    "searchAliases",
     DeityMetaField.deityTitle,
     DeityMetaField.deityType,
     DeityMetaField.deityRank,
@@ -99,7 +103,13 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
   ],
 
   // SPEC-022 T6: `revealedTo`, the campaigns that see the record.
-  [PageType.Faction]: ["name", "description", "imageId", "revealedTo"],
+  [PageType.Faction]: [
+    "name",
+    "searchAliases",
+    "description",
+    "imageId",
+    "revealedTo",
+  ],
 
   [PageType.Treasure]: [
     TreasureMetaField.name,
@@ -111,6 +121,7 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
 
   [PageType.DhDomain]: [
     DhDomainMetaField.name,
+    "searchAliases",
     DhDomainMetaField.description,
     DhDomainMetaField.colour,
     DhDomainMetaField.origin,
@@ -119,6 +130,7 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
 
   [PageType.DhDomainCard]: [
     DhDomainCardMetaField.name,
+    "searchAliases",
     DhDomainCardMetaField.domainId,
     DhDomainCardMetaField.cardLevel,
     DhDomainCardMetaField.recallCost,
@@ -129,6 +141,7 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
 
   [PageType.DhClass]: [
     DhClassMetaField.name,
+    "searchAliases",
     DhClassMetaField.description,
     DhClassMetaField.domainAId,
     DhClassMetaField.domainBId,
@@ -142,6 +155,7 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
 
   [PageType.DhSubclass]: [
     DhSubclassMetaField.name,
+    "searchAliases",
     DhSubclassMetaField.description,
     DhSubclassMetaField.classId,
     DhSubclassMetaField.spellcastTrait,
@@ -150,6 +164,7 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
 
   [PageType.DhAncestry]: [
     DhAncestryMetaField.name,
+    "searchAliases",
     DhAncestryMetaField.description,
     DhAncestryMetaField.featureAName,
     DhAncestryMetaField.featureAText,
@@ -161,6 +176,7 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
 
   [PageType.DhCommunity]: [
     DhCommunityMetaField.name,
+    "searchAliases",
     DhCommunityMetaField.description,
     DhCommunityMetaField.adjectives,
     DhCommunityMetaField.featureName,
@@ -172,6 +188,7 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
   ],
   [PageType.DhAdversary]: [
     DhAdversaryMetaField.name,
+    "searchAliases",
     DhAdversaryMetaField.description,
     DhAdversaryMetaField.tier,
     DhAdversaryMetaField.adversaryType,
@@ -192,6 +209,7 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
   ],
   [PageType.DhEnvironment]: [
     DhEnvironmentMetaField.name,
+    "searchAliases",
     DhEnvironmentMetaField.description,
     DhEnvironmentMetaField.tier,
     DhEnvironmentMetaField.environmentType,
@@ -205,6 +223,7 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
   ],
   [PageType.DhWeapon]: [
     DhWeaponMetaField.name,
+    "searchAliases",
     DhWeaponMetaField.tier,
     DhWeaponMetaField.slot,
     DhWeaponMetaField.trait,
@@ -220,6 +239,7 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
   ],
   [PageType.DhArmor]: [
     DhArmorMetaField.name,
+    "searchAliases",
     DhArmorMetaField.tier,
     DhArmorMetaField.major,
     DhArmorMetaField.severe,
@@ -231,6 +251,7 @@ const formFields: Record<PageType, MetaConfigKey[]> = {
   ],
   [PageType.DhLoot]: [
     DhLootMetaField.name,
+    "searchAliases",
     DhLootMetaField.kind,
     DhLootMetaField.rarity,
     DhLootMetaField.rollValue,

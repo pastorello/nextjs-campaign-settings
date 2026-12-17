@@ -5,7 +5,7 @@ const notFound = vi.fn(() => {
 });
 vi.mock("next/navigation", () => ({ notFound: () => notFound() }));
 
-import pagesConfig from "./pagesConfig";
+import pagesConfig, { hasSearchAliases } from "./pagesConfig";
 import assertPageSystem from "./assertPageSystem";
 import { GAME_SYSTEMS } from "@/app/lib/definitions/GameSystem";
 import PageType from "@/app/lib/definitions/types/PageType";
@@ -53,5 +53,26 @@ describe("assertPageSystem", () => {
 
   it("lets a shared page through under any system", () => {
     expect(() => assertPageSystem(PageType.Npc, "daggerheart")).not.toThrow();
+  });
+});
+
+describe("search aliases (SPEC-041 §5.4)", () => {
+  // The sixteen searchable domains: every page but treasure, which is
+  // campaign material (AGENT_WORKFLOW, "Scope").
+  const withAliases = Object.values(PageType).filter(
+    (pageType) => pageType !== PageType.Treasure
+  );
+
+  it("are on exactly the sixteen searchable domains", () => {
+    expect(withAliases).toHaveLength(16);
+    for (const pageType of withAliases) {
+      expect(hasSearchAliases(pageType)).toBe(true);
+    }
+    expect(hasSearchAliases(PageType.Treasure)).toBe(false);
+  });
+
+  it.each(withAliases)("follow the name in %s's fields", (pageType) => {
+    const { fields } = pagesConfig[pageType];
+    expect(fields[fields.indexOf("name") + 1]).toBe("searchAliases");
   });
 });

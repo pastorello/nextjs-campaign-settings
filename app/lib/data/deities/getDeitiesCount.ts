@@ -1,4 +1,5 @@
 import PageType from "@/app/lib/definitions/types/PageType";
+import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 import prisma from "../../connections/prisma";
 import { getItemsCount, ItemCount } from "../getItemsCount";
 import { SearchParamsInput } from "../validateParams";
@@ -22,8 +23,11 @@ export async function getDeitiesCount(
     params,
     fields,
     prisma.deities,
-    (where, raw) => buildLocationWhere(where, raw, scope),
-    revealedWhere(scope)
+    {
+      applyWhere: (where, raw) => buildLocationWhere(where, raw, scope),
+      scopeWhere: revealedWhere(scope),
+      searchAliases: hasSearchAliases(PageType.Deity),
+    }
   );
 
   return result;

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 
 import queryFields from "@/app/lib/config/queryFields";
 import PageType from "@/app/lib/definitions/types/PageType";
@@ -24,7 +25,10 @@ export async function fetchFilteredDhSubclasses(
   const theParams = await searchParams;
   const theQuery = getQuery<Prisma.dhSubclassWhereInput>(
     theParams,
-    queryFields[PageType.DhSubclass]
+    queryFields[PageType.DhSubclass],
+    {
+      searchAliases: hasSearchAliases(PageType.DhSubclass),
+    }
   );
 
   let subclasses;

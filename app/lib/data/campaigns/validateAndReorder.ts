@@ -9,6 +9,7 @@ import fieldError from "@/app/lib/data/validation/fieldError";
 /**
  * Shared body of the four position-reorder actions (`reorderScenes`,
  * `reorderSceneCreatures`, `reorderLoot`, `reorderAdventures` — TD-125).
+ * `reorderPins` (SPEC-040) reuses it with uuid ids, hence `Id`.
  * Each action still owns its own Zod schema, auth check and
  * `revalidatePath`; this is the part that was copied four times: look up
  * the parent's current rows, refuse anything that isn't exactly that set,
@@ -26,18 +27,18 @@ import fieldError from "@/app/lib/data/validation/fieldError";
  * in `docs/TECH_DEBT.md` for why a `(parent, position)` unique index was
  * rejected as the fix.
  */
-export default async function validateAndReorder({
+export default async function validateAndReorder<Id extends number | string>({
   findExistingIds,
   buildPositionUpdate,
   orderedIds,
   mismatchMessage,
 }: {
-  findExistingIds: () => Promise<number[]>;
+  findExistingIds: () => Promise<Id[]>;
   buildPositionUpdate: (
-    id: number,
+    id: Id,
     position: number
   ) => Prisma.PrismaPromise<unknown>;
-  orderedIds: number[];
+  orderedIds: Id[];
   /** A catalogue key, never prose (TD-124). */
   mismatchMessage: FieldErrorKey;
 }): Promise<MutationResult> {

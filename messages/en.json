@@ -311,7 +311,11 @@
       "adversaryFeatureOrderMismatch": "The features given do not match the adversary's current list.",
       "environmentFeatureOrderMismatch": "The features given do not match the environment's current list.",
       "featureNeedsBoth": "A feature has both a name and a text, or neither.",
-      "notInThisSystem": "This field does not belong to the campaign's game system."
+      "notInThisSystem": "This field does not belong to the campaign's game system.",
+      "pinWrongSystem": "This record cannot be pinned in this game system's quick reference.",
+      "pinRecordNotFound": "This record no longer exists.",
+      "pinCapReached": "The quick reference is full ({cap} records). Unpin something first.",
+      "pinOrderMismatch": "The given pins do not match your current quick reference."
     },
     "errorPage": {
       "genericTitle": "Something went wrong",

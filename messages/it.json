@@ -311,7 +311,11 @@
       "adversaryFeatureOrderMismatch": "I privilegi indicati non corrispondono all'elenco attuale dell'avversario.",
       "environmentFeatureOrderMismatch": "I privilegi indicati non corrispondono all'elenco attuale dell'ambiente.",
       "featureNeedsBoth": "Un privilegio ha un nome e un testo, o nessuno dei due.",
-      "notInThisSystem": "Questo campo non appartiene al sistema di gioco della campagna."
+      "notInThisSystem": "Questo campo non appartiene al sistema di gioco della campagna.",
+      "pinWrongSystem": "Questo elemento non si può fissare nel riferimento rapido di questo sistema di gioco.",
+      "pinRecordNotFound": "Questo elemento non esiste più.",
+      "pinCapReached": "Il riferimento rapido è pieno ({cap} elementi). Togli prima un elemento.",
+      "pinOrderMismatch": "Gli elementi indicati non corrispondono al tuo riferimento rapido attuale."
     },
     "errorPage": {
       "genericTitle": "Qualcosa è andato storto",

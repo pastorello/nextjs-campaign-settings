@@ -52,6 +52,11 @@ vi.mock("@/app/lib/data/dhCommunities/fetchCommunitiesAtPlace", () => ({
 vi.mock("@/app/lib/data/dhEnvironments/fetchEnvironmentsAtPlace", () => ({
   default: vi.fn(),
 }));
+vi.mock("@/app/ui/sessionMentions/PlaceSessionMentions", () => ({
+  default: ({ zoneId }: { zoneId: number }) => (
+    <div data-testid="place-session-mentions">{zoneId}</div>
+  ),
+}));
 vi.mock("@/app/ui/geography/PlaceCatalogueList", () => ({
   default: ({ zoneId, page }: { zoneId: number; page: string }) => (
     <div data-testid={`${page}-list`} data-zone-id={zoneId} />

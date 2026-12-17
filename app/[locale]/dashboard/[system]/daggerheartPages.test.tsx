@@ -86,6 +86,9 @@ vi.mock("@/app/ui/components/EntityLibrary", () => ({
 }));
 
 const { resolvedValues } = vi.hoisted(() => ({ resolvedValues: vi.fn() }));
+vi.mock("@/app/ui/sessionMentions/ResolvedSessionMentions", () => ({
+  default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+}));
 vi.mock("@/app/ui/richText/ResolvedRecordLinks", () => ({
   default: ({
     values,

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
 
 import { useLeafletMap } from "@/app/modules/maps/hooks/useLeafletMap";
+import PlaceSessionMentions from "@/app/ui/sessionMentions/PlaceSessionMentions";
 import PlaceEntityList, {
   type EntityListTarget,
 } from "@/app/ui/geography/PlaceEntityList";
@@ -381,6 +382,8 @@ export default function PlacePopover({
           so does an environment. */}
       {place && (
         <>
+          {/* SPEC-039 T4: the diary entries linking to the place. */}
+          <PlaceSessionMentions zoneId={place.id} />
           <PlaceCatalogueList
             zoneId={place.id}
             page={PageType.DhCommunity}

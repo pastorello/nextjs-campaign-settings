@@ -28,6 +28,26 @@ vi.mock("../richText/ResolvedRecordLinks", () => ({
   },
 }));
 
+// "Citato nelle sessioni" (SPEC-039 T4): another async server wrapper,
+// a pass-through recording the records it was asked about.
+const { mentionedRecords } = vi.hoisted(() => ({
+  mentionedRecords: vi.fn(),
+}));
+vi.mock("../sessionMentions/ResolvedSessionMentions", () => ({
+  default: ({
+    records,
+    system,
+    children,
+  }: {
+    records: unknown;
+    system: string;
+    children: React.ReactNode;
+  }) => {
+    mentionedRecords(records, system);
+    return children;
+  },
+}));
+
 vi.mock("../deities/DeityLibrary", () => ({
   default: ({ items }: { items: unknown[] }) => (
     <div>DeityLibrary:{items.length}</div>
@@ -226,6 +246,20 @@ describe("EntityLibrary", () => {
 
     expect(fetchFilteredSpells).toHaveBeenCalled();
     expect(screen.getByText("SpellLibrary:2")).toBeInTheDocument();
+  });
+
+  it("asks for the session mentions of the rows shown (SPEC-039 T4)", async () => {
+    fetchFilteredSpells.mockResolvedValue([{ id: 1 }, { id: 2 }]);
+
+    render(await EntityLibrary({ system: "dnd5e", pageType: PageType.Spell }));
+
+    expect(mentionedRecords).toHaveBeenCalledWith(
+      [
+        { domain: "spells", id: 1 },
+        { domain: "spells", id: 2 },
+      ],
+      "dnd5e"
+    );
   });
 
   it("fetches NPCs and renders NpcLibrary for PageType.Npc", async () => {

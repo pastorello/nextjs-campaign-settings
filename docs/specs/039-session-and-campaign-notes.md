@@ -1,6 +1,6 @@
 # SPEC-039: Session notes and the campaign's notes
 
-- **Status:** Agreed 2026-12-17 — drafted the same day; the DM answered every question in §9 and asked for the ADR ([ADR-0026](../adr/0026-session-note-mentions-as-a-derived-table.md)).
+- **Status:** Shipped 2026-12-17 — drafted and agreed the same day (the DM answered every question in §9 and asked for the ADR, [ADR-0026](../adr/0026-session-note-mentions-as-a-derived-table.md)); T2, T3, T3b and T4 shipped the same day.
 - **Date:** 2026-12-17
 - **Phase:** 4 (`docs/ROADMAP.md`, "Session notes") and 5 (the campaign "Note" tab that [SPEC-037](./037-navigation-and-page-structure.md) and [SPEC-038](./038-remaining-design-critique-fixes.md) §10.1 left out)
 - **Related:** [SPEC-013](./013-campaign-management.md) (campaigns, adventures, scenes), [SPEC-019](./019-formatted-text.md) / [ADR-0016](../adr/0016-formatted-text-as-sanitised-html.md) (formatted text and record links), [SPEC-014](./014-calendar-and-timeline.md) / [ADR-0015](../adr/0015-time-as-a-universal-day-number.md) (the in-world day), [SPEC-022](./022-accounts-roles-and-party-visibility.md) (what a player sees), [ADR-0026](../adr/0026-session-note-mentions-as-a-derived-table.md) (how mentions are stored), [SPEC-033](./033-export.md) (the setting archive, which leaves campaign material out), [`campaign-design-method.md`](../domain/campaign-design-method.md) §5 (the session diary)
@@ -154,21 +154,21 @@ model sessionNoteMention {
 - [x] A DM can create, edit and delete a session note with a date played, title, optional world day, optional adventure and a formatted body
 - [x] A campaign's session notes are listed newest first, by date played, then by creation
 - [x] A new note's title defaults to "Sessione N" and its world day to the campaign's current day, when set
-- [ ] A record page lists, for the DM, the session notes of the current system that link to it, each once; with none, the block is absent
+- [x] A record page lists, for the DM, the session notes of the current system that link to it, each once; with none, the block is absent
 - [x] A player reads the diary of the campaign they are viewing, read-only, and no other campaign's
-- [ ] An entry with "Visibile ai giocatori" off is absent for a player: list, record pages and its own URL
+- [x] An entry with "Visibile ai giocatori" off is absent for a player: list, record pages and its own URL
 - [x] A new entry has "Visibile ai giocatori" on
 - [x] In an entry a player reads, a link to a record they cannot read renders as plain text
-- [ ] A player's "Citato nelle sessioni" lists only entries of their campaign that they can read
-- [ ] Editing a note's body to remove a link removes the note from that record's list
-- [ ] A deleted linked record leaves the note intact and degrades the link
-- [ ] A player never sees the campaign's notes, on any page
-- [ ] Every new diary mutation refuses a player (`requireDm()`), and every diary read for a player is scoped to their campaign server-side
-- [ ] Session notes are not returned by `searchAllDomains`
-- [ ] Neither session notes nor campaign notes are written to the setting archive (SPEC-033)
-- [ ] Every new mutation rejects an unauthenticated request and a player (`requireDm()`)
-- [ ] Every new mutation rejects invalid input with field-level errors
-- [ ] New UI components have stories; coverage has not dropped
+- [x] A player's "Citato nelle sessioni" lists only entries of their campaign that they can read
+- [x] Editing a note's body to remove a link removes the note from that record's list
+- [x] A deleted linked record leaves the note intact and degrades the link
+- [x] A player never sees the campaign's notes, on any page
+- [x] Every new diary mutation refuses a player (`requireDm()`), and every diary read for a player is scoped to their campaign server-side
+- [x] Session notes are not returned by `searchAllDomains`
+- [x] Neither session notes nor campaign notes are written to the setting archive (SPEC-033)
+- [x] Every new mutation rejects an unauthenticated request and a player (`requireDm()`)
+- [x] Every new mutation rejects invalid input with field-level errors
+- [x] New UI components have stories; coverage has not dropped
 
 ## 9. Questions
 
@@ -189,8 +189,20 @@ _The slices; each task's files are planned when it starts, one PR per task:_
 - **T2** — The campaign's notes: column, `PageMeta`, the "Note" tab and its editor. **Shipped 2026-12-17:** `campaign.notes` (additive migration), `campaignMeta.notes`, `updateCampaignNotes` (`requireDm()`, the meta's validator; `updateCampaign` no longer writes the field), `CampaignNotes` on `?tab=notes` with SPEC-037's empty state, `e2e/campaign-notes.spec.ts`. Not in search or the archive: neither reads `campaign`.
 - **T3** — Session notes: tables, actions with `requireDm()`, the list and form on the campaign page, the mentions rewrite. **Shipped 2026-12-17:** `sessionNote` + `sessionNoteMention` (additive migration), `sessionNoteMeta`, `createSessionNote` / `updateSessionNote` / `deleteSessionNoteById` (`requireDm()`; the adventure must be the campaign's; the mention rows are rebuilt from the sanitised body by `sessionNoteMentions` in the same Prisma write as the body, ADR-0026), `fetchSessionNotes` (newest first, paged at `DEFAULT_ITEMS_PER_PAGE` through `?page=`), `SessionNoteList` + `SessionNoteForm` under `CampaignNotes` on `?tab=notes`, `e2e/session-notes.spec.ts`. The in-world day uses `WorldDateInput` with its new `withHour={false}`; the date played is an `<input type="date">` (`TextInput`'s `inputType="date"`), stored in a `date` column and handled as `YYYY-MM-DD`. Not in search or the archive: neither reads `sessionNote`. Nothing reads the mentions yet (T4).
 - **T3b** — The player's "Diario" page, scoped server-side to the campaign they view. **Shipped 2026-12-17:** `/[system]/diary` (in `PLAYER_PAGES`; a player-only `NavItem` under Campagna, `playerOnly`), `fetchPlayerDiary` (the viewer's campaign from `getViewer`, `visibleToPlayers: true` in the query; `null` for anyone else), `PlayerDiary` (read-only, each entry anchored `#session-note-<id>`), the bodies resolved by `ResolvedRecordLinks` under the player's scope. `?note=<id>` opens the page holding that entry, in full — the link T4's block uses for a player; an entry the player cannot read is ignored like a missing one. A DM there goes to the campaign list; an entry has no page of its own, so the "own URL" of §5.4.4 is `?note=`, which never reveals a hidden entry. The adventure is not shown to players (adventures are the DM's prep). `fetchSessionNotes` and `fetchPlayerDiary` share `readSessionNotePage`. `e2e/player-diary.spec.ts`.
-- **T4** — "Citato nelle sessioni" on every linkable record page, the DM's and the player's.
+- **T4** — "Citato nelle sessioni" on every linkable record page, the DM's and the player's. **Shipped 2026-12-17:** `fetchSessionMentions` (one query on `sessionNoteMention`'s `(domain, recordId)` index for every record a page shows: the route's system's campaigns, newest first; a player's limited to their campaign's entries with "Visibile ai giocatori" on, none without a campaign), mounted by the server component `ResolvedSessionMentions` and handed down by `SessionMentionsProvider`, like the record-link targets; `SessionMentions` draws the block, nothing when there is no entry. Where it sits: under the card of every compendium row (`LibraryRow`'s `record` prop; the Daggerheart card-grid view stays without it, being the printed card face), on a domain's page, on a class's page and under each of its subclasses, and in a place's map popover, which loads it through the Server Action `fetchPlaceSessionMentions` (a hidden place answers like one with no entry). An entry links to `sessionNoteHref`: the DM's to the campaign's "Note" tab, a player's to T3b's "Diario", both as `?note=<id>#session-note-<id>`; the DM's tab now reads `?note=` (`fetchSessionNotes`' `noteId`) to show the page holding the entry, open. `e2e/session-mentions.spec.ts`.
 
 ## 11. Outcome
 
-_Fill in at close._
+Shipped on 2026-12-17, the day it was agreed, in four PRs, one per task (T1 was the ADR, written with the draft in #498):
+
+- **T2 (#504) — the campaign's notes.** `campaign.notes`, edited in place on the campaign page's new "Note" tab (`?tab=notes`) by `updateCampaignNotes` (`requireDm()`). Like the whole campaign page, the tab is DM-only.
+- **T3 (#505) — the session diary.** `sessionNote` and `sessionNoteMention` (one additive migration), the DM's list and form under the campaign's notes, paged through `?page=`. Each save rebuilds the note's mention rows from the sanitised body, in the same write (ADR-0026).
+- **T3b (#506) — the player's "Diario".** `/[system]/diary`, read-only, scoped server-side to the campaign the player is viewing and to the entries with "Visibile ai giocatori" on. `?note=<id>` opens the page that holds an entry; an entry the player cannot read is ignored like a missing one.
+- **T4 (#508) — "Citato nelle sessioni".** One read per page of the mentions of every record it shows. The block sits under compendium rows, on domain and class pages (subclasses included) and in a place's map popover. Its links reuse T3b's `?note=` on both sides: the DM's Note tab reads it too.
+
+Deviations and things left out:
+
+- An entry has no page of its own. §5.4.4's "own URL" is the diary page's `?note=`, which never tells a hidden entry from a missing one.
+- The Daggerheart card-grid view (`?view=cards`) has no mentions block, because it draws the printed card face. The default row view has it.
+- The player's diary does not show an entry's adventure, because adventures are the DM's prep.
+- Neither kind of note is in search (`searchAllDomains` reads no campaign table) or in the setting archive (`buildSettingArchive` holds no campaign material).

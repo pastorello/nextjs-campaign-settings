@@ -346,10 +346,25 @@ describe("Campaign page (SPEC-013 T7)", () => {
       })
     );
 
-    expect(fetchSessionNotes).toHaveBeenCalledWith(1, 2);
+    expect(fetchSessionNotes).toHaveBeenCalledWith(1, 2, null);
     expect(screen.getByTestId("session-notes")).toHaveTextContent(
       "Sessione 1|"
     );
+  });
+
+  it("asks for the entry named by ?note= (SPEC-039 T4)", async () => {
+    fetchCampaign.mockResolvedValue(campaign);
+
+    await CampaignPage({
+      params: Promise.resolve({
+        locale: "it",
+        system: "dnd5e",
+        campaignId: "1",
+      }),
+      searchParams: Promise.resolve({ tab: "notes", note: "7" }),
+    });
+
+    expect(fetchSessionNotes).toHaveBeenCalledWith(1, 1, 7);
   });
 
   it.each(["0", "x", "1.5"])(
@@ -366,7 +381,7 @@ describe("Campaign page (SPEC-013 T7)", () => {
         searchParams: Promise.resolve({ tab: "notes", page }),
       });
 
-      expect(fetchSessionNotes).toHaveBeenCalledWith(1, 1);
+      expect(fetchSessionNotes).toHaveBeenCalledWith(1, 1, null);
     }
   );
 

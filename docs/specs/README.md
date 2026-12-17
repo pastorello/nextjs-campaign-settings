@@ -87,5 +87,6 @@ feature.
 | 036 | [The campaign's current day](./036-campaign-current-day.md) | Shipped 2026-12-11 | 5 |
 | 037 | [Top-header navigation and the page structure from the design critique](./037-navigation-and-page-structure.md) | Shipped 2026-12-11 | 5 |
 | 038 | [The design-critique fixes SPEC-037 left](./038-remaining-design-critique-fixes.md) | Shipped 2026-12-16 | 5 |
-| 039 | [Session notes and the campaign's notes](./039-session-and-campaign-notes.md) | Agreed 2026-12-17 | 4–5 |
+| 039 | [Session notes and the campaign's notes](./039-session-and-campaign-notes.md) | Shipped 2026-12-17 | 4–5 |
+| 040 | [The quick-reference panel](./040-quick-reference-panel.md) | Agreed 2026-12-17 | 4 |
 | 041 | [Search aliases](./041-search-aliases.md) | In progress (T1 of 6) | 5 |

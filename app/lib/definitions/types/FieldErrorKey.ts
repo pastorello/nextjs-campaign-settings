@@ -124,6 +124,11 @@ export const FIELD_ERROR_KEYS = [
   // Copying an adventure (SPEC-032 T5)
   "adventureNotFound",
   "copyWrongSystem",
+  // Quick-reference pins (SPEC-040)
+  "pinWrongSystem",
+  "pinRecordNotFound",
+  "pinCapReached",
+  "pinOrderMismatch",
 ] as const;
 
 type FieldErrorKey = (typeof FIELD_ERROR_KEYS)[number];

@@ -46,6 +46,8 @@ import DhArmorLibrary from "../dhArmor/DhArmorLibrary";
 import DhLootLibrary from "../dhLoot/DhLootLibrary";
 import ResolvedRecordLinks from "../richText/ResolvedRecordLinks";
 import richTextValuesOf from "@/app/lib/utils/richText/richTextValuesOf";
+import ResolvedSessionMentions from "../sessionMentions/ResolvedSessionMentions";
+import type RecordLinkDomain from "@/app/lib/definitions/types/RecordLinkDomain";
 
 /**
  * Where each record sits in the world tree (SPEC-004 T5a), resolved here
@@ -94,46 +96,78 @@ export default async function EntityLibrary(props: {
     </ResolvedRecordLinks>
   );
 
+  // Each row's "Citato nelle sessioni" (SPEC-039 T4): the diary entries
+  // linking to the rows shown, in one read.
+  const withMentions = (
+    domain: RecordLinkDomain,
+    items: readonly { id: number }[],
+    library: ReactNode
+  ) => (
+    <ResolvedSessionMentions
+      records={items.map(({ id }) => ({ domain, id }))}
+      system={system}
+    >
+      {library}
+    </ResolvedSessionMentions>
+  );
+
   switch (pageType) {
     case PageType.Spell: {
       const items = await fetchFilteredSpells(searchParams);
-      return withRecordLinks(items, <SpellLibrary items={items} />);
+      return withMentions(
+        "spells",
+        items,
+        withRecordLinks(items, <SpellLibrary items={items} />)
+      );
     }
     case PageType.Npc: {
       const items = await fetchFilteredNpc(searchParams);
-      return withRecordLinks(
+      return withMentions(
+        "npc",
         items,
-        <NpcLibrary
-          items={items}
-          placements={await placementsFor("npc")}
-          optionBundle={{ faction: await fetchFieldOptions("faction") }}
-        />
+        withRecordLinks(
+          items,
+          <NpcLibrary
+            items={items}
+            placements={await placementsFor("npc")}
+            optionBundle={{ faction: await fetchFieldOptions("faction") }}
+          />
+        )
       );
     }
-    case PageType.Deity:
-      return (
-        <DeityLibrary
-          items={await fetchFilteredDeities(searchParams)}
-          placements={await placementsFor("deity")}
-        />
+    case PageType.Deity: {
+      const items = await fetchFilteredDeities(searchParams);
+      return withMentions(
+        "deities",
+        items,
+        <DeityLibrary items={items} placements={await placementsFor("deity")} />
       );
+    }
     case PageType.MagicItem: {
       const items = await fetchFilteredMagicItems(searchParams);
-      return withRecordLinks(items, <MagicItemLibrary items={items} />);
+      return withMentions(
+        "magicItems",
+        items,
+        withRecordLinks(items, <MagicItemLibrary items={items} />)
+      );
     }
     case PageType.Faction: {
       const items = await fetchFilteredFactions(searchParams);
-      return withRecordLinks(
+      return withMentions(
+        "factions",
         items,
-        <FactionLibrary
-          items={items}
-          rosters={await fetchFactionRosters()}
-          // SPEC-027 §5.6: a faction's communities, under a system that
-          // has them.
-          {...(isPageInSystem(PageType.DhCommunity, system) && {
-            communities: await fetchFactionCommunities(),
-          })}
-        />
+        withRecordLinks(
+          items,
+          <FactionLibrary
+            items={items}
+            rosters={await fetchFactionRosters()}
+            // SPEC-027 §5.6: a faction's communities, under a system that
+            // has them.
+            {...(isPageInSystem(PageType.DhCommunity, system) && {
+              communities: await fetchFactionCommunities(),
+            })}
+          />
+        )
       );
     }
     case PageType.Treasure: {
@@ -146,7 +180,11 @@ export default async function EntityLibrary(props: {
     }
     case PageType.DhDomainCard: {
       const items = await fetchFilteredDhDomainCards(searchParams);
-      return withRecordLinks(items, <DhDomainCardLibrary items={items} />);
+      return withMentions(
+        "dhDomainCards",
+        items,
+        withRecordLinks(items, <DhDomainCardLibrary items={items} />)
+      );
     }
     case PageType.DhClass: {
       const items = await fetchFilteredDhClasses(searchParams);
@@ -163,17 +201,27 @@ export default async function EntityLibrary(props: {
       return null;
     case PageType.DhAncestry: {
       const items = await fetchFilteredDhAncestries(searchParams);
-      return withRecordLinks(items, <DhAncestryLibrary items={items} />);
+      return withMentions(
+        "dhAncestries",
+        items,
+        withRecordLinks(items, <DhAncestryLibrary items={items} />)
+      );
     }
     case PageType.DhCommunity: {
       const items = await fetchFilteredDhCommunities(searchParams);
-      return withRecordLinks(items, <DhCommunityLibrary items={items} />);
+      return withMentions(
+        "dhCommunities",
+        items,
+        withRecordLinks(items, <DhCommunityLibrary items={items} />)
+      );
     }
     case PageType.DhAdversary: {
       const items = await fetchFilteredDhAdversaries(searchParams);
       // The features' texts are rows, not fields: their links resolve in
       // the same batch as the fields'.
-      return (
+      return withMentions(
+        "dhAdversaries",
+        items,
         <ResolvedRecordLinks
           values={[
             ...richTextValuesOf(pageType, items),
@@ -189,7 +237,9 @@ export default async function EntityLibrary(props: {
     }
     case PageType.DhEnvironment: {
       const items = await fetchFilteredDhEnvironments(searchParams);
-      return (
+      return withMentions(
+        "dhEnvironments",
+        items,
         <ResolvedRecordLinks
           values={[
             ...richTextValuesOf(pageType, items),
@@ -208,15 +258,27 @@ export default async function EntityLibrary(props: {
     }
     case PageType.DhWeapon: {
       const items = await fetchFilteredDhWeapons(searchParams);
-      return withRecordLinks(items, <DhWeaponLibrary items={items} />);
+      return withMentions(
+        "dhWeapons",
+        items,
+        withRecordLinks(items, <DhWeaponLibrary items={items} />)
+      );
     }
     case PageType.DhArmor: {
       const items = await fetchFilteredDhArmor(searchParams);
-      return withRecordLinks(items, <DhArmorLibrary items={items} />);
+      return withMentions(
+        "dhArmor",
+        items,
+        withRecordLinks(items, <DhArmorLibrary items={items} />)
+      );
     }
     case PageType.DhLoot: {
       const items = await fetchFilteredDhLoot(searchParams);
-      return withRecordLinks(items, <DhLootLibrary items={items} />);
+      return withMentions(
+        "dhLoot",
+        items,
+        withRecordLinks(items, <DhLootLibrary items={items} />)
+      );
     }
   }
 }

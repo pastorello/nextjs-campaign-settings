@@ -13,6 +13,7 @@ const SpellCard = (props: { cardItem: Spell }) => {
 
   return (
     <LibraryRow
+      record={{ domain: "spells", id: props.cardItem.id }}
       name={String(props.cardItem[SpellMetaField.name])}
       nameSuffix={
         props.cardItem[SpellMetaField.ritual] == true && (

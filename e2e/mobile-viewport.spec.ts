@@ -55,6 +55,12 @@ test.describe("phone viewport (375×812)", () => {
     ["the public spells list", "/dashboard/dnd5e/spells"],
     ["the public NPC list", "/dashboard/dnd5e/npc"],
     ["the campaigns page", "/dashboard/dnd5e/campaign"],
+    // Found by a browser QA sweep on 2026-12-17: the month grid's sr-only
+    // cell labels escaped its scroller, the accounts table had no scroller
+    // at all, and the credits' licence URLs could not wrap.
+    ["the world history month grid", "/dashboard/dnd5e/world/history"],
+    ["the accounts page", "/dashboard/dnd5e/admin/accounts"],
+    ["the credits page", "/dashboard/dnd5e/credits"],
   ];
 
   for (const [label, path] of PAGES) {

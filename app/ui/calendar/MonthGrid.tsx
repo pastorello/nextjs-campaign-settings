@@ -290,7 +290,10 @@ export default function MonthGrid<Event extends GridEvent>({
   }
 
   return (
-    <div className="mt-6 overflow-x-auto">
+    // `relative`: the cells' `sr-only` labels are absolutely positioned, and
+    // without a positioned ancestor inside the scroller they escape its
+    // clipping and widen the whole page on a phone.
+    <div className="relative mt-6 overflow-x-auto">
       <table
         role="grid"
         aria-labelledby={captionId}

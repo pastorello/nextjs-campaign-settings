@@ -8,7 +8,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title") };
 }
 
-const linkClassName = "text-accent underline hover:text-accent-strong";
+// `wrap-anywhere`: the licence URLs are shown in full and are longer than
+// a phone is wide.
+const linkClassName =
+  "text-accent underline wrap-anywhere hover:text-accent-strong";
 
 /**
  * The credits view: the attribution the SRD 5.2.1's licence asks for wherever

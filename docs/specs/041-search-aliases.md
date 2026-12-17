@@ -1,6 +1,6 @@
 # SPEC-041: Search aliases — "Fireball" finds "Palla di fuoco"
 
-- **Status:** Shipped 2026-12-17 — agreed the same day (the DM accepted all four §9 recommendations); T1–T6 in #503, #516, #519, #520, #522 and T6's PR
+- **Status:** Shipped 2026-12-17 — agreed the same day (the DM accepted all four §9 recommendations); T1–T6 in #503, #516, #519, #520, #522 and #523
 - **Date:** 2026-12-17
 - **Phase:** 5
 - **Related:** [ADR-0006](../adr/0006-bilingual-ui.md) (the rejected translation column, and the alias field it names instead) · [SPEC-011](./011-cross-entity-search.md) (cross-entity search) · [SPEC-019](./019-formatted-text.md) T6 / `searchIgnoresMarkup.test.ts` (search reads names, never descriptions) · [SPEC-022](./022-accounts-roles-and-party-visibility.md) (what a player may see) · [SPEC-033](./033-export.md) (export and import, metadata-driven) · [ADR-0003](../adr/0003-metadata-driven-domain-configuration.md) · ROADMAP Phase 5, "`searchAliases`"
@@ -180,7 +180,7 @@ Shipped on 2026-12-17, the day it was agreed, in six PRs, one per task:
 - **T3 (#519) — list search.** `getQuery` takes an options object and nests the alias `OR` under `AND`, so a player's location `OR` cannot replace it. The 16 readers and counts pass the flag.
 - **T4 (#520) — the hint.** `matchedAlias` and `MatchedAliasHint` in cross-entity search and the record-link picker.
 - **T5 (#522) — "Noto anche come".** One `AlsoKnownAs` line under the title on every view of the 16 domains: the 5e rows through `LibraryRow`, the Daggerheart views through `StatBlockView`, `HeritageCardView` and their own headers. Both the card grid and the row view show it.
-- **T6 — export and import.** Already carried by the metadata layer. The only change is that the Markdown writes the aliases as one line.
+- **T6 (#523) — export and import.** Already carried by the metadata layer. The only change is that the Markdown writes the aliases as one line.
 
 Deviations and things left out:
 

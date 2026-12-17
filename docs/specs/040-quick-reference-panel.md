@@ -3,7 +3,7 @@
 - **Status:** Agreed 2026-12-17 — drafted the same day; the DM answered all six questions of §9 the same morning.
 - **Date:** 2026-12-17
 - **Phase:** 4 (`docs/ROADMAP.md`, "Quick-reference panel. Pinned spells and items, one keystroke away.")
-- **Related:** [SPEC-011](./011-cross-entity-search.md) (search and its `/` shortcut), [SPEC-019](./019-formatted-text.md) (record links: a `(domain, id)` pair that renders as plain text once its record is gone), [SPEC-018](./018-game-systems.md) (the system dimension), [SPEC-022](./022-accounts-roles-and-party-visibility.md) (roles, `requireDm()`), [SPEC-037](./037-navigation-and-page-structure.md) (the two-row header), [SPEC-038](./038-remaining-design-critique-fixes.md) (the shared compendium row, `LibraryRow`), SPEC-042 (PWA and offline, drafted in parallel). ADR-0028 is reserved for this spec if the plan needs one (§6).
+- **Related:** [SPEC-011](./011-cross-entity-search.md) (search and its `/` shortcut), [SPEC-019](./019-formatted-text.md) (record links: a `(domain, id)` pair that renders as plain text once its record is gone), [SPEC-018](./018-game-systems.md) (the system dimension), [SPEC-022](./022-accounts-roles-and-party-visibility.md) (roles, `requireDm()`), [SPEC-037](./037-navigation-and-page-structure.md) (the two-row header), [SPEC-038](./038-remaining-design-critique-fixes.md) (the shared compendium row, `LibraryRow`), SPEC-042 (PWA and offline, drafted in parallel). No ADR of its own: the `(domain, recordId)` pin follows ADR-0026 (§6).
 
 ---
 
@@ -113,7 +113,7 @@ model pin {
   domain    String
   /// The record's id in its own table (every pinnable table has an Int id).
   recordId  Int
-  /// The DM's order within (userId, system), 0-based.
+  /// The DM's order within (userId, system), 1-indexed like every reorder action.
   position  Int
   createdAt DateTime @default(now())
 
@@ -124,7 +124,7 @@ model pin {
 
 - **Backfill:** none; the table starts empty.
 - **Reversible:** yes — dropping the table loses only pins.
-- **No foreign key to the record.** Integrity is kept in application code instead: each pinnable domain's delete action (and the setting import's replace, SPEC-033) deletes the record's pins in the same transaction, and the panel's read skips a pin whose record is absent. A test per pinnable domain pins it, deletes it and asserts the pin is gone. The plan decides whether this needs ADR-0028 or is covered by SPEC-019's precedent.
+- **No foreign key to the record.** Integrity is kept in application code instead: each pinnable domain's delete deletes the record's pins in the same transaction (the setting import, SPEC-033, only creates and updates, so it never orphans a pin), and the panel's read skips a pin whose record is absent. A test per pinnable domain pins it, deletes it and asserts the pin is gone. No new ADR: [ADR-0026](../adr/0026-session-note-mentions-as-a-derived-table.md) already weighed one table per domain against a `(domain, recordId)` pair for exactly these tables and chose the pair; ADR-0028 stays unused (§9).
 - **Ordering** follows the existing reorder actions: the move is validated and applied in one transaction (`validateAndReorder.ts`), with no `(userId, system, position)` unique index, for the reason CLAUDE.md records for TD-125. Unpinning closes the gap so positions stay contiguous.
 - **Export (SPEC-033):** pins are per-account preferences, not setting content; they are left out of the zip and survive an import only where the record ids do.
 
@@ -155,19 +155,33 @@ No new `PageMeta` fields: a pin is not a field of the record. The list of pinnab
 
 ## 9. Implementation plan
 
-_Fill in now that the sections above are agreed._
+_Written 2026-12-17, after the DM agreed §1–§8._
+
+**Approach in one paragraph.** The panel is rendered by the `[system]` dashboard layout, which App Router keeps mounted across navigation: a Server Component (`QuickReferencePanel`) reads the DM's pins and their records once per layout render and draws each card with the domain's own card component, and a small client shell (`QuickReferenceDrawer`) only owns open/closed, focus and the `p` key. Pin, unpin and reorder are Server Actions that call `revalidateDashboard` (ADR-0014), so the layout re-renders with the new list in the action's response; no client fetch, no card shipped as data, and so none of the server/client boundary risk SPEC-011 hit in #165. The cost is up to 30 records read on each full layout render, at most one query per pinned domain.
 
 **Files touched, in order**
 
-| #   | File | Change |
-| --- | ---- | ------ |
-| 1   | …    | …      |
+| #   | File                                                                                                                          | Change                                                                                                                                                                                                                                                    |
+| --- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `prisma/schema.prisma`, a new migration                                                                                       | The `pin` model of §6, `users.pins` back-relation.                                                                                                                                                                                                        |
+| 2   | `app/lib/definitions/types/PinnableDomain.ts`, `app/lib/config/pins/pinnableDomains.ts`                                       | The closed list of §5.1 as `PageType` values, each with the systems it may be pinned in; `PIN_CAP = 30`.                                                                                                                                                  |
+| 3   | `app/lib/data/pins/pinRecord.ts`, `unpinRecord.ts`, `reorderPins.ts`, `fetchPinnedKeys.ts`, `fetchPins.ts`, `deletePinsOf.ts` | Server Actions (`requireDm()`, Zod on `(system, domain, recordId)`, cap, idempotent pin, gap-closing unpin, reorder through `validateAndReorder`) and reads (the pinned-key set for toggles; the ordered pins with their records, skipping missing ones). |
+| 4   | the eleven `app/lib/data/<domain>/delete<Domain>ById.ts`                                                                      | Delete the record and `deletePinsOf(tx, domain, id)` in one `$transaction`.                                                                                                                                                                               |
+| 5   | `app/ui/pins/PinToggle.tsx` (+ story, test)                                                                                   | The `aria-pressed` toggle of §5.2, disabled at the cap.                                                                                                                                                                                                   |
+| 6   | the pinnable domains' list pages and `*Library.tsx` / `*Card.tsx` (`LibraryRow` `actions`)                                    | Pass the pinned-key set down; draw `PinToggle` for a DM only.                                                                                                                                                                                             |
+| 7   | `app/ui/pins/QuickReferencePanel.tsx`, `QuickReferenceDrawer.tsx`, `PinnedRow.tsx` (+ stories, tests)                         | The panel of §5.3: ordered rows with domain label, card, unpin, move up/down, "Apri nell'elenco", `EmptyState`.                                                                                                                                           |
+| 8   | `app/[locale]/dashboard/[system]/layout.tsx`, `app/ui/dashboard/DashboardHeader.tsx`, `HeaderSearch.tsx`                      | Mount the panel for a DM; the header button with badge and `aria-keyshortcuts="p"`; `isEditable` moves to a shared helper both shortcuts use.                                                                                                             |
+| 9   | `app/ui/search/CrossEntitySearchResults.tsx`                                                                                  | `PinToggle` on results of a pinnable domain (§5.2.3).                                                                                                                                                                                                     |
+| 10  | `messages/it.json`, `messages/en.json`                                                                                        | Every string, in both.                                                                                                                                                                                                                                    |
+| 11  | `e2e/quick-reference.spec.ts`, `e2e/a11y.spec.ts`                                                                             | The end-to-end path and the axe check of the open panel.                                                                                                                                                                                                  |
+| 12  | `docs/ARCHITECTURE.md`, `docs/PROJECT_STATE.md`                                                                               | The `pin` table and the layout-mounted panel.                                                                                                                                                                                                             |
 
 **Risks**
 
-- **The panel's tree is client-side but its cards are Server Components today.** Rendering a `SpellCard` inside a drawer that survives navigation probably means fetching the expanded record on demand (as search's excerpt does) rather than shipping every card up front. The plan must choose and test it against the server/client boundary failure SPEC-011 hit (#165).
-- **Delete paths are many** — eleven domains now. Every pinnable domain's delete action and the import's replace must clean pins; missing one leaves an orphan the read hides but the table keeps.
-- **`p` is a letter, so it collides more easily than `/`.** It is unused by the app today outside text fields, but the map's keyboard handling (`keyboardActivation.ts`, the measure tool) must be checked so `p` is not swallowed or doubled on the map page.
+- **Delete paths are many** — eleven. A test per pinnable domain pins a record, deletes it and asserts no pin is left; the read also skips a missing record, so a missed path costs a stale row in the table, never a broken panel or a wrong count shown (the cap counts only rows whose record exists).
+- **The layout re-renders the panel on every full layout render**, not only when it is open. Bounded at 30 records; if a Lighthouse budget (SPEC-034) moves on the three measured pages, the fallback is to read the records only once the drawer has been opened, behind a `Suspense` boundary.
+- **`p` is a letter.** The app has no other single-letter shortcut. The map's own keyboard handlers (`MapMeasureTool`, `useMapContextMenu`) listen only for Escape, so `p` does not collide there; Escape with the panel open closes the panel first and stops the event, so the measure tool is left running.
+- **The calendar's month grid** handles arrow keys on focused day cells only; `p` on a focused cell opens the panel, which is the intended behaviour.
 
 **Decisions — the DM's answers, 2026-12-17**
 
@@ -180,7 +194,13 @@ _Fill in now that the sections above are agreed._
 
 ## 10. Task breakdown
 
-_Fill in after the plan is agreed._
+Each task is one PR, branched from `main` and merged before the next starts.
+
+- [ ] **T1 — The `pin` table and its actions.** Items 1–3 of §9: schema and migration, `PinnableDomain`, the five data functions and `deletePinsOf`. No UI. _(test: unit tests for each action — unauthenticated and player refused, a domain outside the list or the system refused with a field error, idempotent pin, 31st pin refused, unpin closes the gap, reorder rejects a foreign or duplicate id; `fetchPins` returns the DM's order and skips a missing record.)_
+- [ ] **T2 — Deleting a record removes its pins.** Item 4. _(test: one per pinnable domain — pin, delete, no pin left; a delete that fails leaves the pin.)_
+- [ ] **T3 — The pin toggle on every list.** Items 5, 6 and the list half of 10. _(test: `PinToggle` story and play test; a player's list page renders no toggle; E2E: pin a spell, reload, still pinned.)_
+- [ ] **T4 — The panel, the header button and `p`.** Items 7, 8, the rest of 10, 11, 12: open, read, expand, unpin, move up/down, "Apri nell'elenco", empty state, system switch, focus return. _(test: stories with axe; unit test of the key guard; E2E for §8's panel criteria including unsaved form input surviving open/close; a11y spec on the open panel.)_
+- [ ] **T5 — Pinning from search, and close.** Item 9, then §8 ticked and §11 written. _(test: search results show the toggle on pinnable domains only; E2E pin from `/search`.)_
 
 ## 11. Outcome
 

@@ -14,6 +14,7 @@ import DhArmor from "@/app/lib/definitions/interfaces/daggerheart/DhArmor";
 import DhArmorMetaField from "@/app/lib/definitions/enums/daggerheart/DhArmorMetaField";
 import NotFoundError from "@/app/lib/errors/NotFoundError";
 import { buildUpdateSchema } from "../validation/buildEntitySchema";
+import dropAliasEqualToStoredName from "@/app/lib/data/validation/dropAliasEqualToStoredName";
 import { revalidateDashboard } from "@/app/lib/utils/revalidateDashboard";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 import armorThresholdErrors from "./armorThresholdErrors";
@@ -33,8 +34,18 @@ export default async function updateDhArmor(
     return { ok: false, errors: toFieldErrors(parsed.error) };
   }
 
+  // SPEC-041 §5.1: an update posting only the aliases is checked against
+  // the stored name, which the schema could not see.
+  const resolved = await dropAliasEqualToStoredName(
+    parsed.data,
+    "armor",
+    (id) =>
+      prisma.dhArmor
+        .findUnique({ where: { id }, select: { name: true } })
+        .then((row) => row?.name)
+  );
   // Only the declared keys the payload carried, already coerced (TD-122).
-  const { id, ...payload } = parsed.data as Partial<Omit<DhArmor, "image">> & {
+  const { id, ...payload } = resolved as Partial<Omit<DhArmor, "image">> & {
     id: number;
   };
   const data = {

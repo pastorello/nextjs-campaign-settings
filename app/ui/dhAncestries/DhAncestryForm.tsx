@@ -45,6 +45,7 @@ export default function DhAncestryForm({
           <FormSection title={s("identity")} columns={2}>
             <div>{field(DhAncestryMetaField.name)}</div>
             <div>{field(DhAncestryMetaField.origin)}</div>
+            <div className="sm:col-span-2">{field("searchAliases")}</div>
           </FormSection>
           <FormSection title={s("description")}>
             <div>{field(DhAncestryMetaField.description)}</div>

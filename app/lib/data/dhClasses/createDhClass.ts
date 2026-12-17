@@ -33,12 +33,10 @@ export default async function createDhClass(
     };
   }
 
-  const parsed = buildCreateSchema(PageType.DhClass)
-    .extend({
-      firstFeatureName: dhClassFeatureMeta[DhFeatureMetaField.name].validator,
-      firstFeatureText: dhClassFeatureMeta[DhFeatureMetaField.text].validator,
-    })
-    .safeParse(formData);
+  const parsed = buildCreateSchema(PageType.DhClass, {
+    firstFeatureName: dhClassFeatureMeta[DhFeatureMetaField.name].validator,
+    firstFeatureText: dhClassFeatureMeta[DhFeatureMetaField.text].validator,
+  }).safeParse(formData);
   if (!parsed.success) {
     return { ok: false, errors: toFieldErrors(parsed.error) };
   }
@@ -69,10 +67,14 @@ export default async function createDhClass(
   const domainErrors = distinctDomainsError(domainAId, domainBId);
   if (domainErrors) return { ok: false, errors: domainErrors };
 
+  // SPEC-041: the aliases as the schema resolved them (`null` for none).
+  const { searchAliases } = parsed.data as { searchAliases?: string | null };
+
   try {
     await prisma.dhClass.create({
       data: {
         name,
+        ...(searchAliases !== undefined && { searchAliases }),
         description,
         domainAId,
         domainBId,

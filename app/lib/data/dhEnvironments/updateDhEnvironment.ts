@@ -9,6 +9,7 @@ import PageType from "@/app/lib/definitions/types/PageType";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import DhEnvironment from "@/app/lib/definitions/interfaces/daggerheart/DhEnvironment";
 import { buildUpdateSchema } from "../validation/buildEntitySchema";
+import dropAliasEqualToStoredName from "@/app/lib/data/validation/dropAliasEqualToStoredName";
 import { revalidateDashboard } from "@/app/lib/utils/revalidateDashboard";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 import checkDhEnvironmentLinks from "./checkDhEnvironmentLinks";
@@ -28,9 +29,19 @@ export default async function updateDhEnvironment(
     return { ok: false, errors: toFieldErrors(parsed.error) };
   }
 
+  // SPEC-041 §5.1: an update posting only the aliases is checked against
+  // the stored name, which the schema could not see.
+  const resolved = await dropAliasEqualToStoredName(
+    parsed.data,
+    "environment",
+    (id) =>
+      prisma.dhEnvironment
+        .findUnique({ where: { id }, select: { name: true } })
+        .then((row) => row?.name)
+  );
   // Only the declared keys the payload carried, already coerced (TD-122).
   const { id, environmentAdversaryIds, environmentPlaceIds, ...data } =
-    parsed.data as Partial<
+    resolved as Partial<
       Omit<DhEnvironment, "image" | "adversaries" | "places" | "features">
     > & { id: number };
 

@@ -39,10 +39,14 @@ export default async function createSpell(
     upcast,
   } = parsed.data as Omit<Spell, "id">;
 
+  // SPEC-041: the aliases as the schema resolved them (`null` for none).
+  const { searchAliases } = parsed.data as { searchAliases?: string | null };
+
   try {
     await prisma.spells.create({
       data: {
         name,
+        ...(searchAliases !== undefined && { searchAliases }),
         description,
         level,
         circle,

@@ -57,6 +57,7 @@ export default function DhSubclassForm({
               <div className="sm:col-span-2">
                 {field(DhSubclassMetaField.name)}
               </div>
+              <div className="sm:col-span-2">{field("searchAliases")}</div>
               <div>{field(DhSubclassMetaField.classId)}</div>
               <div>{field(DhSubclassMetaField.spellcastTrait)}</div>
               <div>{field(DhSubclassMetaField.origin)}</div>

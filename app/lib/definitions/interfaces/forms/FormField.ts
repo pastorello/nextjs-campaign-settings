@@ -12,6 +12,8 @@ interface FormField {
   placeholder?: string;
   /** See `PageMeta.tall` (TD-120) — read by `TextareaInput` and `RichTextInput`. */
   tall?: boolean;
+  /** See `PageMeta.helpKey` (SPEC-041) — read by `TextareaInput`. */
+  help?: string;
 }
 
 export default FormField;

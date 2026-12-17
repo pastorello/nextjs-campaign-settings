@@ -44,6 +44,7 @@ export default function DhDomainForm({
         <Fieldset className="flex flex-col gap-5">
           <FormSection title={s("identity")} columns={2}>
             <div className="sm:col-span-2">{field(DhDomainMetaField.name)}</div>
+            <div className="sm:col-span-2">{field("searchAliases")}</div>
             <div>{field(DhDomainMetaField.colour)}</div>
             <div>{field(DhDomainMetaField.origin)}</div>
           </FormSection>

@@ -32,10 +32,14 @@ export default async function createDhSubclass(
   const { name, description, classId, spellcastTrait, origin } =
     parsed.data as Omit<DhSubclass, "id" | "classId"> & { classId: number };
 
+  // SPEC-041: the aliases as the schema resolved them (`null` for none).
+  const { searchAliases } = parsed.data as { searchAliases?: string | null };
+
   try {
     await prisma.dhSubclass.create({
       data: {
         name,
+        ...(searchAliases !== undefined && { searchAliases }),
         description,
         classId,
         spellcastTrait: toStoredSpellcastTrait(spellcastTrait),

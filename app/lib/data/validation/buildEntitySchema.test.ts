@@ -192,6 +192,49 @@ describe("buildUpdateSchema", () => {
   });
 });
 
+describe("search aliases on write (SPEC-041 T2)", () => {
+  it("saves the normalised text on create, without an alias equal to the name", () => {
+    const parsed = buildCreateSchema(PageType.Faction).parse({
+      name: "La Mano d'Argento",
+      searchAliases: "  The Silver Hand \n\nla mano d'argento\nthe silver hand",
+      description: "",
+      imageId: null,
+      revealedTo: [],
+    });
+
+    expect(parsed.searchAliases).toBe("The Silver Hand");
+  });
+
+  it("saves the normalised text on update, without an alias equal to the posted name", () => {
+    const parsed = buildUpdateSchema(PageType.Spell).parse({
+      id: 3,
+      name: "Palla di fuoco",
+      searchAliases: "Fireball\nPalla di Fuoco\nFIREBALL",
+    });
+
+    expect(parsed.searchAliases).toBe("Fireball");
+  });
+
+  it("stores blank lines only as null", () => {
+    const parsed = buildUpdateSchema(PageType.Spell).parse({
+      id: 3,
+      searchAliases: " \n\n ",
+    });
+
+    expect(parsed.searchAliases).toBeNull();
+  });
+
+  it("rejects a 21st alias with the field's error", () => {
+    const result = buildUpdateSchema(PageType.Npc).safeParse({
+      id: 3,
+      searchAliases: Array.from({ length: 21 }, (_, i) => `n${i}`).join("\n"),
+    });
+
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0]?.path).toEqual(["searchAliases"]);
+  });
+});
+
 describe("formatted-text fields sanitise on write (SPEC-019 T5)", () => {
   const dirty =
     '<p onclick="x()">A <strong>bold</strong> word<script>alert(1)</script>' +

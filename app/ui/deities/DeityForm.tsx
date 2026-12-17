@@ -48,6 +48,7 @@ export default function DeityForm({
         <Fieldset className="flex flex-col gap-5">
           <FormSection title={s("identity")} columns={2}>
             <div className="sm:col-span-2">{field(DeityMetaField.name)}</div>
+            <div className="sm:col-span-2">{field("searchAliases")}</div>
             <div>{field(DeityMetaField.deityTitle)}</div>
             <div>{field(DeityMetaField.deityRank)}</div>
             <div>{field(DeityMetaField.deityType)}</div>

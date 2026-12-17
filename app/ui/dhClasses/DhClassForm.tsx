@@ -102,6 +102,7 @@ export default function DhClassForm({
             <FormSection title={t("common.form.sections.identity")} columns={2}>
               <div>{field(DhClassMetaField.name)}</div>
               <div>{field(DhClassMetaField.origin)}</div>
+              <div className="sm:col-span-2">{field("searchAliases")}</div>
               <div>{field(DhClassMetaField.domainAId)}</div>
               <div>{field(DhClassMetaField.domainBId)}</div>
               <div>{field(DhClassMetaField.startingEvasion)}</div>

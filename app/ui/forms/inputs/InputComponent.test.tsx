@@ -84,4 +84,19 @@ describe("InputComponent", () => {
       )
     ).toThrow();
   });
+
+  it("renders the aliases box with its help text (SPEC-041)", () => {
+    render(
+      <InputComponent
+        fieldName="searchAliases"
+        setField={vi.fn()}
+        value={"Fireball"}
+      />
+    );
+
+    const box = screen.getByRole("textbox");
+    expect(box.tagName).toBe("TEXTAREA");
+    expect(box).toHaveValue("Fireball");
+    expect(box).toHaveAccessibleDescription("common.fields.searchAliases.help");
+  });
 });

@@ -35,10 +35,14 @@ export default async function createDhDomainCard(
     origin,
   } = parsed.data as Omit<DhDomainCard, "id" | "domain">;
 
+  // SPEC-041: the aliases as the schema resolved them (`null` for none).
+  const { searchAliases } = parsed.data as { searchAliases?: string | null };
+
   try {
     await prisma.dhDomainCard.create({
       data: {
         name,
+        ...(searchAliases !== undefined && { searchAliases }),
         domainId,
         cardLevel,
         recallCost,

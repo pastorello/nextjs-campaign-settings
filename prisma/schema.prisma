@@ -10,6 +10,7 @@ datasource db {
 model deities {
   id              Int      @id @default(autoincrement())
   name            String   @map("nome")
+  searchAliases   String? // SPEC-041: one alias per line
   deityTitle      String   @map("titolopatrono")
   deityType       Int      @map("tipopatrono")
   deityRank       Int      @map("gradopatrono")
@@ -55,14 +56,15 @@ model deities {
 }
 
 model magicitems {
-  id          Int      @id @default(autoincrement())
-  description String   @map("descrizione")
-  name        String   @map("nome")
-  rarity      Int      @map("rarita")
-  type        Int      @map("tipo")
-  attuned     Boolean? @map("sintonia")
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id            Int      @id @default(autoincrement())
+  description   String   @map("descrizione")
+  name          String   @map("nome")
+  searchAliases String? // SPEC-041: one alias per line
+  rarity        Int      @map("rarita")
+  type          Int      @map("tipo")
+  attuned       Boolean? @map("sintonia")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   // SPEC-013 T2 — a magic item that is consumed on use (scroll, potion) rather
   // than worn or wielded. Distinct from `type`: a wand with charges is
@@ -92,6 +94,7 @@ model npc {
   id              Int      @id @default(autoincrement())
   description     String?  @map("descrizione")
   name            String   @map("nome")
+  searchAliases   String? // SPEC-041: one alias per line
   title           String?  @map("titolo") @db.VarChar(255)
   alignment       Int      @map("allineamento")
   alignmentDomain Int      @map("dominioallineamento")
@@ -141,9 +144,10 @@ model npc {
 }
 
 model faction {
-  id          Int     @id @default(autoincrement())
-  name        String
-  description String? @map("descrizione")
+  id            Int     @id @default(autoincrement())
+  name          String
+  searchAliases String? // SPEC-041: one alias per line
+  description   String? @map("descrizione")
 
   npc npc[]
 
@@ -259,6 +263,7 @@ model spells {
   id            Int      @id @default(autoincrement())
   description   String   @map("descrizione")
   name          String   @map("nome")
+  searchAliases String? // SPEC-041: one alias per line
   level         Int      @map("livello")
   circle        Int[]    @map("circolo")
   classes       Int[]    @map("classi")
@@ -634,13 +639,14 @@ model recordImage {
 // (ADR-0011), so they carry `position` and, like `sceneCreature`, no
 // timestamps.
 model dhDomain {
-  id          Int      @id @default(autoincrement())
-  name        String
-  description String?
-  colour      String
-  origin      String   @default("homebrew")
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id            Int      @id @default(autoincrement())
+  name          String
+  searchAliases String? // SPEC-041: one alias per line
+  description   String?
+  colour        String
+  origin        String   @default("homebrew")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   // SPEC-020 / ADR-0017 — the domain's emblem, as on every image owner.
   imageId Int?         @unique
@@ -654,20 +660,21 @@ model dhDomain {
 }
 
 model dhDomainCard {
-  id          Int      @id @default(autoincrement())
-  name        String
-  domainId    Int
-  domain      dhDomain @relation(fields: [domainId], references: [id], onDelete: Restrict)
+  id            Int      @id @default(autoincrement())
+  name          String
+  searchAliases String? // SPEC-041: one alias per line
+  domainId      Int
+  domain        dhDomain @relation(fields: [domainId], references: [id], onDelete: Restrict)
   // `cardLevel`/`cardType` in code, `level`/`type` in the table: the
   // metadata layer's field keys are one flat namespace, where `level` (spells)
   // and `type` (magic items) are taken (SPEC-021 T3).
-  cardLevel   Int      @map("level")
-  recallCost  Int
-  cardType    String   @map("type")
-  featureText String
-  origin      String   @default("homebrew")
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  cardLevel     Int      @map("level")
+  recallCost    Int
+  cardType      String   @map("type")
+  featureText   String
+  origin        String   @default("homebrew")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   @@index([domainId, cardLevel])
   @@index([name])
@@ -676,6 +683,7 @@ model dhDomainCard {
 model dhClass {
   id              Int      @id @default(autoincrement())
   name            String
+  searchAliases   String? // SPEC-041: one alias per line
   description     String?
   domainAId       Int
   domainA         dhDomain @relation("dhClassDomainA", fields: [domainAId], references: [id], onDelete: Restrict)
@@ -715,6 +723,7 @@ model dhSubclass {
   classId        Int
   class          dhClass  @relation(fields: [classId], references: [id], onDelete: Restrict)
   name           String
+  searchAliases  String? // SPEC-041: one alias per line
   description    String?
   spellcastTrait String?
   origin         String   @default("homebrew")
@@ -750,6 +759,7 @@ model dhSubclassFeature {
 model dhAncestry {
   id                   Int      @id @default(autoincrement())
   name                 String
+  searchAliases        String? // SPEC-041: one alias per line
   description          String?
   ancestryFeatureAName String   @map("featureAName")
   ancestryFeatureAText String   @map("featureAText")
@@ -771,6 +781,7 @@ model dhAncestry {
 model dhCommunity {
   id                   Int      @id @default(autoincrement())
   name                 String
+  searchAliases        String? // SPEC-041: one alias per line
   description          String?
   adjectives           String?
   communityFeatureName String   @map("featureName")
@@ -795,6 +806,7 @@ model dhCommunity {
 model dhAdversary {
   id              Int      @id @default(autoincrement())
   name            String
+  searchAliases   String? // SPEC-041: one alias per line
   tier            Int
   adversaryType   String
   hordeDensity    Int?
@@ -852,6 +864,7 @@ model dhAdversaryFeature {
 model dhEnvironment {
   id               Int      @id @default(autoincrement())
   name             String
+  searchAliases    String? // SPEC-041: one alias per line
   tier             Int
   environmentType  String
   description      String?
@@ -905,6 +918,7 @@ model dhEnvironmentFeature {
 model dhWeapon {
   id                Int      @id @default(autoincrement())
   name              String
+  searchAliases     String? // SPEC-041: one alias per line
   tier              Int
   weaponSlot        String   @map("slot")
   weaponTrait       String   @map("trait")
@@ -930,6 +944,7 @@ model dhWeapon {
 model dhArmor {
   id               Int      @id @default(autoincrement())
   name             String
+  searchAliases    String? // SPEC-041: one alias per line
   tier             Int
   armorMajor       Int      @map("majorThreshold")
   armorSevere      Int      @map("severeThreshold")
@@ -949,15 +964,16 @@ model dhArmor {
 }
 
 model dhLoot {
-  id         Int      @id @default(autoincrement())
-  name       String
-  lootKind   String   @map("kind")
-  lootRarity String   @map("rarity")
-  rollValue  Int?
-  effectText String
-  origin     String   @default("homebrew")
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id            Int      @id @default(autoincrement())
+  name          String
+  searchAliases String? // SPEC-041: one alias per line
+  lootKind      String   @map("kind")
+  lootRarity    String   @map("rarity")
+  rollValue     Int?
+  effectText    String
+  origin        String   @default("homebrew")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   imageId Int?         @unique
   image   recordImage? @relation(fields: [imageId], references: [id], onDelete: SetNull)

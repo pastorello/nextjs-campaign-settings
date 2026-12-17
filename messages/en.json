@@ -298,6 +298,8 @@
       "adventureNotFound": "This adventure no longer exists.",
       "copyWrongSystem": "This destination plays under another game system.",
       "diceExpression": "Write damage as 2d8+3, d12 or a number; the dice are d4, d6, d8, d10, d12 and d20.",
+      "searchAliasesCount": "At most 20 other names.",
+      "searchAliasTooLong": "Each other name can be at most 100 characters long.",
       "hordeNeedsDensity": "A horde needs a density: how many creatures per HP.",
       "densityOnlyForHorde": "Only a horde has a density.",
       "thresholdsRequired": "Only a minion can have no thresholds.",

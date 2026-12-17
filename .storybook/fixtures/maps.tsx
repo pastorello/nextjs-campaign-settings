@@ -95,6 +95,7 @@ export const marcaDiBrina: NavigableChild = {
   gridColumns: null,
   gridScale: null,
   imageId: null,
+  searchAliases: null,
 };
 
 /** A place that is a point, with no map of its own yet. */
@@ -149,6 +150,7 @@ const row: PlaceChild = {
   gridColumns: null,
   gridScale: null,
   imageId: null,
+  searchAliases: null,
   createdAt: new Date(0),
   updatedAt: new Date(0),
 };

@@ -11,12 +11,14 @@ import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 import zoneMeta from "@/app/lib/config/geography/zoneMeta";
 import checkRecordImageReference from "@/app/lib/data/recordImages/checkRecordImageReference";
 import releaseReplacedRecordImage from "@/app/lib/data/recordImages/releaseReplacedRecordImage";
+import { aliasesWithoutName } from "@/app/lib/data/validation/withSearchAliasesResolved";
 
 const zoneDetailsSchema = z.object({
   id: z.coerce.number().int().positive(),
   title: zoneMeta.title.validator,
   description: zoneMeta.description.validator,
   imageId: zoneMeta.imageId.validator,
+  searchAliases: zoneMeta.searchAliases.validator,
 });
 
 /**
@@ -43,6 +45,11 @@ const zoneDetailsSchema = z.object({
  * picture alone, `null` removes it, an id attaches that upload. A replaced
  * or removed picture is deleted once the update has committed.
  *
+ * `searchAliases` (SPEC-043) is optional the same way: absent leaves the
+ * aliases alone, and the panel always sends it. One equal to the title being
+ * saved is dropped here, where both are known (SPEC-041 §5.1), and none at
+ * all is stored as `null`.
+ *
  * Field validators come from `zoneMeta`, not restated here, so the panel
  * and the save cannot drift apart on what a legal title is — the same
  * arrangement `updateZoneGrid` has with `zoneGridMeta`.
@@ -52,6 +59,7 @@ export default async function updateZoneDetails(formData: {
   title: string;
   description: string | null;
   imageId?: number | null;
+  searchAliases?: string | null;
 }): Promise<MutationResult> {
   await requireDm();
 
@@ -60,7 +68,7 @@ export default async function updateZoneDetails(formData: {
     return { ok: false, errors: toFieldErrors(parsed.error) };
   }
 
-  const { id, title, description, imageId } = parsed.data;
+  const { id, title, description, imageId, searchAliases } = parsed.data;
 
   const imageErrors = await checkRecordImageReference(imageId, {
     relation: "zone",
@@ -84,6 +92,9 @@ export default async function updateZoneDetails(formData: {
         title,
         description: description ?? null,
         ...(imageId !== undefined && { imageId }),
+        ...(searchAliases !== undefined && {
+          searchAliases: aliasesWithoutName(searchAliases, title),
+        }),
       },
     });
   } catch (error) {

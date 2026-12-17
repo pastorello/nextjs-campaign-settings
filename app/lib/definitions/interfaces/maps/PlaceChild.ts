@@ -37,6 +37,9 @@ interface PlaceChild {
   // The place's picture (SPEC-020 T3), a `recordImage` id. Always null for a
   // landmark `poi` row, which cannot carry one.
   imageId: number | null;
+  // SPEC-043 — a place's other names, one per line; always `null` for a
+  // landmark, which has none.
+  searchAliases: string | null;
   createdAt: Date;
   updatedAt: Date;
 }

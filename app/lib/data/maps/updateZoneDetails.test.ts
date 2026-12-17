@@ -100,4 +100,79 @@ describe("updateZoneDetails (TD-104)", () => {
     expect(result.ok).toBe(false);
     expect(update).not.toHaveBeenCalled();
   });
+
+  describe("search aliases (SPEC-043)", () => {
+    it("saves the aliases normalised, dropping one equal to the title", async () => {
+      const result = await updateZoneDetails({
+        id: 7,
+        title: "Regno di Kang",
+        description: null,
+        searchAliases: " Kang \n\nregno di kang\nkang\nIl Regno",
+      });
+
+      expect(result).toEqual({ ok: true });
+      expect(update).toHaveBeenCalledWith({
+        where: { id: 7 },
+        data: {
+          title: "Regno di Kang",
+          description: null,
+          searchAliases: "Kang\nIl Regno",
+        },
+      });
+    });
+
+    it("compares with the title being saved, not the stored one", async () => {
+      await updateZoneDetails({
+        id: 7,
+        title: "Kang",
+        description: null,
+        searchAliases: "Kang\nRegno di Kang",
+      });
+
+      expect(update.mock.calls[0]?.[0]).toMatchObject({
+        data: { searchAliases: "Regno di Kang" },
+      });
+    });
+
+    it("stores no aliases as null", async () => {
+      await updateZoneDetails({
+        id: 7,
+        title: "Kang",
+        description: null,
+        searchAliases: "  \n kang ",
+      });
+
+      expect(update.mock.calls[0]?.[0]).toMatchObject({
+        data: { searchAliases: null },
+      });
+    });
+
+    it("leaves the aliases alone when the key is absent", async () => {
+      await updateZoneDetails({ id: 7, title: "Kang", description: null });
+
+      expect(update.mock.calls[0]?.[0]).not.toHaveProperty(
+        "data.searchAliases"
+      );
+    });
+
+    it("refuses a 21st alias or one over 100 characters without writing", async () => {
+      const tooMany = Array.from({ length: 21 }, (_, i) => `Alias ${i}`);
+      const many = await updateZoneDetails({
+        id: 7,
+        title: "Kang",
+        description: null,
+        searchAliases: tooMany.join("\n"),
+      });
+      const long = await updateZoneDetails({
+        id: 7,
+        title: "Kang",
+        description: null,
+        searchAliases: "x".repeat(101),
+      });
+
+      expect(!many.ok && many.errors).toHaveProperty("searchAliases");
+      expect(!long.ok && long.errors).toHaveProperty("searchAliases");
+      expect(update).not.toHaveBeenCalled();
+    });
+  });
 });

@@ -199,6 +199,9 @@ model zone {
   // the no-grid state every existing map starts in.
   gridColumns    Int?
   gridScale      String?
+  // SPEC-043 / ADR-0029 — the place's other names, one per line, searched
+  // like its title. Null is "none".
+  searchAliases  String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 

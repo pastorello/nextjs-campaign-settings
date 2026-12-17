@@ -206,6 +206,7 @@ const place: NavigableChild = {
   gridColumns: null,
   gridScale: null,
   imageId: null,
+  searchAliases: null,
 };
 
 /**

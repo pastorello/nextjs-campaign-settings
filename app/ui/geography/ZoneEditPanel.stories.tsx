@@ -18,6 +18,7 @@ const meta = {
     title: "Marca di Brina",
     description: null,
     imageId: null,
+    searchAliases: null,
     hasFootprint: true,
     onSaved: fn(),
     onRedrawArea: fn(),
@@ -46,6 +47,7 @@ export const Edit: Story = {
         id: 3,
         title: "Marca Grigia",
         description: null,
+        searchAliases: "",
       })
     );
     await expect(args.onSaved).toHaveBeenCalledWith("Marca Grigia", null);
@@ -108,5 +110,26 @@ export const WithoutArea: Story = {
       screen.getByRole("button", { name: "Modifica il contorno" })
     ).toBeDisabled();
     await expect(screen.getByText(/è un punto, non un’area/)).toBeVisible();
+  },
+};
+
+/** The place's other names (SPEC-043), seeded from the stored lines and sent as typed. */
+export const OtherNames: Story = {
+  args: { searchAliases: "Brina\nLa Marca" },
+  play: async ({ userEvent }) => {
+    await screen.findByRole("dialog", { name: "Modifica luogo" });
+    const aliases = screen.getByRole("textbox", { name: "Altri nomi" });
+    await expect(aliases).toHaveValue("Brina\nLa Marca");
+
+    await userEvent.type(aliases, "\nMarca Bianca");
+    await userEvent.click(screen.getByRole("button", { name: "Salva" }));
+
+    await waitFor(() =>
+      expect(updateZoneDetails).toHaveBeenCalledWith(
+        expect.objectContaining({
+          searchAliases: "Brina\nLa Marca\nMarca Bianca",
+        })
+      )
+    );
   },
 };

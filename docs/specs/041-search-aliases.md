@@ -1,6 +1,6 @@
 # SPEC-041: Search aliases — "Fireball" finds "Palla di fuoco"
 
-- **Status:** Draft 2026-12-17
+- **Status:** Agreed 2026-12-17 — the DM accepted all four §9 recommendations the same day
 - **Date:** 2026-12-17
 - **Phase:** 5
 - **Related:** [ADR-0006](../adr/0006-bilingual-ui.md) (the rejected translation column, and the alias field it names instead) · [SPEC-011](./011-cross-entity-search.md) (cross-entity search) · [SPEC-019](./019-formatted-text.md) T6 / `searchIgnoresMarkup.test.ts` (search reads names, never descriptions) · [SPEC-022](./022-accounts-roles-and-party-visibility.md) (what a player may see) · [SPEC-033](./033-export.md) (export and import, metadata-driven) · [ADR-0003](../adr/0003-metadata-driven-domain-configuration.md) · ROADMAP Phase 5, "`searchAliases`"
@@ -130,18 +130,46 @@ Which domains carry it must be readable by `getQuery` without a hand-written lis
 
 ## 9. Implementation plan
 
-_To be filled in once §1–§8 are agreed._
+**Decisions (the DM, 2026-12-17 — every recommendation accepted)**
 
-**Open questions for the DM**
+1. **Storage: a nullable text column, one alias per line.** Not `String[]`: Prisma's `has` / `hasSome` are exact, case-sensitive matches, so an array would mean either losing substring matching ("fireb" not finding Fireball) or raw SQL in `getQuery`, plus a new list-of-strings control. The validator, not the type, enforces "one per line".
+2. **Aliases are visible to players**, like the name; the field's help text warns against writing secrets there.
+3. **Places are a follow-up spec**, once this one has shipped.
+4. **All sixteen domains in §5.4.**
 
-1. **Storage: text with one alias per line (recommended), or a string array?** The text column keeps substring, case-insensitive matching on the existing `getQuery` mechanism and reuses the textarea control; the cost is that "one per line" is a convention, enforced by the validator rather than the type. A `String[]` is the more honest type, but needs either exact-whole-alias matching ("fireb" would not find Fireball) or a raw-SQL clause in `getQuery`, plus a new list-of-strings control. Recommended: text.
-2. **Are aliases visible to players (recommended), or DM-only?** Visible is the useful case — players are the ones who know the English names. DM-only would hide them from the record page and from a player's search, which removes the "secret identity as alias" leak but also most of the point for catalogues. Recommended: visible, with the help text warning.
-3. **Places: in a follow-up, or now?** A place's other names ("Kang, il Regno Rosso") are a real use, but places are edited in the map panels, not a metadata form, and searched by their own reader. Recommended: a follow-up spec once this one has shipped.
-4. **Which domains:** all sixteen in §5.4 (recommended), or only the SRD catalogues (spells, magic items, Daggerheart) where English names exist? Nicknames for NPCs, deities and factions come for free with the same field.
+**Files touched, in order**
+
+| #   | File                                                                                                       | Change                                                                                                                                                                                                                                                                              |
+| --- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `prisma/schema.prisma`, `prisma/migrations/<ts>_spec041_search_aliases/`                                   | `searchAliases String?` on the 16 models; one migration of 16 `ADD COLUMN`s, nullable, no default, no backfill                                                                                                                                                                      |
+| 2   | `app/lib/utils/validators/searchAliasesValidator.ts` (+ test)                                              | The §5.1 normalisation (trim, drop blanks, case-insensitive dedupe) and the 20 × 100 limits; returns `null` for no aliases. Dropping an alias equal to the name needs the name, so it runs where both are known (the create/update schema's refinement), not in the field validator |
+| 3   | `app/lib/config/pageMetaFields.ts`, `messages/{it,en}.json`                                                | The shared `searchAliases` `PageMeta` (§7), with label, placeholder and help keys in both catalogues                                                                                                                                                                                |
+| 4   | `app/lib/config/pagesConfig.ts`                                                                            | The field in each of the 16 domains' form layouts, after the name; a `hasSearchAliases(page)` helper derived from those layouts, so no second hand-written list exists                                                                                                              |
+| 5   | `app/lib/data/getQuery.ts` (+ test), the 16 `fetchFiltered*` and their count functions                     | An opt-in `searchAliases` flag: when set, the `query` clause becomes `OR: [{ name: contains }, { searchAliases: contains }]`. Each reader passes `hasSearchAliases(page)`. **Not** added to `queryFields`, which would make it an equality filter in the URL                        |
+| 6   | `app/lib/data/search/searchAllDomains.ts` (+ test), `app/ui/search/CrossEntitySearchResults.tsx` (+ story) | `SearchResultItem` gains `matchedAlias?`: set when the name does not contain the term and an alias does (first in written order). The results view and the record-link picker render it beside the name                                                                             |
+| 7   | The record detail views of the 16 domains                                                                  | The "Noto anche come" line under the title, through the meta's `getDatum`; nothing when empty                                                                                                                                                                                       |
+| 8   | `app/lib/export/buildSettingArchive.ts`, `app/lib/data/import/*` (tests)                                   | Confirm the metadata-driven export and import carry the field; add the round-trip and the "older export has no aliases" tests                                                                                                                                                       |
+
+**Risks**
+
+- **`getQuery`'s `name` literal is the exact line TD-19 nearly broke** (CLAUDE.md). The `OR` must keep `name` matching on every domain, with and without aliases; `getQuery.test.ts` pins both.
+- **The count and the list must agree** (TD-12): both go through the same `getQuery` call with the same flag, and a test asserts a count that matches only by alias.
+- **`pageMetaFields` is one flat namespace**: `searchAliases` must be added to `SharedMetaField`, or `DomainMetaPairs` will flag it as a collision.
+- **A player's search** already goes through the readers' visibility scope; the alias `OR` sits inside the same `where`, so it cannot widen what a player sees — a test pins it.
+- **Sixteen form layouts and detail views** make T3–T4 and T7 wide but shallow: mechanical work, to be flagged for a cheaper model before starting (AGENT_WORKFLOW, "Session hygiene").
+
+**Open questions**
+
+- None left from the DM. Where each detail view puts its title is checked per domain in T7; if one has no natural slot, it is raised then rather than guessed.
 
 ## 10. Task breakdown
 
-_To be filled in with the implementation plan._
+- [ ] **T1** — Migration, schema and the shared validator _(test: validator unit tests for every §5.1 rule and both limits; `prisma validate`)_
+- [ ] **T2** — `searchAliases` `PageMeta`, catalogue keys, the field in the 16 form layouts and `hasSearchAliases` _(test: `pageMetaFields`/`pagesConfig` invariants; a create/update with aliases saves the normalised text, and drops one equal to the name)_
+- [ ] **T3** — `getQuery` alias `OR` and the 16 readers and counts _(test: `getQuery` builds the `OR` only when flagged; "fireball" finds "Palla di fuoco" in list and count; a player does not find a hidden record by alias)_
+- [ ] **T4** — `matchedAlias` in cross-entity search and the record-link picker _(test: hint present for an alias-only match, absent when the name matches; story for the results row)_
+- [ ] **T5** — "Noto anche come" on the 16 detail views _(test: shown with aliases in both locales, absent without; e2e on one spell)_
+- [ ] **T6** — Export/import round-trip _(test: aliases survive export → import; an export without the field imports with none)_
 
 ## 11. Outcome
 

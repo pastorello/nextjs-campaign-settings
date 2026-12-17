@@ -76,6 +76,22 @@ export const OpenMap: Story = {
   },
 };
 
+/** A place with other names shows them under its title (SPEC-043). */
+export const OtherNames: Story = {
+  args: {
+    target: {
+      kind: "zone",
+      place: { ...marcaDiBrina, searchAliases: "La Brina\nMarca Bianca" },
+    },
+  },
+  play: async ({ canvasElement, canvas }) => {
+    await popover(canvasElement, "Marca di Brina");
+    await expect(
+      canvas.getByText("Noto anche come: La Brina, Marca Bianca")
+    ).toBeVisible();
+  },
+};
+
 /** No map of its own yet: the button is disabled, with the reason. */
 export const WithoutMap: Story = {
   args: { target: { kind: "zone", place: torreSpezzata } },

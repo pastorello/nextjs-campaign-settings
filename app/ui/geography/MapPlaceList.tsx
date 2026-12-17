@@ -11,6 +11,11 @@ export interface MapPlaceListItem {
   title: string;
   /** What kind of place it is: "Area", "Luogo" or a landmark's category. */
   kindLabel: string;
+  /**
+   * A place's other names (SPEC-043), matched by the filter like the title
+   * but never shown. Absent for a landmark, which has none.
+   */
+  aliases?: string[] | undefined;
 }
 
 /**
@@ -36,11 +41,16 @@ export default function MapPlaceList({
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
 
-  // The same match as the context menu's pool filter.
+  // The same match as the context menu's pool filter; a positioned place
+  // also matches by any one of its other names (SPEC-043 §5.3).
   const needle = query.trim().toLowerCase();
   const matches = (title: string) =>
     needle === "" || title.toLowerCase().includes(needle);
-  const shown = places.filter((place) => matches(place.title));
+  const shown = places.filter(
+    (place) =>
+      matches(place.title) ||
+      (needle !== "" && (place.aliases ?? []).some(matches))
+  );
   const shownUnplaced = unplaced.filter(matches);
 
   return (

@@ -942,3 +942,28 @@ describe("PlacePopover — reveal (SPEC-022 T6b)", () => {
     );
   });
 });
+
+describe("PlacePopover — other names (SPEC-043)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("shows a place's other names under its title", () => {
+    renderPopover({
+      kind: "zone",
+      place: { ...place, searchAliases: "Il Gallo\nRobin's" },
+    });
+
+    // The test setup's next-intl mock echoes the key, not the list; the
+    // list itself is `AlsoKnownAs.test.tsx`'s.
+    expect(screen.getByTestId("also-known-as")).toBeInTheDocument();
+  });
+
+  it("shows no line for a place without, nor for a landmark", () => {
+    renderPopover();
+    expect(screen.queryByTestId("also-known-as")).toBeNull();
+
+    renderPopover({ kind: "poi", poi, poiId: LANDMARK_ROW_ID });
+    expect(screen.queryByTestId("also-known-as")).toBeNull();
+  });
+});

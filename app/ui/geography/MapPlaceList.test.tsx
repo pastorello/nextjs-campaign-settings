@@ -42,6 +42,29 @@ describe("MapPlaceList (SPEC-038 T6)", () => {
     expect(within(list).queryByText("Locanda del Corvo")).toBeNull();
   });
 
+  // SPEC-043 §5.3: a place's other names match, never shown in the list.
+  it("finds a place by one of its other names", () => {
+    render(
+      <MapPlaceList
+        places={[
+          { ...places[0]!, aliases: ["Ferrovalle", "La Valle"] },
+          places[1]!,
+        ]}
+        unplaced={[]}
+        selectedKey={null}
+        onChoose={vi.fn()}
+      />
+    );
+
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "ferrov" },
+    });
+    const list = screen.getByTestId("map-place-list");
+    expect(within(list).getByText("Valleferro")).toBeInTheDocument();
+    expect(within(list).queryByText("Ferrovalle")).toBeNull();
+    expect(within(list).queryByText("Locanda del Corvo")).toBeNull();
+  });
+
   it("says so when the filter matches nothing", () => {
     render(
       <MapPlaceList

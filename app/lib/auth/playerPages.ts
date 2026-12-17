@@ -14,6 +14,9 @@ export const PLAYER_PAGES: readonly DashboardSubpath[] = [
   "",
   "/search",
   "/geography",
+  // SPEC-039 T3b: the campaign's diary, its shared entries only
+  // (`fetchPlayerDiary`).
+  "/diary",
   // The shared world's records (R2–R6, T8b), each filtered to what the
   // campaign has been shown.
   "/deities",

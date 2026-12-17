@@ -9,7 +9,12 @@ const { findUnique, remove } = vi.hoisted(() => ({
   remove: vi.fn(),
 }));
 vi.mock("@/app/lib/connections/prisma", () => ({
-  default: { dhLoot: { findUnique, delete: remove } },
+  default: {
+    // The delete and its pins run as one array transaction (SPEC-040 T2).
+    $transaction: (ops: unknown[]) => Promise.all(ops),
+    pin: { deleteMany: () => Promise.resolve({ count: 0 }) },
+    dhLoot: { findUnique, delete: remove },
+  },
 }));
 vi.mock("@/app/lib/data/recordImages/deleteRecordImage", () => ({
   default: vi.fn(),

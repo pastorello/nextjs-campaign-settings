@@ -58,12 +58,16 @@ export default async function createDeity(
   });
   if (revealErrors) return { ok: false, errors: revealErrors };
 
+  // SPEC-041: the aliases as the schema resolved them (`null` for none).
+  const { searchAliases } = parsed.data as { searchAliases?: string | null };
+
   try {
     await prisma.deities.create({
       data: {
         ...revealedToCreate(revealedTo),
         ...(imageId != null && { imageId }),
         name,
+        ...(searchAliases !== undefined && { searchAliases }),
         deityTitle,
         deityType,
         deityRank,

@@ -62,6 +62,27 @@ export const CappedGroup: Story = {
   },
 };
 
+/** A record found by one of its other names shows it beside its own (SPEC-041 T4). */
+export const FoundByAlias: Story = {
+  args: {
+    term: "fireball",
+    results: searchResult({
+      spells: [
+        { id: 7, name: "Palla di fuoco", matchedAlias: "Fireball" },
+        { id: 8, name: "Fireball minore" },
+      ],
+    }),
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("link", { name: "Palla di fuoco" })
+    ).toBeVisible();
+    const hints = canvas.getAllByTestId("search-result-alias");
+    await expect(hints).toHaveLength(1);
+    await expect(hints[0]).toHaveTextContent("Fireball");
+  },
+};
+
 export const NoMatches: Story = {};
 
 export const NoTerm: Story = { args: { term: "" } };

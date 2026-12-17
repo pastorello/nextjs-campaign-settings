@@ -1,4 +1,5 @@
 import PageType from "@/app/lib/definitions/types/PageType";
+import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 import prisma from "../../connections/prisma";
 import { getItemsCount, ItemCount } from "../getItemsCount";
 import { SearchParamsInput } from "../validateParams";
@@ -20,13 +21,11 @@ export async function getNpcCount(
     scope
   );
   const factionIds = await fetchRevealedIds("faction", scope);
-  const result: ItemCount = await getItemsCount(
-    params,
-    fields,
-    prisma.npc,
-    (where, raw) => buildNpcWhere(where, raw, scope, factionIds),
-    revealedWhere(scope)
-  );
+  const result: ItemCount = await getItemsCount(params, fields, prisma.npc, {
+    applyWhere: (where, raw) => buildNpcWhere(where, raw, scope, factionIds),
+    scopeWhere: revealedWhere(scope),
+    searchAliases: hasSearchAliases(PageType.Npc),
+  });
 
   return result;
 }

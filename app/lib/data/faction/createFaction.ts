@@ -43,12 +43,16 @@ export default async function createFaction(
   });
   if (revealErrors) return { ok: false, errors: revealErrors };
 
+  // SPEC-041: the aliases as the schema resolved them (`null` for none).
+  const { searchAliases } = parsed.data as { searchAliases?: string | null };
+
   try {
     await prisma.faction.create({
       data: {
         ...revealedToCreate(revealedTo),
         ...(imageId != null && { imageId }),
         name,
+        ...(searchAliases !== undefined && { searchAliases }),
         description,
       },
     });

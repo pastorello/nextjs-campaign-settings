@@ -87,6 +87,12 @@ interface PageMetaBase {
   placeholderKey?: string;
 
   /**
+   * Message key for a line of help under the control (SPEC-041 §5.1), read
+   * only for `ControlType.Textarea` — the one control that renders it today.
+   */
+  helpKey?: string;
+
+  /**
    * Grows the box beyond its default height (TD-120). Only meaningful when
    * `controlType` is `ControlType.Textarea` or `ControlType.RichText` —
    * declare it on a field that holds long-form prose (a description, "at

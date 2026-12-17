@@ -6,6 +6,8 @@ import isValidString from "../utils/validators/isValidString";
 import { DEFAULT_ITEMS_PER_PAGE } from "../config/constants";
 import logServerIssue from "../notifications/logServerIssue";
 import type {
+  QueryOptions,
+  WhereCondition,
   WhereClause,
   OrderByClause,
   Query,
@@ -31,16 +33,31 @@ const paramValidator: Record<FieldType, (aValue: unknown) => boolean> = {
 export default function getQuery<TWhere = WhereClause>(
   searchParams: RawSearchParams,
   enabledMeta: MetaConfigKey[],
-  itemsPerPage: number = DEFAULT_ITEMS_PER_PAGE
+  {
+    itemsPerPage = DEFAULT_ITEMS_PER_PAGE,
+    searchAliases = false,
+  }: QueryOptions = {}
 ): Query<TWhere> {
   const validatedParams = validateParams(searchParams);
   const whereClause: WhereClause = {};
 
   if (validatedParams.query) {
-    whereClause.name = {
+    const contains: WhereCondition = {
       contains: validatedParams.query,
       mode: "insensitive",
     };
+    if (searchAliases) {
+      // SPEC-041 T3: the name or any alias. The alias column holds one alias
+      // per line, so a substring match on it is a match on one alias — a
+      // term cannot span two, since the newline is never in a query. Nested
+      // in `AND`, not a top-level `OR`: `buildLocationWhere` spreads its own
+      // `OR` into the where, and a second one at the top would replace this.
+      whereClause.AND = [
+        { OR: [{ name: contains }, { searchAliases: contains }] },
+      ];
+    } else {
+      whereClause.name = contains;
+    }
   }
 
   // One record through the same reader as its list (SPEC-033 T1's export

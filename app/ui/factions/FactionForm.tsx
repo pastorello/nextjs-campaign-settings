@@ -47,6 +47,7 @@ export default function FactionForm({
         <Fieldset className="flex flex-col gap-5">
           <FormSection title={s("identity")}>
             <div>{field("name")}</div>
+            <div>{field("searchAliases")}</div>
           </FormSection>
           <FormSection title={s("description")}>
             <div>{field("description")}</div>

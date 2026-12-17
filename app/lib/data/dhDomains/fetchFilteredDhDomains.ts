@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 import queryFields from "@/app/lib/config/queryFields";
 import PageType from "@/app/lib/definitions/types/PageType";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
@@ -18,7 +19,10 @@ export async function fetchFilteredDhDomains(
   const theParams = await searchParams;
   const theQuery = getQuery<Prisma.dhDomainWhereInput>(
     theParams,
-    queryFields[PageType.DhDomain]
+    queryFields[PageType.DhDomain],
+    {
+      searchAliases: hasSearchAliases(PageType.DhDomain),
+    }
   );
 
   let domains;

@@ -15,6 +15,7 @@ import queryFields from "@/app/lib/config/queryFields";
 import zoneMeta from "@/app/lib/config/geography/zoneMeta";
 import ControlType from "@/app/lib/definitions/types/ControlType";
 import PageType from "@/app/lib/definitions/types/PageType";
+import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 import getQuery from "@/app/lib/data/getQuery";
 import searchPlacesByTitle from "@/app/lib/data/maps/searchPlacesByTitle";
 
@@ -31,6 +32,17 @@ import searchPlacesByTitle from "@/app/lib/data/maps/searchPlacesByTitle";
 
 type Row = Record<string, string>;
 type ContainsWhere = Record<string, { contains: string; mode: "insensitive" }>;
+
+/**
+ * The fields a where clause reads, through `AND` / `OR` — where SPEC-041's
+ * alias search nests the name and the aliases.
+ */
+const fieldsOf = (where: object): string[] =>
+  Object.entries(where).flatMap(([key, value]) =>
+    key === "AND" || key === "OR"
+      ? (value as object[]).flatMap(fieldsOf)
+      : [key]
+  );
 
 /** What Postgres's `ILIKE '%term%'` does with a `contains` where clause. */
 const matches = (row: Row, where: ContainsWhere) =>
@@ -52,10 +64,11 @@ describe("free-text search ignores markup (SPEC-019 T6)", () => {
     (pageType) => {
       const { where } = getQuery<ContainsWhere>(
         { query: "strong" },
-        queryFields[pageType]
+        queryFields[pageType],
+        { searchAliases: hasSearchAliases(pageType) }
       );
 
-      for (const field of Object.keys(where)) {
+      for (const field of fieldsOf(where)) {
         expect(
           pageMetaFields[field as keyof typeof pageMetaFields].controlType
         ).not.toBe(ControlType.RichText);

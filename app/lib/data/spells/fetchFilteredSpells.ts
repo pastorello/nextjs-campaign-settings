@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 import queryFields from "@/app/lib/config/queryFields";
 import PageType from "@/app/lib/definitions/types/PageType";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
@@ -16,7 +17,10 @@ export async function fetchFilteredSpells(
   const theParams = await searchParams;
   const theQuery = getQuery<Prisma.spellsWhereInput>(
     theParams,
-    queryFields[PageType.Spell]
+    queryFields[PageType.Spell],
+    {
+      searchAliases: hasSearchAliases(PageType.Spell),
+    }
   );
 
   let result;

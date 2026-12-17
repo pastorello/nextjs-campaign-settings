@@ -34,7 +34,8 @@ import DhLootMetaField from "@/app/lib/definitions/enums/daggerheart/DhLootMetaF
  * values while reading as the camelCase names, which is exactly the mismatch
  * that made the old form so easy to get wrong.
  *
- * `id`, `name`, `description` and `imageId` (SPEC-020 T3) are declared
+ * `id`, `name`, `searchAliases` (SPEC-041), `description` and `imageId`
+ * (SPEC-020 T3) are declared
  * directly in `pageMetaFields` rather than in a domain meta, so they are
  * plain string keys. `alignment`
  * and `alignmentDomain` are declared in `npcMeta` and shared with deities,
@@ -54,6 +55,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
     fields: [
       "id",
       "name",
+      "searchAliases",
       "description",
       SpellMetaField.level,
       SpellMetaField.circle,
@@ -75,6 +77,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
       "imageId",
       "description",
       "name",
+      "searchAliases",
       MagicItemMetaField.rarity,
       MagicItemMetaField.type,
       MagicItemMetaField.attuned,
@@ -89,6 +92,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
       "imageId",
       "description",
       "name",
+      "searchAliases",
       NpcMetaField.title,
       NpcMetaField.alignment,
       NpcMetaField.alignmentDomain,
@@ -106,6 +110,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
       "id",
       "imageId",
       "name",
+      "searchAliases",
       DeityMetaField.deityTitle,
       DeityMetaField.deityType,
       DeityMetaField.deityRank,
@@ -125,7 +130,14 @@ const pagesConfig: Record<PageType, PageConfig> = {
   // No domain meta: `id`, `name` and `description` are declared directly in
   // `pageMetaFields`, and a faction has no field beyond them (SPEC-006 §7).
   [PageType.Faction]: {
-    fields: ["id", "name", "description", "imageId", "revealedTo"],
+    fields: [
+      "id",
+      "name",
+      "searchAliases",
+      "description",
+      "imageId",
+      "revealedTo",
+    ],
   },
   // The seventh domain (SPEC-013 §6/§7) — same shape as magic items.
   [PageType.Treasure]: {
@@ -145,6 +157,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
       "id",
       "imageId",
       DhDomainMetaField.name,
+      "searchAliases",
       DhDomainMetaField.description,
       DhDomainMetaField.colour,
       DhDomainMetaField.origin,
@@ -156,6 +169,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
     fields: [
       "id",
       DhDomainCardMetaField.name,
+      "searchAliases",
       DhDomainCardMetaField.domainId,
       DhDomainCardMetaField.cardLevel,
       DhDomainCardMetaField.recallCost,
@@ -171,6 +185,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
     fields: [
       "id",
       DhClassMetaField.name,
+      "searchAliases",
       DhClassMetaField.description,
       DhClassMetaField.domainAId,
       DhClassMetaField.domainBId,
@@ -188,6 +203,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
     fields: [
       "id",
       DhSubclassMetaField.name,
+      "searchAliases",
       DhSubclassMetaField.description,
       DhSubclassMetaField.classId,
       DhSubclassMetaField.spellcastTrait,
@@ -202,6 +218,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
       "id",
       "imageId",
       DhAncestryMetaField.name,
+      "searchAliases",
       DhAncestryMetaField.description,
       DhAncestryMetaField.featureAName,
       DhAncestryMetaField.featureAText,
@@ -217,6 +234,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
       "id",
       "imageId",
       DhCommunityMetaField.name,
+      "searchAliases",
       DhCommunityMetaField.description,
       DhCommunityMetaField.adjectives,
       DhCommunityMetaField.featureName,
@@ -233,6 +251,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
       "id",
       "imageId",
       DhAdversaryMetaField.name,
+      "searchAliases",
       DhAdversaryMetaField.description,
       DhAdversaryMetaField.tier,
       DhAdversaryMetaField.adversaryType,
@@ -259,6 +278,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
       "id",
       "imageId",
       DhEnvironmentMetaField.name,
+      "searchAliases",
       DhEnvironmentMetaField.description,
       DhEnvironmentMetaField.tier,
       DhEnvironmentMetaField.environmentType,
@@ -277,6 +297,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
       "id",
       "imageId",
       DhWeaponMetaField.name,
+      "searchAliases",
       DhWeaponMetaField.tier,
       DhWeaponMetaField.slot,
       DhWeaponMetaField.trait,
@@ -297,6 +318,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
       "id",
       "imageId",
       DhArmorMetaField.name,
+      "searchAliases",
       DhArmorMetaField.tier,
       DhArmorMetaField.major,
       DhArmorMetaField.severe,
@@ -313,6 +335,7 @@ const pagesConfig: Record<PageType, PageConfig> = {
       "id",
       "imageId",
       DhLootMetaField.name,
+      "searchAliases",
       DhLootMetaField.kind,
       DhLootMetaField.rarity,
       DhLootMetaField.rollValue,
@@ -322,5 +345,14 @@ const pagesConfig: Record<PageType, PageConfig> = {
     system: "daggerheart",
   },
 };
+
+/**
+ * Whether a page's records carry search aliases (SPEC-041 §7): read from the
+ * page's own field list, so the list of searchable-by-alias domains is
+ * written once, in `pagesConfig` above, and nowhere else.
+ */
+export function hasSearchAliases(pageType: PageType): boolean {
+  return pagesConfig[pageType].fields.includes("searchAliases");
+}
 
 export default pagesConfig;

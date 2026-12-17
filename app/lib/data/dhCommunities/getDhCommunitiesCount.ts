@@ -1,4 +1,5 @@
 import queryFields from "@/app/lib/config/queryFields";
+import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 import PageType from "@/app/lib/definitions/types/PageType";
 import getVisibilityScope from "@/app/lib/data/visibility/getVisibilityScope";
 import fetchRevealedIds from "@/app/lib/data/visibility/fetchRevealedIds";
@@ -17,9 +18,12 @@ export async function getDhCommunitiesCount(
     searchParams,
     queryFields[PageType.DhCommunity],
     prisma.dhCommunity,
-    (where) =>
-      Promise.resolve(
-        buildDhCommunityWhere(where, scope, factionIds) as typeof where
-      )
+    {
+      applyWhere: (where) =>
+        Promise.resolve(
+          buildDhCommunityWhere(where, scope, factionIds) as typeof where
+        ),
+      searchAliases: hasSearchAliases(PageType.DhCommunity),
+    }
   );
 }

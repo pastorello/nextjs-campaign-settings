@@ -43,6 +43,7 @@ export default function SpellForm({
         <Fieldset className="flex flex-col gap-5">
           <FormSection title={s("identity")} columns={2}>
             <div className="sm:col-span-2">{field(SpellMetaField.name)}</div>
+            <div className="sm:col-span-2">{field("searchAliases")}</div>
             <div>{field(SpellMetaField.level)}</div>
             <div>{field(SpellMetaField.classes)}</div>
             <div className="sm:col-span-2">{field(SpellMetaField.circle)}</div>

@@ -7,9 +7,12 @@ import Faction from "@/app/lib/definitions/interfaces/faction/Faction";
 vi.mock("@/auth", () => ({ auth: vi.fn() }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 
-const { update } = vi.hoisted(() => ({ update: vi.fn() }));
+const { update, findUnique } = vi.hoisted(() => ({
+  update: vi.fn(),
+  findUnique: vi.fn(),
+}));
 vi.mock("@/app/lib/connections/prisma", () => ({
-  default: { faction: { update } },
+  default: { faction: { update, findUnique } },
 }));
 
 import updateFaction from "./updateFaction";
@@ -55,5 +58,25 @@ describe("updateFaction (TD-80)", () => {
 
     expect(result.ok).toBe(false);
     expect(update).not.toHaveBeenCalled();
+  });
+
+  it("drops an alias equal to the stored name when only the aliases changed (SPEC-041)", async () => {
+    update.mockResolvedValue({});
+    findUnique.mockResolvedValue({ name: "The Silver Hand" });
+
+    const result = await updateFaction({
+      id: 42,
+      searchAliases: "La Mano d'Argento\nthe silver hand",
+    } as unknown as Faction);
+
+    expect(result).toEqual({ ok: true });
+    expect(findUnique).toHaveBeenCalledWith({
+      where: { id: 42 },
+      select: { name: true },
+    });
+    expect(update).toHaveBeenCalledWith({
+      where: { id: 42 },
+      data: { searchAliases: "La Mano d'Argento" },
+    });
   });
 });

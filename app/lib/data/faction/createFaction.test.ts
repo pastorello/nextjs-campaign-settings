@@ -60,4 +60,22 @@ describe("createFaction (TD-80)", () => {
     expect(result.ok).toBe(false);
     expect(create).not.toHaveBeenCalled();
   });
+
+  it("writes the aliases normalised, without one equal to the name (SPEC-041)", async () => {
+    create.mockResolvedValue({});
+
+    const result = await createFaction({
+      ...validFormData,
+      searchAliases: " Silver Hand \n\nthe silver hand\nSILVER HAND",
+    } as Faction);
+
+    expect(result).toEqual({ ok: true });
+    expect(create).toHaveBeenCalledWith({
+      data: {
+        name: validFormData.name,
+        searchAliases: "Silver Hand",
+        description: validFormData.description,
+      },
+    });
+  });
 });

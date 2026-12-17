@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 
 import queryFields from "@/app/lib/config/queryFields";
 import PageType from "@/app/lib/definitions/types/PageType";
@@ -28,7 +29,10 @@ export async function fetchFilteredDhEnvironments(
   const theParams = await searchParams;
   const theQuery = getQuery<Prisma.dhEnvironmentWhereInput>(
     theParams,
-    queryFields[PageType.DhEnvironment]
+    queryFields[PageType.DhEnvironment],
+    {
+      searchAliases: hasSearchAliases(PageType.DhEnvironment),
+    }
   );
 
   let environments;

@@ -88,6 +88,26 @@ export const TallTextarea: Story = {
   ),
 };
 
+/** The search-aliases box (SPEC-041): one name per line, with help text. */
+export const TextareaWithHelp: Story = {
+  render: (args) => (
+    <TextareaInput
+      label="Altri nomi"
+      value={"Fireball\nBoule de feu"}
+      placeholder="Un nome per riga"
+      help="Nomi alternativi con cui cercare questo elemento, uno per riga."
+      onChange={args.onChange}
+    />
+  ),
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("textbox", { name: "Altri nomi" })
+    ).toHaveAccessibleDescription(
+      "Nomi alternativi con cui cercare questo elemento, uno per riga."
+    );
+  },
+};
+
 /** Headless UI's `Label`: it must sit in the `Field` it labels. */
 export const Label: Story = {
   render: () => (

@@ -45,10 +45,11 @@ const InputComponent = ({
   const getFieldConfig = (): FormField => {
     const meta = pageMetaFields[fieldName];
     const labelKey = meta.labelKey;
-    // Widened to the enum: no field declares every control type yet (T5
-    // switches the first ones to `RichText`), and the literal registry
-    // type would make those comparisons "impossible" to the compiler.
-    const controlType = meta.controlType as ControlType;
+    // Annotated as the enum: should a control type ever be declared by no
+    // field, the literal registry type would make its comparison below
+    // "impossible" to the compiler. (Since SPEC-041's aliases box every
+    // control type is declared, so an assertion here is now a lint error.)
+    const controlType: ControlType = meta.controlType;
     // `optionTable` read through `fieldMeta` (typed as `PageMeta`), not
     // `pageMetaFields` (its literal inferred type): reached through a
     // variable key, the registry's per-field shapes don't all declare
@@ -145,6 +146,10 @@ const InputComponent = ({
       controlType === ControlType.RichText
     ) {
       result.tall = fieldMeta[fieldName]?.tall ?? false;
+    }
+    if (controlType === ControlType.Textarea) {
+      const helpKey = fieldMeta[fieldName]?.helpKey;
+      if (isValidString(helpKey)) result.help = t(helpKey);
     }
     return result;
   };

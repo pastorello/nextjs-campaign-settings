@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 
 import queryFields from "@/app/lib/config/queryFields";
 import PageType from "@/app/lib/definitions/types/PageType";
@@ -25,7 +26,10 @@ export async function fetchFilteredDhAdversaries(
   const theParams = await searchParams;
   const theQuery = getQuery<Prisma.dhAdversaryWhereInput>(
     theParams,
-    queryFields[PageType.DhAdversary]
+    queryFields[PageType.DhAdversary],
+    {
+      searchAliases: hasSearchAliases(PageType.DhAdversary),
+    }
   );
 
   let adversaries;

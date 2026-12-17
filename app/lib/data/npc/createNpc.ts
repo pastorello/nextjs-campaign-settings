@@ -57,12 +57,16 @@ export default async function createNpc(
   });
   if (revealErrors) return { ok: false, errors: revealErrors };
 
+  // SPEC-041: the aliases as the schema resolved them (`null` for none).
+  const { searchAliases } = parsed.data as { searchAliases?: string | null };
+
   try {
     await prisma.npc.create({
       data: {
         ...revealedToCreate(revealedTo),
         ...(imageId != null && { imageId }),
         name,
+        ...(searchAliases !== undefined && { searchAliases }),
         description,
         title,
         alignment,

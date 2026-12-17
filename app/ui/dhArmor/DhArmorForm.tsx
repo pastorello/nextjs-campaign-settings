@@ -44,6 +44,7 @@ export default function DhArmorForm({
         <Fieldset className="flex flex-col gap-5">
           <FormSection title={s("identity")} columns={2}>
             <div className="sm:col-span-2">{field(F.name)}</div>
+            <div className="sm:col-span-2">{field("searchAliases")}</div>
             <div>{field(F.tier)}</div>
             <div>{field(F.origin)}</div>
           </FormSection>

@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 
+import PageType from "@/app/lib/definitions/types/PageType";
 import Spell from "@/app/lib/definitions/interfaces/spells/Spell";
 import LibraryRow from "../components/LibraryRow";
 import ItemMeta from "../components/ItemMeta";
@@ -14,6 +15,7 @@ const SpellCard = (props: { cardItem: Spell }) => {
   return (
     <LibraryRow
       record={{ domain: "spells", id: props.cardItem.id }}
+      pin={{ domain: PageType.Spell, id: props.cardItem.id }}
       name={String(props.cardItem[SpellMetaField.name])}
       nameSuffix={
         props.cardItem[SpellMetaField.ritual] == true && (

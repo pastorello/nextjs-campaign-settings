@@ -1,7 +1,14 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
+import PageType from "@/app/lib/definitions/types/PageType";
+import PinsProvider from "../pins/PinsProvider";
 import LibraryRow from "./LibraryRow";
+
+// The toggle's Server Actions reach the database: stubbed, since this suite
+// only checks where the row places the toggle.
+vi.mock("@/app/lib/data/pins/pinRecord", () => ({ default: vi.fn() }));
+vi.mock("@/app/lib/data/pins/unpinRecord", () => ({ default: vi.fn() }));
 
 // vitest.setup.ts's next-intl mock returns each key as its own text.
 
@@ -60,5 +67,36 @@ describe("LibraryRow (SPEC-038 T3)", () => {
     expect(
       screen.queryByTestId("record-thumbnail-placeholder")
     ).not.toBeInTheDocument();
+  });
+
+  describe("the pin toggle (SPEC-040 T3)", () => {
+    const row = (
+      <LibraryRow name="Palla di fuoco" pin={{ domain: PageType.Spell, id: 7 }}>
+        <p>Una sfera di fuoco.</p>
+      </LibraryRow>
+    );
+
+    it("draws it outside the row's button, beside a separate chevron, on a DM's list", () => {
+      render(
+        <PinsProvider system="dnd5e" keys={["spells:7"]} full={false}>
+          {row}
+        </PinsProvider>
+      );
+
+      const toggle = screen.getByTestId("pin-toggle");
+      expect(toggle).toHaveAttribute("aria-pressed", "true");
+      expect(toggle.parentElement?.closest("button")).toBeNull();
+      fireEvent.click(screen.getByLabelText("common.card.toggleDetails"));
+      expect(screen.getByText("Una sfera di fuoco.")).toBeInTheDocument();
+    });
+
+    it("draws none without a PinsProvider — a player's list", () => {
+      render(row);
+
+      expect(screen.queryByTestId("pin-toggle")).not.toBeInTheDocument();
+      expect(
+        screen.queryByLabelText("common.card.toggleDetails")
+      ).not.toBeInTheDocument();
+    });
   });
 });

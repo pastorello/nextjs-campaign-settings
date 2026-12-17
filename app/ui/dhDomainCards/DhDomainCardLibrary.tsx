@@ -1,5 +1,6 @@
 "use client";
 
+import PageType from "@/app/lib/definitions/types/PageType";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -53,6 +54,7 @@ export default function DhDomainCardLibrary(props: { items: DhDomainCard[] }) {
             <li key={item.id}>
               <LibraryRow
                 record={{ domain: "dhDomainCards", id: item.id }}
+                pin={{ domain: PageType.DhDomainCard, id: item.id }}
                 name={item.name}
                 headingLevel="h2"
                 subtitle={item.domain?.name}

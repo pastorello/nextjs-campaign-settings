@@ -1,5 +1,6 @@
 "use client";
 
+import PageType from "@/app/lib/definitions/types/PageType";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -41,6 +42,7 @@ export default function DhArmorLibrary(props: { items: DhArmor[] }) {
             <li key={item.id}>
               <LibraryRow
                 record={{ domain: "dhArmor", id: item.id }}
+                pin={{ domain: PageType.DhArmor, id: item.id }}
                 name={item.name}
                 image={item.image}
                 headingLevel="h2"

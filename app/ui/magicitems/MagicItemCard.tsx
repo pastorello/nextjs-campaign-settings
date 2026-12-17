@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 
+import PageType from "@/app/lib/definitions/types/PageType";
 import LibraryRow from "../components/LibraryRow";
 
 import RecordDisplayImage from "../components/RecordDisplayImage";
@@ -14,6 +15,7 @@ const MagicItemCard = (props: { cardItem: MagicItem }) => {
   return (
     <LibraryRow
       record={{ domain: "magicItems", id: props.cardItem.id }}
+      pin={{ domain: PageType.MagicItem, id: props.cardItem.id }}
       name={props.cardItem.name}
       image={props.cardItem.image}
       subtitle={

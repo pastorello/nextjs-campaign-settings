@@ -1,5 +1,6 @@
 "use client";
 
+import PageType from "@/app/lib/definitions/types/PageType";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -41,6 +42,7 @@ export default function DhWeaponLibrary(props: { items: DhWeapon[] }) {
             <li key={item.id}>
               <LibraryRow
                 record={{ domain: "dhWeapons", id: item.id }}
+                pin={{ domain: PageType.DhWeapon, id: item.id }}
                 name={item.name}
                 image={item.image}
                 headingLevel="h2"

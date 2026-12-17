@@ -3,7 +3,7 @@ import {
   DisclosureButton,
   DisclosurePanel,
 } from "@headlessui/react";
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
@@ -12,6 +12,8 @@ import IconType from "../buttons/BaseButton/IconType";
 import RecordThumbnail from "./RecordThumbnail";
 import SessionMentions from "../sessionMentions/SessionMentions";
 import type RecordLinkDomain from "@/app/lib/definitions/types/RecordLinkDomain";
+import type PinnableDomain from "@/app/lib/definitions/types/PinnableDomain";
+import PinsContext from "../pins/PinsContext";
 
 interface LibraryRowProps {
   /** The record's name, drawn in Cinzel; also the thumbnail's alt text. */
@@ -43,6 +45,12 @@ interface LibraryRowProps {
    * (SPEC-039 T4); absent for a domain a diary entry cannot link to.
    */
   record?: { domain: RecordLinkDomain; id: number } | undefined;
+  /**
+   * The record as a pin target (SPEC-040 T3): its row draws a pin toggle
+   * before the chevron when the page mounted a `PinsProvider` — a DM's list
+   * of a pinnable domain — and nothing otherwise.
+   */
+  pin?: { domain: PinnableDomain; id: number } | undefined;
   headingLevel?: "h2" | "h3";
   "data-testid"?: string;
 }
@@ -68,10 +76,21 @@ export default function LibraryRow({
   actions,
   children,
   record,
+  pin,
   headingLevel: Heading = "h3",
   "data-testid": testId = "library-row",
 }: LibraryRowProps) {
   const t = useTranslations();
+  const renderPin = useContext(PinsContext);
+  const controls =
+    pin && renderPin ? (
+      <>
+        {actions}
+        {renderPin(pin.domain, pin.id, name)}
+      </>
+    ) : (
+      actions
+    );
   const thumbnail = <RecordThumbnail image={image} name={name} size="row" />;
   const icon = (
     <Icon
@@ -108,11 +127,11 @@ export default function LibraryRow({
           {meta !== undefined && meta !== null && (
             <span className="hidden shrink-0 text-right sm:block">{meta}</span>
           )}
-          {actions === undefined && chevron}
+          {controls === undefined && chevron}
         </DisclosureButton>
-        {actions !== undefined && (
+        {controls !== undefined && (
           <>
-            {actions}
+            {controls}
             <DisclosureButton
               className="group flex h-10 w-10 shrink-0 items-center justify-center"
               aria-label={t("common.card.toggleDetails")}

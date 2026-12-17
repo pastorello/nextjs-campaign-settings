@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 
+import PageType from "@/app/lib/definitions/types/PageType";
 import LibraryRow from "../components/LibraryRow";
 
 import { Link } from "@/i18n/navigation";
@@ -24,6 +25,7 @@ const FactionCard = (props: {
   return (
     <LibraryRow
       record={{ domain: "factions", id: props.cardItem.id }}
+      pin={{ domain: PageType.Faction, id: props.cardItem.id }}
       name={props.cardItem.name}
       image={props.cardItem.image}
     >

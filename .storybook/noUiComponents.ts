@@ -12,5 +12,6 @@ export const NO_UI_OF_THEIR_OWN: readonly string[] = [
   "app/ui/richText/DeletedRecordLinksContext.tsx",
   "app/ui/richText/RecordLinkContext.tsx",
   "app/ui/richText/RecordLinkTargetsProvider.tsx",
+  "app/ui/pins/PinsContext.tsx",
   "app/ui/sessionMentions/SessionMentionsContext.tsx",
 ];

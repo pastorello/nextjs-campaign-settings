@@ -34,6 +34,7 @@ const NpcCard = (props: {
   return (
     <LibraryRow
       record={{ domain: "npc", id: props.cardItem.id }}
+      pin={{ domain: PageType.Npc, id: props.cardItem.id }}
       name={props.cardItem.name}
       image={props.cardItem.image}
       subtitle={[

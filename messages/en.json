@@ -2989,5 +2989,13 @@
     "mentions": {
       "title": "Mentioned in sessions"
     }
+  },
+  "quickReference": {
+    "toggle": {
+      "pin": "Pin “{name}” to the quick reference",
+      "unpin": "Remove “{name}” from the quick reference",
+      "full": "The quick reference is full ({cap} items): remove one first.",
+      "failed": "The quick reference could not be updated. Try again."
+    }
   }
 }

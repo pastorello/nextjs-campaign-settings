@@ -48,6 +48,24 @@ vi.mock("../sessionMentions/ResolvedSessionMentions", () => ({
   },
 }));
 
+// The list's pin toggles (SPEC-040 T3): an async server wrapper too, a
+// pass-through recording which domain and system it was asked about.
+const { pinnedLists } = vi.hoisted(() => ({ pinnedLists: vi.fn() }));
+vi.mock("../pins/ResolvedPins", () => ({
+  default: ({
+    domain,
+    system,
+    children,
+  }: {
+    domain: string;
+    system: string;
+    children: React.ReactNode;
+  }) => {
+    pinnedLists(domain, system);
+    return children;
+  },
+}));
+
 vi.mock("../deities/DeityLibrary", () => ({
   default: ({ items }: { items: unknown[] }) => (
     <div>DeityLibrary:{items.length}</div>
@@ -260,6 +278,14 @@ describe("EntityLibrary", () => {
       ],
       "dnd5e"
     );
+  });
+
+  it("wraps the library in the list's pins (SPEC-040 T3)", async () => {
+    fetchFilteredSpells.mockResolvedValue([]);
+
+    render(await EntityLibrary({ system: "dnd5e", pageType: PageType.Spell }));
+
+    expect(pinnedLists).toHaveBeenCalledWith(PageType.Spell, "dnd5e");
   });
 
   it("fetches NPCs and renders NpcLibrary for PageType.Npc", async () => {

@@ -30,11 +30,13 @@ test("the DM writes the campaign's notes on the Note tab and clears them", async
     exact: true,
   });
   // The header has its own "Modifica": take the notes' (the card's, or the
-  // empty state's when the shared campaign has none).
-  const notes = page.getByTestId("campaign-notes");
+  // empty state's when the shared campaign has none). The session diary
+  // below (T3) has an empty state of its own, so scope to the notes.
+  const section = page.getByTestId("campaign-notes-section");
+  const notes = section.getByTestId("campaign-notes");
   const edit = (scope: typeof notes) =>
     scope.getByRole("button", { name: messages.common.table.edit }).click();
-  await edit(notes.or(page.getByTestId("empty-state")));
+  await edit(notes.or(section.getByTestId("empty-state")));
   await editor.click();
   await page.keyboard.press("ControlOrMeta+a");
   await page.keyboard.type(text);

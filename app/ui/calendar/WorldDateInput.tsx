@@ -42,6 +42,12 @@ interface WorldDateInputProps {
    * the form's validator — already translated, shown under the fieldset.
    */
   error?: string | undefined;
+  /**
+   * Whether the hour is asked for (the default). A field that stores only a
+   * day — a session note's in-world day (SPEC-039) — turns it off, and the
+   * input then always reports `hour: null`.
+   */
+  withHour?: boolean;
 }
 
 /**
@@ -66,6 +72,7 @@ export default function WorldDateInput({
   onChange,
   initialSystemId,
   error,
+  withHour = true,
 }: WorldDateInputProps) {
   const t = useTranslations();
   const id = useId();
@@ -74,8 +81,12 @@ export default function WorldDateInput({
   );
   const [fields, setFields] = useState<WorldDateFields>(() =>
     system === undefined
-      ? { year: "", monthIndex: 0, day: "", hour: value.hour }
-      : worldDateFieldsFromDay(value.universalDay, value.hour, system)
+      ? { year: "", monthIndex: 0, day: "", hour: withHour ? value.hour : null }
+      : worldDateFieldsFromDay(
+          value.universalDay,
+          withHour ? value.hour : null,
+          system
+        )
   );
 
   if (system === undefined) return null;
@@ -196,27 +207,29 @@ export default function WorldDateInput({
           />
           {errorText("day")}
         </div>
-        <div>
-          <Select
-            label={t("calendar.input.hour")}
-            buttonClassName="text-sm"
-            keepOrder
-            value={fields.hour ?? NO_HOUR}
-            options={[
-              { value: NO_HOUR, label: t("calendar.input.noHour") },
-              ...HOURS.map((hour) => ({
-                value: hour,
-                label: formatHour(hour),
-              })),
-            ]}
-            onChange={(next) =>
-              update(
-                { ...fields, hour: next === NO_HOUR ? null : Number(next) },
-                system
-              )
-            }
-          />
-        </div>
+        {withHour && (
+          <div>
+            <Select
+              label={t("calendar.input.hour")}
+              buttonClassName="text-sm"
+              keepOrder
+              value={fields.hour ?? NO_HOUR}
+              options={[
+                { value: NO_HOUR, label: t("calendar.input.noHour") },
+                ...HOURS.map((hour) => ({
+                  value: hour,
+                  label: formatHour(hour),
+                })),
+              ]}
+              onChange={(next) =>
+                update(
+                  { ...fields, hour: next === NO_HOUR ? null : Number(next) },
+                  system
+                )
+              }
+            />
+          </div>
+        )}
       </div>
       {/* Always mounted, so a screen reader announces the date as it forms. */}
       <p className="mt-2 text-sm text-ink-muted" aria-live="polite">

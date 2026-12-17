@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 import PageType from "@/app/lib/definitions/types/PageType";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 import recordImageKeysInclude from "@/app/lib/data/recordImages/recordImageKeysInclude";
@@ -30,7 +31,9 @@ export async function fetchFilteredFactions(
     await searchParams,
     scope
   );
-  const theQuery = getQuery<Prisma.factionWhereInput>(params, fields);
+  const theQuery = getQuery<Prisma.factionWhereInput>(params, fields, {
+    searchAliases: hasSearchAliases(PageType.Faction),
+  });
 
   let factions;
   try {

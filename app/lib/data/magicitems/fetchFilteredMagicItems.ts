@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 import PageType from "@/app/lib/definitions/types/PageType";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 import recordImageKeysInclude from "@/app/lib/data/recordImages/recordImageKeysInclude";
@@ -30,7 +31,9 @@ export async function fetchFilteredMagicItems(
     await searchParams,
     scope
   );
-  const theQuery = getQuery<Prisma.magicitemsWhereInput>(params, fields);
+  const theQuery = getQuery<Prisma.magicitemsWhereInput>(params, fields, {
+    searchAliases: hasSearchAliases(PageType.MagicItem),
+  });
 
   let magicItems;
   try {

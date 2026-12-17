@@ -156,9 +156,9 @@ deleteSpellById.ts       plain function, called from the route handler
 
 Shared helpers:
 
-- `getQuery.ts` — turns validated search params + a list of enabled meta fields into a Prisma `{ where, skip, take, orderBy }` object.
+- `getQuery.ts` — turns validated search params + a list of enabled meta fields into a Prisma `{ where, skip, take, orderBy }` object. With `{ searchAliases: true }` (a page whose records carry aliases, `hasSearchAliases`) the free text matches the name **or** the aliases, nested in an `AND` so a reader's own top-level `OR` cannot replace it (SPEC-041 T3).
 - `validateParams.ts` — Zod-validates and coerces the raw `searchParams` record.
-- `getItemsCount.ts` — generic count.
+- `getItemsCount.ts` — generic count. It takes the same `searchAliases` flag as its list's `getQuery` call, so the header count and the rows agree on an alias-only match.
 
 `connections/prisma.ts` (the Prisma singleton) is the **only** database connection. TD-06 removed the parallel raw-`postgres` driver — `connections/sql.ts`, the inline client in `auth.ts`, and `app/lib/data.ts` — so `DATABASE_URL` is now the single connection string.
 

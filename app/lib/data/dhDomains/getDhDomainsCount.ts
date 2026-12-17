@@ -1,4 +1,5 @@
 import queryFields from "@/app/lib/config/queryFields";
+import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 import PageType from "@/app/lib/definitions/types/PageType";
 import prisma from "../../connections/prisma";
 import { getItemsCount, ItemCount } from "../getItemsCount";
@@ -10,6 +11,9 @@ export async function getDhDomainsCount(
   return getItemsCount(
     searchParams,
     queryFields[PageType.DhDomain],
-    prisma.dhDomain
+    prisma.dhDomain,
+    {
+      searchAliases: hasSearchAliases(PageType.DhDomain),
+    }
   );
 }

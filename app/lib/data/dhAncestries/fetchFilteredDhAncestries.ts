@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 import queryFields from "@/app/lib/config/queryFields";
 import PageType from "@/app/lib/definitions/types/PageType";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
@@ -21,7 +22,10 @@ export async function fetchFilteredDhAncestries(
   const theParams = await searchParams;
   const theQuery = getQuery<Prisma.dhAncestryWhereInput>(
     theParams,
-    queryFields[PageType.DhAncestry]
+    queryFields[PageType.DhAncestry],
+    {
+      searchAliases: hasSearchAliases(PageType.DhAncestry),
+    }
   );
 
   let ancestries;

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 import queryFields from "@/app/lib/config/queryFields";
 import PageType from "@/app/lib/definitions/types/PageType";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
@@ -30,7 +31,10 @@ export async function fetchFilteredDhCommunities(
   const theParams = await searchParams;
   const theQuery = getQuery<Prisma.dhCommunityWhereInput>(
     theParams,
-    queryFields[PageType.DhCommunity]
+    queryFields[PageType.DhCommunity],
+    {
+      searchAliases: hasSearchAliases(PageType.DhCommunity),
+    }
   );
 
   let communities;

@@ -13,8 +13,24 @@ export type WhereCondition =
   | { hasSome: MetaValue[] }
   | { contains: string; mode: "insensitive" };
 
-/** A where clause keyed by field name. */
-export type WhereClause = Record<string, WhereCondition>;
+/**
+ * A where clause keyed by field name. `AND` / `OR` take nested clauses: the
+ * alias search (SPEC-041 T3) matches the name or the aliases inside one `AND`.
+ */
+export type WhereClause = {
+  [field: string]: WhereCondition | WhereClause[];
+};
+
+/** How `getQuery` builds a page's query beyond its search params. */
+export interface QueryOptions {
+  /** Rows per page; `DEFAULT_ITEMS_PER_PAGE` when absent. */
+  itemsPerPage?: number;
+  /**
+   * The page's records carry search aliases (`hasSearchAliases`): the free
+   * text matches the name or an alias, not the name alone (SPEC-041 §5.3).
+   */
+  searchAliases?: boolean;
+}
 
 /** A single order-by term, e.g. `{ name: "asc" }`. */
 export type OrderByClause = Record<string, "asc" | "desc">;

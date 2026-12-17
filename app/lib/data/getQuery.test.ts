@@ -80,6 +80,61 @@ describe("getQuery", () => {
     });
   });
 
+  // SPEC-041 T3: on a page whose records carry aliases, the free text matches
+  // the name or an alias; on every other page it is the name, exactly as
+  // before. The `name` half is the literal TD-19 nearly broke, so both
+  // shapes are pinned whole.
+  describe("search aliases", () => {
+    const contains = { contains: "fireball", mode: "insensitive" };
+
+    it("matches the name or the aliases when the page has them", () => {
+      const { where } = getQuery({ query: "fireball" }, [], {
+        searchAliases: true,
+      });
+
+      expect(where).toEqual({
+        AND: [{ OR: [{ name: contains }, { searchAliases: contains }] }],
+      });
+    });
+
+    it("matches the name alone when the page has no aliases", () => {
+      expect(getQuery({ query: "fireball" }, []).where).toEqual({
+        name: contains,
+      });
+      expect(
+        getQuery({ query: "fireball" }, [], { searchAliases: false }).where
+      ).toEqual({ name: contains });
+    });
+
+    it("adds no alias clause when there is no search term", () => {
+      expect(getQuery({}, [], { searchAliases: true }).where).toEqual({});
+      expect(
+        getQuery({ query: "" }, [], { searchAliases: true }).where
+      ).toEqual({});
+    });
+
+    it("keeps the field filters beside the alias clause", () => {
+      const { where } = getQuery(
+        { query: "fireball", level: "3" },
+        [SpellMetaField.level],
+        { searchAliases: true }
+      );
+
+      expect(where).toEqual({
+        AND: [{ OR: [{ name: contains }, { searchAliases: contains }] }],
+        level: 3,
+      });
+    });
+
+    it("is not a URL filter: a searchAliases param filters nothing", () => {
+      const { where } = getQuery({ searchAliases: "Fireball" }, [], {
+        searchAliases: true,
+      });
+
+      expect(where).toEqual({});
+    });
+  });
+
   // One record through the same reader as its list (SPEC-033 T1): `id` is
   // in no page's `queryFields`, yet every domain's table has one.
   describe("one record by id", () => {
@@ -115,7 +170,7 @@ describe("getQuery", () => {
     });
 
     it("honours an explicit page size", () => {
-      const { skip, take } = getQuery({ page: "2" }, [], 10);
+      const { skip, take } = getQuery({ page: "2" }, [], { itemsPerPage: 10 });
 
       expect(take).toBe(10);
       expect(skip).toBe(10);

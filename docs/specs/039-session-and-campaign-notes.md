@@ -150,7 +150,7 @@ model sessionNoteMention {
 
 ## 8. Acceptance criteria
 
-- [ ] The campaign page has a "Note" tab showing the campaign's formatted notes, editable by the DM
+- [x] The campaign page has a "Note" tab showing the campaign's formatted notes, editable by the DM
 - [ ] A DM can create, edit and delete a session note with a date played, title, optional world day, optional adventure and a formatted body
 - [ ] A campaign's session notes are listed newest first, by date played, then by creation
 - [ ] A new note's title defaults to "Sessione N" and its world day to the campaign's current day, when set
@@ -186,7 +186,7 @@ _All answered by the DM on 2026-12-17._
 _The slices; each task's files are planned when it starts, one PR per task:_
 
 - **T1** — ~~ADR~~ written with this draft: [ADR-0026](../adr/0026-session-note-mentions-as-a-derived-table.md).
-- **T2** — The campaign's notes: column, `PageMeta`, the "Note" tab and its editor.
+- **T2** — The campaign's notes: column, `PageMeta`, the "Note" tab and its editor. **Shipped 2026-12-17:** `campaign.notes` (additive migration), `campaignMeta.notes`, `updateCampaignNotes` (`requireDm()`, the meta's validator; `updateCampaign` no longer writes the field), `CampaignNotes` on `?tab=notes` with SPEC-037's empty state, `e2e/campaign-notes.spec.ts`. Not in search or the archive: neither reads `campaign`.
 - **T3** — Session notes: tables, actions with `requireDm()`, the list and form on the campaign page, the mentions rewrite.
 - **T3b** — The player's "Diario" page, scoped server-side to the campaign they view.
 - **T4** — "Citato nelle sessioni" on every linkable record page, the DM's and the player's.

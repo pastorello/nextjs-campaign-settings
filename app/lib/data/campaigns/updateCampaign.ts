@@ -12,13 +12,18 @@ import { revalidateDashboard } from "@/app/lib/utils/revalidateDashboard";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 
 /**
- * Every field but `system`: a campaign does not switch systems (SPEC-018,
- * decided 2026-09-11). Leaving it out of the schema strips it from the
- * payload, so a submitted `system` is never written.
+ * Every field but `system` and `notes`: a campaign does not switch systems
+ * (SPEC-018, decided 2026-09-11), and its notes have their own action,
+ * `updateCampaignNotes` (SPEC-039 T2). Leaving them out of the schema strips
+ * them from the payload, so neither is ever written from the campaign form.
  */
 const updatableCampaignMeta = Object.fromEntries(
   Object.values(campaignMeta)
-    .filter((field) => field !== campaignMeta[CampaignMetaField.system])
+    .filter(
+      (field) =>
+        field !== campaignMeta[CampaignMetaField.system] &&
+        field !== campaignMeta[CampaignMetaField.notes]
+    )
     .map((field) => [field.metaField, field])
 );
 

@@ -14,6 +14,8 @@ interface FormField {
   tall?: boolean;
   /** See `PageMeta.helpKey` (SPEC-041) — read by `TextareaInput`. */
   help?: string;
+  /** A whole-number text field's phone keyboard — see `numericInputMode`. */
+  inputMode?: "numeric";
 }
 
 export default FormField;

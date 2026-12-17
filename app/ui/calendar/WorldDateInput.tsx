@@ -136,8 +136,20 @@ export default function WorldDateInput({
       <legend className="px-1 font-display text-sm font-medium text-ink">
         {legend}
       </legend>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-        <div className="col-span-2 sm:col-span-5">
+      {/* The hour takes two columns: in one, the "no hour" label was cut
+          off in the today dialog (browser QA sweep, 2026-12-17). */}
+      <div
+        className={
+          withHour
+            ? "grid grid-cols-2 gap-3 sm:grid-cols-6"
+            : "grid grid-cols-2 gap-3 sm:grid-cols-4"
+        }
+      >
+        <div
+          className={
+            withHour ? "col-span-2 sm:col-span-6" : "col-span-2 sm:col-span-4"
+          }
+        >
           <Select
             label={t("calendar.input.system")}
             buttonClassName="text-sm"
@@ -208,7 +220,7 @@ export default function WorldDateInput({
           {errorText("day")}
         </div>
         {withHour && (
-          <div>
+          <div className="sm:col-span-2">
             <Select
               label={t("calendar.input.hour")}
               buttonClassName="text-sm"

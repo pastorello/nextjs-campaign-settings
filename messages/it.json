@@ -1169,6 +1169,7 @@
   "world": {
     "page": {
       "title": "Crea il tuo mondo",
+      "existsTitle": "Il tuo mondo",
       "exists": "Il tuo mondo, «{title}», esiste già.",
       "viewMapLink": "Vai alla mappa",
       "calendarLink": "Calendario: sistemi di datazione e luna",

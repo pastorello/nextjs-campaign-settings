@@ -24,6 +24,8 @@ interface TextInputProps {
   inputType?: "text" | "email" | "password" | "date";
   /** The browser's autofill hint, e.g. `current-password`. */
   autoComplete?: string;
+  /** `numeric` opens a phone's number pad (see `numericInputMode`). */
+  inputMode?: "numeric";
 }
 
 const TextInput = ({
@@ -34,6 +36,7 @@ const TextInput = ({
   icon,
   inputType = "text",
   autoComplete,
+  inputMode,
 }: TextInputProps) => {
   return (
     <Field className="w-full">
@@ -45,6 +48,7 @@ const TextInput = ({
           name="label"
           type={inputType}
           autoComplete={autoComplete}
+          inputMode={inputMode}
           onChange={(event) => onChange(event.target.value)}
           value={String(value ?? "")}
         />

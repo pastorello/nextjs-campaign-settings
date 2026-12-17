@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import InputComponent from "./InputComponent";
 import SpellMetaField from "@/app/lib/definitions/enums/spells/SpellMetaField";
+import DhAdversaryMetaField from "@/app/lib/definitions/enums/daggerheart/DhAdversaryMetaField";
 
 describe("InputComponent", () => {
   it("renders a text control for a string field", () => {
@@ -40,6 +41,32 @@ describe("InputComponent", () => {
     );
 
     expect(screen.getByRole("textbox")).toHaveClass("h-[280px]");
+  });
+
+  // Browser QA sweep, 2026-12-17: every number field opened the full
+  // keyboard on a phone.
+  it("asks a phone for the number pad on a non-negative whole-number field", () => {
+    render(
+      <InputComponent
+        fieldName={DhAdversaryMetaField.stress}
+        setField={vi.fn()}
+        value={0}
+      />
+    );
+
+    expect(screen.getByRole("textbox")).toHaveAttribute("inputmode", "numeric");
+  });
+
+  it("keeps the full keyboard where the number may be negative", () => {
+    render(
+      <InputComponent
+        fieldName={DhAdversaryMetaField.attackModifier}
+        setField={vi.fn()}
+        value={0}
+      />
+    );
+
+    expect(screen.getByRole("textbox")).not.toHaveAttribute("inputmode");
   });
 
   it("renders a checkbox control for a boolean field", () => {

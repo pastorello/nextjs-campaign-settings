@@ -2998,6 +2998,19 @@
       "unpin": "Togli dal riferimento rapido",
       "full": "Il riferimento rapido è pieno ({cap} elementi): togli prima un elemento.",
       "failed": "Non è stato possibile aggiornare il riferimento rapido. Riprova."
+    },
+    "panel": {
+      "open": "Riferimento rapido{count, plural, =0 {} one {, # elemento fissato} other {, # elementi fissati}}",
+      "title": "Riferimento rapido",
+      "close": "Chiudi il riferimento rapido",
+      "list": "Elementi fissati",
+      "moveUp": "Sposta \"{name}\" in alto",
+      "moveDown": "Sposta \"{name}\" in basso",
+      "openInList": "Apri nell'elenco",
+      "openInListLabel": "Apri nell'elenco \"{name}\"",
+      "reorderFailed": "Non è stato possibile cambiare l'ordine. Riprova.",
+      "emptyTitle": "Niente di fissato",
+      "emptyDescription": "Fissa qui incantesimi, PNG, oggetti e gli altri elementi che vuoi tenere a portata di mano: usa la puntina sulla riga di ogni elenco."
     }
   }
 }

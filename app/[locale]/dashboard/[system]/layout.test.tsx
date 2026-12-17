@@ -3,10 +3,22 @@ import { describe, expect, it, vi } from "vitest";
 
 const header = vi.fn();
 vi.mock("@/app/ui/dashboard/DashboardHeader", () => ({
-  default: ({ viewer }: { viewer: unknown }) => {
+  default: ({
+    viewer,
+    quickReference,
+  }: {
+    viewer: unknown;
+    quickReference?: React.ReactNode;
+  }) => {
     header(viewer);
-    return <header data-testid="dashboard-header" />;
+    return <header data-testid="dashboard-header">{quickReference}</header>;
   },
+}));
+
+vi.mock("@/app/ui/pins/QuickReferencePanel", () => ({
+  default: ({ system }: { system: string }) => (
+    <div data-testid="quick-reference">{system}</div>
+  ),
 }));
 
 const notFound = vi.fn(() => {
@@ -97,6 +109,16 @@ describe("dashboard Layout", () => {
 
     expect(screen.getByText("page content")).toBeInTheDocument();
     expect(header).toHaveBeenLastCalledWith(player);
+    // SPEC-040 §5.5: the quick-reference panel is the DM's alone.
+    expect(screen.queryByTestId("quick-reference")).not.toBeInTheDocument();
+  });
+
+  it("gives a DM the quick-reference panel of the current system (SPEC-040)", async () => {
+    await renderLayout("daggerheart");
+
+    expect(screen.getByTestId("quick-reference")).toHaveTextContent(
+      "daggerheart"
+    );
   });
 
   // TD-88, SPEC-037: the header stays in view; the page-level column must

@@ -2998,6 +2998,19 @@
       "unpin": "Remove from the quick reference",
       "full": "The quick reference is full ({cap} items): remove one first.",
       "failed": "The quick reference could not be updated. Try again."
+    },
+    "panel": {
+      "open": "Quick reference{count, plural, =0 {} one {, # pinned item} other {, # pinned items}}",
+      "title": "Quick reference",
+      "close": "Close the quick reference",
+      "list": "Pinned items",
+      "moveUp": "Move \"{name}\" up",
+      "moveDown": "Move \"{name}\" down",
+      "openInList": "Open in its list",
+      "openInListLabel": "Open in its list \"{name}\"",
+      "reorderFailed": "The order could not be changed. Try again.",
+      "emptyTitle": "Nothing pinned",
+      "emptyDescription": "Pin the spells, NPCs, items and other records you want at hand: use the pin on each list row."
     }
   }
 }

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
 import DashboardHeader from "@/app/ui/dashboard/DashboardHeader";
+import QuickReferencePanel from "@/app/ui/pins/QuickReferencePanel";
 import { ReadOnlyViewProvider } from "@/app/ui/dashboard/ReadOnlyView";
 import getViewer from "@/app/lib/auth/getViewer";
 import { isGameSystem } from "@/app/lib/definitions/GameSystem";
@@ -44,7 +45,17 @@ export default async function Layout({
     // reading margins for a thin one, so the map takes the whole pane.
     <div className="flex h-screen flex-col md:overflow-hidden">
       <div className="flex-none">
-        <DashboardHeader viewer={viewer} system={system} />
+        <DashboardHeader
+          viewer={viewer}
+          system={system}
+          // SPEC-040: the DM's quick-reference panel. Keyed by system, so a
+          // system switch closes it and shows the other system's pins.
+          quickReference={
+            viewer.kind === "dm" && (
+              <QuickReferencePanel key={system} system={system} />
+            )
+          }
+        />
       </div>
       <div className="min-h-0 grow p-6 md:overflow-y-auto md:p-12 has-[[data-full-height]]:p-3 md:has-[[data-full-height]]:p-4">
         <ReadOnlyViewProvider readOnly={viewer.kind === "player"}>

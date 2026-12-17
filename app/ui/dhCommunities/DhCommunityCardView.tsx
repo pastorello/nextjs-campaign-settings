@@ -27,6 +27,7 @@ export default function DhCommunityCardView({
   return (
     <HeritageCardView
       name={community.name}
+      aliases={community.searchAliases}
       image={community.image}
       imageAlt={t("card.imageAlt", { name: community.name })}
       testId="dh-community-card-view"

@@ -100,3 +100,30 @@ describe("LibraryRow (SPEC-038 T3)", () => {
     });
   });
 });
+
+describe("LibraryRow: other names (SPEC-041 T5)", () => {
+  it("draws the aliases as the expanded card's first line", () => {
+    render(
+      <LibraryRow name="Palla di fuoco" aliases={"Fireball\nBoule de feu"}>
+        <p>Una sfera di fuoco.</p>
+      </LibraryRow>
+    );
+    expect(screen.queryByTestId("also-known-as")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button"));
+
+    expect(screen.getByTestId("also-known-as")).toBeInTheDocument();
+  });
+
+  it("draws no line for a record without aliases", () => {
+    render(
+      <LibraryRow name="Palla di fuoco" aliases={null}>
+        <p>Una sfera di fuoco.</p>
+      </LibraryRow>
+    );
+    fireEvent.click(screen.getByRole("button"));
+
+    expect(screen.getByText("Una sfera di fuoco.")).toBeInTheDocument();
+    expect(screen.queryByTestId("also-known-as")).not.toBeInTheDocument();
+  });
+});

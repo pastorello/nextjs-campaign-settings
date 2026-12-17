@@ -8,6 +8,7 @@ import groupFeaturesByTier from "@/app/lib/utils/daggerheart/groupFeaturesByTier
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import subclassAnchor from "@/app/lib/utils/daggerheart/subclassAnchor";
+import AlsoKnownAs from "../components/AlsoKnownAs";
 import Card from "../containers/Card";
 import SessionMentions from "../sessionMentions/SessionMentions";
 
@@ -37,6 +38,7 @@ export default function DhSubclassOnClassPage({
       <h3 id={headingId} className="scroll-mt-4 font-display text-lg font-bold">
         {subclass.name}
       </h3>
+      <AlsoKnownAs aliases={subclass.searchAliases} />
       <p className="text-sm text-ink-muted">
         {t("dhSubclasses.fields.spellcastTrait.label")}:{" "}
         {resolveFieldValue(

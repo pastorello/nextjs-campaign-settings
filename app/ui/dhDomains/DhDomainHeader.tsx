@@ -8,6 +8,7 @@ import DhDomain from "@/app/lib/definitions/interfaces/daggerheart/DhDomain";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import { displayFont } from "@/app/ui/fonts";
 import RecordDisplayImage from "../components/RecordDisplayImage";
+import AlsoKnownAs from "../components/AlsoKnownAs";
 import Ornament from "../typography/Ornament";
 
 /**
@@ -53,6 +54,10 @@ export default function DhDomainHeader({ domain }: { domain: DhDomain }) {
           >
             {domain.name}
           </h1>
+          <AlsoKnownAs
+            aliases={domain.searchAliases}
+            className="text-ink-muted"
+          />
           <Ornament />
           <p className="text-ink-muted">
             {t("daggerheart.fields.origin.label")}:{" "}

@@ -19,6 +19,8 @@ interface DhDomainCard {
   origin: string;
   /** The card's domain, when the read included it. */
   domain?: DhDomainCardDomain | undefined;
+  /** Other names, one per line (SPEC-041); `null` when there are none. */
+  searchAliases?: string | null;
 }
 
 export default DhDomainCard;

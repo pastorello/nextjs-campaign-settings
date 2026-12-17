@@ -14,6 +14,7 @@ import SessionMentions from "../sessionMentions/SessionMentions";
 import type RecordLinkDomain from "@/app/lib/definitions/types/RecordLinkDomain";
 import type PinnableDomain from "@/app/lib/definitions/types/PinnableDomain";
 import PinsContext from "../pins/PinsContext";
+import AlsoKnownAs from "./AlsoKnownAs";
 
 interface LibraryRowProps {
   /** The record's name, drawn in Cinzel; also the thumbnail's alt text. */
@@ -38,6 +39,12 @@ interface LibraryRowProps {
    * `<button>` is invalid HTML and its click would toggle the row too.
    */
   actions?: ReactNode;
+  /**
+   * The record's other names (SPEC-041 §5.2), drawn as the card's first line
+   * — "Noto anche come: …" — and nothing when there are none. Left out by a
+   * row whose card draws them under its own title (a Daggerheart stat block).
+   */
+  aliases?: string | null | undefined;
   /** The record's card, shown when the row is expanded. */
   children: ReactNode;
   /**
@@ -79,6 +86,7 @@ export default function LibraryRow({
   subtitle,
   meta,
   actions,
+  aliases,
   children,
   record,
   pin,
@@ -147,6 +155,10 @@ export default function LibraryRow({
         )}
       </div>
       <DisclosurePanel className="border-t border-rule px-4 py-3">
+        <AlsoKnownAs
+          aliases={aliases}
+          className="pb-2 text-sm text-ink-muted"
+        />
         {children}
         {record && (
           <SessionMentions

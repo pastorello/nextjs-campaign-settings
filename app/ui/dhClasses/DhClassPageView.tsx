@@ -10,6 +10,8 @@ import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link } from "@/i18n/navigation";
 import { displayFont } from "@/app/ui/fonts";
 import PageHeader from "../typography/PageHeader";
+import AlsoKnownAs from "../components/AlsoKnownAs";
+import { splitSearchAliases } from "@/app/lib/utils/validators/searchAliasesValidator";
 import DetailLayout from "../containers/DetailLayout";
 import DataCard from "../containers/DataCard";
 import OnThisPage from "../containers/OnThisPage";
@@ -126,7 +128,15 @@ export default function DhClassPageView({
 
   return (
     <div className="flex w-full flex-col gap-8">
-      <PageHeader>{dhClass.name}</PageHeader>
+      <PageHeader
+        subtitle={
+          splitSearchAliases(dhClass.searchAliases ?? "").length > 0 && (
+            <AlsoKnownAs aliases={dhClass.searchAliases} className="" />
+          )
+        }
+      >
+        {dhClass.name}
+      </PageHeader>
       <DetailLayout
         aside={aside}
         asideLabel={t("dhClasses.classPage.dataCard")}

@@ -16,6 +16,7 @@ const MagicItemCard = (props: { cardItem: MagicItem }) => {
     <LibraryRow
       record={{ domain: "magicItems", id: props.cardItem.id }}
       pin={{ domain: PageType.MagicItem, id: props.cardItem.id }}
+      aliases={props.cardItem.searchAliases}
       name={props.cardItem.name}
       image={props.cardItem.image}
       subtitle={

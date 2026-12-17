@@ -30,6 +30,8 @@ interface DhEnvironment {
   places?: { id: number; name: string }[];
   /** Read beside the fields for the inline editor; never written. */
   features?: DhEnvironmentFeature[];
+  /** Other names, one per line (SPEC-041); `null` when there are none. */
+  searchAliases?: string | null;
 }
 
 export default DhEnvironment;

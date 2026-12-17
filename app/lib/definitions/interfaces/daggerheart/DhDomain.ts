@@ -16,6 +16,8 @@ interface DhDomain {
   imageId?: number | null;
   /** The emblem's storage keys, when the read included them (SPEC-020 T4). */
   image?: RecordImageKeys | null;
+  /** Other names, one per line (SPEC-041); `null` when there are none. */
+  searchAliases?: string | null;
 }
 
 export default DhDomain;

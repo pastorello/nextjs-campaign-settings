@@ -67,7 +67,7 @@ describe("createFaction (TD-80)", () => {
     const result = await createFaction({
       ...validFormData,
       searchAliases: " Silver Hand \n\nthe silver hand\nSILVER HAND",
-    } as Faction);
+    });
 
     expect(result).toEqual({ ok: true });
     expect(create).toHaveBeenCalledWith({

@@ -26,6 +26,7 @@ const FactionCard = (props: {
     <LibraryRow
       record={{ domain: "factions", id: props.cardItem.id }}
       pin={{ domain: PageType.Faction, id: props.cardItem.id }}
+      aliases={props.cardItem.searchAliases}
       name={props.cardItem.name}
       image={props.cardItem.image}
     >

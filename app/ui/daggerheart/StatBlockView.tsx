@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from "react";
 
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
+import AlsoKnownAs from "../components/AlsoKnownAs";
 import RecordThumbnail from "../components/RecordThumbnail";
 
 /**
@@ -16,6 +17,7 @@ export default function StatBlockView({
   image,
   imageAlt,
   headingLevel = "h3",
+  aliases,
   testId,
   children,
 }: {
@@ -25,6 +27,8 @@ export default function StatBlockView({
   imageAlt: string;
   /** The name's heading level, to fit the page it sits on. */
   headingLevel?: "h2" | "h3" | "h4";
+  /** The record's other names, under the name (SPEC-041 §5.2). */
+  aliases?: string | null | undefined;
   testId: string;
   children: ReactNode;
 }) {
@@ -43,6 +47,7 @@ export default function StatBlockView({
           <Heading id={headingId} className="font-display text-lg font-bold">
             {name}
           </Heading>
+          <AlsoKnownAs aliases={aliases} className="text-sm italic" />
           <p className="text-sm">{headerLine}</p>
         </div>
       </div>

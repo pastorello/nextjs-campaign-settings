@@ -24,6 +24,7 @@ export default function DhLootCard({
   return (
     <StatBlockView
       name={loot.name}
+      aliases={loot.searchAliases}
       headerLine={t("dhLoot.card.header", {
         kind: optionLabel(dhLootKinds, loot.lootKind, t),
         rarity: optionLabel(dhRarities, loot.lootRarity, t),

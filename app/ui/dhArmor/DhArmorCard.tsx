@@ -22,6 +22,7 @@ export default function DhArmorCard({
   return (
     <StatBlockView
       name={armor.name}
+      aliases={armor.searchAliases}
       headerLine={t("dhArmor.card.header", { tier: armor.tier })}
       image={armor.image}
       imageAlt={t("dhArmor.card.imageAlt", { name: armor.name })}

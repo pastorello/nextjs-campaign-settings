@@ -50,6 +50,7 @@ export default function DhAdversaryStatBlock({
   return (
     <StatBlockView
       name={adversary.name}
+      aliases={adversary.searchAliases}
       headerLine={headerLine}
       image={adversary.image}
       imageAlt={t("dhAdversaries.statBlock.imageAlt", {

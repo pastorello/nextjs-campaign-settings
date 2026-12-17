@@ -24,14 +24,27 @@ describe("searchPlacesByTitle (SPEC-011 T1)", () => {
   });
 
   it("returns places matching the term, case-insensitively", async () => {
-    findMany.mockResolvedValue([{ id: 1, title: "Skreebars" }]);
+    findMany.mockResolvedValue([
+      { id: 1, title: "Skreebars", searchAliases: null },
+    ]);
 
     const result = await searchPlacesByTitle("skree");
 
-    expect(result).toEqual([{ id: 1, title: "Skreebars" }]);
+    expect(result).toEqual([
+      { id: 1, title: "Skreebars", searchAliases: null },
+    ]);
     expect(findMany).toHaveBeenCalledWith({
-      where: { title: { contains: "skree", mode: "insensitive" } },
-      select: { id: true, title: true },
+      where: {
+        AND: [
+          {
+            OR: [
+              { title: { contains: "skree", mode: "insensitive" } },
+              { searchAliases: { contains: "skree", mode: "insensitive" } },
+            ],
+          },
+        ],
+      },
+      select: { id: true, title: true, searchAliases: true },
       orderBy: { title: "asc" },
     });
   });
@@ -74,7 +87,14 @@ describe("searchPlacesByTitle for a player", () => {
     expect(findMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: {
-          title: { contains: "skree", mode: "insensitive" },
+          AND: [
+            {
+              OR: [
+                { title: { contains: "skree", mode: "insensitive" } },
+                { searchAliases: { contains: "skree", mode: "insensitive" } },
+              ],
+            },
+          ],
           id: { in: [1, 4] },
         },
       })

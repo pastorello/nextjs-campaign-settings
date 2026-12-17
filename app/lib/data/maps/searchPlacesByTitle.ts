@@ -4,6 +4,9 @@ import isValidString from "@/app/lib/utils/validators/isValidString";
 import type ZoneOption from "../../definitions/interfaces/maps/ZoneOption";
 import getVisibilityScope from "../visibility/getVisibilityScope";
 
+/** A place found by name, with its other names (SPEC-043). */
+export type PlaceSearchResult = ZoneOption & { searchAliases: string | null };
+
 /**
  * A plain, case-insensitive `zone.title` match (SPEC-011 §7) — the sixth
  * domain in cross-entity search, deliberately outside the metadata layer.
@@ -21,10 +24,15 @@ import getVisibilityScope from "../visibility/getVisibilityScope";
  * `zone.title` carries no `@@index` today (§6) — a sequential scan is a
  * non-issue at this DM's tree size (tens of places), noted as a risk to
  * re-check if the tree grows by an order of magnitude, not a blocker now.
+ *
+ * SPEC-043: a place's other names match too, with the same clause, and are
+ * returned so cross-entity search can say which one matched. The `OR` sits
+ * under `AND`, as in `getQuery`, so a scope that one day adds its own `OR`
+ * cannot replace it.
  */
 export default async function searchPlacesByTitle(
   term: string
-): Promise<ZoneOption[]> {
+): Promise<PlaceSearchResult[]> {
   if (!isValidString(term)) return [];
 
   // SPEC-022 T8c (R10): a player finds only the places their campaign can
@@ -33,10 +41,17 @@ export default async function searchPlacesByTitle(
   try {
     return await prisma.zone.findMany({
       where: {
-        title: { contains: term, mode: "insensitive" },
+        AND: [
+          {
+            OR: [
+              { title: { contains: term, mode: "insensitive" } },
+              { searchAliases: { contains: term, mode: "insensitive" } },
+            ],
+          },
+        ],
         ...(scope.kind === "campaign" && { id: { in: [...scope.zones] } }),
       },
-      select: { id: true, title: true },
+      select: { id: true, title: true, searchAliases: true },
       orderBy: { title: "asc" },
     });
   } catch (error) {

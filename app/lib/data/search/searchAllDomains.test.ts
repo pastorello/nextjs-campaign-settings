@@ -221,6 +221,21 @@ describe("searchAllDomains (SPEC-011 T1)", () => {
     expect(searchPlacesByTitle).toHaveBeenCalledWith("Aeri");
   });
 
+  // SPEC-043: a place found only by one of its other names says which.
+  it("marks a place found by its alias, and not one found by its title", async () => {
+    searchPlacesByTitle.mockResolvedValue([
+      { id: 3, title: "Regno delle Brume", searchAliases: "Il Regno\nKang" },
+      { id: 4, title: "Kangar", searchAliases: "Kang" },
+    ]);
+
+    const result = await searchAllDomains("kang", "dnd5e");
+
+    expect(result.places.items).toEqual([
+      { id: 3, name: "Regno delle Brume", matchedAlias: "Kang" },
+      { id: 4, name: "Kangar" },
+    ]);
+  });
+
   describe("matchedAlias hint (SPEC-041 T4)", () => {
     it("is set when a record was found by an alias, not its name", async () => {
       fetchFilteredSpells.mockResolvedValue([

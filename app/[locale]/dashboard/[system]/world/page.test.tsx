@@ -63,6 +63,10 @@ describe("world Page (SPEC-004 M4)", () => {
     render(await WorldPage({ params, searchParams }));
 
     expect(screen.queryByTestId("create-world-form")).not.toBeInTheDocument();
+    // Browser QA sweep, 2026-12-17: it still said "Crea il tuo mondo".
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "existsTitle"
+    );
     expect(screen.getByText('exists {"title":"Aerivel"}')).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "viewMapLink" })).toHaveAttribute(
       "href",

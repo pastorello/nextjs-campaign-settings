@@ -33,7 +33,11 @@ export default async function WorldPage(
 
   return (
     <div>
-      <PageHeader className="mb-4">{t("title")}</PageHeader>
+      {/* Once the world exists there is nothing left to create: the heading
+          says so instead of still inviting the DM to create one. */}
+      <PageHeader className="mb-4">
+        {root ? t("existsTitle") : t("title")}
+      </PageHeader>
       {root ? (
         <p>
           {t("exists", { title: root.title })}{" "}

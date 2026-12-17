@@ -1,6 +1,6 @@
 # SPEC-039: Session notes and the campaign's notes
 
-- **Status:** Draft 2026-12-17 — the DM answered §9.1–§9.5 the same day and asked for the ADR ([ADR-0026](../adr/0026-session-note-mentions-as-a-derived-table.md)); §9.6, on how much of the diary players see, is the one left open.
+- **Status:** Agreed 2026-12-17 — drafted the same day; the DM answered every question in §9 and asked for the ADR ([ADR-0026](../adr/0026-session-note-mentions-as-a-derived-table.md)).
 - **Date:** 2026-12-17
 - **Phase:** 4 (`docs/ROADMAP.md`, "Session notes") and 5 (the campaign "Note" tab that [SPEC-037](./037-navigation-and-page-structure.md) and [SPEC-038](./038-remaining-design-critique-fixes.md) §10.1 left out)
 - **Related:** [SPEC-013](./013-campaign-management.md) (campaigns, adventures, scenes), [SPEC-019](./019-formatted-text.md) / [ADR-0016](../adr/0016-formatted-text-as-sanitised-html.md) (formatted text and record links), [SPEC-014](./014-calendar-and-timeline.md) / [ADR-0015](../adr/0015-time-as-a-universal-day-number.md) (the in-world day), [SPEC-022](./022-accounts-roles-and-party-visibility.md) (what a player sees), [ADR-0026](../adr/0026-session-note-mentions-as-a-derived-table.md) (how mentions are stored), [SPEC-033](./033-export.md) (the setting archive, which leaves campaign material out), [`campaign-design-method.md`](../domain/campaign-design-method.md) §5 (the session diary)
@@ -54,7 +54,8 @@ The DM can keep a dated diary of the sessions played in a campaign, which the ca
    - **title** (required; defaults to "Sessione N", N = how many notes the campaign has, plus one);
    - **in-world day** (optional; a world date entered with the campaign's date system, as calendar events are; defaults to the campaign's current day, SPEC-036, when one is set);
    - **adventure** (optional; one of the campaign's adventures);
-   - **body** (formatted text, with record links).
+   - **body** (formatted text, with record links);
+   - **visible to players** ("Visibile ai giocatori", a switch, on by default, §9.6).
 3. The list shows each note's date played, title, in-world date (if any), adventure (if any) and the first line of its body. Opening one shows the whole note; its record links open the records.
 4. "Nuova sessione" opens the note form; saving returns to the list. Edit and delete as for a scene (delete asks first).
 5. A campaign's list is paged when it passes one page (`ListPage`'s page size).
@@ -73,27 +74,27 @@ The DM can keep a dated diary of the sessions played in a campaign, which the ca
 1. A player reads the diary of the campaign they are viewing (SPEC-022's campaign selector) on a **"Diario"** page in their navigation: the same list as the DM's, newest first, read-only, with no "Nuova sessione", edit or delete.
 2. Opening an entry shows its body. Its record links follow the rule every formatted text already follows for a player (`fetchRecordLinkTargets`): a link to a record the player cannot read renders as its plain text, so a link never reveals that a hidden record exists, only the words the DM wrote.
 3. A player never sees the campaign's notes, nor the "Note" tab, nor any entry of a campaign they are not in.
-4. Which entries a player sees is §9.6: every entry, or only those the DM marks as visible.
+4. A player sees only the entries whose "Visibile ai giocatori" switch is on (§9.6). An entry switched off is absent for them: not in the list, not in "Citato nelle sessioni", and a direct URL to it is refused server-side like any page they cannot read. The DM's list marks such entries.
 
 **Edge cases**
 
-| Situation                                               | Expected behaviour                                                                                                                                                                          |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A campaign with no session notes                        | The list's empty state: "Nessuna sessione annotata", with "Nuova sessione"                                                                                                                  |
-| A linked record is deleted                              | The note keeps its text; the link degrades as every record link does (ADR-0016); the note no longer lists it                                                                                |
-| A note's adventure is deleted                           | The note stays, with no adventure                                                                                                                                                           |
-| The campaign is archived (SPEC-032)                     | Its notes stay readable and editable, like the rest of an archived campaign                                                                                                                 |
-| A campaign is deleted                                   | Not possible today: a campaign is archived, never deleted (SPEC-032); the notes' cascade only matters if that ever changes                                                                  |
-| Two notes on the same date                              | Allowed; ordered by date played, then by creation                                                                                                                                           |
-| A note's body links the same record twice               | The record lists the note once                                                                                                                                                              |
-| A player in no campaign                                 | No "Diario" page (SPEC-022: they see the rules catalogues only)                                                                                                                             |
-| An entry names a secret in plain words                  | The player reads it: the body is shown as written. Only record links are filtered (§5.4.2), so a secret belongs in the campaign's notes, or in an entry kept from players if §9.6 allows it |
-| Validation failure (no title, no date, a bad world day) | Field-level errors, as every form                                                                                                                                                           |
-| Export / import (SPEC-033)                              | Neither is in the setting archive: the DM put campaign material outside it (SPEC-033 §9.3), and notes are campaign material                                                                 |
+| Situation                                               | Expected behaviour                                                                                                                                                                       |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A campaign with no session notes                        | The list's empty state: "Nessuna sessione annotata", with "Nuova sessione"                                                                                                               |
+| A linked record is deleted                              | The note keeps its text; the link degrades as every record link does (ADR-0016); the note no longer lists it                                                                             |
+| A note's adventure is deleted                           | The note stays, with no adventure                                                                                                                                                        |
+| The campaign is archived (SPEC-032)                     | Its notes stay readable and editable, like the rest of an archived campaign                                                                                                              |
+| A campaign is deleted                                   | Not possible today: a campaign is archived, never deleted (SPEC-032); the notes' cascade only matters if that ever changes                                                               |
+| Two notes on the same date                              | Allowed; ordered by date played, then by creation                                                                                                                                        |
+| A note's body links the same record twice               | The record lists the note once                                                                                                                                                           |
+| A player in no campaign                                 | No "Diario" page (SPEC-022: they see the rules catalogues only)                                                                                                                          |
+| An entry names a secret in plain words                  | The player reads it: the body is shown as written. Only record links are filtered (§5.4.2), so a secret belongs in the campaign's notes, or in an entry with "Visibile ai giocatori" off |
+| Validation failure (no title, no date, a bad world day) | Field-level errors, as every form                                                                                                                                                        |
+| Export / import (SPEC-033)                              | Neither is in the setting archive: the DM put campaign material outside it (SPEC-033 §9.3), and notes are campaign material                                                              |
 
 ## 6. Data model changes
 
-Mentions as [ADR-0026](../adr/0026-session-note-mentions-as-a-derived-table.md) decides. `visibleToPlayers` only if §9.6 is answered with a per-entry switch:
+Mentions as [ADR-0026](../adr/0026-session-note-mentions-as-a-derived-table.md) decides. `visibleToPlayers` is §9.6's switch:
 
 ```prisma
 model campaign {
@@ -113,7 +114,7 @@ model sessionNote {
   worldDay  Int?               // universal day number (ADR-0015); null = not given
   title     String
   body      String?            // formatted text (ADR-0016)
-  visibleToPlayers Boolean @default(true) // §9.6 — only with a per-entry switch
+  visibleToPlayers Boolean @default(true) // §9.6 — on by default
 
   mentions  sessionNoteMention[]
 
@@ -155,6 +156,8 @@ model sessionNoteMention {
 - [ ] A new note's title defaults to "Sessione N" and its world day to the campaign's current day, when set
 - [ ] A record page lists, for the DM, the session notes of the current system that link to it, each once; with none, the block is absent
 - [ ] A player reads the diary of the campaign they are viewing, read-only, and no other campaign's
+- [ ] An entry with "Visibile ai giocatori" off is absent for a player: list, record pages and its own URL
+- [ ] A new entry has "Visibile ai giocatori" on
 - [ ] In an entry a player reads, a link to a record they cannot read renders as plain text
 - [ ] A player's "Citato nelle sessioni" lists only entries of their campaign that they can read
 - [ ] Editing a note's body to remove a link removes the note from that record's list
@@ -169,18 +172,18 @@ model sessionNoteMention {
 
 ## 9. Questions
 
-_§9.1–§9.5 answered by the DM on 2026-12-17; §9.6 is open._
+_All answered by the DM on 2026-12-17._
 
 1. ~~**One tab or two?**~~ **Answered 2026-12-17: one "Note" tab**, the campaign's notes above the diary.
 2. ~~**How are mentions stored?**~~ **Answered 2026-12-17: write the ADR.** [ADR-0026](../adr/0026-session-note-mentions-as-a-derived-table.md): a derived `sessionNoteMention` table, rewritten from the sanitised body inside the entry's save transaction.
 3. ~~**Do players ever see a session note?**~~ **Answered 2026-12-17: the diary yes, the notes no.** The campaign's notes are the DM's; the diary is shared with the campaign's players "so they can see where we are" (§5.4).
 4. ~~**Where are the campaign's notes edited?**~~ **Answered 2026-12-17: in place on the tab.**
 5. ~~**Do the campaign's own notes count as mentions?**~~ **Answered 2026-12-17: no.**
-6. **Every diary entry, or a switch per entry?** The DM's answer to §9.3 shares "the diary". Recommended: a **"Visibile ai giocatori"** switch on each entry, on by default, so the diary is shared as asked but the DM can still keep one entry back (a session whose recap would spoil a twist) without moving it elsewhere. The alternative is no switch: every entry is the players', and anything secret goes in the campaign's notes, which is simpler but means the DM must write every recap for the players.
+6. ~~**Every diary entry, or a switch per entry?**~~ **Answered 2026-12-17: a switch per entry, on by default.** The diary is shared as asked in §9.3, and the DM can keep one entry back (a session whose recap would spoil a twist) without moving it elsewhere.
 
 ## 10. Implementation plan
 
-_Fill in after §9 is answered. The likely slices, for scale:_
+_The slices; each task's files are planned when it starts, one PR per task:_
 
 - **T1** — ~~ADR~~ written with this draft: [ADR-0026](../adr/0026-session-note-mentions-as-a-derived-table.md).
 - **T2** — The campaign's notes: column, `PageMeta`, the "Note" tab and its editor.

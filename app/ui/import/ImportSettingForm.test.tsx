@@ -26,33 +26,42 @@ const choose = () =>
 // The inner waits allow up to 10 s (two transitions at 5 s each) under the full
 // suite's load, so the test's own 5 s default timed out first in CI (#496).
 describe("ImportSettingForm (SPEC-033 T6)", { timeout: 15_000 }, () => {
-  it("writes nothing until the DM confirms the summary, and sends the same file", async () => {
-    const preview = vi.fn().mockResolvedValue({ ok: true, summary });
-    const run = vi.fn().mockResolvedValue({ ok: true, summary });
-    render(
-      <ImportSettingForm
-        preview={preview}
-        run={run}
-        domainLabels={domainLabels}
-      />
-    );
+  // Two waits of up to 5s each: under a loaded CI runner the test's own 5s
+  // default timeout ran out before the second one could (PR #512), so the
+  // test's budget covers both.
+  it(
+    "writes nothing until the DM confirms the summary, and sends the same file",
+    {
+      timeout: 15_000,
+    },
+    async () => {
+      const preview = vi.fn().mockResolvedValue({ ok: true, summary });
+      const run = vi.fn().mockResolvedValue({ ok: true, summary });
+      render(
+        <ImportSettingForm
+          preview={preview}
+          run={run}
+          domainLabels={domainLabels}
+        />
+      );
 
-    choose();
-    expect(
-      await screen.findByText("summaryTitle", undefined, { timeout: 5000 })
-    ).toBeInTheDocument();
-    expect(run).not.toHaveBeenCalled();
-    const sent = (preview.mock.calls[0]![0] as FormData).get("archive");
-    expect(sent).toBeInstanceOf(File);
-    expect(screen.getByText("Fazioni")).toBeInTheDocument();
-    expect(screen.queryByText("PNG")).toBeNull();
+      choose();
+      expect(
+        await screen.findByText("summaryTitle", undefined, { timeout: 5000 })
+      ).toBeInTheDocument();
+      expect(run).not.toHaveBeenCalled();
+      const sent = (preview.mock.calls[0]![0] as FormData).get("archive");
+      expect(sent).toBeInstanceOf(File);
+      expect(screen.getByText("Fazioni")).toBeInTheDocument();
+      expect(screen.queryByText("PNG")).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: "confirm" }));
-    expect(
-      await screen.findByText("done", undefined, { timeout: 5000 })
-    ).toBeInTheDocument();
-    expect((run.mock.calls[0]![0] as FormData).get("archive")).toBe(sent);
-  });
+      fireEvent.click(screen.getByRole("button", { name: "confirm" }));
+      expect(
+        await screen.findByText("done", undefined, { timeout: 5000 })
+      ).toBeInTheDocument();
+      expect((run.mock.calls[0]![0] as FormData).get("archive")).toBe(sent);
+    }
+  );
 
   it("lists every problem, worded by its code, and offers no import", async () => {
     const preview = vi.fn().mockResolvedValue({

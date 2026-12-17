@@ -62,6 +62,18 @@ const campaignMeta = {
     controlType: ControlType.Select,
     validator: z.enum(GAME_SYSTEMS),
   },
+  // SPEC-039 T2: the campaign's own notes, the DM's scratchpad — the
+  // synopsis's declaration. Edited in place on the page's "Note" tab by
+  // `updateCampaignNotes`, never by the campaign form: `createCampaign` and
+  // `updateCampaign` leave it out.
+  [CampaignMetaField.notes]: {
+    metaField: "notes",
+    labelKey: "campaign.fields.notes.label",
+    defaultValue: "",
+    fieldType: FieldType.string,
+    controlType: ControlType.RichText,
+    validator: nullableToOptional(richTextValidator().optional()),
+  },
 } satisfies Record<string, PageMeta>;
 
 export default campaignMeta;

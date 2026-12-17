@@ -15,6 +15,7 @@ import zoneMeta from "./geography/zoneMeta";
  */
 const fields = [
   ["campaign.synopsis", campaignMeta.synopsis],
+  ["campaign.notes", campaignMeta.notes],
   ["adventure.synopsis", adventureMeta.synopsis],
   ["scene.description", sceneMeta.description],
   ["calendarEvent.description", calendarEventMeta.description],

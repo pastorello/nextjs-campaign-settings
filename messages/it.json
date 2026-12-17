@@ -1415,7 +1415,14 @@
       },
       "system": {
         "label": "Sistema di gioco"
+      },
+      "notes": {
+        "label": "Note della campagna"
       }
+    },
+    "notes": {
+      "emptyTitle": "Nessuna nota",
+      "emptyDescription": "La campagna non ha ancora note. Scrivi qui i fili aperti, le idee e i promemoria che non appartengono a nessuna avventura: li vedi solo tu."
     },
     "players": {
       "title": "Giocatori",
@@ -1456,7 +1463,8 @@
       "label": "Sezioni della campagna",
       "adventures": "Avventure",
       "calendar": "Calendario",
-      "players": "Giocatori"
+      "players": "Giocatori",
+      "notes": "Note"
     }
   },
   "adventure": {

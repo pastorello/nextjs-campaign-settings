@@ -329,6 +329,9 @@ model campaign {
   // SPEC-032 T4: null = active. A timestamp rather than a boolean so the
   // list can say when it was put away. Nothing is deleted or cascaded by it.
   archivedAt  DateTime?
+  // SPEC-039 T2: the campaign's own notes, formatted text (ADR-0016),
+  // DM-only. Never shown to players, never searched, never exported.
+  notes       String?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 

@@ -19,6 +19,7 @@ import CampaignActions from "@/app/ui/campaigns/CampaignActions";
 import CampaignHeader from "@/app/ui/campaigns/CampaignHeader";
 import AdventureLadder from "@/app/ui/campaigns/AdventureLadder";
 import CampaignPlayersSection from "@/app/ui/campaigns/CampaignPlayers";
+import CampaignNotes from "@/app/ui/campaigns/CampaignNotes";
 import UpcomingEvents from "@/app/ui/calendar/UpcomingEvents";
 import TodayWidget from "@/app/ui/calendar/TodayWidget";
 import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
@@ -61,6 +62,9 @@ export async function generateMetadata(): Promise<Metadata> {
  * the calendar (its link and the upcoming events) and the players. The
  * current day and a summary of the players sit in a side column beside
  * every tab.
+ *
+ * SPEC-039 T2 adds the "Note" tab (`?tab=notes`): the campaign's own
+ * notes, DM-only like the whole page, edited in place.
  */
 export default async function CampaignPage({
   params,
@@ -145,10 +149,14 @@ export default async function CampaignPage({
     </>
   );
 
-  // The synopsis is formatted text (SPEC-019 T5), shown by the header and
-  // opened by its edit form; the upcoming events show titles only.
+  // The synopsis and the notes are formatted text (SPEC-019 T5, SPEC-039),
+  // shown read-only and opened by their editors; the upcoming events show
+  // titles only.
   return (
-    <ResolvedRecordLinks values={[campaign.synopsis]} system={system}>
+    <ResolvedRecordLinks
+      values={[campaign.synopsis, campaign.notes]}
+      system={system}
+    >
       <div className="flex flex-col gap-6">
         <nav
           aria-label={t("campaign.page.breadcrumb")}
@@ -227,14 +235,20 @@ export default async function CampaignPage({
               players={players}
             />
           )}
+          {tab === "notes" && (
+            <CampaignNotes campaignId={campaign.id} notes={campaign.notes} />
+          )}
         </DetailLayout>
       </div>
     </ResolvedRecordLinks>
   );
 }
 
-/** The campaign page's tabs (SPEC-037 §5.7), the first the default. */
-const CAMPAIGN_TABS = ["adventures", "calendar", "players"] as const;
+/**
+ * The campaign page's tabs (SPEC-037 §5.7, SPEC-039 §5.1), the first the
+ * default.
+ */
+const CAMPAIGN_TABS = ["adventures", "calendar", "players", "notes"] as const;
 type CampaignTab = (typeof CAMPAIGN_TABS)[number];
 
 /** `?tab=`, anything unknown reading as the adventures. */

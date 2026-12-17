@@ -5,7 +5,7 @@ import AdventureStatus from "@/app/lib/definitions/enums/campaign/AdventureStatu
 
 interface FindUniqueArgs {
   where: { id: number };
-  select: { adventures: { orderBy: { position: string } } };
+  select: { notes?: boolean; adventures: { orderBy: { position: string } } };
 }
 const { findUnique } = vi.hoisted(() => ({
   findUnique: vi.fn<(args: FindUniqueArgs) => unknown>(),
@@ -41,6 +41,7 @@ const row = {
   temperature: "normal",
   environment: "plains",
   weatherSeed: 0,
+  notes: null,
   system: "dnd5e",
   adventures: [adventureRow],
 };
@@ -66,6 +67,15 @@ describe("fetchCampaignById (SPEC-032 T2)", () => {
     expect(findUnique.mock.calls[0]?.[0].select.adventures.orderBy).toEqual({
       position: "asc",
     });
+  });
+
+  it("reads the campaign's notes (SPEC-039 T2)", async () => {
+    findUnique.mockResolvedValue({ ...row, notes: "<p>Fili aperti</p>" });
+
+    const result = await fetchCampaignById(1);
+
+    expect(result?.notes).toBe("<p>Fili aperti</p>");
+    expect(findUnique.mock.calls[0]?.[0].select.notes).toBe(true);
   });
 
   it("treats an unset budget target as no value, not zero", async () => {

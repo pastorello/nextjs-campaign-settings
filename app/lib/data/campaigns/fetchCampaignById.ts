@@ -23,6 +23,8 @@ export interface CampaignWithAdventures extends Campaign {
   weatherSeed: number;
   /** When the campaign was archived; `null` = active (SPEC-032 §5.6). */
   archivedAt: Date | null;
+  /** The DM's own notes, formatted text; `null` = none (SPEC-039 §5.1). */
+  notes: string | null;
 }
 
 /**
@@ -59,6 +61,7 @@ export default async function fetchCampaignById(
         environment: true,
         weatherSeed: true,
         archivedAt: true,
+        notes: true,
         system: true,
         adventures: {
           orderBy: { position: "asc" },
@@ -118,6 +121,7 @@ export default async function fetchCampaignById(
     environment: row.environment,
     weatherSeed: row.weatherSeed,
     archivedAt: row.archivedAt,
+    notes: row.notes,
     system: row.system,
     // `status` is a raw `String` column (SPEC-013 §6); the three values
     // written to it are exactly `AdventureStatus`'s members, enforced at

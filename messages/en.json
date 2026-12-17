@@ -1415,7 +1415,14 @@
       },
       "system": {
         "label": "Game system"
+      },
+      "notes": {
+        "label": "Campaign notes"
       }
+    },
+    "notes": {
+      "emptyTitle": "No notes yet",
+      "emptyDescription": "This campaign has no notes yet. Write down the open threads, ideas and reminders that belong to no adventure here: only you can see them."
     },
     "players": {
       "title": "Players",
@@ -1456,7 +1463,8 @@
       "label": "Campaign sections",
       "adventures": "Adventures",
       "calendar": "Calendar",
-      "players": "Players"
+      "players": "Players",
+      "notes": "Notes"
     }
   },
   "adventure": {

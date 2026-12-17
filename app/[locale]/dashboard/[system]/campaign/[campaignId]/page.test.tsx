@@ -89,6 +89,11 @@ vi.mock("@/app/lib/data/campaigns/fetchCampaigns", () => ({
 vi.mock("@/app/lib/data/campaigns/fetchCampaignPlayers", () => ({
   default: () => Promise.resolve({ members: [], candidates: [] }),
 }));
+vi.mock("@/app/ui/campaigns/CampaignNotes", () => ({
+  default: ({ notes }: { notes: string | null }) => (
+    <div data-testid="campaign-notes">{notes ?? "none"}</div>
+  ),
+}));
 vi.mock("@/app/ui/campaigns/CampaignPlayers", () => ({
   default: ({ campaignId }: { campaignId: number }) => (
     <div data-testid="campaign-players">{campaignId}</div>
@@ -142,6 +147,7 @@ const campaign = {
   synopsis: null,
   partySize: 5,
   archivedAt: null,
+  notes: null,
   currentDay: null,
   currentHour: null,
   temperature: "normal",
@@ -276,6 +282,39 @@ describe("Campaign page (SPEC-013 T7)", () => {
     expect(
       screen.getByRole("link", { name: "campaign.tabs.players" })
     ).toHaveAttribute("aria-current", "page");
+  });
+
+  it("opens the campaign's notes from ?tab=notes, resolving their links (SPEC-039 T2)", async () => {
+    fetchCampaign.mockResolvedValue({
+      ...campaign,
+      synopsis: "<p>Sinossi</p>",
+      notes: "<p>Fili aperti</p>",
+    });
+
+    render(await CampaignPage(routeProps("dnd5e", "1", "notes")));
+
+    expect(screen.getByTestId("campaign-notes")).toHaveTextContent(
+      "<p>Fili aperti</p>"
+    );
+    expect(screen.queryByTestId("adventure-ladder")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "campaign.tabs.notes" })
+    ).toHaveAttribute("aria-current", "page");
+    expect(resolvedValues).toHaveBeenCalledWith([
+      "<p>Sinossi</p>",
+      "<p>Fili aperti</p>",
+    ]);
+  });
+
+  it("does not render the notes on another tab", async () => {
+    fetchCampaign.mockResolvedValue({ ...campaign, notes: "<p>Segreto</p>" });
+
+    render(await CampaignPage(routeProps()));
+
+    expect(screen.queryByTestId("campaign-notes")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "campaign.tabs.notes" })
+    ).toHaveAttribute("href", "/dashboard/dnd5e/campaign/1?tab=notes");
   });
 
   it("reads an unknown tab as the adventures", async () => {

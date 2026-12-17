@@ -117,6 +117,7 @@ export const FIELD_ERROR_KEYS = [
   "lastActiveDm",
   // Campaign membership (SPEC-022 T5)
   "campaignNotFound",
+  "sessionNoteNotFound",
   "notAPlayer",
   // Reveals (SPEC-022 T6)
   "revealWrongSystem",

@@ -70,6 +70,19 @@ describe("updateCampaign (SPEC-013 T6)", () => {
     });
   });
 
+  // SPEC-039 T2: the notes have their own action, `updateCampaignNotes`;
+  // the campaign form's action never writes them.
+  it("never writes submitted notes", async () => {
+    update.mockResolvedValue({});
+    const payload = { ...validFormData, notes: "<p>Segreto</p>" };
+
+    const result = await updateCampaign(payload);
+
+    expect(result).toEqual({ ok: true });
+    const { id, ...rest } = validFormData;
+    expect(update).toHaveBeenCalledWith({ where: { id }, data: rest });
+  });
+
   it("rejects a non-positive id, without writing", async () => {
     const result = await updateCampaign({ ...validFormData, id: -1 });
 

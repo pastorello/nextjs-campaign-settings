@@ -50,7 +50,9 @@ const createNpcWithPortrait = async (page: Page, name: string) => {
     page.getByRole("heading", { name: messages.npc.form.createTitle })
   ).toBeVisible();
 
-  await page.getByLabel(messages.common.fields.name.label).fill(name);
+  await page
+    .getByLabel(messages.common.fields.name.label, { exact: true })
+    .fill(name);
   await page
     .getByLabel(IMAGE_LABEL, { exact: true })
     .setInputFiles(await portrait());

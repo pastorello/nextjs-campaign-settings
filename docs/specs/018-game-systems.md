@@ -1,6 +1,6 @@
 # SPEC-018: Game systems — one world, several rule sets
 
-- **Status:** Agreed 2026-09-11
+- **Status:** Shipped 2026-10-01 — agreed 2026-09-11; T1–T8 closed, the last (SPEC-030) on 2026-10-01. _(Still read "Agreed" until 2026-12-17, with every task ticked and §11 empty.)_
 - **Date:** 2026-09-11 (four decisions recorded the same day, §9)
 - **Phase:** 4
 - **Related:** [ADR-0003](../adr/0003-metadata-driven-domain-configuration.md), [ADR-0011](../adr/0011-inline-collections-outside-the-metadata-layer.md), [SPEC-012](./012-publishing-and-internet-exposure.md), [SPEC-013](./013-campaign-management.md)
@@ -206,4 +206,8 @@ _Filled in per slice; each slice in §10 gets its own spec._
 
 ## 11. Outcome
 
-_Fill in at close._
+_Written 2026-12-17, from §10 and the slice specs; the spec was never formally closed when its last task landed._
+
+- Shipped: 2026-10-01 (T1–T3 by 2026-09-18; Daggerheart's four slice specs, SPEC-021 and SPEC-027–030, by 2026-10-01).
+- Deviations from spec and why: none recorded here beyond what each task's note says; the slice specs carry their own §11.
+- Left open, and where it lives now: the **Later** line's items are not this spec's. PF2 catalogues are unspecified (`docs/ROADMAP.md`); export shipped as [SPEC-033](./033-export.md); publication is [SPEC-012](./012-publishing-and-internet-exposure.md), deferred; session tooling was narrowed to preparation on 2026-09-22, and its next piece is [SPEC-039](./039-session-and-campaign-notes.md).

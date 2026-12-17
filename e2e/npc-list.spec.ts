@@ -36,7 +36,9 @@ const createFaction = async (page: Page, name: string) => {
   await expect(
     page.getByRole("heading", { name: messages.factions.form.createTitle })
   ).toBeVisible();
-  await page.getByLabel(messages.common.fields.name.label).fill(name);
+  await page
+    .getByLabel(messages.common.fields.name.label, { exact: true })
+    .fill(name);
   await page
     .getByRole("button", { name: messages.factions.form.createButton })
     .click();
@@ -51,7 +53,9 @@ const createNpc = async (page: Page, name: string, faction?: string) => {
   await expect(
     page.getByRole("heading", { name: messages.npc.form.createTitle })
   ).toBeVisible();
-  await page.getByLabel(messages.common.fields.name.label).fill(name);
+  await page
+    .getByLabel(messages.common.fields.name.label, { exact: true })
+    .fill(name);
   if (faction !== undefined) {
     await page
       .getByTestId("form-select")

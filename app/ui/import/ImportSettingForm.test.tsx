@@ -23,6 +23,21 @@ const choose = () =>
     },
   });
 
+// The confirm button renders while the dry run's transition is still pending,
+// and is disabled (BaseButton's Loading state) until it ends. A click on it
+// then does nothing, so the test waits for it to be enabled before clicking:
+// under the sharded suite's load the gap is wide enough to land a click in
+// it, which is what made "says nothing was written" fail on its own (#503).
+const confirmButton = async () => {
+  const button = await screen.findByRole(
+    "button",
+    { name: "confirm" },
+    { timeout: 5000 }
+  );
+  await waitFor(() => expect(button).toBeEnabled(), { timeout: 5000 });
+  return button;
+};
+
 // The inner waits allow up to 10 s (two transitions at 5 s each) under the full
 // suite's load, so the test's own 5 s default timed out first in CI (#496).
 describe("ImportSettingForm (SPEC-033 T6)", { timeout: 15_000 }, () => {
@@ -47,7 +62,7 @@ describe("ImportSettingForm (SPEC-033 T6)", { timeout: 15_000 }, () => {
     expect(screen.getByText("Fazioni")).toBeInTheDocument();
     expect(screen.queryByText("PNG")).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: "confirm" }));
+    fireEvent.click(await confirmButton());
     expect(
       await screen.findByText("done", undefined, { timeout: 5000 })
     ).toBeInTheDocument();
@@ -95,10 +110,7 @@ describe("ImportSettingForm (SPEC-033 T6)", { timeout: 15_000 }, () => {
     );
 
     choose();
-    fireEvent.click(
-      await screen.findByRole("button", { name: "confirm" }, { timeout: 5000 })
-    );
-    // Two transitions in a row: slow under the full suite's load.
+    fireEvent.click(await confirmButton());
     await waitFor(
       () => expect(screen.getByRole("alert")).toHaveTextContent("failed"),
       { timeout: 5000 }

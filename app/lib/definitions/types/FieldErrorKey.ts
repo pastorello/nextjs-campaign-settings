@@ -39,6 +39,8 @@ export const FIELD_ERROR_KEYS = [
   "repeatSpansOverAYear",
   "campaignEventNoLinks",
   "diceExpression",
+  "searchAliasesCount",
+  "searchAliasTooLong",
   // Data-layer refusals
   "areaCentreOutside",
   "areaSelfIntersects",

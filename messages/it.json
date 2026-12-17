@@ -300,6 +300,8 @@
       "adventureNotFound": "Questa avventura non esiste più.",
       "copyWrongSystem": "Questa destinazione usa un altro sistema di gioco.",
       "diceExpression": "Scrivi i danni come 2d8+3, d12 o un numero; i dadi sono d4, d6, d8, d10, d12 e d20.",
+      "searchAliasesCount": "Al massimo 20 altri nomi.",
+      "searchAliasTooLong": "Ogni altro nome può avere al massimo 100 caratteri.",
       "hordeNeedsDensity": "Un'orda ha bisogno di una densità: quante creature per PF.",
       "densityOnlyForHorde": "Solo un'orda ha una densità.",
       "thresholdsRequired": "Solo un gregario può non avere soglie.",

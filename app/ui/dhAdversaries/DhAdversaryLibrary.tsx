@@ -44,6 +44,7 @@ export default function DhAdversaryLibrary(props: { items: DhAdversary[] }) {
           {props.items.map((item) => (
             <li key={item.id}>
               <LibraryRow
+                record={{ domain: "dhAdversaries", id: item.id }}
                 name={item.name}
                 image={item.image}
                 headingLevel="h2"

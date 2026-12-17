@@ -6,6 +6,8 @@ import fetchDhDomainWithCards from "@/app/lib/data/dhDomains/fetchDhDomainWithCa
 import DhDomainHeader from "@/app/ui/dhDomains/DhDomainHeader";
 import DhDomainCardsByLevel from "@/app/ui/dhDomainCards/DhDomainCardsByLevel";
 import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
+import ResolvedSessionMentions from "@/app/ui/sessionMentions/ResolvedSessionMentions";
+import SessionMentions from "@/app/ui/sessionMentions/SessionMentions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("dhDomains.page");
@@ -38,6 +40,17 @@ export default async function DhDomainPage({
     >
       <div className="flex w-full flex-col gap-6">
         <DhDomainHeader domain={domain} />
+        {/* SPEC-039 T4: the diary entries linking to the domain. */}
+        <ResolvedSessionMentions
+          records={[{ domain: "dhDomains", id: domain.id }]}
+          system={system}
+        >
+          <SessionMentions
+            domain="dhDomains"
+            id={domain.id}
+            headingLevel="h2"
+          />
+        </ResolvedSessionMentions>
         {/* Levels are h2 under the domain's h1, card names h3. */}
         <DhDomainCardsByLevel cards={cards} />
       </div>

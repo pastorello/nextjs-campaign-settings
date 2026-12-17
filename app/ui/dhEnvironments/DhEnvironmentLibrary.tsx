@@ -46,6 +46,7 @@ export default function DhEnvironmentLibrary(props: {
           {props.items.map((item) => (
             <li key={item.id}>
               <LibraryRow
+                record={{ domain: "dhEnvironments", id: item.id }}
                 name={item.name}
                 image={item.image}
                 headingLevel="h2"

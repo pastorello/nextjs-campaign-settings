@@ -40,6 +40,7 @@ export default function DhArmorLibrary(props: { items: DhArmor[] }) {
           {props.items.map((item) => (
             <li key={item.id}>
               <LibraryRow
+                record={{ domain: "dhArmor", id: item.id }}
                 name={item.name}
                 image={item.image}
                 headingLevel="h2"

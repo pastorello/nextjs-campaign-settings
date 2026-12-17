@@ -42,6 +42,7 @@ export default function DhCommunityLibrary(props: { items: DhCommunity[] }) {
           {props.items.map((item) => (
             <li key={item.id}>
               <LibraryRow
+                record={{ domain: "dhCommunities", id: item.id }}
                 name={item.name}
                 image={item.image}
                 headingLevel="h2"

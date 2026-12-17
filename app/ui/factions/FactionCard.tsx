@@ -22,7 +22,11 @@ const FactionCard = (props: {
   const system = useGameSystem();
 
   return (
-    <LibraryRow name={props.cardItem.name} image={props.cardItem.image}>
+    <LibraryRow
+      record={{ domain: "factions", id: props.cardItem.id }}
+      name={props.cardItem.name}
+      image={props.cardItem.image}
+    >
       {props.cardItem.image && (
         <div className="flex justify-center p-2">
           <RecordDisplayImage

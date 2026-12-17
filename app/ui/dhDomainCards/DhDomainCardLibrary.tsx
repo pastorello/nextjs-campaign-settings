@@ -52,6 +52,7 @@ export default function DhDomainCardLibrary(props: { items: DhDomainCard[] }) {
           {props.items.map((item) => (
             <li key={item.id}>
               <LibraryRow
+                record={{ domain: "dhDomainCards", id: item.id }}
                 name={item.name}
                 headingLevel="h2"
                 subtitle={item.domain?.name}

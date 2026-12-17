@@ -2981,6 +2981,9 @@
       "emptyDescription": "Quando il master annota una sessione e la condivide, la trovi qui.",
       "noCampaignTitle": "Non partecipi a nessuna campagna",
       "noCampaignDescription": "Il diario appare quando il master ti aggiunge a una campagna."
+    },
+    "mentions": {
+      "title": "Citato nelle sessioni"
     }
   }
 }

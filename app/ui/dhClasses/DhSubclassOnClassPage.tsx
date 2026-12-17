@@ -9,6 +9,7 @@ import renderRichText from "@/app/lib/utils/data/renderRichText";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import subclassAnchor from "@/app/lib/utils/daggerheart/subclassAnchor";
 import Card from "../containers/Card";
+import SessionMentions from "../sessionMentions/SessionMentions";
 
 /**
  * One subclass on its class's page (SPEC-021 §5.4, T6): its name, spellcast
@@ -64,6 +65,7 @@ export default function DhSubclassOnClassPage({
           </ul>
         </div>
       ))}
+      <SessionMentions domain="dhSubclasses" id={subclass.id} />
     </Card>
   );
 }

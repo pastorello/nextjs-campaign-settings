@@ -10,6 +10,8 @@ import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/Record
 import Icon from "./Icon";
 import IconType from "../buttons/BaseButton/IconType";
 import RecordThumbnail from "./RecordThumbnail";
+import SessionMentions from "../sessionMentions/SessionMentions";
+import type RecordLinkDomain from "@/app/lib/definitions/types/RecordLinkDomain";
 
 interface LibraryRowProps {
   /** The record's name, drawn in Cinzel; also the thumbnail's alt text. */
@@ -36,6 +38,11 @@ interface LibraryRowProps {
   actions?: ReactNode;
   /** The record's card, shown when the row is expanded. */
   children: ReactNode;
+  /**
+   * The record, for its "Citato nelle sessioni" block under the card
+   * (SPEC-039 T4); absent for a domain a diary entry cannot link to.
+   */
+  record?: { domain: RecordLinkDomain; id: number } | undefined;
   headingLevel?: "h2" | "h3";
   "data-testid"?: string;
 }
@@ -60,6 +67,7 @@ export default function LibraryRow({
   meta,
   actions,
   children,
+  record,
   headingLevel: Heading = "h3",
   "data-testid": testId = "library-row",
 }: LibraryRowProps) {
@@ -116,6 +124,13 @@ export default function LibraryRow({
       </div>
       <DisclosurePanel className="border-t border-rule px-4 py-3">
         {children}
+        {record && (
+          <SessionMentions
+            domain={record.domain}
+            id={record.id}
+            headingLevel={Heading === "h2" ? "h3" : "h4"}
+          />
+        )}
       </DisclosurePanel>
     </Disclosure>
   );

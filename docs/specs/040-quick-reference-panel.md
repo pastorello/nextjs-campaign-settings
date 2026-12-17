@@ -1,6 +1,6 @@
 # SPEC-040: The quick-reference panel
 
-- **Status:** Agreed 2026-12-17 — drafted the same day; the DM answered all six questions of §9 the same morning.
+- **Status:** Shipped 2026-12-17 — drafted the same day; the DM answered all six questions of §9 the same morning, and T1–T5 shipped the same day (§11).
 - **Date:** 2026-12-17
 - **Phase:** 4 (`docs/ROADMAP.md`, "Quick-reference panel. Pinned spells and items, one keystroke away.")
 - **Related:** [SPEC-011](./011-cross-entity-search.md) (search and its `/` shortcut), [SPEC-019](./019-formatted-text.md) (record links: a `(domain, id)` pair that renders as plain text once its record is gone), [SPEC-018](./018-game-systems.md) (the system dimension), [SPEC-022](./022-accounts-roles-and-party-visibility.md) (roles, `requireDm()`), [SPEC-037](./037-navigation-and-page-structure.md) (the two-row header), [SPEC-038](./038-remaining-design-critique-fixes.md) (the shared compendium row, `LibraryRow`), SPEC-042 (PWA and offline, drafted in parallel). No ADR of its own: the `(domain, recordId)` pin follows ADR-0026 (§6).
@@ -135,24 +135,24 @@ No new `PageMeta` fields: a pin is not a field of the record. The list of pinnab
 
 ## 8. Acceptance criteria
 
-- [ ] A DM can pin a spell from the spell list, and the toggle shows it pinned after a reload.
-- [ ] Every domain of §5.1 can be pinned in its system, and no other: the action rejects a campaign, an adventure, a scene, a place, or a domain outside the current system, with a field-level error.
-- [ ] Pressing `p` on any dashboard page outside a text field opens the panel; pressing it again or Escape closes it, and focus returns to where it was.
-- [ ] Pressing `p` inside an input, a textarea or the rich-text editor types the letter and does not open the panel; ⌘P / Ctrl+P is left to the browser.
-- [ ] The panel lists the current system's pins in the saved order, each with its domain label and expandable to the same card its list page shows.
-- [ ] Moving a pin up or down changes the order, and the new order is there after a reload and on another browser signed in to the same account.
-- [ ] A new pin appears at the bottom; unpinning leaves the others' order intact.
-- [ ] Opening and closing the panel on an adventure page with unsaved form input leaves the input as it was.
-- [ ] Switching the game system shows the other system's pins and never the first's; an NPC pinned in 5e is not in the Daggerheart list unless pinned there too.
-- [ ] Deleting a pinned record removes its pin; the panel never renders a row for a missing record.
-- [ ] The 31st pin in one system is refused; the toggle is disabled with an explanation.
-- [ ] One account's pins are never visible to another account.
-- [ ] A player sees no toggle, no header button, and `p` does nothing; every pin action refuses a player's session.
-- [ ] The panel passes the axe gate in its story and in `e2e/a11y.spec.ts`: dialog role, labelled heading, focus trapped while open, `aria-keyshortcuts="p"` on the header button.
-- [ ] Every new string is in both `messages/it.json` and `messages/en.json`.
-- [ ] Every new mutation rejects an unauthenticated request
-- [ ] Every new mutation rejects invalid input with field-level errors
-- [ ] Coverage has not dropped
+- [x] A DM can pin a spell from the spell list, and the toggle shows it pinned after a reload.
+- [x] Every domain of §5.1 can be pinned in its system, and no other: the action rejects a campaign, an adventure, a scene, a place, or a domain outside the current system, with a field-level error.
+- [x] Pressing `p` on any dashboard page outside a text field opens the panel; pressing it again or Escape closes it, and focus returns to where it was.
+- [x] Pressing `p` inside an input, a textarea or the rich-text editor types the letter and does not open the panel; ⌘P / Ctrl+P is left to the browser.
+- [x] The panel lists the current system's pins in the saved order, each with its domain label and expandable to the same card its list page shows.
+- [x] Moving a pin up or down changes the order, and the new order is there after a reload and on another browser signed in to the same account.
+- [x] A new pin appears at the bottom; unpinning leaves the others' order intact.
+- [x] Opening and closing the panel on an adventure page with unsaved form input leaves the input as it was.
+- [x] Switching the game system shows the other system's pins and never the first's; an NPC pinned in 5e is not in the Daggerheart list unless pinned there too.
+- [x] Deleting a pinned record removes its pin; the panel never renders a row for a missing record.
+- [x] The 31st pin in one system is refused; the toggle is disabled with an explanation.
+- [x] One account's pins are never visible to another account.
+- [x] A player sees no toggle, no header button, and `p` does nothing; every pin action refuses a player's session.
+- [x] The panel passes the axe gate in its story and in `e2e/a11y.spec.ts`: dialog role, labelled heading, focus trapped while open, `aria-keyshortcuts="p"` on the header button.
+- [x] Every new string is in both `messages/it.json` and `messages/en.json`.
+- [x] Every new mutation rejects an unauthenticated request
+- [x] Every new mutation rejects invalid input with field-level errors
+- [x] Coverage has not dropped
 
 ## 9. Implementation plan
 
@@ -201,8 +201,20 @@ Each task is one PR, branched from `main` and merged before the next starts.
 - [x] **T2 — Deleting a record removes its pins.** Item 4. _(test: one per pinnable domain — pin, delete, no pin left; a delete that fails leaves the pin.)_ Done 2026-12-17: each of the eleven deletes runs `prisma.$transaction([<table>.delete, deletePinsOf(prisma, domain, id)])`; `app/lib/data/pins/deleteRemovesPins.test.ts` drives all eleven from one table keyed by `PinnableDomain`, so a twelfth pinnable domain fails to compile there until its delete is covered.
 - [x] **T3 — The pin toggle on every list.** Items 5, 6 and the list half of 10. _(test: `PinToggle` story and play test; a player's list page renders no toggle; E2E: pin a spell, reload, still pinned.)_
 - [x] **T4 — The panel, the header button and `p`.** Items 7, 8, the rest of 10, 11, 12: open, read, expand, unpin, move up/down, "Apri nell'elenco", empty state, system switch, focus return. _(test: stories with axe; unit test of the key guard; E2E for §8's panel criteria including unsaved form input surviving open/close; a11y spec on the open panel.)_ Done 2026-12-17, as built: `QuickReferencePanel` (server) reads through `fetchPinnedEntries`, which reads each pin's record with its domain's own list reader cut to one row (`?id=`, as SPEC-033's single-record export does) — so one query per pin rather than per domain, bounded at 30 — plus the extras that domain's row needs on its list page (an NPC's or deity's place, a faction's roster), once per pinned domain. Each row is the list page's own row (`PinnedRow`): the six Daggerheart libraries' rows became `<Domain>Row` components for it, and `LibraryRow` now lays itself out with a container query so its controls wrap under the name in the 28rem drawer. The panel's controls replace the pin toggle through `PinsContext`. `isEditable` moved to `app/lib/utils/keyboard/`, beside `isQuickReferenceKey`. The drawer is a Headless UI modal dialog, so while it is open the page behind is inert: "stays open across navigation" (§5.3.5) holds for back and forward, not for clicking the page through it. The map uses no `p` of its own, so `p` opens the panel there too. The E2E for unsaved input uses the campaign page's add-adventure form.
-- [ ] **T5 — Pinning from search, and close.** Item 9, then §8 ticked and §11 written. _(test: search results show the toggle on pinnable domains only; E2E pin from `/search`.)_
+- [x] **T5 — Pinning from search, and close.** Item 9, then §8 ticked and §11 written. _(test: search results show the toggle on pinnable domains only; E2E pin from `/search`.)_ Done 2026-12-17 (#518): the search page mounts `ResolvedPins` with no domain, and `PIN_DOMAIN_OF_SEARCH` names the list page's domain of each pinnable search group.
 
 ## 11. Outcome
 
-_Fill in at close._
+Shipped on 2026-12-17, the day it was agreed, in five PRs, one per task:
+
+- **T1 (#509) — the `pin` table and its actions.** One additive migration; `pinRecord`, `unpinRecord` and `reorderPins` (`requireDm()`, Zod, the cap of 30 per system counted on live records only) and the two reads.
+- **T2 (#511) — deleting a record removes its pins.** Each of the eleven deletes runs the record's delete and `deletePinsOf` in one transaction.
+- **T3 (#512) — the toggle on every list.** `ResolvedPins` → `PinsProvider` → `PinsContext`, so `LibraryRow` draws `PinToggle` without importing the Server Actions.
+- **T4 (#517) — the panel, the header button and `p`.** A Headless UI modal drawer mounted by the `[system]` layout, each pin drawn with its list page's own row.
+- **T5 (#518) — pinning from search.** The results of the eleven pinnable domains carry the toggle; places and the other Daggerheart groups do not.
+
+Deviations and things left out:
+
+- The drawer is a modal dialog, so while it is open the page behind is inert: "stays open across navigation" (§5.3.5) holds for back and forward, not for clicking the page through it (T4).
+- The panel reads each pin's record with one query per pin, not one per domain as §9 planned, bounded at 30 (T4).
+- §9 decision 1 still reads the DM's "PNG di vita" as "PNG, divinità"; nobody has corrected it.

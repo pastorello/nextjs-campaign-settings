@@ -24,6 +24,28 @@ vi.mock("@/app/ui/search/CrossEntitySearchResults", () => ({
   ),
 }));
 
+// SPEC-040 T5: the pins' server half reads the session; here it only says
+// which system it was mounted for, around the results.
+vi.mock("@/app/ui/pins/ResolvedPins", () => ({
+  default: ({
+    domain,
+    system,
+    children,
+  }: {
+    domain?: string;
+    system: string;
+    children: React.ReactNode;
+  }) => (
+    <div
+      data-testid="resolved-pins"
+      data-system={system}
+      data-domain={domain ?? "any"}
+    >
+      {children}
+    </div>
+  ),
+}));
+
 import SearchPage, { generateMetadata } from "./page";
 
 describe("dashboard search Page (SPEC-011 T2)", () => {
@@ -79,5 +101,21 @@ describe("dashboard search Page (SPEC-011 T2)", () => {
     });
 
     expect(searchAllDomains).toHaveBeenCalledWith("Fire", "daggerheart");
+  });
+
+  it("mounts the DM's pins for every domain of the route's system around the results (SPEC-040 T5)", async () => {
+    searchAllDomains.mockResolvedValue({});
+
+    render(
+      await SearchPage({
+        params,
+        searchParams: Promise.resolve({ query: "corvo" }),
+      })
+    );
+
+    const pins = screen.getByTestId("resolved-pins");
+    expect(pins).toHaveAttribute("data-system", "dnd5e");
+    expect(pins).toHaveAttribute("data-domain", "any");
+    expect(pins).toContainElement(screen.getByTestId("results"));
   });
 });

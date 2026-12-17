@@ -10,7 +10,7 @@ const meta = {
   args: {
     campaignId: 1,
     notes:
-      "<h2>Fili aperti</h2><ul><li>Chi ha pagato la <strong>Mano Nera</strong>?</li><li>Il debito di Mira con la gilda</li></ul>",
+      "<h3>Fili aperti</h3><ul><li>Chi ha pagato la <strong>Mano Nera</strong>?</li><li>Il debito di Mira con la gilda</li></ul>",
   },
 } satisfies Meta<typeof CampaignNotes>;
 

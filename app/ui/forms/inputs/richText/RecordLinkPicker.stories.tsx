@@ -44,6 +44,32 @@ export const ChoosingAResult: Story = {
   },
 };
 
+/** A result found by one of its other names shows it (SPEC-041 T4). */
+export const FoundByAlias: Story = {
+  beforeEach: () => {
+    mocked(searchRecordLinks).mockResolvedValue(
+      searchResult({
+        spells: [{ id: 7, name: "Palla di fuoco", matchedAlias: "Fireball" }],
+      })
+    );
+  },
+  play: async ({ args, userEvent }) => {
+    await userEvent.type(
+      await screen.findByLabelText("Cerca schede per nome"),
+      "fireball"
+    );
+    const result = await screen.findByRole("button", {
+      name: /Palla di fuoco/,
+    });
+    await expect(result).toHaveTextContent("Fireball");
+    await userEvent.click(result);
+    await expect(args.onChoose).toHaveBeenCalledWith({
+      domain: "spells",
+      id: 7,
+    });
+  },
+};
+
 export const NoMatches: Story = {
   beforeEach: () => {
     mocked(searchRecordLinks).mockResolvedValue(searchResult());

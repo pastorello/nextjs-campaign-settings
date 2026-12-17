@@ -346,7 +346,8 @@
       "searchAliases": {
         "label": "Other names",
         "placeholder": "One name per line",
-        "help": "Other names to find this item by, one per line — for example its English name. Whoever can see the item sees these names too: do not write secrets here."
+        "help": "Other names to find this item by, one per line — for example its English name. Whoever can see the item sees these names too: do not write secrets here.",
+        "matched": "found as"
       },
       "image": {
         "label": "Image",

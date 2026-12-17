@@ -312,4 +312,29 @@ describe("CrossEntitySearchResults (SPEC-011 T2)", () => {
 
     expect(screen.queryByText(/seeAll/)).not.toBeInTheDocument();
   });
+
+  it("shows the alias a record was found by beside its name (SPEC-041 T4)", () => {
+    render(
+      <CrossEntitySearchResults
+        term="fireball"
+        results={makeResults({
+          spells: {
+            total: 2,
+            items: [
+              { id: 1, name: "Palla di fuoco", matchedAlias: "Fireball" },
+              { id: 2, name: "Fireball minore" },
+            ],
+          },
+        })}
+      />
+    );
+
+    const hints = screen.getAllByTestId("search-result-alias");
+    expect(hints).toHaveLength(1);
+    expect(hints[0]).toHaveTextContent("Fireball");
+    // The link's accessible name stays the record's name alone.
+    expect(
+      screen.getByRole("link", { name: "Palla di fuoco" })
+    ).toBeInTheDocument();
+  });
 });

@@ -14,6 +14,7 @@ import type {
   SearchDomainGroup,
 } from "@/app/lib/data/search/searchAllDomains";
 import SEARCH_DOMAIN_ICONS from "./searchDomainIcons";
+import MatchedAliasHint from "./MatchedAliasHint";
 
 /**
  * One entry per domain, in the spec's fixed render order (SPEC-011 §5.3):
@@ -127,6 +128,9 @@ function DomainGroup({
                 >
                   {item.name}
                 </Link>
+                {item.matchedAlias !== undefined && (
+                  <MatchedAliasHint alias={item.matchedAlias} />
+                )}
                 <span className="text-sm text-ink-muted">{heading}</span>
               </p>
               {item.excerpt !== undefined && (

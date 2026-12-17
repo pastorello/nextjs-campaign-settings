@@ -1,6 +1,6 @@
 # SPEC-043: Search aliases for places
 
-- **Status:** In progress — agreed 2026-12-17 — written as SPEC-041's follow-up (its §9 decision 3), with the DM's standing go-ahead to decide the details along SPEC-041's lines
+- **Status:** Shipped 2026-12-17 — agreed the same day as SPEC-041's follow-up (its §9 decision 3), with the DM's standing go-ahead to decide the details along SPEC-041's lines; T1–T4 in #525, #526 and #527
 - **Date:** 2026-12-17
 - **Phase:** 5
 - **Related:** [SPEC-041](./041-search-aliases.md) (aliases for the sixteen catalogue domains; every rule here is its rule) · [ADR-0029](../adr/0029-search-aliases-as-one-text-column.md) (one nullable text column, one alias per line) · [SPEC-011](./011-cross-entity-search.md) (cross-entity search; places are its `searchPlacesByTitle` group) · [SPEC-038](./038-remaining-design-critique-fixes.md) §5.6 (the map's side list and its filter) · [SPEC-022](./022-accounts-roles-and-party-visibility.md) (what a player may see) · [SPEC-033](./033-export.md) (export and import) · TD-104 (`ZoneEditPanel`, `zoneMeta`)
@@ -94,17 +94,17 @@ model zone {
 
 ## 8. Acceptance criteria
 
-- [ ] "Modifica" saves one alias per line, normalised as §5.1, and drops one equal to the title being saved
-- [ ] An alias over 100 characters, or a 21st, is rejected with a field-level error and nothing is saved
-- [ ] The popover shows "Noto anche come: …" only for a place with aliases, in both locales
-- [ ] Cross-entity search finds a place titled "Regno delle Brume" by its alias "Kang" when "kang" is typed, and shows the hint; searching "brume" shows none
-- [ ] The record-link picker finds the place by its alias
-- [ ] The map's side list filter finds a positioned place by its alias
-- [ ] A player finds a visible place by its alias and does not find a hidden one by it
-- [ ] Export writes the aliases to `data/places.json` and the Markdown; importing restores them; an archive without the key imports with none
-- [ ] `updateZoneDetails` still rejects an unauthenticated request (no new action)
-- [ ] `searchIgnoresMarkup.test.ts` still passes
-- [ ] Coverage has not dropped
+- [x] "Modifica" saves one alias per line, normalised as §5.1, and drops one equal to the title being saved — `updateZoneDetails.test.ts`, `ZoneEditPanel.test.tsx`
+- [x] An alias over 100 characters, or a 21st, is rejected with a field-level error and nothing is saved — `updateZoneDetails.test.ts`, `ZoneEditPanel.test.tsx`
+- [x] The popover shows "Noto anche come: …" only for a place with aliases, in both locales — `PlacePopover.test.tsx`, story `OtherNames`; the locales are SPEC-041's `AlsoKnownAs` keys
+- [x] Cross-entity search finds a place titled "Regno delle Brume" by its alias "Kang" when "kang" is typed, and shows the hint; searching "brume" shows none — `searchAllDomains.test.ts`
+- [x] The record-link picker finds the place by its alias — it calls cross-entity search (`RecordLinkPicker.test.tsx`, SPEC-041)
+- [x] The map's side list filter finds a positioned place by its alias — `MapPlaceList.test.tsx`
+- [x] A player finds a visible place by its alias and does not find a hidden one by it — `searchPlacesByTitle.test.ts`: the scope's `id: { in }` sits beside the alias clause
+- [x] Export writes the aliases to `data/places.json` and the Markdown; importing restores them; an archive without the key imports with none — `readSettingArchive.test.ts`, `writeSetting.test.ts`, `renderPlaceMarkdown.test.ts`
+- [x] `updateZoneDetails` still rejects an unauthenticated request (no new action) — `updateZoneDetails.test.ts`
+- [x] `searchIgnoresMarkup.test.ts` still passes — now pins title and aliases as the only searched columns
+- [x] Coverage has not dropped — CI's `test-report` thresholds
 
 ## 9. Implementation plan
 
@@ -140,9 +140,15 @@ model zone {
 
 - [x] **T1** — Column, `zoneMeta` field, `updateZoneDetails` and the panel's "Altri nomi" box _(test: the action saves normalised aliases, drops the title, rejects the limits; the panel sends and re-seeds them; migration validates)_ — done: the shared meta moved into `app/lib/config/searchAliases/searchAliasesMeta.ts`, composed by both `pageMetaFields` and `zoneMeta`; `updateZoneDetails` takes an optional `searchAliases` (absent leaves it alone) and drops one equal to the title being saved through `aliasesWithoutName`. `PlaceChild` and `NavigableChild` carry the field, so the panel is seeded from it and T2 can show it
 - [x] **T2** — The popover's "Noto anche come" and the side list's alias filter _(test: popover shows the line only with aliases; side list matches by alias)_ — done: `PlacePopover` draws the shared `AlsoKnownAs` under the title for a zone target; `MapPlaceListItem` gains `aliases` (split from `NavigableChild.searchAliases` in `WorldMap`), matched by the filter and never shown
-- [ ] **T3** — Cross-entity search and the picker find a place by alias, with the hint; close the spec _(test: `searchPlacesByTitle` where and scope; `searchAllDomains` hint present/absent)_
+- [x] **T3** — Cross-entity search and the picker find a place by alias, with the hint; close the spec _(test: `searchPlacesByTitle` where and scope; `searchAllDomains` hint present/absent)_ — done: `searchPlacesByTitle` matches `OR: [title, searchAliases]` nested under `AND` and returns the aliases; `searchAllDomains` reduces place rows through the same `pickIdName` as the catalogues, so `matchedAlias` is set the same way. `searchIgnoresMarkup.test.ts` now pins both columns
 - [x] **T4** — Export and import _(test: round-trip; an archive without the key imports with none; Markdown line)_ — done early, in T1's PR: `archiveExtras.test.ts` pins `PLACE_FIELDS` to every `zone` column, so the column could not land without it. `placeRowSchema` reads the key through the panel's validator (absent in an older archive), `writeSetting` writes it as `updateZoneDetails` does, and `renderPlaceMarkdown` adds the "Altri nomi" fact line. The spec closes with T3
 
 ## 11. Outcome
 
-_Fill in at close._
+Shipped on 2026-12-17, the day it was agreed, in three PRs after the spec (#524):
+
+- **T1 + T4 (#525) — storage, editing, export.** `zone.searchAliases`; the shared meta moved to `app/lib/config/searchAliases/searchAliasesMeta.ts` so `zoneMeta` composes it; `updateZoneDetails` and "Modifica" write it; the archive carries it. T4 came early because `archiveExtras.test.ts` pins `PLACE_FIELDS` to every `zone` column.
+- **T2 (#526) — showing.** "Noto anche come" in the place popover; the map's side list filter matches aliases.
+- **T3 (#527) — searching.** Cross-entity search and the record-link picker find a place by an alias and show the hint.
+
+Deviations: none from the behaviour above. Landmarks, the create forms, the unplaced pool and the location pickers stay on titles only (§3).

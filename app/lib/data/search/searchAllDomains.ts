@@ -206,10 +206,9 @@ const SEARCHERS: Record<
   factions: async (term) =>
     (await fetchFilteredFactions({ query: term })).map(pickIdName(term)),
   places: async (term) =>
-    (await searchPlacesByTitle(term)).map(({ id, title }) => ({
-      id,
-      name: title,
-    })),
+    (await searchPlacesByTitle(term)).map(({ id, title, searchAliases }) =>
+      pickIdName(term)({ id, name: title, searchAliases })
+    ),
   dhDomains: async (term) =>
     (await fetchFilteredDhDomains({ query: term })).map(pickIdName(term)),
   dhDomainCards: async (term) =>

@@ -97,12 +97,19 @@ describe("free-text search ignores markup (SPEC-019 T6)", () => {
     expect(matches(npc, where)).toBe(true);
   });
 
-  it("the place search matches the plain-text title, never the description", async () => {
+  // SPEC-043 added the place's other names: still two plain-text columns,
+  // and still never the description.
+  it("the place search matches the plain-text title and aliases, never the description", async () => {
     findMany.mockResolvedValue([]);
     await searchPlacesByTitle("strong");
 
-    const { where } = findMany.mock.calls[0]![0] as { where: ContainsWhere };
-    expect(Object.keys(where)).toEqual(["title"]);
+    const { where } = findMany.mock.calls[0]![0] as {
+      where: { AND: { OR: Record<string, unknown>[] }[] };
+    };
+    const columns = where.AND.flatMap(({ OR }) => OR.flatMap(Object.keys));
+    expect(Object.keys(where)).toEqual(["AND"]);
+    expect(columns).toEqual(["title", "searchAliases"]);
     expect(zoneMeta.title.controlType).not.toBe(ControlType.RichText);
+    expect(zoneMeta.searchAliases.controlType).not.toBe(ControlType.RichText);
   });
 });

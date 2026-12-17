@@ -16,7 +16,9 @@ vi.mock("@/app/lib/data/search/searchRecordLinks", () => ({
 
 import RecordLinkPicker from "./RecordLinkPicker";
 
-const group = (...items: { id: number; name: string }[]) => ({
+const group = (
+  ...items: { id: number; name: string; matchedAlias?: string }[]
+) => ({
   total: items.length,
   items,
 });
@@ -94,6 +96,34 @@ describe("RecordLinkPicker", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Mira" }));
 
     expect(onChoose).toHaveBeenCalledWith({ domain: "npc", id: 4 });
+  });
+
+  it("shows the alias a record was found by beside its name (SPEC-041 T4)", async () => {
+    searchRecordLinks.mockResolvedValue(
+      result({
+        spells: group(
+          { id: 7, name: "Palla di fuoco", matchedAlias: "Fireball" },
+          { id: 8, name: "Fireball minore" }
+        ),
+      })
+    );
+    const { input, onChoose } = renderPicker();
+    fireEvent.change(input, { target: { value: "fireball" } });
+
+    const hinted = await screen.findByRole("button", {
+      name: /Palla di fuoco/,
+    });
+    expect(within(hinted).getByTestId("search-result-alias")).toHaveTextContent(
+      "Fireball"
+    );
+    expect(
+      within(
+        screen.getByRole("button", { name: "Fireball minore" })
+      ).queryByTestId("search-result-alias")
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(hinted);
+    expect(onChoose).toHaveBeenCalledWith({ domain: "spells", id: 7 });
   });
 
   it("offers the Daggerheart catalogues search returns, after the world's (SPEC-021 T7)", async () => {

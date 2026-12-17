@@ -220,6 +220,53 @@ describe("searchAllDomains (SPEC-011 T1)", () => {
     });
     expect(searchPlacesByTitle).toHaveBeenCalledWith("Aeri");
   });
+
+  describe("matchedAlias hint (SPEC-041 T4)", () => {
+    it("is set when a record was found by an alias, not its name", async () => {
+      fetchFilteredSpells.mockResolvedValue([
+        {
+          id: 7,
+          name: "Palla di fuoco",
+          description: "",
+          searchAliases: "Fire bolt\nFireball",
+        },
+      ]);
+
+      const result = await searchAllDomains("fireball", "dnd5e");
+
+      expect(result.spells.items).toEqual([
+        { id: 7, name: "Palla di fuoco", matchedAlias: "Fireball" },
+      ]);
+    });
+
+    it("is absent when the name matches, even if an alias does too", async () => {
+      fetchFilteredSpells.mockResolvedValue([
+        {
+          id: 7,
+          name: "Palla di fuoco",
+          description: "",
+          searchAliases: "Palla infuocata",
+        },
+      ]);
+
+      const result = await searchAllDomains("palla", "dnd5e");
+
+      expect(result.spells.items[0]).not.toHaveProperty("matchedAlias");
+    });
+
+    it("is set for a Daggerheart catalogue too", async () => {
+      for (const fetcher of DAGGERHEART_FETCHERS) fetcher.mockResolvedValue([]);
+      fetchFilteredDhWeapons.mockResolvedValue([
+        { id: 3, name: "Spada lunga", searchAliases: "Longsword" },
+      ]);
+
+      const result = await searchAllDomains("longs", "daggerheart");
+
+      expect(result.dhWeapons.items).toEqual([
+        { id: 3, name: "Spada lunga", matchedAlias: "Longsword" },
+      ]);
+    });
+  });
 });
 
 describe("searchAllDomains by game system (ADR-0013 rule 10)", () => {

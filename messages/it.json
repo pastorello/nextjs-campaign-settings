@@ -346,7 +346,8 @@
       "searchAliases": {
         "label": "Altri nomi",
         "placeholder": "Un nome per riga",
-        "help": "Nomi alternativi con cui cercare questo elemento, uno per riga — per esempio il nome inglese. Chi può vedere l'elemento vede anche questi nomi: non scriverci segreti."
+        "help": "Nomi alternativi con cui cercare questo elemento, uno per riga — per esempio il nome inglese. Chi può vedere l'elemento vede anche questi nomi: non scriverci segreti.",
+        "matched": "trovato come"
       },
       "image": {
         "label": "Immagine",

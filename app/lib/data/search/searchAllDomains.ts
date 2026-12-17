@@ -19,6 +19,7 @@ import getVisibilityScope from "@/app/lib/data/visibility/getVisibilityScope";
 import { PLAYER_PAGES } from "@/app/lib/auth/playerPages";
 import isValidString from "@/app/lib/utils/validators/isValidString";
 import searchExcerpt from "@/app/lib/utils/search/searchExcerpt";
+import matchedAlias from "@/app/lib/utils/search/matchedAlias";
 import isPageInSystem from "@/app/lib/config/isPageInSystem";
 import PageType from "@/app/lib/definitions/types/PageType";
 
@@ -55,12 +56,15 @@ export type SearchDomain = (typeof SEARCH_DOMAINS)[number];
 /**
  * The shape every domain's result is reduced to for this page: the name or
  * title it matched on, and a preview of its description (SPEC-038 T3), read
- * for display and never searched.
+ * for display and never searched. `matchedAlias` is set only when the record
+ * was found by one of its other names, not its name (SPEC-041 T4), so the
+ * hint beside the name explains the match.
  */
 export interface SearchResultItem {
   id: number;
   name: string;
   excerpt?: string | undefined;
+  matchedAlias?: string | undefined;
 }
 
 /**
@@ -152,19 +156,34 @@ export function isPlayerSearchDomain(domain: SearchDomain): boolean {
   return page === null || PLAYER_PAGES.includes(`/${page}`);
 }
 
-const pickIdName = ({
-  id,
-  name,
-  description,
-}: {
-  id: number;
-  name: string;
-  description?: string | null | undefined;
-}): SearchResultItem => ({
-  id,
-  name,
-  excerpt: searchExcerpt(description),
-});
+/**
+ * Reduces a catalogue row to a result. `searchAliases` is not on the domain
+ * interfaces (it is read for search, not rendered as a field there), but
+ * every searchable catalogue's reader returns it, since it is in each page's
+ * form fields (SPEC-041 T2).
+ */
+const pickIdName =
+  (term: string) =>
+  ({
+    id,
+    name,
+    description,
+    searchAliases,
+  }: {
+    id: number;
+    name: string;
+    description?: string | null | undefined;
+    searchAliases?: string | null | undefined;
+  }): SearchResultItem => {
+    const item: SearchResultItem = {
+      id,
+      name,
+      excerpt: searchExcerpt(description),
+    };
+    const alias = matchedAlias(term, name, searchAliases);
+    if (alias !== undefined) item.matchedAlias = alias;
+    return item;
+  };
 
 /**
  * One searcher per domain. Every catalogue's is its existing
@@ -177,42 +196,42 @@ const SEARCHERS: Record<
   (term: string) => Promise<SearchResultItem[]>
 > = {
   spells: async (term) =>
-    (await fetchFilteredSpells({ query: term })).map(pickIdName),
+    (await fetchFilteredSpells({ query: term })).map(pickIdName(term)),
   magicItems: async (term) =>
-    (await fetchFilteredMagicItems({ query: term })).map(pickIdName),
+    (await fetchFilteredMagicItems({ query: term })).map(pickIdName(term)),
   npc: async (term) =>
-    (await fetchFilteredNpc({ query: term })).map(pickIdName),
+    (await fetchFilteredNpc({ query: term })).map(pickIdName(term)),
   deities: async (term) =>
-    (await fetchFilteredDeities({ query: term })).map(pickIdName),
+    (await fetchFilteredDeities({ query: term })).map(pickIdName(term)),
   factions: async (term) =>
-    (await fetchFilteredFactions({ query: term })).map(pickIdName),
+    (await fetchFilteredFactions({ query: term })).map(pickIdName(term)),
   places: async (term) =>
     (await searchPlacesByTitle(term)).map(({ id, title }) => ({
       id,
       name: title,
     })),
   dhDomains: async (term) =>
-    (await fetchFilteredDhDomains({ query: term })).map(pickIdName),
+    (await fetchFilteredDhDomains({ query: term })).map(pickIdName(term)),
   dhDomainCards: async (term) =>
-    (await fetchFilteredDhDomainCards({ query: term })).map(pickIdName),
+    (await fetchFilteredDhDomainCards({ query: term })).map(pickIdName(term)),
   dhClasses: async (term) =>
-    (await fetchFilteredDhClasses({ query: term })).map(pickIdName),
+    (await fetchFilteredDhClasses({ query: term })).map(pickIdName(term)),
   dhSubclasses: async (term) =>
-    (await fetchFilteredDhSubclasses({ query: term })).map(pickIdName),
+    (await fetchFilteredDhSubclasses({ query: term })).map(pickIdName(term)),
   dhAncestries: async (term) =>
-    (await fetchFilteredDhAncestries({ query: term })).map(pickIdName),
+    (await fetchFilteredDhAncestries({ query: term })).map(pickIdName(term)),
   dhCommunities: async (term) =>
-    (await fetchFilteredDhCommunities({ query: term })).map(pickIdName),
+    (await fetchFilteredDhCommunities({ query: term })).map(pickIdName(term)),
   dhAdversaries: async (term) =>
-    (await fetchFilteredDhAdversaries({ query: term })).map(pickIdName),
+    (await fetchFilteredDhAdversaries({ query: term })).map(pickIdName(term)),
   dhEnvironments: async (term) =>
-    (await fetchFilteredDhEnvironments({ query: term })).map(pickIdName),
+    (await fetchFilteredDhEnvironments({ query: term })).map(pickIdName(term)),
   dhWeapons: async (term) =>
-    (await fetchFilteredDhWeapons({ query: term })).map(pickIdName),
+    (await fetchFilteredDhWeapons({ query: term })).map(pickIdName(term)),
   dhArmor: async (term) =>
-    (await fetchFilteredDhArmor({ query: term })).map(pickIdName),
+    (await fetchFilteredDhArmor({ query: term })).map(pickIdName(term)),
   dhLoot: async (term) =>
-    (await fetchFilteredDhLoot({ query: term })).map(pickIdName),
+    (await fetchFilteredDhLoot({ query: term })).map(pickIdName(term)),
 };
 
 const capGroup = (items: SearchResultItem[]): SearchDomainGroup => ({

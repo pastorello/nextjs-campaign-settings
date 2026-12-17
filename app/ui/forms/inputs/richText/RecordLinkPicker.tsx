@@ -10,6 +10,7 @@ import searchRecordLinks from "@/app/lib/data/search/searchRecordLinks";
 import type { SearchAllDomainsResult } from "@/app/lib/data/search/searchAllDomains";
 import { RECORD_LINK_DOMAINS } from "@/app/lib/definitions/types/RecordLinkDomain";
 import isValidString from "@/app/lib/utils/validators/isValidString";
+import MatchedAliasHint from "@/app/ui/search/MatchedAliasHint";
 
 import type { RecordLinkAttributes } from "./recordLinkMark";
 
@@ -33,7 +34,8 @@ interface RecordLinkPickerProps {
  * running SPEC-011's cross-entity search (through `searchRecordLinks`, under
  * the route's game system), results grouped by domain in the search page's
  * order. Choosing a result hands its domain and id to the editor, which links
- * the selection. Keyboard: the search box, first in the dialog, has focus on open, Tab reaches each
+ * the selection. A result found by one of its other names shows that name
+ * beside its own (SPEC-041 T4). Keyboard: the search box, first in the dialog, has focus on open, Tab reaches each
  * result, Enter chooses, Escape closes.
  */
 export default function RecordLinkPicker({
@@ -117,6 +119,12 @@ export default function RecordLinkPicker({
                     className="w-full rounded px-2 py-1 text-left hover:bg-surface-alt focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                   >
                     {item.name}
+                    {item.matchedAlias !== undefined && (
+                      <>
+                        {" "}
+                        <MatchedAliasHint alias={item.matchedAlias} />
+                      </>
+                    )}
                   </button>
                 </li>
               ))}

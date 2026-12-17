@@ -17,6 +17,7 @@ import {
   LINK_DOMAIN_TARGETS,
   relationFields,
 } from "@/app/lib/import/importRelations";
+import { aliasesWithoutName } from "@/app/lib/data/validation/withSearchAliasesResolved";
 import IMPORT_ORDER, { placesByDepth } from "@/app/lib/import/importOrder";
 import type { StoredArchiveImages } from "./storeArchiveImages";
 
@@ -308,6 +309,12 @@ export default async function writeSetting(
       data: {
         title: place.title,
         description: place.description ?? null,
+        // Normalised by the row schema; the title is dropped and none is
+        // `null` here, as `updateZoneDetails` writes them (SPEC-043).
+        searchAliases: aliasesWithoutName(
+          place.searchAliases ?? "",
+          place.title
+        ),
         kind: place.kind,
         parentId: isRoot ? existingRootId : remap("places", place.parentId!),
         // A root moved under the existing world arrives unpositioned on

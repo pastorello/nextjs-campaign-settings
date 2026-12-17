@@ -10,6 +10,7 @@ import ZoneMetaField from "@/app/lib/definitions/enums/geography/ZoneMetaField";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
+import TextareaInput from "@/app/ui/forms/inputs/TextareaInput";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
 import ImageInput from "@/app/ui/forms/inputs/ImageInput";
 import ClientResolvedRecordLinks from "@/app/ui/richText/ClientResolvedRecordLinks";
@@ -32,6 +33,8 @@ interface ZoneEditPanelProps {
   description: string | null;
   /** The place's picture, a `recordImage` id (SPEC-020 T3). */
   imageId: number | null;
+  /** The place's other names, one per line (SPEC-043); `null` for none. */
+  searchAliases: string | null;
   /**
    * Whether this place is an *area* — a rectangle cast on its parent's map
    * (SPEC-009) — rather than a point. Only an area has a footprint to
@@ -60,8 +63,8 @@ interface ZoneEditPanelProps {
 }
 
 /**
- * A place's edit panel (TD-104): its name, its description, and its area,
- * in one surface. A bespoke map control outside the metadata layer
+ * A place's edit panel (TD-104): its name, its other names (SPEC-043), its
+ * description, and its area, in one surface. A bespoke map control outside the metadata layer
  * (ADR-0011) that consumes `zoneMeta`'s validators and label keys rather
  * than restating them — validation runs server-side in `updateZoneDetails`,
  * which builds its schema from those same validators, and field errors come
@@ -86,6 +89,7 @@ export default function ZoneEditPanel({
   title,
   description,
   imageId,
+  searchAliases,
   hasFootprint,
   onSaved,
   onRedrawArea,
@@ -97,6 +101,7 @@ export default function ZoneEditPanel({
   const [name, setName] = useState(title);
   const [notes, setNotes] = useState(description ?? "");
   const [image, setImage] = useState<number | null>(imageId);
+  const [aliases, setAliases] = useState(searchAliases ?? "");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [isSaving, setIsSaving] = useState(false);
 
@@ -111,6 +116,7 @@ export default function ZoneEditPanel({
       setName(title);
       setNotes(description ?? "");
       setImage(imageId);
+      setAliases(searchAliases ?? "");
       setErrors({});
     }
   }
@@ -132,6 +138,9 @@ export default function ZoneEditPanel({
         id: placeId,
         title: name.trim(),
         description: nextDescription,
+        // Always sent: the action normalises the lines, drops one equal to
+        // the title and stores none as `null` (SPEC-043 §5.1).
+        searchAliases: aliases,
         // Sent only when changed: `updateZoneDetails` leaves the picture
         // alone when the key is absent, and deletes a replaced or removed
         // one once the save commits (SPEC-020 T3).
@@ -195,6 +204,16 @@ export default function ZoneEditPanel({
           label={t(zoneMeta[ZoneMetaField.title].labelKey ?? "")}
           value={name}
           onChange={(value) => setName(String(value))}
+        />
+        {/* The place's other names (SPEC-043), right after the name as on
+            every catalogue form — the same shared meta's label, placeholder
+            and help text. */}
+        <TextareaInput
+          label={t(zoneMeta[ZoneMetaField.searchAliases].labelKey)}
+          placeholder={t(zoneMeta[ZoneMetaField.searchAliases].placeholderKey)}
+          help={t(zoneMeta[ZoneMetaField.searchAliases].helpKey)}
+          value={aliases}
+          onChange={(value) => setAliases(String(value))}
         />
         {/* Resolves the stored description's links, so one to a deleted
             record opens unlinked (SPEC-019 T5). */}

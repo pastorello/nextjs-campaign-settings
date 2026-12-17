@@ -48,6 +48,7 @@ function renderPanel(
     title: "Kang",
     description: "The eastern march.",
     imageId: null,
+    searchAliases: null as string | null,
     hasFootprint: true,
     onSaved: vi.fn(),
     onRedrawArea: vi.fn(),
@@ -114,6 +115,7 @@ describe("ZoneEditPanel (TD-104)", () => {
         id: 7,
         title: "Kang Reach",
         description: "The eastern march.",
+        searchAliases: "",
       })
     );
     expect(onSaved).toHaveBeenCalledWith("Kang Reach", "The eastern march.");
@@ -140,6 +142,7 @@ describe("ZoneEditPanel (TD-104)", () => {
         id: 7,
         title: "Kang",
         description: null,
+        searchAliases: "",
       })
     );
   });
@@ -194,6 +197,7 @@ describe("ZoneEditPanel (TD-104)", () => {
           id: 7,
           title: "Kang Reach",
           description: "The eastern march.",
+          searchAliases: "",
         })
       );
       // The just-typed name, not the one the panel opened with — the
@@ -259,6 +263,50 @@ describe("ZoneEditPanel (TD-104)", () => {
         screen.getByText("area.redraw").closest("button")
       ).not.toBeDisabled();
       expect(screen.getByText("area.redrawHint")).toBeInTheDocument();
+    });
+  });
+
+  describe("search aliases (SPEC-043)", () => {
+    const aliasesLabel = "common.fields.searchAliases.label";
+
+    it("seeds the box from the stored aliases", () => {
+      renderPanel({ searchAliases: "Kang\nIl Regno" });
+
+      expect(screen.getByLabelText(aliasesLabel)).toHaveValue("Kang\nIl Regno");
+    });
+
+    it("sends what was typed, for the action to normalise", async () => {
+      renderPanel();
+
+      fireEvent.change(screen.getByLabelText(aliasesLabel), {
+        target: { value: "Regno di Kang\n Il Regno " },
+      });
+      submitForm();
+
+      await waitFor(() =>
+        expect(updateZoneDetails).toHaveBeenCalledWith(
+          expect.objectContaining({
+            searchAliases: "Regno di Kang\n Il Regno ",
+          })
+        )
+      );
+    });
+
+    it("shows the action's field error", async () => {
+      updateZoneDetails.mockResolvedValue({
+        ok: false,
+        errors: { searchAliases: [{ key: "searchAliasTooLong" }] },
+      });
+      const { onClose } = renderPanel();
+
+      submitForm();
+
+      await waitFor(() =>
+        expect(screen.getByRole("alert")).toHaveTextContent(
+          "common.fieldErrors.searchAliasTooLong"
+        )
+      );
+      expect(onClose).not.toHaveBeenCalled();
     });
   });
 });

@@ -141,6 +141,7 @@ function archive(): SettingArchive {
         gridColumns: null,
         gridScale: null,
         imageId: null,
+        searchAliases: "Porto\ncittà",
       },
       {
         id: 1,
@@ -197,6 +198,17 @@ describe("writeSetting (SPEC-033 T5)", () => {
     expect(creates.indexOf("dhClass")).toBeLessThan(
       creates.indexOf("dhSubclass")
     );
+  });
+
+  // SPEC-043: written as `updateZoneDetails` writes them — the title dropped,
+  // none stored as null (Kang's row has no key, as in an older archive).
+  it("writes a place's other names without its title, and none as null", async () => {
+    const { tx, table } = fakeTx();
+    await writeSetting(tx, archive(), { existingRootId: null });
+
+    const [kang, citta] = table("zone");
+    expect(kang).toMatchObject({ searchAliases: null });
+    expect(citta).toMatchObject({ searchAliases: "Porto" });
   });
 
   it("remaps every relation to the new ids, and keeps the tree", async () => {

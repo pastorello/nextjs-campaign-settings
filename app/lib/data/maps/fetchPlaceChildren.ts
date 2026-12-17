@@ -62,6 +62,7 @@ export default async function fetchPlaceChildren(
     gridColumns: row.gridColumns,
     gridScale: row.gridScale,
     imageId: row.imageId,
+    searchAliases: row.searchAliases,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   }));
@@ -82,6 +83,7 @@ export default async function fetchPlaceChildren(
     gridColumns: null,
     gridScale: null,
     imageId: null,
+    searchAliases: null,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   }));

@@ -12,9 +12,7 @@ import deitiesMeta from "./deity/deityMeta";
 import treasureMeta from "./treasure/treasureMeta";
 import renderRichText from "../utils/data/renderRichText";
 import richTextValidator from "../utils/validators/richTextValidator";
-import searchAliasesValidator, {
-  splitSearchAliases,
-} from "../utils/validators/searchAliasesValidator";
+import searchAliasesMeta from "./searchAliases/searchAliasesMeta";
 import imageMeta from "./image/imageMeta";
 import {
   revealedToDnd5eMeta,
@@ -146,25 +144,11 @@ const pageMetaFields = {
     validator: z.string(),
     getDatum: (datum: string) => datum,
   },
-  /**
-   * A record's other names, one per line (SPEC-041, ADR-0029): matched by
-   * the name search, never shown in place of the name. Declared once here,
-   * like `name`, and laid out right after it on every searchable domain's
-   * form; `hasSearchAliases` in `pagesConfig.ts` reads which pages have it.
-   * Not `dmOnly` (§9 decision 2) — the help text warns against secrets.
-   */
-  searchAliases: {
-    metaField: "searchAliases",
-    labelKey: "common.fields.searchAliases.label",
-    defaultValue: "",
-    placeholderKey: "common.fields.searchAliases.placeholder",
-    helpKey: "common.fields.searchAliases.help",
-    fieldType: FieldType.string,
-    controlType: ControlType.Textarea,
-    validator: searchAliasesValidator(),
-    getDatum: (datum: string | null) =>
-      splitSearchAliases(datum ?? "").join(", "),
-  },
+  // A record's other names (SPEC-041) — declared in `searchAliasesMeta`,
+  // which `zoneMeta` composes too (SPEC-043). Laid out right after `name` on
+  // every searchable domain's form; `hasSearchAliases` in `pagesConfig.ts`
+  // reads which pages have it.
+  searchAliases: searchAliasesMeta,
   /**
    * The stored `zoneId`/`poiId` reference (SPEC-008 T6) — a real, sortable,
    * filterable admin-list column, replacing the previous `derivedLocation`

@@ -7,6 +7,7 @@ import nullableToOptional from "@/app/lib/utils/validators/nullableToOptional";
 import z from "zod";
 
 import imageMeta from "../image/imageMeta";
+import searchAliasesMeta from "../searchAliases/searchAliasesMeta";
 
 /**
  * A zone's two editable scalars (TD-104) — outside the metadata layer's
@@ -61,6 +62,9 @@ const zoneMeta = {
   // A place's picture (SPEC-020 T3) — the same declaration the
   // metadata-driven domains compose through `pageMetaFields`.
   [ZoneMetaField.imageId]: imageMeta,
+  // The place's other names (SPEC-043) — the same declaration the sixteen
+  // metadata-driven domains compose through `pageMetaFields`.
+  [ZoneMetaField.searchAliases]: searchAliasesMeta,
 } satisfies Record<string, PageMeta>;
 
 export default zoneMeta;

@@ -66,6 +66,7 @@ function setting(): SettingData {
         gridColumns: 30,
         gridScale: "province",
         imageId: null,
+        searchAliases: "Porto\nLa Città",
       },
     ],
     landmarks: [
@@ -160,6 +161,30 @@ describe("readSettingArchive (SPEC-033 T4)", () => {
     ]);
     expect([...archive.mapFiles.get("kang.png")!]).toEqual([4, 5]);
     expect(archive.missingImages).toEqual([]);
+  });
+
+  // SPEC-043 §5.5: a place's other names survive the round trip, and an
+  // archive written before them imports its places with none.
+  it("reads back a place's other names, and none from an older archive", async () => {
+    const result = readSettingArchive(await exported());
+    if (!result.ok) throw new Error(JSON.stringify(result.problems));
+    expect(result.archive.places.map((p) => p.searchAliases)).toEqual([
+      "",
+      "Porto\nLa Città",
+    ]);
+
+    const older = readSettingArchive(
+      await editJson("data/places.json", (json) => {
+        for (const row of json.records as Record<string, unknown>[]) {
+          delete row.searchAliases;
+        }
+      })
+    );
+    if (!older.ok) throw new Error(JSON.stringify(older.problems));
+    expect(older.archive.places.map((p) => p.searchAliases)).toEqual([
+      undefined,
+      undefined,
+    ]);
   });
 
   it("sanitises formatted text through the form's validator", async () => {

@@ -1,5 +1,6 @@
 import type { TableRow } from "@/app/lib/definitions/interfaces/export/SettingData";
 import { POI_CATEGORIES } from "@/app/modules/maps/constants/poi-categories";
+import searchAliasesMeta from "@/app/lib/config/searchAliases/searchAliasesMeta";
 import htmlToMarkdown from "./htmlToMarkdown";
 import { escapeInline } from "./markdownText";
 
@@ -48,6 +49,15 @@ export default function renderPlaceMarkdown({
       t(`geography.placeKinds.${text(place.kind)}`)
     )}`,
   ];
+  // The place's other names (SPEC-043 §5.5), one line, as a record's.
+  const aliases = searchAliasesMeta.getDatum(
+    typeof place.searchAliases === "string" ? place.searchAliases : null
+  );
+  if (aliases !== "") {
+    facts.push(
+      `- **${escapeInline(t(searchAliasesMeta.labelKey))}:** ${escapeInline(aliases)}`
+    );
+  }
   if (parent !== undefined) {
     facts.push(
       `- **${escapeInline(t("common.export.parent"))}:** ${escapeInline(text(parent.title))}`

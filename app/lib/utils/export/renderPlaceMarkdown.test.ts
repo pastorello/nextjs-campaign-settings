@@ -66,4 +66,31 @@ describe("renderPlaceMarkdown (SPEC-033 T3)", () => {
     });
     expect(markdown.startsWith("# \\*Star\\*")).toBe(true);
   });
+
+  it("writes a place's other names as one fact line (SPEC-043)", () => {
+    const markdown = renderPlaceMarkdown({
+      place: {
+        id: 5,
+        title: "Città",
+        kind: "city",
+        searchAliases: "Porto\nLa Città",
+      },
+      landmarks: [],
+      t,
+    });
+
+    expect(markdown).toContain(
+      "- **common.fields.searchAliases.label:** Porto, La Città"
+    );
+  });
+
+  it("writes no such line for a place without", () => {
+    const markdown = renderPlaceMarkdown({
+      place: { id: 5, title: "Città", kind: "city", searchAliases: null },
+      landmarks: [],
+      t,
+    });
+
+    expect(markdown).not.toContain("searchAliases");
+  });
 });

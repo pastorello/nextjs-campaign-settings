@@ -1,6 +1,6 @@
 # SPEC-043: Search aliases for places
 
-- **Status:** Agreed 2026-12-17 — written as SPEC-041's follow-up (its §9 decision 3), with the DM's standing go-ahead to decide the details along SPEC-041's lines
+- **Status:** In progress — agreed 2026-12-17 — written as SPEC-041's follow-up (its §9 decision 3), with the DM's standing go-ahead to decide the details along SPEC-041's lines
 - **Date:** 2026-12-17
 - **Phase:** 5
 - **Related:** [SPEC-041](./041-search-aliases.md) (aliases for the sixteen catalogue domains; every rule here is its rule) · [ADR-0029](../adr/0029-search-aliases-as-one-text-column.md) (one nullable text column, one alias per line) · [SPEC-011](./011-cross-entity-search.md) (cross-entity search; places are its `searchPlacesByTitle` group) · [SPEC-038](./038-remaining-design-critique-fixes.md) §5.6 (the map's side list and its filter) · [SPEC-022](./022-accounts-roles-and-party-visibility.md) (what a player may see) · [SPEC-033](./033-export.md) (export and import) · TD-104 (`ZoneEditPanel`, `zoneMeta`)
@@ -138,10 +138,10 @@ model zone {
 
 ## 10. Task breakdown
 
-- [ ] **T1** — Column, `zoneMeta` field, `updateZoneDetails` and the panel's "Altri nomi" box _(test: the action saves normalised aliases, drops the title, rejects the limits; the panel sends and re-seeds them; migration validates)_
+- [x] **T1** — Column, `zoneMeta` field, `updateZoneDetails` and the panel's "Altri nomi" box _(test: the action saves normalised aliases, drops the title, rejects the limits; the panel sends and re-seeds them; migration validates)_ — done: the shared meta moved into `app/lib/config/searchAliases/searchAliasesMeta.ts`, composed by both `pageMetaFields` and `zoneMeta`; `updateZoneDetails` takes an optional `searchAliases` (absent leaves it alone) and drops one equal to the title being saved through `aliasesWithoutName`. `PlaceChild` and `NavigableChild` carry the field, so the panel is seeded from it and T2 can show it
 - [ ] **T2** — The popover's "Noto anche come" and the side list's alias filter _(test: popover shows the line only with aliases; side list matches by alias)_
-- [ ] **T3** — Cross-entity search and the picker find a place by alias, with the hint _(test: `searchPlacesByTitle` where and scope; `searchAllDomains` hint present/absent)_
-- [ ] **T4** — Export and import, and close the spec _(test: round-trip; an archive without the key imports with none; Markdown line)_
+- [ ] **T3** — Cross-entity search and the picker find a place by alias, with the hint; close the spec _(test: `searchPlacesByTitle` where and scope; `searchAllDomains` hint present/absent)_
+- [x] **T4** — Export and import _(test: round-trip; an archive without the key imports with none; Markdown line)_ — done early, in T1's PR: `archiveExtras.test.ts` pins `PLACE_FIELDS` to every `zone` column, so the column could not land without it. `placeRowSchema` reads the key through the panel's validator (absent in an older archive), `writeSetting` writes it as `updateZoneDetails` does, and `renderPlaceMarkdown` adds the "Altri nomi" fact line. The spec closes with T3
 
 ## 11. Outcome
 

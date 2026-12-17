@@ -49,6 +49,9 @@ export interface NavigableChild {
   // The place's picture (SPEC-020 T3), a `recordImage` id — handed to
   // `ZoneEditPanel`'s image field.
   imageId: number | null;
+  // The place's other names, one per line (SPEC-043) — handed to
+  // `ZoneEditPanel`, shown in the popover and matched by the side list.
+  searchAliases: string | null;
 }
 
 /**
@@ -200,6 +203,7 @@ export function useNavigableChildren(
             gridColumns: row.gridColumns,
             gridScale: row.gridScale,
             imageId: row.imageId,
+            searchAliases: row.searchAliases,
           }))
         );
       } catch (error) {

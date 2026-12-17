@@ -101,6 +101,9 @@ export const placeRowSchema = z.object({
   gridColumns: zoneGridMeta.gridColumns.validator.nullable(),
   gridScale: z.enum(GridScale).nullable(),
   imageId: archiveRef,
+  // SPEC-043 — absent from an archive written before it, which imports the
+  // place with no aliases.
+  searchAliases: zoneMeta.searchAliases.validator,
 });
 
 const categoryIds = POI_CATEGORIES.map((c) => c.id) as [

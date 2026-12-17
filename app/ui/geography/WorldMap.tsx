@@ -740,6 +740,7 @@ function WorldMap({
             title={editingZone.title}
             description={editingZone.description}
             imageId={editingZone.imageId}
+            searchAliases={editingZone.searchAliases}
             hasFootprint={editingZone.footprint !== null}
             onSaved={handleZoneEdited}
             onRedrawArea={(title) =>

@@ -1,4 +1,6 @@
 import deleteRecordImage from "@/app/lib/data/recordImages/deleteRecordImage";
+import deletePinsOf from "@/app/lib/data/pins/deletePinsOf";
+import PageType from "@/app/lib/definitions/types/PageType";
 import prisma from "../../connections/prisma";
 import toDatabaseError from "../../errors/toDatabaseError";
 import NotFoundError from "../../errors/NotFoundError";
@@ -43,7 +45,12 @@ export async function deleteDhAdversaryById(id: number): Promise<void> {
   }
 
   try {
-    await prisma.dhAdversary.delete({ where: { id } });
+    // Its pins go in the same transaction (SPEC-040 §6): `pin` has no
+    // foreign key to the record, so nothing else would remove them.
+    await prisma.$transaction([
+      prisma.dhAdversary.delete({ where: { id } }),
+      deletePinsOf(prisma, PageType.DhAdversary, id),
+    ]);
   } catch (error) {
     throw toDatabaseError("deleting adversary", error);
   }

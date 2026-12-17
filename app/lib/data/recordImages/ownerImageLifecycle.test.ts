@@ -61,6 +61,8 @@ vi.mock("@/app/lib/connections/prisma", () => ({
   default: {
     ...models,
     $transaction: (writes: Promise<unknown>[]) => Promise.all(writes),
+    // A pinnable record's delete also clears its pins (SPEC-040 T2).
+    pin: { deleteMany: () => Promise.resolve({ count: 0 }) },
   },
 }));
 

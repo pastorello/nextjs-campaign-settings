@@ -53,7 +53,7 @@ export const ForTheDm: Story = {
   play: async ({ canvas }) => {
     await expect(
       await canvas.findByRole("button", {
-        name: "Togli «Palla di fuoco» dal riferimento rapido",
+        name: "Togli dal riferimento rapido",
       })
     ).toHaveAttribute("aria-pressed", "true");
   },

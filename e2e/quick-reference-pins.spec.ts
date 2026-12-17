@@ -12,9 +12,13 @@ import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
  * never changes a pin another run or a person relies on, and removed at the
  * end, unpinned first.
  */
-const { pin: pinLabel, unpin: unpinLabel } = messages.quickReference.toggle;
-const label = (template: string, name: string) =>
-  template.replace("{name}", name);
+
+/** The spell's pin toggle, found through its row. */
+const toggleOf = (page: Page, name: string) =>
+  page
+    .getByTestId("library-row")
+    .filter({ has: page.getByRole("heading", { name, exact: true }) })
+    .getByTestId("pin-toggle");
 
 async function createSpell(page: Page, name: string) {
   await page.goto("/dashboard/dnd5e/admin/spells/new");
@@ -58,36 +62,24 @@ test("a DM pins a spell from its list, and it is still pinned after a reload", a
 
   try {
     await gotoSpellList(page, name);
-    const pinButton = page.getByRole("button", {
-      name: label(pinLabel, name),
-    });
-    await expect(pinButton).toHaveAttribute("aria-pressed", "false");
-    await pinButton.click();
-
-    const unpinButton = page.getByRole("button", {
-      name: label(unpinLabel, name),
-    });
-    await expect(unpinButton).toHaveAttribute("aria-pressed", "true");
+    const toggle = toggleOf(page, name);
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
     // The icon changes at once; wait for the server's answer before reading
     // the page again.
     await page.waitForLoadState("networkidle");
 
     await gotoSpellList(page, name);
-    await expect(
-      page.getByRole("button", { name: label(unpinLabel, name) })
-    ).toHaveAttribute("aria-pressed", "true");
+    await expect(toggleOf(page, name)).toHaveAttribute("aria-pressed", "true");
 
     // Pressing again unpins, and that is kept too.
-    await page.getByRole("button", { name: label(unpinLabel, name) }).click();
-    await expect(
-      page.getByRole("button", { name: label(pinLabel, name) })
-    ).toHaveAttribute("aria-pressed", "false");
+    await toggleOf(page, name).click();
+    await expect(toggleOf(page, name)).toHaveAttribute("aria-pressed", "false");
     await page.waitForLoadState("networkidle");
 
     await gotoSpellList(page, name);
-    await expect(
-      page.getByRole("button", { name: label(pinLabel, name) })
-    ).toHaveAttribute("aria-pressed", "false");
+    await expect(toggleOf(page, name)).toHaveAttribute("aria-pressed", "false");
   } finally {
     await deleteSpell(page, name);
   }

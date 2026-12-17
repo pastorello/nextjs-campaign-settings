@@ -5,11 +5,7 @@ import { createContext, ReactNode } from "react";
 import type PinnableDomain from "@/app/lib/definitions/types/PinnableDomain";
 
 /** Draws one record's pin toggle. */
-export type RenderPinToggle = (
-  domain: PinnableDomain,
-  id: number,
-  name: string
-) => ReactNode;
+export type RenderPinToggle = (domain: PinnableDomain, id: number) => ReactNode;
 
 /**
  * The signed-in DM's pins for the list a page shows (SPEC-040 T3), put

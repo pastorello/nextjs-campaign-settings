@@ -24,7 +24,6 @@ function renderToggle({ pinned = false, full = false } = {}) {
       system="dnd5e"
       domain={PageType.Spell}
       recordId={7}
-      name="Palla di fuoco"
       pinned={pinned}
       full={full}
     />

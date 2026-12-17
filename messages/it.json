@@ -2992,8 +2992,8 @@
   },
   "quickReference": {
     "toggle": {
-      "pin": "Fissa «{name}» nel riferimento rapido",
-      "unpin": "Togli «{name}» dal riferimento rapido",
+      "pin": "Fissa nel riferimento rapido",
+      "unpin": "Togli dal riferimento rapido",
       "full": "Il riferimento rapido è pieno ({cap} elementi): togli prima un elemento.",
       "failed": "Non è stato possibile aggiornare il riferimento rapido. Riprova."
     }

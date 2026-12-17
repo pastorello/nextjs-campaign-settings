@@ -28,12 +28,11 @@ export default function PinsProvider({
 }) {
   const pinned = useMemo(() => new Set(keys), [keys]);
   const render = useCallback<RenderPinToggle>(
-    (domain, id, name) => (
+    (domain, id) => (
       <PinToggle
         system={system}
         domain={domain}
         recordId={id}
-        name={name}
         pinned={pinned.has(pinKey(domain, id))}
         full={full}
       />

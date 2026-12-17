@@ -16,7 +16,6 @@ const meta = {
     system: "dnd5e",
     domain: PageType.Spell,
     recordId: 7,
-    name: "Palla di fuoco",
     pinned: false,
     full: false,
   },
@@ -32,7 +31,7 @@ type Story = StoryObj<typeof meta>;
 export const Unpinned: Story = {
   play: async ({ canvas, userEvent }) => {
     const toggle = canvas.getByRole("button", {
-      name: "Fissa «Palla di fuoco» nel riferimento rapido",
+      name: "Fissa nel riferimento rapido",
     });
     await expect(toggle).toHaveAttribute("aria-pressed", "false");
     await userEvent.click(toggle);
@@ -46,7 +45,7 @@ export const Pinned: Story = {
   args: { pinned: true },
   play: async ({ canvas, userEvent }) => {
     const toggle = canvas.getByRole("button", {
-      name: "Togli «Palla di fuoco» dal riferimento rapido",
+      name: "Togli dal riferimento rapido",
     });
     await expect(toggle).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(toggle);
@@ -61,7 +60,7 @@ export const ListFull: Story = {
   args: { full: true },
   play: async ({ canvas, userEvent }) => {
     const toggle = canvas.getByRole("button", {
-      name: "Fissa «Palla di fuoco» nel riferimento rapido",
+      name: "Fissa nel riferimento rapido",
     });
     await expect(toggle).toHaveAttribute("aria-disabled", "true");
     await expect(toggle).toHaveAttribute(

@@ -37,14 +37,10 @@ type Story = StoryObj<typeof meta>;
 export const OneOfTwoPinned: Story = {
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("button", {
-        name: "Togli «Palla di fuoco» dal riferimento rapido",
-      })
+      canvas.getByRole("button", { name: "Togli dal riferimento rapido" })
     ).toHaveAttribute("aria-pressed", "true");
     await expect(
-      canvas.getByRole("button", {
-        name: "Fissa «Luce» nel riferimento rapido",
-      })
+      canvas.getByRole("button", { name: "Fissa nel riferimento rapido" })
     ).toHaveAttribute("aria-pressed", "false");
   },
 };
@@ -54,14 +50,10 @@ export const Full: Story = {
   args: { full: true },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("button", {
-        name: "Fissa «Luce» nel riferimento rapido",
-      })
+      canvas.getByRole("button", { name: "Fissa nel riferimento rapido" })
     ).toHaveAttribute("aria-disabled", "true");
     await expect(
-      canvas.getByRole("button", {
-        name: "Togli «Palla di fuoco» dal riferimento rapido",
-      })
+      canvas.getByRole("button", { name: "Togli dal riferimento rapido" })
     ).not.toHaveAttribute("aria-disabled");
   },
 };

@@ -17,8 +17,6 @@ interface PinToggleProps {
   system: GameSystem;
   domain: PinnableDomain;
   recordId: number;
-  /** The record's name, so a row of toggles is told apart by ear. */
-  name: string;
   /** Whether the record is pinned, as the server last said. */
   pinned: boolean;
   /** The list is at the cap (§5.4). */
@@ -43,7 +41,6 @@ export default function PinToggle({
   system,
   domain,
   recordId,
-  name,
   pinned: saved,
   full,
 }: PinToggleProps) {
@@ -53,7 +50,7 @@ export default function PinToggle({
   const [pending, startTransition] = useTransition();
 
   const blocked = !pinned && full;
-  const label = pinned ? t("unpin", { name }) : t("pin", { name });
+  const label = pinned ? t("unpin") : t("pin");
 
   const toggle = () => {
     if (blocked || pending) return;

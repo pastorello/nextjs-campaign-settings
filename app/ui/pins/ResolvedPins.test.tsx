@@ -26,7 +26,7 @@ vi.mock("./PinToggle", () => ({
 /** Draws spell 7's toggle through the nearest `PinsProvider`, if any. */
 function Probe() {
   const renderPin = useContext(PinsContext);
-  return renderPin ? renderPin(PageType.Spell, 7, "Luce") : <p>no pins</p>;
+  return renderPin ? renderPin(PageType.Spell, 7) : <p>no pins</p>;
 }
 
 const resolve = async (domain: string, system: string) =>

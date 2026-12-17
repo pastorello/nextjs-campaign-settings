@@ -86,7 +86,7 @@ export default function LibraryRow({
     pin && renderPin ? (
       <>
         {actions}
-        {renderPin(pin.domain, pin.id, name)}
+        {renderPin(pin.domain, pin.id)}
       </>
     ) : (
       actions

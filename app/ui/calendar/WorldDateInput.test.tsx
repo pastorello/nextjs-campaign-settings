@@ -52,6 +52,14 @@ global.ResizeObserver = class {
 };
 
 describe("WorldDateInput (SPEC-014 §5.8, T4)", () => {
+  // Browser QA sweep, 2026-12-17: in a one-column slot the today dialog cut
+  // the hour select's "no hour" label off. It spans two columns now.
+  it("gives the hour select two columns of the row", () => {
+    renderInput({ universalDay: null, hour: null });
+
+    expect(field("Hour").closest(".sm\\:col-span-2")).not.toBeNull();
+  });
+
   it("groups its labelled fields under the legend, in the default system", () => {
     renderInput({ universalDay: null, hour: null });
 

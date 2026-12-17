@@ -1162,6 +1162,7 @@
   "world": {
     "page": {
       "title": "Create your world",
+      "existsTitle": "Your world",
       "exists": "Your world, “{title}”, already exists.",
       "viewMapLink": "Go to the map",
       "calendarLink": "Calendar: date systems and the moon",

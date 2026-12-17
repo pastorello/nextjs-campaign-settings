@@ -10,6 +10,7 @@ import pageMetaFields, { fieldMeta } from "@/app/lib/config/pageMetaFields";
 import FormField from "@/app/lib/definitions/interfaces/forms/FormField";
 import OptionBundle from "@/app/lib/definitions/types/OptionBundle";
 import resolveOptions from "@/app/lib/utils/data/resolveOptions";
+import numericInputMode from "@/app/lib/utils/forms/numericInputMode";
 
 import controlComponents from "./controlComponents";
 
@@ -131,6 +132,13 @@ const InputComponent = ({
       result.placeholder = isValidString(placeholderKey)
         ? t(placeholderKey)
         : "";
+    }
+    const inputMode =
+      controlType === ControlType.Text
+        ? numericInputMode(fieldMeta[fieldName])
+        : undefined;
+    if (inputMode !== undefined) {
+      result.inputMode = inputMode;
     }
     if (
       controlType === ControlType.Textarea ||

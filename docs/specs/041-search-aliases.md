@@ -164,7 +164,7 @@ Which domains carry it must be readable by `getQuery` without a hand-written lis
 
 ## 10. Task breakdown
 
-- [ ] **T1** — Migration, schema and the shared validator _(test: validator unit tests for every §5.1 rule and both limits; `prisma validate`)_
+- [ ] **T1** — ADR-0029 (alias storage: a text column over `String[]`, decision 1 above, superseding the array sketched in ADR-0006 and the ROADMAP), then the migration, schema and the shared validator _(test: validator unit tests for every §5.1 rule and both limits; `prisma validate`)_
 - [ ] **T2** — `searchAliases` `PageMeta`, catalogue keys, the field in the 16 form layouts and `hasSearchAliases` _(test: `pageMetaFields`/`pagesConfig` invariants; a create/update with aliases saves the normalised text, and drops one equal to the name)_
 - [ ] **T3** — `getQuery` alias `OR` and the 16 readers and counts _(test: `getQuery` builds the `OR` only when flagged; "fireball" finds "Palla di fuoco" in list and count; a player does not find a hidden record by alias)_
 - [ ] **T4** — `matchedAlias` in cross-entity search and the record-link picker _(test: hint present for an alias-only match, absent when the name matches; story for the results row)_

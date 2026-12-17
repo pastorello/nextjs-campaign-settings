@@ -59,7 +59,7 @@ Steps 1–3 are cheap and go in one file. Do not skip straight to 4 for anything
 | 015 | [Map grids, scale and measurement](./015-map-grid-and-scale.md)                                | Shipped 2026-08-20            | 4     |
 | 016 | [The place popover](./016-place-popover.md)                                                    | Shipped 2026-08-27            | 4     |
 | 017 | [One pool of unplaced places](./017-one-unplaced-pool.md)                                      | Shipped 2026-09-09            | 4     |
-| 018 | [Game systems — one world, several rule sets](./018-game-systems.md)                           | Agreed 2026-09-11             | 4     |
+| 018 | [Game systems — one world, several rule sets](./018-game-systems.md)                           | Shipped 2026-10-01            | 4     |
 | 019 | [Formatted text](./019-formatted-text.md)                                                      | Shipped 2026-09-19            | 5     |
 | 020 | [Images on records](./020-record-images.md)                                                    | Shipped 2026-09-19            | 5     |
 | 021 | [Daggerheart: domains, cards, classes, subclasses](./021-daggerheart-domains-and-classes.md)   | Shipped 2026-09-19            | 4     |
@@ -86,5 +86,7 @@ feature.
 | 035 | [A design system: "Pergamena e inchiostro"](./035-design-system.md) | Shipped 2026-12-09 | 5 |
 | 036 | [The campaign's current day](./036-campaign-current-day.md) | Shipped 2026-12-11 | 5 |
 | 037 | [Top-header navigation and the page structure from the design critique](./037-navigation-and-page-structure.md) | Shipped 2026-12-11 | 5 |
-| 038 | [The design-critique fixes SPEC-037 left](./038-remaining-design-critique-fixes.md) | Draft 2026-12-14 | 5 |
-| 040 | [The quick-reference panel](./040-quick-reference-panel.md) | Draft 2026-12-17 | 4 |
+| 038 | [The design-critique fixes SPEC-037 left](./038-remaining-design-critique-fixes.md) | Shipped 2026-12-16 | 5 |
+| 039 | [Session notes and the campaign's notes](./039-session-and-campaign-notes.md) | Agreed 2026-12-17 | 4–5 |
+| 040 | [The quick-reference panel](./040-quick-reference-panel.md) | Agreed 2026-12-17 | 4 |
+| 041 | [Search aliases](./041-search-aliases.md) | Agreed 2026-12-17 | 5 |

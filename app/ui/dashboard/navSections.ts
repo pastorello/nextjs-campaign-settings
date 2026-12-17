@@ -25,6 +25,11 @@ export interface NavItem {
   page?: PageType;
   /** Other pages that belong to this entry (a campaign's own pages). */
   also?: DashboardSubpath[];
+  /**
+   * Offered to a player only: the DM has the same thing elsewhere (the
+   * player's "Diario" is the campaign's "Note" tab, SPEC-039 §5.4).
+   */
+  playerOnly?: boolean;
 }
 
 export interface NavSection {
@@ -43,6 +48,8 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     items: [
       { key: "home", href: "" },
       { key: "campaign", href: "/campaign", also: ["/adventure"] },
+      // SPEC-039 T3b: the diary of the campaign the player is viewing.
+      { key: "diary", href: "/diary", playerOnly: true },
     ],
   },
   {
@@ -177,7 +184,7 @@ export const ACCOUNT_MENU_ITEMS: readonly NavItem[] = [
 /**
  * Whether an item is offered: its catalogue exists under `system`, and a
  * player (SPEC-022 T7) gets only the pages open to them, everything else
- * being refused by the server anyway.
+ * being refused by the server anyway; a DM, none of the player-only ones.
  */
 export function isNavItemShown(
   item: NavItem,
@@ -186,7 +193,7 @@ export function isNavItemShown(
 ): boolean {
   return (
     (item.page === undefined || isPageInSystem(item.page, system)) &&
-    (!player || PLAYER_PAGES.includes(item.href))
+    (player ? PLAYER_PAGES.includes(item.href) : !item.playerOnly)
   );
 }
 

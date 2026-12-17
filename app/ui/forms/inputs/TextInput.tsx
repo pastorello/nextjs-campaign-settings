@@ -17,10 +17,11 @@ interface TextInputProps {
   icon?: IconType;
   /**
    * The input's HTML `type`: `password` hides what is typed (SPEC-022's
-   * account forms). Not `type`, which the control registry already passes
-   * every control as its `ControlType`.
+   * account forms), `date` asks for a calendar date (SPEC-039). Not
+   * `type`, which the control registry already passes every control as its
+   * `ControlType`.
    */
-  inputType?: "text" | "email" | "password";
+  inputType?: "text" | "email" | "password" | "date";
   /** The browser's autofill hint, e.g. `current-password`. */
   autoComplete?: string;
 }

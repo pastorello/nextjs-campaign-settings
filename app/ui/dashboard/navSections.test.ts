@@ -110,6 +110,17 @@ describe("navSectionsFor", () => {
 });
 
 describe("isNavItemShown", () => {
+  // SPEC-039 T3b: the DM keeps the diary on the campaign's "Note" tab.
+  it("offers the diary to a player and not to a DM", () => {
+    expect(keysOf(navSectionsFor("dnd5e", true)).campaign).toEqual([
+      "home",
+      "diary",
+    ]);
+    expect(keysOf(navSectionsFor("dnd5e", false)).campaign).not.toContain(
+      "diary"
+    );
+  });
+
   it("hides the own-account page from a player and shows credits", () => {
     const [account, credits] = ACCOUNT_MENU_ITEMS;
     expect(isNavItemShown(account!, "dnd5e", true)).toBe(false);

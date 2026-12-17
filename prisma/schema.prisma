@@ -329,6 +329,9 @@ model campaign {
   // SPEC-032 T4: null = active. A timestamp rather than a boolean so the
   // list can say when it was put away. Nothing is deleted or cascaded by it.
   archivedAt  DateTime?
+  // SPEC-039 T2: the campaign's own notes, formatted text (ADR-0016),
+  // DM-only. Never shown to players, never searched, never exported.
+  notes       String?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
@@ -343,6 +346,8 @@ model campaign {
   revealedDeities  deities[]       @relation("deityReveals")
   revealedItems    magicitems[]    @relation("magicItemReveals")
   revealedFactions faction[]       @relation("factionReveals")
+  // SPEC-039 T3 — the campaign's session diary.
+  sessionNotes     sessionNote[]
 }
 
 model adventure {
@@ -371,8 +376,51 @@ model adventure {
 
   scenes         scene[]
   calendarEvents calendarEvent[]
+  sessionNotes   sessionNote[]
 
   @@index([campaignId])
+}
+
+// SPEC-039 T3 — a campaign's session diary: what was actually played,
+// dated, written after the session. Shared with the campaign's players
+// (T3b) unless `visibleToPlayers` is off; never searched, never exported.
+model sessionNote {
+  id          Int        @id @default(autoincrement())
+  campaignId  Int
+  campaign    campaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  adventureId Int?
+  adventure   adventure? @relation(fields: [adventureId], references: [id], onDelete: SetNull)
+
+  // The real-world date the session was played.
+  playedOn         DateTime @db.Date
+  // The in-world day it covers, a universal day number (ADR-0015); null =
+  // not given.
+  worldDay         Int?
+  title            String
+  // Formatted text (ADR-0016).
+  body             String?
+  visibleToPlayers Boolean  @default(true)
+
+  mentions sessionNoteMention[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([campaignId, playedOn])
+  @@index([adventureId])
+}
+
+// ADR-0026: derived from `sessionNote.body` on every save, one row per
+// distinct record link; never edited directly. `domain` is a
+// `RECORD_LINK_DOMAINS` value, stored data like the link's own attribute.
+model sessionNoteMention {
+  noteId   Int
+  note     sessionNote @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  domain   String
+  recordId Int
+
+  @@id([noteId, domain, recordId])
+  @@index([domain, recordId])
 }
 
 model scene {

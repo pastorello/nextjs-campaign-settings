@@ -51,7 +51,8 @@
         "compendium": "Compendium",
         "encounters": "Encounters and loot",
         "manage": "Management"
-      }
+      },
+      "diary": "Diary"
     },
     "dashboard": {
       "recentlyUpdated": "Recently updated",
@@ -293,6 +294,7 @@
       "wrongPassword": "The current password is not correct.",
       "lastActiveDm": "This is the last active DM: at least one must remain.",
       "campaignNotFound": "This campaign no longer exists.",
+      "sessionNoteNotFound": "This session note no longer exists.",
       "notAPlayer": "Only a player account can be part of a campaign.",
       "revealWrongSystem": "This campaign belongs to another game system.",
       "adventureNotFound": "This adventure no longer exists.",
@@ -1415,7 +1417,14 @@
       },
       "system": {
         "label": "Game system"
+      },
+      "notes": {
+        "label": "Campaign notes"
       }
+    },
+    "notes": {
+      "emptyTitle": "No notes yet",
+      "emptyDescription": "This campaign has no notes yet. Write down the open threads, ideas and reminders that belong to no adventure here: only you can see them."
     },
     "players": {
       "title": "Players",
@@ -1456,7 +1465,8 @@
       "label": "Campaign sections",
       "adventures": "Adventures",
       "calendar": "Calendar",
-      "players": "Players"
+      "players": "Players",
+      "notes": "Notes"
     }
   },
   "adventure": {
@@ -2925,6 +2935,52 @@
       "doneTitle": "Request sent",
       "doneBody": "If the address is not already in use, the account waits for a DM to activate it. You can sign in from then on.",
       "backToLogin": "Back to sign in"
+    }
+  },
+  "sessionNote": {
+    "fields": {
+      "playedOn": {
+        "label": "Date played"
+      },
+      "title": {
+        "label": "Title"
+      },
+      "worldDay": {
+        "label": "In-world day"
+      },
+      "adventureId": {
+        "label": "Adventure",
+        "noneOption": "No adventure"
+      },
+      "body": {
+        "label": "What happened"
+      },
+      "visibleToPlayers": {
+        "label": "Visible to players"
+      }
+    },
+    "form": {
+      "defaultTitle": "Session {number}",
+      "hasWorldDay": "Give the in-world day",
+      "createButton": "Add session",
+      "editButton": "Save session"
+    },
+    "list": {
+      "title": "Session diary",
+      "addButton": "New session",
+      "emptyTitle": "No sessions recorded",
+      "emptyDescription": "After each session, write down what happened at the table: who the party met, what they promised, which clue they missed.",
+      "hidden": "Hidden from players",
+      "open": "Read",
+      "close": "Close"
+    },
+    "diary": {
+      "title": "Diary",
+      "subtitle": "What happened at the table in {campaign}, most recent session first.",
+      "emptyTitle": "No sessions in the diary",
+      "emptyDescription": "When the DM writes up a session and shares it, you will find it here.",
+      "noCampaignTitle": "You are not in a campaign",
+      "noCampaignDescription": "The diary appears once the DM adds you to a campaign."
     }
   }
 }

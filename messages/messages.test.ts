@@ -41,6 +41,19 @@ function flattenFormTitleButtonEntries(
   );
 }
 
+/** Every `[key, value]` string leaf of a catalogue. */
+function flattenStringEntries(
+  value: unknown,
+  path: string[] = []
+): [string, string][] {
+  if (typeof value === "string") return [[path.join("."), value]];
+  if (typeof value !== "object" || value === null) return [];
+
+  return Object.entries(value).flatMap(([key, nested]) =>
+    flattenStringEntries(nested, [...path, key])
+  );
+}
+
 // A capitalised word that isn't a run of ALL CAPS (an acronym like "PNG",
 // which stays uppercase legitimately) — the Title Case pattern TD-142 flags.
 const TITLE_CASE_WORD = /^[A-Z][a-zàèéìòù]/;
@@ -132,4 +145,16 @@ describe("formatted-text toolbar names", () => {
       expect(overlaps).toEqual([]);
     }
   );
+
+  // Found by a browser QA sweep on 2026-12-17: the campaign's players tab
+  // told the DM "(SPEC-022)". Spec, debt and ADR ids are for the repo, not
+  // for the people using the app.
+  it("no message shows an internal spec, debt or ADR id", () => {
+    const leaks = [
+      ...flattenStringEntries(it_),
+      ...flattenStringEntries(en),
+    ].filter(([, text]) => /\b(SPEC|TD|ADR)-\d+/.test(text));
+
+    expect(leaks).toEqual([]);
+  });
 });

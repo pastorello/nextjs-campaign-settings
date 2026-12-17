@@ -1432,7 +1432,7 @@
     },
     "players": {
       "title": "Players",
-      "intro": "Who plays this campaign. They will see what you reveal to it (SPEC-022).",
+      "intro": "Who plays this campaign. They will see what you reveal to it.",
       "empty": "No players yet.",
       "candidate": "Account to add",
       "add": "Add to the campaign",

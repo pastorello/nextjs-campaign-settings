@@ -1432,7 +1432,7 @@
     },
     "players": {
       "title": "Giocatori",
-      "intro": "Chi gioca questa campagna. Vedranno ciò che le riveli (SPEC-022).",
+      "intro": "Chi gioca questa campagna. Vedranno ciò che le riveli.",
       "empty": "Nessun giocatore ancora.",
       "candidate": "Account da aggiungere",
       "add": "Aggiungi alla campagna",

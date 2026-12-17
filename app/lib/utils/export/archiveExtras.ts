@@ -104,6 +104,7 @@ export const PLACE_FIELDS = [
   "gridColumns",
   "gridScale",
   "imageId",
+  "searchAliases",
 ] as const;
 
 export const LANDMARK_FIELDS = [

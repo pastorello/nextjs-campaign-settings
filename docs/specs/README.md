@@ -87,3 +87,4 @@ feature.
 | 036 | [The campaign's current day](./036-campaign-current-day.md) | Shipped 2026-12-11 | 5 |
 | 037 | [Top-header navigation and the page structure from the design critique](./037-navigation-and-page-structure.md) | Shipped 2026-12-11 | 5 |
 | 038 | [The design-critique fixes SPEC-037 left](./038-remaining-design-critique-fixes.md) | Draft 2026-12-14 | 5 |
+| 040 | [The quick-reference panel](./040-quick-reference-panel.md) | Draft 2026-12-17 | 4 |

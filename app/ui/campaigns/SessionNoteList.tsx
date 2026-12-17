@@ -10,7 +10,7 @@ import type DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSyste
 import type { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
-import richTextToPlainText from "@/app/lib/utils/richText/richTextToPlainText";
+import richTextFirstLine from "@/app/lib/utils/richText/richTextFirstLine";
 import BaseButton from "@/app/ui/buttons/BaseButton";
 import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
 import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
@@ -38,16 +38,6 @@ interface SessionNoteListProps {
   systems: readonly DateSystem[];
   /** The system in-world days are read in; absent = none shown. */
   displaySystem?: DateSystem | undefined;
-}
-
-/** The first line of a body, for the list (§5.2.3); `null` = nothing. */
-function firstLine(body: string | null): string | null {
-  if (body === null) return null;
-  const line = richTextToPlainText(body)
-    .split("\n")
-    .map((part) => part.trim())
-    .find((part) => part !== "");
-  return line ?? null;
 }
 
 /**
@@ -159,7 +149,7 @@ export default function SessionNoteList({
           {notes.map((note) => {
             const isOpen = openIds.has(note.id);
             const adventure = adventureTitle(note.adventureId);
-            const preview = firstLine(note.body);
+            const preview = richTextFirstLine(note.body);
             return (
               <li
                 key={note.id}

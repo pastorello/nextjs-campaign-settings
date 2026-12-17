@@ -51,7 +51,8 @@
         "compendium": "Compendium",
         "encounters": "Encounters and loot",
         "manage": "Management"
-      }
+      },
+      "diary": "Diary"
     },
     "dashboard": {
       "recentlyUpdated": "Recently updated",
@@ -2972,6 +2973,14 @@
       "hidden": "Hidden from players",
       "open": "Read",
       "close": "Close"
+    },
+    "diary": {
+      "title": "Diary",
+      "subtitle": "What happened at the table in {campaign}, most recent session first.",
+      "emptyTitle": "No sessions in the diary",
+      "emptyDescription": "When the DM writes up a session and shares it, you will find it here.",
+      "noCampaignTitle": "You are not in a campaign",
+      "noCampaignDescription": "The diary appears once the DM adds you to a campaign."
     }
   }
 }

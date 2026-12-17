@@ -51,7 +51,8 @@
         "compendium": "Compendio",
         "encounters": "Incontri e bottino",
         "manage": "Gestione"
-      }
+      },
+      "diary": "Diario"
     },
     "dashboard": {
       "recentlyUpdated": "Modificati di recente",
@@ -2972,6 +2973,14 @@
       "hidden": "Nascosta ai giocatori",
       "open": "Leggi",
       "close": "Chiudi"
+    },
+    "diary": {
+      "title": "Diario",
+      "subtitle": "Cosa è successo al tavolo in {campaign}, dalla sessione più recente.",
+      "emptyTitle": "Nessuna sessione nel diario",
+      "emptyDescription": "Quando il master annota una sessione e la condivide, la trovi qui.",
+      "noCampaignTitle": "Non partecipi a nessuna campagna",
+      "noCampaignDescription": "Il diario appare quando il master ti aggiunge a una campagna."
     }
   }
 }

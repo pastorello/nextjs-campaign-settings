@@ -10,6 +10,8 @@ interface Faction {
   image?: RecordImageKeys | null;
   /** The campaigns this record is revealed to (SPEC-022 T6), when read. */
   revealedTo?: number[];
+  /** Other names, one per line (SPEC-041); `null` when there are none. */
+  searchAliases?: string | null;
 }
 
 export default Faction;

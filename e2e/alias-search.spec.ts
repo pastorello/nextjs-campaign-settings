@@ -9,6 +9,8 @@ import { deleteSpell, gotoSpellList } from "./helpers/spells";
  * real database: the unit suite proves each reader sends the alias clause,
  * this proves Postgres answers it. The spell is created through the form,
  * with its aliases, and removed afterwards.
+ *
+ * T5 — the same spell's expanded card shows its other names under the title.
  */
 
 // A name no seed or other spec uses, and aliases that share no word with it.
@@ -64,5 +66,22 @@ test.describe("alias search (SPEC-041 T3)", () => {
 
     await expect(page.getByRole("heading", { name: NAME })).toHaveCount(0);
     expect(await filteredCount(page)).toBe(0);
+  });
+
+  test('the expanded card shows "Noto anche come" (SPEC-041 T5)', async ({
+    page,
+  }) => {
+    await gotoSpellList(page, NAME);
+    const row = page.getByTestId("library-row").filter({
+      has: page.getByRole("heading", { name: NAME }),
+    });
+    await row.getByRole("button", { name: NAME }).click();
+
+    await expect(row.getByTestId("also-known-as")).toHaveText(
+      messages.common.fields.searchAliases.alsoKnownAs.replace(
+        "{aliases}",
+        "Fireball, Boule de feu"
+      )
+    );
   });
 });

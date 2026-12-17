@@ -20,6 +20,7 @@ export default function DhAncestryCardView({
   return (
     <HeritageCardView
       name={ancestry.name}
+      aliases={ancestry.searchAliases}
       image={ancestry.image}
       imageAlt={t("imageAlt", { name: ancestry.name })}
       testId="dh-ancestry-card-view"

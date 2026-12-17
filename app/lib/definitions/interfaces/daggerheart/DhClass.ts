@@ -18,6 +18,8 @@ interface DhClass {
   origin: string;
   /** Read beside the scalar fields for the inline editor; never written. */
   features?: DhClassFeature[];
+  /** Other names, one per line (SPEC-041); `null` when there are none. */
+  searchAliases?: string | null;
 }
 
 export default DhClass;

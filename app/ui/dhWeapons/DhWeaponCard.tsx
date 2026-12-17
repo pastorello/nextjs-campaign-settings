@@ -30,6 +30,7 @@ export default function DhWeaponCard({
   return (
     <StatBlockView
       name={weapon.name}
+      aliases={weapon.searchAliases}
       headerLine={t("dhWeapons.card.header", {
         tier: weapon.tier,
         slot: optionLabel(dhWeaponSlots, weapon.weaponSlot, t),

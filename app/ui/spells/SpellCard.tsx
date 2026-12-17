@@ -16,6 +16,7 @@ const SpellCard = (props: { cardItem: Spell }) => {
     <LibraryRow
       record={{ domain: "spells", id: props.cardItem.id }}
       pin={{ domain: PageType.Spell, id: props.cardItem.id }}
+      aliases={props.cardItem.searchAliases}
       name={String(props.cardItem[SpellMetaField.name])}
       nameSuffix={
         props.cardItem[SpellMetaField.ritual] == true && (

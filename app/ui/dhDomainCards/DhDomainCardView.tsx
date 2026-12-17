@@ -8,6 +8,7 @@ import DhDomainCardMetaField from "@/app/lib/definitions/enums/daggerheart/DhDom
 import DhDomainCard from "@/app/lib/definitions/interfaces/daggerheart/DhDomainCard";
 import DhDomainCardDomain from "@/app/lib/definitions/interfaces/daggerheart/DhDomainCardDomain";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
+import AlsoKnownAs from "../components/AlsoKnownAs";
 import RecordThumbnail from "../components/RecordThumbnail";
 
 interface DhDomainCardViewProps {
@@ -68,6 +69,7 @@ export default function DhDomainCardView({
         <Heading id={headingId} className="font-display text-lg font-bold">
           {card.name}
         </Heading>
+        <AlsoKnownAs aliases={card.searchAliases} />
         <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
           <div className="flex gap-1">
             <dt className="font-medium text-ink-muted">

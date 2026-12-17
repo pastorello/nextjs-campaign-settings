@@ -25,6 +25,8 @@ interface DhWeapon {
   imageId?: number | null;
   /** The image's storage keys, when the read included them. */
   image?: RecordImageKeys | null;
+  /** Other names, one per line (SPEC-041); `null` when there are none. */
+  searchAliases?: string | null;
 }
 
 export default DhWeapon;

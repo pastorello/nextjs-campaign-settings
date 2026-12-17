@@ -36,6 +36,8 @@ interface DhAdversary {
   /** Read beside the fields for the inline editors; never written. */
   experiences?: DhAdversaryExperience[];
   features?: DhAdversaryFeature[];
+  /** Other names, one per line (SPEC-041); `null` when there are none. */
+  searchAliases?: string | null;
 }
 
 export default DhAdversary;

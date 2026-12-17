@@ -35,6 +35,7 @@ const DeityCard = (props: {
     <LibraryRow
       record={{ domain: "deities", id: props.cardItem.id }}
       pin={{ domain: PageType.Deity, id: props.cardItem.id }}
+      aliases={props.cardItem.searchAliases}
       name={props.cardItem.name}
       image={props.cardItem.image}
       // The magic colour is the portrait's border, no longer the card's

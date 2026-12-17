@@ -36,6 +36,7 @@ export default function DhEnvironmentStatBlock({
   return (
     <StatBlockView
       name={environment.name}
+      aliases={environment.searchAliases}
       headerLine={t("dhEnvironments.statBlock.header", {
         tier: environment.tier,
         type,

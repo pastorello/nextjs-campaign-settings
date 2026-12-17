@@ -221,3 +221,38 @@ describe("DhClassPageView (SPEC-021 T6)", () => {
     ).toBeInTheDocument();
   });
 });
+
+describe("DhClassPageView: other names (SPEC-041 T5)", () => {
+  it("draws the class's, a subclass's and a card's aliases under their titles", () => {
+    const [subclass] = withSubclassAndCards.subclasses;
+    const [card, other] = withSubclassAndCards.cards;
+    render(
+      <DhClassPageView
+        system="daggerheart"
+        page={{
+          ...withSubclassAndCards,
+          dhClass: { ...basePage.dhClass, searchAliases: "Lampwright" },
+          subclasses: [{ ...subclass!, searchAliases: "Pane Keeper" }],
+          cards: [{ ...card!, searchAliases: "Lamp Stride" }, other!],
+        }}
+      />
+    );
+
+    const lines = screen
+      .getAllByTestId("also-known-as")
+      .map((line) => line.textContent);
+    expect(lines).toEqual([
+      "alsoKnownAs(Lampwright)",
+      "alsoKnownAs(Pane Keeper)",
+      "alsoKnownAs(Lamp Stride)",
+    ]);
+  });
+
+  it("draws no line, and no empty subtitle, for records without aliases", () => {
+    render(
+      <DhClassPageView page={withSubclassAndCards} system="daggerheart" />
+    );
+
+    expect(screen.queryByTestId("also-known-as")).not.toBeInTheDocument();
+  });
+});

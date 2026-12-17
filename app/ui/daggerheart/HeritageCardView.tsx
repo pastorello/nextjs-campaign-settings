@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from "react";
 
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
+import AlsoKnownAs from "../components/AlsoKnownAs";
 import RecordThumbnail from "../components/RecordThumbnail";
 
 export interface HeritageFeature {
@@ -25,6 +26,7 @@ export default function HeritageCardView({
   imageAlt,
   features,
   headingLevel = "h3",
+  aliases,
   testId,
   children,
 }: {
@@ -34,6 +36,8 @@ export default function HeritageCardView({
   features: HeritageFeature[];
   /** The name's heading level, to fit the page it sits on. */
   headingLevel?: "h2" | "h3" | "h4";
+  /** The record's other names, under the name (SPEC-041 §5.2). */
+  aliases?: string | null | undefined;
   testId: string;
   children?: ReactNode;
 }) {
@@ -48,12 +52,12 @@ export default function HeritageCardView({
     >
       <div className="flex items-center gap-3 bg-ink px-3 py-2 text-surface-raised">
         <RecordThumbnail image={image} name={imageAlt} />
-        <Heading
-          id={headingId}
-          className="min-w-0 flex-1 font-display text-lg font-bold"
-        >
-          {name}
-        </Heading>
+        <div className="min-w-0 flex-1">
+          <Heading id={headingId} className="font-display text-lg font-bold">
+            {name}
+          </Heading>
+          <AlsoKnownAs aliases={aliases} className="text-sm italic" />
+        </div>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4 text-sm">
         {children}

@@ -86,43 +86,48 @@ export default function QuickReferenceDrawer({
           </span>
         )}
       </button>
-      <Dialog
-        open={open}
-        onClose={close}
-        initialFocus={heading}
-        className="relative z-[1200]"
-      >
-        <DialogBackdrop className="fixed inset-0 bg-ink/40" />
-        <div className="fixed inset-0 flex justify-end">
-          <DialogPanel
-            data-testid="quick-reference-panel"
-            className="flex h-full w-full flex-col border-l border-rule bg-surface text-ink shadow-xl md:w-[28rem]"
-          >
-            <div className="flex flex-none items-center justify-between gap-4 border-b border-rule px-4 py-3">
-              <DialogTitle
-                ref={heading}
-                tabIndex={-1}
-                className="font-display text-xl font-bold focus:outline-none"
-              >
-                {t("title")}
-              </DialogTitle>
-              <button
-                type="button"
-                onClick={close}
-                aria-label={t("close")}
-                className="grid size-10 place-items-center rounded-md text-ink-muted hover:bg-surface-alt hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
-              >
-                <XMarkIcon aria-hidden="true" className="size-6" />
-              </button>
-            </div>
-            <div className="min-h-0 grow overflow-y-auto px-3 py-2">
-              <QuickReferenceClose value={close}>
-                {children}
-              </QuickReferenceClose>
-            </div>
-          </DialogPanel>
-        </div>
-      </Dialog>
+      {/* Mounted only while open, as `Modal` does: a closed Headless UI
+          Dialog left in the tree stopped another dialog from making the page
+          behind it inert (the map's reveal dialog, PR #517's CI). */}
+      {open && (
+        <Dialog
+          open
+          onClose={close}
+          initialFocus={heading}
+          className="relative z-[1200]"
+        >
+          <DialogBackdrop className="fixed inset-0 bg-ink/40" />
+          <div className="fixed inset-0 flex justify-end">
+            <DialogPanel
+              data-testid="quick-reference-panel"
+              className="flex h-full w-full flex-col border-l border-rule bg-surface text-ink shadow-xl md:w-[28rem]"
+            >
+              <div className="flex flex-none items-center justify-between gap-4 border-b border-rule px-4 py-3">
+                <DialogTitle
+                  ref={heading}
+                  tabIndex={-1}
+                  className="font-display text-xl font-bold focus:outline-none"
+                >
+                  {t("title")}
+                </DialogTitle>
+                <button
+                  type="button"
+                  onClick={close}
+                  aria-label={t("close")}
+                  className="grid size-10 place-items-center rounded-md text-ink-muted hover:bg-surface-alt hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
+                >
+                  <XMarkIcon aria-hidden="true" className="size-6" />
+                </button>
+              </div>
+              <div className="min-h-0 grow overflow-y-auto px-3 py-2">
+                <QuickReferenceClose value={close}>
+                  {children}
+                </QuickReferenceClose>
+              </div>
+            </DialogPanel>
+          </div>
+        </Dialog>
+      )}
     </>
   );
 }

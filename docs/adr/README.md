@@ -49,3 +49,4 @@ Do **not** write one for routine implementation choices, naming, or anything a c
 | [0023](./0023-lighthouse-ci-with-lhci.md)                       | Lighthouse in CI with `@lhci/cli`, signed in through Playwright         | Accepted | 2026-12-16 |
 | [0024](./0024-fflate-for-the-setting-archive.md)                | `fflate` writes and reads the setting archive                           | Accepted | 2026-12-16 |
 | [0025](./0025-parallel-sharded-ci-with-docs-only-skip.md)       | A parallel, sharded CI pipeline that skips documentation-only PRs       | Accepted | 2026-12-16 |
+| [0026](./0026-session-note-mentions-as-a-derived-table.md)      | Store a session note's mentions as a derived table, rewritten on save   | Accepted | 2026-12-17 |

@@ -23,7 +23,9 @@ const choose = () =>
     },
   });
 
-describe("ImportSettingForm (SPEC-033 T6)", () => {
+// The inner waits allow up to 10 s (two transitions at 5 s each) under the full
+// suite's load, so the test's own 5 s default timed out first in CI (#496).
+describe("ImportSettingForm (SPEC-033 T6)", { timeout: 15_000 }, () => {
   it("writes nothing until the DM confirms the summary, and sends the same file", async () => {
     const preview = vi.fn().mockResolvedValue({ ok: true, summary });
     const run = vi.fn().mockResolvedValue({ ok: true, summary });

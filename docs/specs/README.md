@@ -87,4 +87,5 @@ feature.
 | 036 | [The campaign's current day](./036-campaign-current-day.md) | Shipped 2026-12-11 | 5 |
 | 037 | [Top-header navigation and the page structure from the design critique](./037-navigation-and-page-structure.md) | Shipped 2026-12-11 | 5 |
 | 038 | [The design-critique fixes SPEC-037 left](./038-remaining-design-critique-fixes.md) | Draft 2026-12-14 | 5 |
+| 041 | [Search aliases](./041-search-aliases.md) | Agreed 2026-12-17 | 5 |
 | 042 | [Installable app and offline reading at the table](./042-pwa-and-offline.md) | Draft 2026-12-17 | 5 |

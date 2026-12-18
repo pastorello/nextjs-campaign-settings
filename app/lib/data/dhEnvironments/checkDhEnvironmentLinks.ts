@@ -1,3 +1,5 @@
+import "server-only";
+
 import fieldError from "@/app/lib/data/validation/fieldError";
 import prisma from "@/app/lib/connections/prisma";
 import DhEnvironmentMetaField from "@/app/lib/definitions/enums/daggerheart/DhEnvironmentMetaField";

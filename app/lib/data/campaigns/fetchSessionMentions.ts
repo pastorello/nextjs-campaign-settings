@@ -1,3 +1,5 @@
+import "server-only";
+
 import prisma from "@/app/lib/connections/prisma";
 import type RecordLinkDomain from "@/app/lib/definitions/types/RecordLinkDomain";
 import type SessionMentions from "@/app/lib/definitions/types/SessionMentions";

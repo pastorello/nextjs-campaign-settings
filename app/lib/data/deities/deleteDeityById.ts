@@ -1,3 +1,5 @@
+import "server-only";
+
 import deleteRecordImage from "@/app/lib/data/recordImages/deleteRecordImage";
 import deletePinsOf from "@/app/lib/data/pins/deletePinsOf";
 import PageType from "@/app/lib/definitions/types/PageType";

@@ -1,3 +1,5 @@
+import "server-only";
+
 import prisma from "@/app/lib/connections/prisma";
 import getVisibilityScope from "@/app/lib/data/visibility/getVisibilityScope";
 import fetchRevealedIds from "@/app/lib/data/visibility/fetchRevealedIds";

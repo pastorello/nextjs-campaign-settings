@@ -1,3 +1,5 @@
+import "server-only";
+
 import deletePinsOf from "@/app/lib/data/pins/deletePinsOf";
 import PageType from "@/app/lib/definitions/types/PageType";
 import prisma from "../../connections/prisma";

@@ -1,3 +1,5 @@
+import "server-only";
+
 import prisma from "@/app/lib/connections/prisma";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 import DhLootKind from "@/app/lib/definitions/enums/daggerheart/DhLootKind";

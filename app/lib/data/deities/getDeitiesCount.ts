@@ -1,3 +1,5 @@
+import "server-only";
+
 import PageType from "@/app/lib/definitions/types/PageType";
 import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
 import prisma from "../../connections/prisma";

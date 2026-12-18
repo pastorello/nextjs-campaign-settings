@@ -1,3 +1,5 @@
+import "server-only";
+
 import queryFields from "@/app/lib/config/queryFields";
 import PageType from "@/app/lib/definitions/types/PageType";
 import prisma from "../../connections/prisma";

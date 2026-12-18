@@ -1,3 +1,5 @@
+import "server-only";
+
 import requireDm from "@/app/lib/auth/requireDm";
 import prisma from "@/app/lib/connections/prisma";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";

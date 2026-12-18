@@ -1,3 +1,5 @@
+import "server-only";
+
 import prisma from "@/app/lib/connections/prisma";
 import { DEFAULT_ITEMS_PER_PAGE } from "@/app/lib/config/constants";
 import type { Prisma } from "@/generated/prisma/client";

@@ -28,7 +28,7 @@
     "lighthouse": "tsx scripts/lighthouse/login.ts && lhci collect && tsx scripts/lighthouse/checkFinalUrls.ts && lhci assert",
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build",
-    "db:import": "tsx --env-file-if-exists=.env app/seed/importLibrary.ts"
+    "db:import": "tsx --conditions=react-server --env-file-if-exists=.env app/seed/importLibrary.ts"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",
@@ -67,6 +67,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sanitize-html": "2.18.2",
+    "server-only": "^0.0.1",
     "sharp": "0.35.6",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.3",

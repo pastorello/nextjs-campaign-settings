@@ -1,3 +1,5 @@
+import "server-only";
+
 import type FieldErrorMessage from "@/app/lib/definitions/types/FieldErrorMessage";
 import fieldError from "@/app/lib/data/validation/fieldError";
 import prisma from "@/app/lib/connections/prisma";

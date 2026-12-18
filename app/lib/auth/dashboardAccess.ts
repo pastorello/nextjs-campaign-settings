@@ -1,3 +1,5 @@
+import "server-only";
+
 import prisma from "@/app/lib/connections/prisma";
 
 /** What an account may do with the dashboard (SPEC-022 T1). */

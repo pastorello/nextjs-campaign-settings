@@ -1,3 +1,5 @@
+import "server-only";
+
 import deleteRecordImage from "@/app/lib/data/recordImages/deleteRecordImage";
 import fieldError from "@/app/lib/data/validation/fieldError";
 import prisma from "../../connections/prisma";

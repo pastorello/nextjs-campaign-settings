@@ -189,6 +189,8 @@ app/ui/
                                  NextSessionCard (overview, SPEC-037 T5)
 ```
 
+**Target layout (2026-12-18, [ADR-0030](./adr/0030-components-by-family-features-by-domain.md), [SPEC-044](./specs/044-ui-kit-and-features.md)).** The tree above is being split: domain-free pieces move to `app/components/<family>/<Component>/` (`buttons`, `forms`, `cards`, `labels`, `images`, `icons`, `feedback`, `overlays`, `navigation`, `layout`, `data-display`, `typography`), everything that knows a domain to `app/features/<domain>/`, the header and navigation to `app/features/app-shell/`, and `EntityList`/`EntityLibrary`/`EntityForm`/`PageForm` with the metadata-driven inputs to `app/features/records/`. Lint forbids `components/` from importing `features/` or server code. Until SPEC-044 closes, both trees exist.
+
 ### ✅ Closed: the per-domain quartets were ~80% duplicated (TD-09)
 
 Each domain used to carry a near-identical `XxxCard` / `XxxList` / `XxxLibrary` / `XxxForm`. Three generic components replaced them, driven by declarations in `app/lib/config/` (`listConfig`, `formFields`): **`EntityList`** for the admin tables, **`EntityLibrary`** for the public card lists, **`EntityForm`** for the form shells — 444 lines of list code and four page-manager hooks (421 lines) deleted.

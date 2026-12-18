@@ -88,6 +88,7 @@ docker-compose up       # Postgres on :5432
 2. **Every mutation validates input.** Use the Zod `validator` already declared in the field's `PageMeta`. Never pass client data into `prisma.x.create({ data })` unvalidated. (See TD-02.)
 3. **No new `any`.** The count is **zero**, and `no-explicit-any` is an `error` as of TD-08 step 4 (2026-07-27) — the linter enforces this rule now rather than trusting you to. If you genuinely cannot type something, use `unknown` and narrow at the point of use; a single documented assertion beats an `any` that silently disables checking on everything it touches.
 4. **`app/ui/forms/` holds only generic form machinery** — today `PageForm.tsx`, `EntityForm.tsx`, `FormSection.tsx` (SPEC-037) and `inputs/`. Domain forms live in `app/ui/<domain>/`. Do not add a domain form to `app/ui/forms/` — that is how the duplicate `PngForm` / `SpellForm` pair got there in the first place. (`EntityForm` is the generic shell TD-09 extracted; the per-domain field _layout_ stays in `app/ui/<domain>/`, deliberately, because encoding a field arrangement as configuration would move CSS into data.)
+   **Moving, 2026-12-18 ([ADR-0030](./docs/adr/0030-components-by-family-features-by-domain.md), [SPEC-044](./docs/specs/044-ui-kit-and-features.md)):** `app/ui/` is being split into `app/components/<family>/` — UI that knows no domain, which may not import `app/features/`, server modules or Server Actions — and `app/features/<domain>/`. The rule above carries over: controls go in `app/components/forms/`, the metadata-driven form machinery in `app/features/records/forms/`, a domain's field layout in `app/features/<domain>/`. New components go straight into the new folders.
 5. **Never commit `.env`,** and never print secrets in output.
 6. **Do not run destructive database commands** (`prisma migrate reset`, `db push --force-reset`, `DROP`) without explicit confirmation in the conversation.
 7. **Do not upgrade `next` / `react` / `prisma` major versions** as a side effect of another task.
@@ -243,8 +244,10 @@ app/lib/utils/**              pure helpers and validators
 app/modules/maps/**           self-contained Leaflet module
 app/**/*.stories.tsx          a component's stories, beside it (ADR-0021)
 .storybook/**                 Storybook config, server-module stubs, mocks, fixtures
-app/ui/<domain>/**            ← live domain components
-app/ui/forms/inputs/**        metadata-driven form controls
+app/ui/<domain>/**            ← live domain components (moving to app/features/, SPEC-044)
+app/ui/forms/inputs/**        metadata-driven form controls (moving to app/components/forms/)
+app/components/<family>/**    domain-free UI kit, one folder per component (ADR-0030)
+app/features/<domain>/**      domain components, app shell, record list/form machinery (ADR-0030)
 prisma/schema.prisma          data model
 docs/**                       state, architecture, debt, testing, roadmap, ADRs, specs
 ```

@@ -102,6 +102,15 @@ jobs:
       - name: Check formatting
         run: pnpm format:check
 
+      # SPEC-044 T1: two ratchets that only go down — the duplicated-line
+      # share (`.jscpd.json`'s threshold) and the unused UI exports (knip's
+      # `--max-issues`). Lower the number in the same PR that removes some.
+      - name: Check duplicated code
+        run: pnpm check:dupes
+
+      - name: Check unused UI exports
+        run: pnpm check:unused
+
   # ---------------------------------------------------------------------------
   # Unit and integration tests against a real Postgres.
   # Mocking Prisma would test the mock, not the query. See docs/TESTING.md.

@@ -6,6 +6,8 @@ import { RAW_PALETTE_ALLOW_LIST } from "./eslint/rawPaletteAllowList.mjs";
 import { textSizeRule } from "./eslint/textSizeFloor.mjs";
 import { TEXT_SIZE_ALLOW_LIST } from "./eslint/textSizeAllowList.mjs";
 import storybook from "eslint-plugin-storybook";
+import betterTailwind from "eslint-plugin-better-tailwindcss";
+import { summaryPopupRule } from "./eslint/summaryPopupRule.mjs";
 
 const CLASS_RULE_FILES = ["app/**/*.{ts,tsx}", ".storybook/**/*.{ts,tsx}"];
 const VENDORED_MAP_PRIMITIVES = "app/modules/maps/components/ui/**";
@@ -150,17 +152,108 @@ export default tseslint.config(
         "error",
         ...rawPaletteRule.slice(1),
         ...textSizeRule.slice(1),
+        ...summaryPopupRule.slice(1),
       ],
     },
   },
   {
     files: TEXT_SIZE_ALLOW_LIST,
     ignores: [VENDORED_MAP_PRIMITIVES],
-    rules: { "no-restricted-syntax": rawPaletteRule },
+    rules: {
+      "no-restricted-syntax": [...rawPaletteRule, ...summaryPopupRule.slice(1)],
+    },
   },
   {
     files: RAW_PALETTE_ALLOW_LIST,
-    rules: { "no-restricted-syntax": textSizeRule },
+    rules: {
+      "no-restricted-syntax": [...textSizeRule, ...summaryPopupRule.slice(1)],
+    },
+  },
+
+  // SPEC-044 T1: the UI rules (R2–R7, layer boundaries, size). Every rule here
+  // is an error, and today's violations are listed in
+  // `eslint-suppressions.json` (ESLint's bulk suppressions). That file is the
+  // ratchet: a new violation fails, and so does a suppression that no longer
+  // matches anything, so each fix must prune it
+  // (`pnpm lint:prune`) and the count only goes down. SPEC-044 T23 deletes it.
+  {
+    files: ["app/**/*.{ts,tsx}"],
+    ignores: [VENDORED_MAP_PRIMITIVES, "app/modules/maps/components/map/**"],
+    plugins: { "better-tailwindcss": betterTailwind },
+    settings: {
+      "better-tailwindcss": { entryPoint: "app/ui/global.css" },
+    },
+    rules: {
+      "better-tailwindcss/enforce-canonical-classes": "error",
+      "better-tailwindcss/no-unknown-classes": "error",
+      "react/button-has-type": "error",
+      "jsx-a11y/no-static-element-interactions": "error",
+      "jsx-a11y/no-noninteractive-element-interactions": "error",
+      "jsx-a11y/no-noninteractive-tabindex": "error",
+      "jsx-a11y/interactive-supports-focus": "error",
+      "jsx-a11y/click-events-have-key-events": "error",
+      "jsx-a11y/role-has-required-aria-props": "error",
+    },
+  },
+  {
+    files: ["app/**/*.tsx"],
+    ignores: [
+      "**/*.stories.tsx",
+      "**/*.test.tsx",
+      VENDORED_MAP_PRIMITIVES,
+      "app/modules/maps/components/map/**",
+    ],
+    rules: {
+      "max-lines": [
+        "error",
+        { max: 150, skipBlankLines: true, skipComments: true },
+      ],
+      "max-lines-per-function": [
+        "error",
+        { max: 80, skipBlankLines: true, skipComments: true },
+      ],
+      "@typescript-eslint/naming-convention": [
+        "error",
+        {
+          selector: "typeProperty",
+          types: ["boolean"],
+          format: null,
+          prefix: ["is", "has", "can", "should"],
+          filter: {
+            regex:
+              "^(disabled|checked|required|open|multiple|readOnly|hidden|autoFocus|defaultChecked|defaultOpen|inert|draggable|ok)$",
+            match: false,
+          },
+        },
+      ],
+    },
+  },
+  // ADR-0030: the kit knows no domain and no server.
+  {
+    files: ["app/components/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/app/features/*", "@/app/features/**"],
+              message: "app/components may not import app/features (ADR-0030).",
+            },
+            {
+              group: [
+                "@/app/lib/data/**",
+                "@/app/lib/actions/**",
+                "@/app/lib/connections/**",
+                "@/auth",
+              ],
+              message:
+                "app/components may not import server modules or Server Actions (ADR-0030).",
+            },
+          ],
+        },
+      ],
+    },
   },
 
   // CSF rules for `*.stories.tsx` and `.storybook/main.ts` (ADR-0021): a story

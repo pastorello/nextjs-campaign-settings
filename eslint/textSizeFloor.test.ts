@@ -5,6 +5,7 @@ import { RAW_PALETTE_ALLOW_LIST } from "./rawPaletteAllowList.mjs";
 import { rawPaletteRule } from "./rawPaletteClasses.mjs";
 import { TEXT_SIZE_ALLOW_LIST } from "./textSizeAllowList.mjs";
 import { SMALL_TEXT_CLASS, textSizeRule } from "./textSizeFloor.mjs";
+import { summaryPopupRule } from "./summaryPopupRule.mjs";
 
 /**
  * SPEC-038 §5.1: the 14px text floor. The regex is tested on its own, then the
@@ -107,23 +108,32 @@ describe("the repo's ESLint config", () => {
 
   const palette = selectorsOf(rawPaletteRule);
   const textSize = selectorsOf(textSizeRule);
+  // SPEC-044 T1: every block also carries the summary-as-popup ban.
+  const summary = selectorsOf(summaryPopupRule);
 
   it("applies both rules to an ordinary app file", async () => {
     expect(await selectorsFor("app/ui/containers/DataCard.tsx")).toEqual([
       ...palette,
       ...textSize,
+      ...summary,
     ]);
   });
 
   it("applies only the text floor to a raw-palette allow-listed file", async () => {
-    expect(await selectorsFor(RAW_PALETTE_ALLOW_LIST[0]!)).toEqual(textSize);
+    expect(await selectorsFor(RAW_PALETTE_ALLOW_LIST[0]!)).toEqual([
+      ...textSize,
+      ...summary,
+    ]);
   });
 
   it("applies only the palette rule to a vendored, unrendered map file", async () => {
     const vendoredMapFile = TEXT_SIZE_ALLOW_LIST.find((path) =>
       path.startsWith("app/modules/maps/components/map/")
     );
-    expect(await selectorsFor(vendoredMapFile!)).toEqual(palette);
+    expect(await selectorsFor(vendoredMapFile!)).toEqual([
+      ...palette,
+      ...summary,
+    ]);
   });
 
   it("allow-lists only vendored map files", () => {

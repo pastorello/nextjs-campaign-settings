@@ -1,3 +1,5 @@
+import "server-only";
+
 import prisma from "@/app/lib/connections/prisma";
 import PageType from "@/app/lib/definitions/types/PageType";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";

@@ -1,3 +1,5 @@
+import "server-only";
+
 import prisma from "@/app/lib/connections/prisma";
 import StoredRecordImage from "@/app/lib/definitions/interfaces/images/StoredRecordImage";
 import ImageStore from "@/app/lib/storage/ImageStore";

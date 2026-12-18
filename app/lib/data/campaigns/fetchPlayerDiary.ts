@@ -1,3 +1,5 @@
+import "server-only";
+
 import prisma from "@/app/lib/connections/prisma";
 import getViewer from "@/app/lib/auth/getViewer";
 import type { ViewerCampaign } from "@/app/lib/auth/Viewer";

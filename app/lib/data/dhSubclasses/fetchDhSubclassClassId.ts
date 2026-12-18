@@ -1,3 +1,5 @@
+import "server-only";
+
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 import prisma from "../../connections/prisma";
 

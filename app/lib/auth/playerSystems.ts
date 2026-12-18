@@ -1,3 +1,5 @@
+import "server-only";
+
 import prisma from "@/app/lib/connections/prisma";
 import { activeCampaigns } from "@/app/lib/data/campaigns/activeCampaigns";
 import type GameSystem from "@/app/lib/definitions/GameSystem";

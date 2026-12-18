@@ -1,3 +1,5 @@
+import "server-only";
+
 import prisma from "../../connections/prisma";
 import toDatabaseError from "../../errors/toDatabaseError";
 import NotFoundError from "../../errors/NotFoundError";

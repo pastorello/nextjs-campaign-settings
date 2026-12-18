@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
@@ -8,7 +9,20 @@ export default defineConfig({
   // Reads the `@/*` alias straight from tsconfig.json, so the mapping never has
   // to be duplicated the way Jest's moduleNameMapper did. Native since Vite 7;
   // the vite-tsconfig-paths plugin is no longer needed.
-  resolve: { tsconfigPaths: true },
+  resolve: {
+    tsconfigPaths: true,
+    // `server-only` throws unless resolved under React's `react-server`
+    // condition, which Next sets for server bundles and Vitest does not.
+    // Unit tests import server modules directly, as a Server Component would.
+    alias: [
+      {
+        find: /^server-only$/,
+        replacement: fileURLToPath(
+          new URL("./node_modules/server-only/empty.js", import.meta.url)
+        ),
+      },
+    ],
+  },
   test: {
     // Two projects (ADR-0021). `pnpm test` runs `unit` only — jsdom, no
     // browser, nothing in the environment — exactly what it ran before

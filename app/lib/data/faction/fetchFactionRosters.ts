@@ -1,3 +1,5 @@
+import "server-only";
+
 import prisma from "../../connections/prisma";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 import getVisibilityScope from "@/app/lib/data/visibility/getVisibilityScope";

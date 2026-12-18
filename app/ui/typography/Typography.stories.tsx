@@ -3,7 +3,7 @@ import { expect } from "storybook/test";
 
 import PageHeader from "./PageHeader";
 import SectionTitle from "./SectionTitle";
-import BaseButton from "../buttons/BaseButton";
+import { ButtonLink } from "@/app/components/buttons/ButtonLink";
 
 /**
  * The two headings every page shares (TD-116): `PageHeader` is the page's one
@@ -52,7 +52,7 @@ export const PageWithSections: Story = {
 export const PageWithSubtitleAndActions: Story = {
   args: {
     subtitle: "Gli incantesimi del tuo mondo.",
-    actions: <BaseButton to="spells/new">Nuovo incantesimo</BaseButton>,
+    actions: <ButtonLink href="spells/new">Nuovo incantesimo</ButtonLink>,
   },
   play: async ({ canvas }) => {
     await expect(

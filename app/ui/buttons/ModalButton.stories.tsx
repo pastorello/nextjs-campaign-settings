@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, screen, within } from "storybook/test";
 
 import { frostBlade } from "@/.storybook/fixtures/spells";
-import ButtonVariant from "./BaseButton/ButtonVariant";
 import ModalButton from "./ModalButton";
 
 /**
@@ -33,7 +32,7 @@ export const EditSpell: Story = {
 export const DeleteConfirmation: Story = {
   args: {
     buttonLabel: "Elimina",
-    buttonVariant: ButtonVariant.danger,
+    buttonVariant: "danger",
     modalTitle: "Elimina «Lama di brina»",
     modalContent: "deleteform",
     componentProps: {},

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, fn, screen, userEvent, waitFor } from "storybook/test";
 
-import BaseButton from "../buttons/BaseButton";
+import { Button } from "@/app/components/buttons/Button";
 import Modal from "./Modal";
 
 /** The app's dialog (Headless UI), animated in and out with framer-motion. */
@@ -39,7 +39,7 @@ export const Controlled: Story = {
     const [isOpen, setIsOpen] = useState(false);
     return (
       <>
-        <BaseButton onClick={() => setIsOpen(true)}>Apri</BaseButton>
+        <Button onClick={() => setIsOpen(true)}>Apri</Button>
         <Modal {...args} isOpen={isOpen} setIsOpen={setIsOpen} />
       </>
     );

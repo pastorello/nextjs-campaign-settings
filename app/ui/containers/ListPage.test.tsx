@@ -23,11 +23,6 @@ vi.mock("../buttons/ResetSearchButton", () => ({
 vi.mock("../components/pagination", () => ({
   default: () => <div data-testid="pagination" />,
 }));
-vi.mock("../buttons/BaseButton", () => ({
-  default: ({ children }: { children: React.ReactNode }) => (
-    <button>{children}</button>
-  ),
-}));
 
 import { ListPage } from "./ListPage";
 

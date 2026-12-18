@@ -151,7 +151,7 @@ describe("getQuery", () => {
 
 **Hooks** — `renderHook` from Testing Library for `usePageManager`, `useFilterController`, `useMapControls`, `useMeasurement`, `usePOIManager`.
 
-**Components** — behaviour, not snapshots. Delete `dashboard-snapshot.tsx`: snapshot tests of markup break on every styling change and assert nothing meaningful. Test instead: `Select` opens and reports the chosen value; `PageForm` renders the controls its metadata declares; `pagination` disables at boundaries; `BaseButton` applies the right variant and disabled state.
+**Components** — behaviour, not snapshots. Delete `dashboard-snapshot.tsx`: snapshot tests of markup break on every styling change and assert nothing meaningful. Test instead: `Select` opens and reports the chosen value; `PageForm` renders the controls its metadata declares; `pagination` disables at boundaries; `Button` stays focusable while pending and never submits unless asked (`app/components/buttons`, SPEC-044).
 
 ### Integration — Vitest against a real Postgres
 

@@ -1,0 +1,122 @@
+# SPEC-044: A UI kit by family and features by domain
+
+- **Status:** Agreed
+- **Date:** 2026-12-18
+- **Phase:** 2 (quality, permanent)
+- **Related:** [ADR-0030](../adr/0030-components-by-family-features-by-domain.md), [ADR-0021](../adr/0021-storybook-for-ui-components.md), [ADR-0022](../adr/0022-semantic-colour-tokens-in-theme.md), SPEC-035, SPEC-037, SPEC-038
+
+---
+
+## 1. Problem
+
+The DM notices a handful of rough edges — a loading button that drops focus mid-save, a select that shows its first option as if it were chosen, a form error that only appears at the top of the page, controls smaller than a fingertip on a tablet. Behind them sits a structural cause: `app/ui/` mixes the reusable pieces (buttons, dialogs, fields) with thirty domain folders, so the same widget is written several times and a fix in one copy never reaches the others.
+
+An audit on 2026-12-18 (the [plan](https://claude.ai/artifact/EEUWvgA8eb3TpYFpADwBhe), approved by the DM the same day) found:
+
+| #   | Defect                                                                                               | Where                                          |
+| --- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| D1  | Every text input is submitted as `name="label"`; the `name`/`id` the registry passes are ignored     | `forms/inputs/TextInput.tsx`                   |
+| D2  | The modal paints two backdrops; its width classes sit on a wrapper that does not size the panel      | `components/Modal.tsx`                         |
+| D3  | `BaseButton` without `onClick` silently becomes `type="submit"`; its `type` prop is never read       | `buttons/BaseButton/index.tsx`                 |
+| D4  | A loading button becomes `disabled` and loses focus instead of staying focusable with `aria-busy`    | `buttons/BaseButton/index.tsx`                 |
+| D5  | `aria-pressed` on a link, which the link role does not allow                                         | `buttons/BaseButton/index.tsx`                 |
+| D6  | `<div>` inside `<button>`                                                                            | `BaseButton`, `Select` trigger                 |
+| D7  | An empty `Select` shows the first option's label                                                     | `forms/inputs/Select/index.tsx`                |
+| D8  | No field carries `aria-invalid` or `aria-describedby` to its own error                               | every `forms/inputs/*`                         |
+| D9  | The sign-in error is not announced                                                                   | `login-form.tsx`                               |
+| D10 | Targets below 44 px: buttons 32/40 px, inputs 32 px, the row "⋯" 36×40                               | `getCSSClasses.ts`, `TextInput`, `ActionsMenu` |
+| D11 | "Annulla" on the 18 create pages is a button calling `router.push()`, i.e. navigation without a link | `app/[locale]/dashboard/[system]/admin/*/new`  |
+
+## 2. Goal
+
+Every reusable piece of UI exists once, in `app/components/<family>/`, with lint rules that keep it that way; every domain component lives in `app/features/<domain>/`; D1–D11 are fixed.
+
+## 3. Non-goals
+
+- No visual redesign. SPEC-035's parchment direction stays; only control heights change (D10).
+- The metadata layer (ADR-0003) is not reopened. `PageMeta`, `PageType`, `pageMetaFields` and the per-type `controlComponents` registry stay; the registry's resolution code is split, not replaced.
+- `app/modules/maps/components/{map,ui}/**` (vendored, "unused is not dead") is out of scope.
+- `app/lib/definitions/**` keeps its names; the _Entity/Page/Item → record_ rename covers UI components only.
+- No Postgres column renames.
+
+## 4. User stories
+
+- As a DM on a tablet, I want every control large enough to tap so that I do not hit the neighbouring one.
+- As a DM using the keyboard, I want a saving button to keep focus and announce that it is busy.
+- As a DM who made a mistake in a form, I want the field itself to tell me what is wrong.
+
+## 5. Behaviour
+
+Copy, flows and accessible names stay as they are, except where a defect above changes them. Rules R1–R7 and the base-kit contract are those of the plan; the repository-specific choices, accepted by the DM on 2026-12-18:
+
+1. **Select.** Forms use a native `<select>` styled with `appearance: base-select` where the browser supports it; the headless UI Listbox remains only for multiple selection and grouped options. An empty value shows the placeholder (D7).
+2. **Comments.** No narrative or spec references in `app/components/**` (at most a one-line TSDoc). Rationale comments stay allowed in `app/features/**`.
+3. **Sizes.** Interactive controls are at least 44 px (`--control-height`); a large button is 56 px.
+4. **Icons.** One library, `lucide-react`; the hand-drawn `Icon` and `@heroicons/react` go.
+5. **Dialogs** are a native `<dialog>`; the header's account menu is a `popover="auto"` disclosure; row menus stay an ARIA menu.
+6. **Errors** show under their field (`aria-invalid`, `aria-describedby`) and in the summary at the top, whose entries link to the field.
+
+## 6. Data model changes
+
+None.
+
+## 7. Metadata changes
+
+None. `InputComponent`'s resolution of a `PageMeta` into control props moves into one resolver per control type (Split Phase); the declarations do not change.
+
+## 8. Acceptance criteria
+
+Per PR:
+
+- [ ] Behaviour unchanged except for the defect the PR names; existing tests green without changing what they check
+- [ ] Keyboard: Tab, Enter/Space, Esc, visible focus, focus returned to the opener, on every touched component
+- [ ] Zero axe violations in the touched stories
+- [ ] The lint baseline and the `jscpd` duplicate count do not rise, and reach zero in the migrated area
+- [ ] No client component imports a `server-only` module
+- [ ] Structure and behaviour in separate commits; the PR names the smells removed and the refactorings used
+- [ ] About 400 changed lines, renames excluded
+- [ ] Before/after screenshots at 1280 and 390 px for a visual change
+
+Overall:
+
+- [ ] D1–D11 each have a regression test
+- [ ] `app/ui/` no longer exists
+- [ ] The ratchet baseline file is deleted and every new rule is an error
+
+## 9. Implementation plan
+
+The folder mapping, the kit choices and the glossary are in [ADR-0030](../adr/0030-components-by-family-features-by-domain.md). Work goes from the most used flow outwards: record lists and cards, then forms, then the header, then the map.
+
+**Risks**
+
+- `appearance: base-select` is Chromium-only today; other browsers show the native control, which is accessible but plainer.
+- 171 `BaseButton` call sites: migrated by Parallel Change, never in one PR.
+- Moving ~250 files touches every import. Each move is a pure `git mv` commit so the diff shows no new logic.
+
+## 10. Task breakdown
+
+One PR each, merged before the next starts (AGENT_WORKFLOW).
+
+- [ ] **T0** — This spec, ADR-0030, CLAUDE.md rule 4 and "Where things live", ARCHITECTURE §4.
+- [ ] **T1** — Lint tooling at warn with a ratchet baseline: `eslint-plugin-better-tailwindcss`, stricter `jsx-a11y`, `react/button-has-type`, layer `no-restricted-imports`, `max-lines` 150/80, boolean naming, `jscpd`, `knip`.
+- [ ] **T2** — Canonical classes: `--fix` of class names only.
+- [ ] **T3** — `import "server-only"` in every Prisma module that is not a `"use server"` module.
+- [ ] **T4** — Characterisation tests for `BaseButton`, `Modal`, `TextInput`, `Select`, `PageForm`, `AccountMenu`.
+- [ ] **T5** — `buttons/Button`, `ButtonLink`, `DownloadLink` beside `BaseButton` (D3–D6, D10).
+- [ ] **T6–T8** — Migrate the button call sites, one area per PR.
+- [ ] **T9** — Remove `BaseButton`, `ButtonState`, `getCSSClasses`.
+- [ ] **T10** — `overlays/Dialog` on `<dialog>` (D2).
+- [ ] **T11** — Remove `ModalButton`'s switch: `EditRecordDialog` takes the form as children.
+- [ ] **T12** — `forms/Field` and the controls (D1, D7, D8); per-type resolvers.
+- [ ] **T13** — `FormActions` and `ConfirmDeleteForm` replace `PageForm`; one `FormErrorSummary`.
+- [ ] **T14** — One `NewRecordPage` for the 18 create pages; "Annulla" becomes a link (D11).
+- [ ] **T15** — `labels/Tag` with `tone`, `typography/Eyebrow`, the `focus-ring` utility.
+- [ ] **T16** — `overlays/DisclosureMenu` on `popover` for the account menu; hand-written outside-click handlers removed. Sign-in error announced (D9).
+- [ ] **T17** — One icon library.
+- [ ] **T18–T20** — Move the kit to `app/components/<family>/<Component>/` (renames only).
+- [ ] **T21–T22** — Move domains to `app/features/<domain>/` and the shell to `features/app-shell/` (renames only).
+- [ ] **T23** — Split `WorldMap.tsx` and `PlacePopover.tsx`; delete the baseline; every rule an error.
+
+## 11. Outcome
+
+_Fill in at close._

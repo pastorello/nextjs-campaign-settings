@@ -12,11 +12,9 @@ import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors";
 import Modal from "@/app/ui/components/Modal";
 import PageForm from "@/app/ui/forms/PageForm";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 
 import DateSystemForm from "./DateSystemForm";
+import { Button } from "@/app/components/buttons/Button";
 
 interface DateSystemsPanelProps {
   /** Every date system, universal first, as `fetchDateSystems` returns them. */
@@ -160,29 +158,20 @@ export default function DateSystemsPanel({ systems }: DateSystemsPanelProps) {
         </div>
         <div className="flex items-center gap-1">
           {!system.isDefault && (
-            <BaseButton
+            <Button
               onClick={() => void handleSetDefault(system)}
-              size={ButtonSize.small}
-              variant={ButtonVariant.secondary}
+              variant="secondary"
             >
               {t("calendar.systems.setDefaultButton")}
-            </BaseButton>
+            </Button>
           )}
-          <BaseButton
-            onClick={() => setEditingId(system.id)}
-            size={ButtonSize.small}
-            variant={ButtonVariant.secondary}
-          >
+          <Button onClick={() => setEditingId(system.id)} variant="secondary">
             {t("common.table.edit")}
-          </BaseButton>
+          </Button>
           {!system.isUniversal && !system.isDefault && (
-            <BaseButton
-              onClick={() => setPendingDelete(system)}
-              size={ButtonSize.small}
-              variant={ButtonVariant.danger}
-            >
+            <Button onClick={() => setPendingDelete(system)} variant="danger">
               {t("common.form.delete")}
-            </BaseButton>
+            </Button>
           )}
         </div>
       </li>
@@ -210,9 +199,9 @@ export default function DateSystemsPanel({ systems }: DateSystemsPanelProps) {
           />
         </div>
       ) : (
-        <BaseButton onClick={() => setIsAdding(true)} size={ButtonSize.small}>
+        <Button onClick={() => setIsAdding(true)}>
           {t("calendar.systems.addButton")}
-        </BaseButton>
+        </Button>
       )}
 
       {pendingDelete && (

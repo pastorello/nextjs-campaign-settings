@@ -48,8 +48,7 @@ import ImageInput from "@/app/ui/forms/inputs/ImageInput";
 import zoneMeta from "@/app/lib/config/geography/zoneMeta";
 import ZoneMetaField from "@/app/lib/definitions/enums/geography/ZoneMetaField";
 import ClientResolvedRecordLinks from "@/app/ui/richText/ClientResolvedRecordLinks";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+import { Button } from "@/app/components/buttons/Button";
 
 /**
  * A navigable place (`region`, `plane`, `city`, `dungeon`) under the current
@@ -1276,18 +1275,15 @@ export const MapPOIPanel = memo(function MapPOIPanel({
         size="small"
       >
         <div className="flex justify-end gap-2">
-          <BaseButton
-            variant={ButtonVariant.neutral}
+          <Button
+            variant="neutral"
             onClick={() => setIsClearAllConfirmOpen(false)}
           >
             {t("geography.poiPanel.clearAllConfirm.cancel")}
-          </BaseButton>
-          <BaseButton
-            variant={ButtonVariant.danger}
-            onClick={handleConfirmClearAll}
-          >
+          </Button>
+          <Button variant="danger" onClick={handleConfirmClearAll}>
             {t("geography.poiPanel.clearAllConfirm.confirm")}
-          </BaseButton>
+          </Button>
         </div>
       </Modal>
     </div>

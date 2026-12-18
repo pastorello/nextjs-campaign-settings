@@ -16,9 +16,7 @@ import Modal from "@/app/ui/components/Modal";
 import FormLabel from "@/app/ui/forms/inputs/FormLabel";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+import { Button } from "@/app/components/buttons/Button";
 
 interface MapGridConfigPanelProps {
   placeId: number;
@@ -186,18 +184,12 @@ export default function MapGridConfigPanel({
           </span>
         </p>
         <div className="flex justify-end gap-2">
-          <BaseButton
-            buttonState={isSaving ? ButtonState.Loading : ButtonState.Default}
-          >
+          <Button type="submit" isPending={isSaving}>
             {tPanel("save")}
-          </BaseButton>
-          <BaseButton
-            onClick={onClose}
-            variant={ButtonVariant.secondary}
-            buttonState={isSaving ? ButtonState.Disabled : ButtonState.Default}
-          >
+          </Button>
+          <Button onClick={onClose} variant="secondary" disabled={isSaving}>
             {t("common.form.cancel")}
-          </BaseButton>
+          </Button>
         </div>
       </form>
     </Modal>

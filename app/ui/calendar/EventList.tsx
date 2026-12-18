@@ -11,9 +11,7 @@ import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
 import PageForm from "@/app/ui/forms/PageForm";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+import { Button } from "@/app/components/buttons/Button";
 
 /** What the list needs of an item: where it sorts, and a name to confirm. */
 interface ListedEvent {
@@ -97,9 +95,7 @@ export default function EventList<Event extends ListedEvent>({
   return (
     <div className="mt-6">
       <div className="mb-4 flex justify-end">
-        <BaseButton onClick={() => setIsAdding(true)} size={ButtonSize.small}>
-          {addLabel}
-        </BaseButton>
+        <Button onClick={() => setIsAdding(true)}>{addLabel}</Button>
       </div>
 
       {isAdding && (
@@ -145,20 +141,18 @@ export default function EventList<Event extends ListedEvent>({
                             {renderDetails(event)}
                             {isEditable(event) && (
                               <div className="flex items-center gap-1">
-                                <BaseButton
+                                <Button
                                   onClick={() => setEditingKey(key)}
-                                  size={ButtonSize.small}
-                                  variant={ButtonVariant.secondary}
+                                  variant="secondary"
                                 >
                                   {t("common.table.edit")}
-                                </BaseButton>
-                                <BaseButton
+                                </Button>
+                                <Button
                                   onClick={() => setPendingDelete(event)}
-                                  size={ButtonSize.small}
-                                  variant={ButtonVariant.danger}
+                                  variant="danger"
                                 >
                                   {t("common.form.delete")}
-                                </BaseButton>
+                                </Button>
                               </div>
                             )}
                           </div>

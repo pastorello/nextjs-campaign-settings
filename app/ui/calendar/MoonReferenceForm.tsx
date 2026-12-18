@@ -11,10 +11,8 @@ import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
 import Modal from "@/app/ui/components/Modal";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
 import WorldDateInput from "./WorldDateInput";
+import { Button } from "@/app/components/buttons/Button";
 
 interface MoonReferenceFormProps {
   systems: readonly DateSystem[];
@@ -73,26 +71,24 @@ export default function MoonReferenceForm({
     void save(value.universalDay);
   }
 
-  const idle = isSaving ? ButtonState.Disabled : ButtonState.Default;
-
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <BaseButton
+        <Button
           onClick={() => setIsDialogOpen(true)}
-          variant={ButtonVariant.secondary}
-          buttonState={idle}
+          variant="secondary"
+          disabled={isSaving}
         >
           {t("calendar.setDateButton")}
-        </BaseButton>
+        </Button>
         {moonNewMoonDay !== null && (
-          <BaseButton
+          <Button
             onClick={() => void save(null)}
-            variant={ButtonVariant.secondary}
-            buttonState={idle}
+            variant="secondary"
+            disabled={isSaving}
           >
             {t("calendar.moon.clearButton")}
-          </BaseButton>
+          </Button>
         )}
       </div>
       <Modal
@@ -121,20 +117,16 @@ export default function MoonReferenceForm({
             initialSystemId={displaySystemId}
           />
           <div className="flex justify-end gap-2">
-            <BaseButton onClick={closeDialog} variant={ButtonVariant.neutral}>
+            <Button onClick={closeDialog} variant="neutral">
               {t("common.form.cancel")}
-            </BaseButton>
-            <BaseButton
-              buttonState={
-                isSaving
-                  ? ButtonState.Loading
-                  : value.universalDay === null
-                    ? ButtonState.Disabled
-                    : ButtonState.Default
-              }
+            </Button>
+            <Button
+              type="submit"
+              disabled={value.universalDay === null}
+              isPending={isSaving}
             >
               {t("common.form.save")}
-            </BaseButton>
+            </Button>
           </div>
         </form>
       </Modal>

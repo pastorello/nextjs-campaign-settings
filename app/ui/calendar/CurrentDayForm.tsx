@@ -10,12 +10,10 @@ import setCampaignCurrentDay from "@/app/lib/data/calendar/setCampaignCurrentDay
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
 import Modal from "@/app/ui/components/Modal";
 import WorldDate from "./WorldDate";
 import WorldDateInput from "./WorldDateInput";
+import { Button } from "@/app/components/buttons/Button";
 
 interface CurrentDayFormProps {
   campaignId: number;
@@ -81,8 +79,6 @@ export default function CurrentDayForm({
     void save(value.universalDay);
   }
 
-  const idle = isSaving ? ButtonState.Disabled : ButtonState.Default;
-
   return (
     <section
       className="mt-4 rounded-md border border-rule bg-surface-raised p-3"
@@ -101,29 +97,29 @@ export default function CurrentDayForm({
         )}
       </p>
       <div className="flex flex-wrap gap-2">
-        <BaseButton
+        <Button
           onClick={() => setIsDialogOpen(true)}
-          variant={ButtonVariant.secondary}
-          buttonState={idle}
+          variant="secondary"
+          disabled={isSaving}
         >
           {t("calendar.setDateButton")}
-        </BaseButton>
+        </Button>
         {currentDay !== null && (
           <>
-            <BaseButton
+            <Button
               onClick={() => void save(currentDay + 1)}
-              variant={ButtonVariant.secondary}
-              buttonState={idle}
+              variant="secondary"
+              disabled={isSaving}
             >
               {t("calendar.campaign.today.advanceButton")}
-            </BaseButton>
-            <BaseButton
+            </Button>
+            <Button
               onClick={() => void save(null)}
-              variant={ButtonVariant.secondary}
-              buttonState={idle}
+              variant="secondary"
+              disabled={isSaving}
             >
               {t("calendar.campaign.today.clearButton")}
-            </BaseButton>
+            </Button>
           </>
         )}
       </div>
@@ -153,20 +149,16 @@ export default function CurrentDayForm({
             initialSystemId={displaySystem.id}
           />
           <div className="flex flex-wrap justify-end gap-2">
-            <BaseButton onClick={closeDialog} variant={ButtonVariant.neutral}>
+            <Button onClick={closeDialog} variant="neutral">
               {t("common.form.cancel")}
-            </BaseButton>
-            <BaseButton
-              buttonState={
-                isSaving
-                  ? ButtonState.Loading
-                  : value.universalDay === null
-                    ? ButtonState.Disabled
-                    : ButtonState.Default
-              }
+            </Button>
+            <Button
+              type="submit"
+              disabled={value.universalDay === null}
+              isPending={isSaving}
             >
               {t("common.form.save")}
-            </BaseButton>
+            </Button>
           </div>
         </form>
       </Modal>

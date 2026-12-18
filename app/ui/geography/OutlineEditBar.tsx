@@ -1,9 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+import { Button } from "@/app/components/buttons/Button";
 
 /**
  * The bar over the map while an area's outline is being edited (SPEC-024
@@ -32,10 +30,10 @@ export default function OutlineEditBar({
         <span className="font-semibold">{title}</span> — {t("hint")}
       </p>
       <div className="flex shrink-0 gap-2">
-        <BaseButton variant={ButtonVariant.neutral} onClick={onCancel}>
+        <Button variant="neutral" onClick={onCancel}>
           {t("cancel")}
-        </BaseButton>
-        <BaseButton onClick={onSave}>{t("save")}</BaseButton>
+        </Button>
+        <Button onClick={onSave}>{t("save")}</Button>
       </div>
     </div>
   );

@@ -5,11 +5,9 @@ import { useTranslations } from "next-intl";
 
 import { daylightPeriodOf } from "@/app/lib/calendar/daylightPeriodOf";
 import { formatWorldDate } from "@/app/lib/calendar/formatWorldDate";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import Modal from "@/app/ui/components/Modal";
 import TodayPanel, { TodayPanelProps } from "./TodayPanel";
+import { Button } from "@/app/components/buttons/Button";
 
 /**
  * The campaign page's current day (SPEC-036 §5.1): a card that shows the
@@ -56,13 +54,9 @@ export default function TodayWidget(props: TodayPanelProps) {
           </>
         )}
       </div>
-      <BaseButton
-        variant={ButtonVariant.secondary}
-        size={ButtonSize.small}
-        onClick={() => setIsOpen(true)}
-      >
+      <Button variant="secondary" onClick={() => setIsOpen(true)}>
         {t("card.openButton")}
-      </BaseButton>
+      </Button>
       <Modal isOpen={isOpen} setIsOpen={setIsOpen} title={t("title")}>
         <TodayPanel {...props} />
       </Modal>

@@ -18,11 +18,9 @@ import LinkedRow from "@/app/lib/definitions/interfaces/calendar/LinkedRow";
 import resolveFieldErrors from "@/app/lib/utils/i18n/resolveFieldErrors";
 import Select from "@/app/ui/forms/inputs/Select";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
 import { draftFromEvent, draftToInput } from "./calendarEventDraft";
 import CalendarEventFields from "./CalendarEventFields";
+import { Button } from "@/app/components/buttons/Button";
 
 /** The adventures and scenes an event may name — the campaign's own. */
 export interface CampaignEventOwnerOptions {
@@ -157,20 +155,14 @@ export default function CampaignEventForm({
         />
       </div>
       <div className="flex justify-end gap-2">
-        <BaseButton
-          buttonState={isSaving ? ButtonState.Loading : ButtonState.Default}
-        >
+        <Button type="submit" isPending={isSaving}>
           {isEditMode
             ? t("calendar.event.form.editButton")
             : t("calendar.event.form.createButton")}
-        </BaseButton>
-        <BaseButton
-          onClick={onCancel}
-          variant={ButtonVariant.secondary}
-          buttonState={isSaving ? ButtonState.Disabled : ButtonState.Default}
-        >
+        </Button>
+        <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
           {t("common.form.cancel")}
-        </BaseButton>
+        </Button>
       </div>
     </form>
   );

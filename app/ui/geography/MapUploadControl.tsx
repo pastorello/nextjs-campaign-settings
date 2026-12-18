@@ -7,9 +7,7 @@ import updateZoneMap from "@/app/lib/data/maps/updateZoneMap";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
 import FileDropZone from "@/app/ui/forms/inputs/FileDropZone";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+import { Button } from "@/app/components/buttons/Button";
 
 interface MapUploadControlProps {
   placeId: number;
@@ -121,15 +119,13 @@ export default function MapUploadControl({
             onFile={setFile}
             fileName={file?.name}
           />
-          <BaseButton
+          <Button
             onClick={handleSubmitClick}
-            buttonState={
-              isSubmitting ? ButtonState.Loading : ButtonState.Default
-            }
-            variant={hasMap ? ButtonVariant.secondary : ButtonVariant.primary}
+            variant={hasMap ? "secondary" : "primary"}
+            isPending={isSubmitting}
           >
             {hasMap ? t("replaceSubmit") : t("uploadSubmit")}
-          </BaseButton>
+          </Button>
         </div>
       </Modal>
 
@@ -141,24 +137,19 @@ export default function MapUploadControl({
         size="small"
       >
         <div className="flex justify-end gap-2">
-          <BaseButton
-            variant={ButtonVariant.neutral}
-            onClick={() => setIsConfirmOpen(false)}
-          >
+          <Button variant="neutral" onClick={() => setIsConfirmOpen(false)}>
             {t("confirmReplaceCancel")}
-          </BaseButton>
-          <BaseButton
-            variant={ButtonVariant.danger}
-            buttonState={
-              isSubmitting ? ButtonState.Loading : ButtonState.Default
-            }
+          </Button>
+          <Button
+            variant="danger"
             onClick={() => {
               setIsConfirmOpen(false);
               void submit();
             }}
+            isPending={isSubmitting}
           >
             {t("confirmReplaceConfirm")}
-          </BaseButton>
+          </Button>
         </div>
       </Modal>
     </>

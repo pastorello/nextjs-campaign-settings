@@ -8,8 +8,7 @@ import { useRouter } from "@/i18n/navigation";
 import createRootPlace from "@/app/lib/data/maps/createRootPlace";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
 import FileDropZone from "@/app/ui/forms/inputs/FileDropZone";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
+import { Button } from "@/app/components/buttons/Button";
 
 /**
  * "Name your world and upload its map" — the one action an empty
@@ -95,11 +94,9 @@ export default function CreateWorldForm() {
         )}
       </div>
 
-      <BaseButton
-        buttonState={submitting ? ButtonState.Loading : ButtonState.Default}
-      >
+      <Button type="submit" isPending={submitting}>
         {t("form.submit")}
-      </BaseButton>
+      </Button>
     </form>
   );
 }

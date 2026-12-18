@@ -18,9 +18,7 @@ import Select from "@/app/ui/forms/inputs/Select";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
+import { Button } from "@/app/components/buttons/Button";
 
 interface CampaignFormProps {
   campaign?: Campaign | undefined;
@@ -123,21 +121,15 @@ export default function CampaignForm({
         />
       )}
       <div className="flex justify-end gap-2">
-        <BaseButton
-          buttonState={isSaving ? ButtonState.Loading : ButtonState.Default}
-        >
+        <Button type="submit" isPending={isSaving}>
           {isEditMode
             ? t("campaign.form.editButton")
             : t("campaign.form.createButton")}
-        </BaseButton>
+        </Button>
         {onCancel && (
-          <BaseButton
-            onClick={onCancel}
-            variant={ButtonVariant.secondary}
-            buttonState={isSaving ? ButtonState.Disabled : ButtonState.Default}
-          >
+          <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
             {t("common.form.cancel")}
-          </BaseButton>
+          </Button>
         )}
       </div>
     </form>

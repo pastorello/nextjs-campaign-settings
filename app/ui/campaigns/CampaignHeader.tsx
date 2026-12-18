@@ -7,12 +7,10 @@ import campaignMeta from "@/app/lib/config/campaigns/campaignMeta";
 import CampaignMetaField from "@/app/lib/definitions/enums/campaign/CampaignMetaField";
 import Campaign from "@/app/lib/definitions/interfaces/campaign/Campaign";
 import PageHeader from "@/app/ui/typography/PageHeader";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 
 import CampaignForm from "./CampaignForm";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
+import { Button } from "@/app/components/buttons/Button";
 
 interface CampaignHeaderProps {
   campaign: Campaign;
@@ -42,13 +40,9 @@ export default function CampaignHeader({ campaign }: CampaignHeaderProps) {
       <PageHeader
         className="mb-2"
         actions={
-          <BaseButton
-            onClick={() => setIsEditing(true)}
-            size={ButtonSize.small}
-            variant={ButtonVariant.secondary}
-          >
+          <Button onClick={() => setIsEditing(true)} variant="secondary">
             {t("common.table.edit")}
-          </BaseButton>
+          </Button>
         }
       >
         {campaign.title}

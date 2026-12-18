@@ -11,14 +11,12 @@ import AdventureMetaField from "@/app/lib/definitions/enums/campaign/AdventureMe
 import Adventure from "@/app/lib/definitions/interfaces/campaign/Adventure";
 import { CurrencyUnit } from "@/app/lib/utils/currency/convertCurrency";
 import PageHeader from "@/app/ui/typography/PageHeader";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 
 import AdventureInfoForm from "./AdventureInfoForm";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
 import tierOfLevel from "@/app/lib/utils/daggerheart/tierOfLevel";
+import { Button } from "@/app/components/buttons/Button";
 
 interface AdventureHeaderProps {
   adventure: Adventure;
@@ -72,13 +70,9 @@ export default function AdventureHeader({
       <PageHeader
         className="mb-2"
         actions={
-          <BaseButton
-            onClick={() => setIsEditing(true)}
-            size={ButtonSize.small}
-            variant={ButtonVariant.secondary}
-          >
+          <Button onClick={() => setIsEditing(true)} variant="secondary">
             {t("common.table.edit")}
-          </BaseButton>
+          </Button>
         }
       >
         {adventure.title}

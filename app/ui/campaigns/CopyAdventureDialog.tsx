@@ -9,11 +9,9 @@ import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors"
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { useRouter } from "@/i18n/navigation";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import Modal from "@/app/ui/components/Modal";
 import Select from "@/app/ui/forms/inputs/Select";
+import { Button } from "@/app/components/buttons/Button";
 
 const STANDALONE = "standalone";
 
@@ -101,20 +99,15 @@ export default function CopyAdventureDialog({
         />
       )}
       <div className="mt-4 flex justify-end gap-2">
-        <BaseButton
-          onClick={onClose}
-          size={ButtonSize.small}
-          variant={ButtonVariant.secondary}
-        >
+        <Button onClick={onClose} variant="secondary">
           {tRoot("common.form.cancel")}
-        </BaseButton>
-        <BaseButton
+        </Button>
+        <Button
           onClick={() => void submit()}
           disabled={busy || options.length === 0}
-          size={ButtonSize.small}
         >
           {busy ? t("copying") : t("confirm")}
-        </BaseButton>
+        </Button>
       </div>
     </Modal>
   );

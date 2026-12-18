@@ -11,9 +11,7 @@ import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors"
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { useRouter } from "@/i18n/navigation";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+import { Button } from "@/app/components/buttons/Button";
 
 interface CampaignActionsProps {
   campaignId: number;
@@ -84,22 +82,12 @@ export default function CampaignActions({
 
   return (
     <div className="flex gap-2">
-      <BaseButton
-        onClick={() => void copy()}
-        disabled={busy}
-        size={ButtonSize.small}
-        variant={ButtonVariant.secondary}
-      >
+      <Button onClick={() => void copy()} variant="secondary" disabled={busy}>
         {tCopy("campaignButton")}
-      </BaseButton>
-      <BaseButton
-        onClick={() => void toggle()}
-        disabled={busy}
-        size={ButtonSize.small}
-        variant={ButtonVariant.secondary}
-      >
+      </Button>
+      <Button onClick={() => void toggle()} variant="secondary" disabled={busy}>
         {archived ? t("restore") : t("archive")}
-      </BaseButton>
+      </Button>
     </div>
   );
 }

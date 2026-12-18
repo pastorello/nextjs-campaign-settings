@@ -7,12 +7,10 @@ import type SessionNote from "@/app/lib/definitions/interfaces/campaign/SessionN
 import type DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import richTextFirstLine from "@/app/lib/utils/richText/richTextFirstLine";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import EmptyState from "@/app/ui/components/EmptyState";
 import Pagination from "@/app/ui/components/pagination";
 import WorldDate from "@/app/ui/calendar/WorldDate";
+import { Button } from "@/app/components/buttons/Button";
 
 interface PlayerDiaryProps {
   /** One page of the shared entries, newest first (`fetchPlayerDiary`). */
@@ -110,15 +108,14 @@ export default function PlayerDiary({
                     </h2>
                   </div>
                   {note.body !== null && (
-                    <BaseButton
+                    <Button
                       onClick={() => toggleOpen(note.id)}
-                      size={ButtonSize.small}
-                      variant={ButtonVariant.secondary}
+                      variant="secondary"
                     >
                       {isOpen
                         ? t("sessionNote.list.close")
                         : t("sessionNote.list.open")}
-                    </BaseButton>
+                    </Button>
                   )}
                 </div>
                 {isOpen && note.body !== null ? (

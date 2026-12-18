@@ -16,15 +16,14 @@ import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
 import PageForm from "@/app/ui/forms/PageForm";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import IconType from "@/app/ui/buttons/BaseButton/IconType";
 
 import LootForm, { DhEquipmentOptions } from "./LootForm";
 import { formatGold } from "@/app/lib/utils/daggerheart/gold";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
 import CheckOffControl from "./CheckOffControl";
+import { Button } from "@/app/components/buttons/Button";
+import Icon from "@/app/ui/components/Icon";
 
 interface LootListProps {
   /** SPEC-030 T4: Daggerheart rows hold gold and SPEC-029's equipment. */
@@ -120,9 +119,9 @@ export default function LootList({
         <h4 className="font-display text-sm font-semibold">
           {t("loot.list.title")}
         </h4>
-        <BaseButton onClick={() => setIsAdding(true)} size={ButtonSize.small}>
+        <Button onClick={() => setIsAdding(true)}>
           {t("loot.list.addButton")}
-        </BaseButton>
+        </Button>
       </div>
 
       {isAdding && (
@@ -207,40 +206,40 @@ export default function LootList({
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-1">
-                  <BaseButton
+                  <Button
                     onClick={() => void moveLoot(index, -1)}
+                    variant="secondary"
+                    aria-label={t("loot.list.moveUp", {
+                      description: row.description,
+                    })}
                     disabled={index === 0}
-                    size={ButtonSize.small}
-                    variant={ButtonVariant.secondary}
-                    icon={IconType.chevronUp}
-                    ariaLabel={t("loot.list.moveUp", {
-                      description: row.description,
-                    })}
-                  />
-                  <BaseButton
+                    size="icon"
+                  >
+                    <Icon iconType={IconType.chevronUp} />
+                  </Button>
+                  <Button
                     onClick={() => void moveLoot(index, 1)}
-                    disabled={index === loot.length - 1}
-                    size={ButtonSize.small}
-                    variant={ButtonVariant.secondary}
-                    icon={IconType.chevronDown}
-                    ariaLabel={t("loot.list.moveDown", {
+                    variant="secondary"
+                    aria-label={t("loot.list.moveDown", {
                       description: row.description,
                     })}
-                  />
-                  <BaseButton
+                    disabled={index === loot.length - 1}
+                    size="icon"
+                  >
+                    <Icon iconType={IconType.chevronDown} />
+                  </Button>
+                  <Button
                     onClick={() => setEditingId(row.id)}
-                    size={ButtonSize.small}
-                    variant={ButtonVariant.secondary}
+                    variant="secondary"
                   >
                     {t("common.table.edit")}
-                  </BaseButton>
-                  <BaseButton
+                  </Button>
+                  <Button
                     onClick={() => setPendingDelete(row)}
-                    size={ButtonSize.small}
-                    variant={ButtonVariant.danger}
+                    variant="danger"
                   >
                     {t("common.form.delete")}
-                  </BaseButton>
+                  </Button>
                 </div>
               </li>
             )

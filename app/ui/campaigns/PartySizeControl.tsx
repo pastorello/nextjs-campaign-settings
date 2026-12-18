@@ -4,9 +4,7 @@ import { useTranslations } from "next-intl";
 
 import useEncounterAdjustments from "@/app/lib/hooks/useEncounterAdjustments";
 import Select from "@/app/ui/forms/inputs/Select";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+import { Button } from "@/app/components/buttons/Button";
 
 /** The largest party offered, unless the campaign's own is larger. */
 const MAX_OFFERED = 10;
@@ -40,13 +38,9 @@ export default function PartySizeControl() {
         />
       </div>
       {partySizeOverridden && (
-        <BaseButton
-          onClick={adjustments.resetPartySize}
-          size={ButtonSize.small}
-          variant={ButtonVariant.secondary}
-        >
+        <Button onClick={adjustments.resetPartySize} variant="secondary">
           {t("adventure.partySize.reset")}
-        </BaseButton>
+        </Button>
       )}
       <p className="text-sm text-ink-muted">
         {t("adventure.partySize.defaultHint", { count: defaultPartySize })}

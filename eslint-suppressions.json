@@ -235,11 +235,6 @@
       "count": 1
     }
   },
-  "app/ui/campaigns/CampaignNotes.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/ui/campaigns/CampaignPlayers.tsx": {
     "max-lines-per-function": {
       "count": 1

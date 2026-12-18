@@ -10,9 +10,7 @@ import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors"
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link, useRouter } from "@/i18n/navigation";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+import { Button } from "@/app/components/buttons/Button";
 
 interface ArchivedCampaignsProps {
   campaigns: ArchivedCampaign[];
@@ -83,14 +81,13 @@ export default function ArchivedCampaigns({
                 })}
               </span>
             </span>
-            <BaseButton
-              size={ButtonSize.small}
-              variant={ButtonVariant.secondary}
-              disabled={busyId !== null}
+            <Button
+              variant="secondary"
               onClick={() => void restore(campaign.id)}
+              disabled={busyId !== null}
             >
               {t("restore", { title: campaign.title })}
-            </BaseButton>
+            </Button>
           </li>
         ))}
       </ul>

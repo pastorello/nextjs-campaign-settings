@@ -18,10 +18,8 @@ import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
 import Select from "@/app/ui/forms/inputs/Select";
 import CheckboxInput from "@/app/ui/forms/inputs/CheckboxInput";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
 import WorldDateInput from "@/app/ui/calendar/WorldDateInput";
+import { Button } from "@/app/components/buttons/Button";
 
 const NONE = 0;
 
@@ -175,20 +173,14 @@ export default function SessionNoteForm({
         onChange={(value) => setVisibleToPlayers(value === true)}
       />
       <div className="flex justify-end gap-2">
-        <BaseButton
-          buttonState={isSaving ? ButtonState.Loading : ButtonState.Default}
-        >
+        <Button type="submit" isPending={isSaving}>
           {note
             ? t("sessionNote.form.editButton")
             : t("sessionNote.form.createButton")}
-        </BaseButton>
-        <BaseButton
-          onClick={onCancel}
-          variant={ButtonVariant.secondary}
-          buttonState={isSaving ? ButtonState.Disabled : ButtonState.Default}
-        >
+        </Button>
+        <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
           {t("common.form.cancel")}
-        </BaseButton>
+        </Button>
       </div>
     </form>
   );

@@ -31,28 +31,29 @@ describe("Modal — characterisation (SPEC-044 T4)", () => {
     expect(dialog).toHaveTextContent("body");
   });
 
-  it("asks to close on Escape", () => {
+  it("asks to close on Escape (the dialog's cancel event)", () => {
     const setIsOpen = vi.fn();
     render(
       <Modal isOpen setIsOpen={setIsOpen} title="Edit spell">
         <button type="button">inside</button>
       </Modal>
     );
-    fireEvent.keyDown(screen.getByRole("button", { name: "inside" }), {
-      key: "Escape",
-    });
+    fireEvent(
+      screen.getByRole("dialog"),
+      new Event("cancel", { cancelable: true })
+    );
     expect(setIsOpen).toHaveBeenCalledWith(false);
   });
 
-  it("D2: draws two backdrops and puts the width on the dialog root", () => {
+  it("D2: is one native modal dialog, sized by its size prop", () => {
     render(
       <Modal isOpen setIsOpen={vi.fn()} title="Edit spell" size="small">
         body
       </Modal>
     );
-    expect(
-      document.querySelectorAll(".fixed.inset-0.bg-ink\\/40")
-    ).toHaveLength(2);
-    expect(document.querySelector(".z-1200")).toHaveClass("w-[400px]");
+    const dialog = screen.getByRole("dialog", { name: "Edit spell" });
+    expect(dialog.tagName).toBe("DIALOG");
+    expect(dialog).toHaveAttribute("open");
+    expect(dialog).toHaveClass("max-w-[min(25rem,calc(100%-2rem))]");
   });
 });

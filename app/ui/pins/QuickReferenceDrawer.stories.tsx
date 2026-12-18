@@ -83,3 +83,21 @@ export const OpenWithP: Story = {
     );
   },
 };
+
+/** A native modal dialog owns the keyboard: `p` leaves the drawer shut. */
+export const PIgnoredUnderAnotherDialog: Story = {
+  play: async ({ userEvent }) => {
+    const other = document.createElement("dialog");
+    other.append(document.createElement("button"));
+    document.body.append(other);
+    other.showModal();
+    try {
+      await userEvent.keyboard("p");
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      await expect(screen.queryByText("Gli elementi fissati.")).toBeNull();
+    } finally {
+      other.close();
+      other.remove();
+    }
+  },
+};

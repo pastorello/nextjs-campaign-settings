@@ -55,7 +55,7 @@ test.describe("create a place without leaving the flow (SPEC-026)", () => {
     // §8: labelled fields, no violations in the dialog with the form open.
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-      .include('[role="dialog"]')
+      .include('dialog, [role="dialog"]')
       .analyze();
     expect(
       results.violations.map((v) => `${v.id} (${v.nodes.length} nodes)`),

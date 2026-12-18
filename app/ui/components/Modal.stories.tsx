@@ -5,7 +5,7 @@ import { expect, fn, screen, userEvent, waitFor } from "storybook/test";
 import { Button } from "@/app/components/buttons/Button";
 import Modal from "./Modal";
 
-/** The app's dialog (Headless UI), animated in and out with framer-motion. */
+/** The app's dialog: the old API over the kit's native `Dialog` (SPEC-044 T10). */
 const meta = {
   component: Modal,
   args: {
@@ -23,10 +23,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Open: Story = {
   play: async ({ args }) => {
-    // The dialog renders in a portal, outside the story's canvas.
     const dialog = await screen.findByRole("dialog");
     await expect(dialog).toHaveTextContent("Elimina «Lama di brina»");
-    await userEvent.keyboard("{Escape}");
+    // user-event's keys are synthetic, and a synthetic Esc is no close
+    // request; dispatch the request itself (E2E presses the real key).
+    dialog.dispatchEvent(new Event("cancel", { cancelable: true }));
     await expect(args.setIsOpen).toHaveBeenCalledWith(false);
   },
 };
@@ -46,8 +47,11 @@ export const Controlled: Story = {
   },
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Apri" }));
-    await expect(await screen.findByRole("dialog")).toBeVisible();
-    await userEvent.keyboard("{Escape}");
+    const dialog = await screen.findByRole("dialog");
+    await expect(dialog).toBeVisible();
+    // user-event's keys are synthetic, and a synthetic Esc is no close
+    // request; dispatch the request itself (E2E presses the real key).
+    dialog.dispatchEvent(new Event("cancel", { cancelable: true }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   },
 };

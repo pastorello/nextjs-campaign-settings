@@ -36,6 +36,22 @@ beforeEach(() => {
   scratch.remove();
 });
 
+// jsdom has <dialog> but neither showModal() nor close(): stand in for both,
+// so a native modal dialog opens (and is in the accessibility tree) in tests.
+if (
+  typeof HTMLDialogElement !== "undefined" &&
+  !("showModal" in HTMLDialogElement.prototype)
+) {
+  Object.assign(HTMLDialogElement.prototype, {
+    showModal(this: HTMLDialogElement) {
+      this.setAttribute("open", "");
+    },
+    close(this: HTMLDialogElement) {
+      this.removeAttribute("open");
+    },
+  });
+}
+
 // The TextEncoder/TextDecoder polyfills the Jest setup carried are gone: they
 // existed because the suite ran under `jest-environment-node`, and Vitest's
 // jsdom environment provides both.

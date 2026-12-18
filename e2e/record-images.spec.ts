@@ -240,7 +240,7 @@ test.describe("Record images", () => {
       // own popover scan only reaches the empty state.
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-        .include('[role="dialog"]')
+        .include('dialog, [role="dialog"]')
         .analyze();
       expect(
         results.violations.map(

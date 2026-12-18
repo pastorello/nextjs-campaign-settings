@@ -52,7 +52,11 @@ async function setRevealed(page: Page, campaign: string, revealed: boolean) {
   const box = page.getByRole("checkbox", { name: campaign, exact: true });
   await box.setChecked(revealed);
   await expect(box).toBeChecked({ checked: revealed });
-  await page.getByRole("button", { name: t.revealDialog.close }).click();
+  await page
+    .getByRole("dialog")
+    .filter({ has: box })
+    .getByRole("button", { name: t.revealDialog.close, exact: true })
+    .click();
 }
 
 /** The root map's own reveal, from the map options menu (SPEC-022 T7). */

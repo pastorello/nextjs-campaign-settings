@@ -664,6 +664,37 @@ describe("PlacePopover — zone", () => {
     document.body.removeChild(portalNode);
   });
 
+  it("does not close on a click inside an open native modal dialog", async () => {
+    renderZonePopover();
+    await flushOutsideClickTimeout();
+
+    const modal = document.createElement("dialog");
+    modal.setAttribute("open", "");
+    const button = document.createElement("button");
+    modal.append(button);
+    document.body.append(modal);
+
+    fireEvent.mouseDown(button);
+
+    expect(onClose).not.toHaveBeenCalled();
+    modal.remove();
+  });
+
+  it("leaves Escape pressed inside a native modal dialog to that dialog", () => {
+    renderZonePopover();
+
+    const modal = document.createElement("dialog");
+    modal.setAttribute("open", "");
+    const button = document.createElement("button");
+    modal.append(button);
+    document.body.append(modal);
+
+    fireEvent.keyDown(button, { key: "Escape" });
+
+    expect(onClose).not.toHaveBeenCalled();
+    modal.remove();
+  });
+
   it("closes on Escape", () => {
     renderZonePopover();
 

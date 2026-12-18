@@ -55,7 +55,7 @@ test("a landmark is revealed to a campaign from the map, and hidden again", asyn
     const box = dialog.getByRole("checkbox").first();
     await expect(box).not.toBeChecked();
     const scan = await new AxeBuilder({ page })
-      .include('[role="dialog"]')
+      .include('dialog, [role="dialog"]')
       .analyze();
     expect(scan.violations).toEqual([]);
 

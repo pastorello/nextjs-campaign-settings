@@ -11,9 +11,6 @@ import type { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import richTextFirstLine from "@/app/lib/utils/richText/richTextFirstLine";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import EmptyState from "@/app/ui/components/EmptyState";
 import Modal from "@/app/ui/components/Modal";
 import Pagination from "@/app/ui/components/pagination";
@@ -22,6 +19,7 @@ import SectionTitle from "@/app/ui/typography/SectionTitle";
 import WorldDate from "@/app/ui/calendar/WorldDate";
 
 import SessionNoteForm from "./SessionNoteForm";
+import { Button } from "@/app/components/buttons/Button";
 
 interface SessionNoteListProps {
   campaignId: number;
@@ -118,9 +116,9 @@ export default function SessionNoteList({
   }
 
   const addButton = (
-    <BaseButton onClick={() => setIsAdding(true)} size={ButtonSize.small}>
+    <Button onClick={() => setIsAdding(true)}>
       {t("sessionNote.list.addButton")}
-    </BaseButton>
+    </Button>
   );
 
   return (
@@ -201,30 +199,27 @@ export default function SessionNoteList({
                       </div>
                       <div className="flex flex-wrap items-center gap-1">
                         {note.body !== null && (
-                          <BaseButton
+                          <Button
                             onClick={() => toggleOpen(note.id)}
-                            size={ButtonSize.small}
-                            variant={ButtonVariant.secondary}
+                            variant="secondary"
                           >
                             {isOpen
                               ? t("sessionNote.list.close")
                               : t("sessionNote.list.open")}
-                          </BaseButton>
+                          </Button>
                         )}
-                        <BaseButton
+                        <Button
                           onClick={() => setEditingId(note.id)}
-                          size={ButtonSize.small}
-                          variant={ButtonVariant.secondary}
+                          variant="secondary"
                         >
                           {t("common.table.edit")}
-                        </BaseButton>
-                        <BaseButton
+                        </Button>
+                        <Button
                           onClick={() => setPendingDelete(note)}
-                          size={ButtonSize.small}
-                          variant={ButtonVariant.danger}
+                          variant="danger"
                         >
                           {t("common.form.delete")}
-                        </BaseButton>
+                        </Button>
                       </div>
                     </div>
                     {isOpen && note.body !== null ? (

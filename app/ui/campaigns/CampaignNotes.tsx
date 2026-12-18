@@ -9,14 +9,11 @@ import CampaignMetaField from "@/app/lib/definitions/enums/campaign/CampaignMeta
 import updateCampaignNotes from "@/app/lib/data/campaigns/updateCampaignNotes";
 import useMutationSubmit from "@/app/lib/hooks/useMutationSubmit";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import EmptyState from "@/app/ui/components/EmptyState";
 import Card from "@/app/ui/containers/Card";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
+import { Button } from "@/app/components/buttons/Button";
 
 interface CampaignNotesProps {
   campaignId: number;
@@ -76,31 +73,25 @@ export default function CampaignNotes({
           onChange={(value) => setDraft(String(value))}
         />
         <div className="flex justify-end gap-2">
-          <BaseButton
-            buttonState={isSaving ? ButtonState.Loading : ButtonState.Default}
-          >
+          <Button type="submit" isPending={isSaving}>
             {t("common.form.save")}
-          </BaseButton>
-          <BaseButton
+          </Button>
+          <Button
             onClick={() => setIsEditing(false)}
-            variant={ButtonVariant.secondary}
-            buttonState={isSaving ? ButtonState.Disabled : ButtonState.Default}
+            variant="secondary"
+            disabled={isSaving}
           >
             {t("common.form.cancel")}
-          </BaseButton>
+          </Button>
         </div>
       </form>
     );
   }
 
   const editButton = (
-    <BaseButton
-      onClick={startEditing}
-      size={ButtonSize.small}
-      variant={ButtonVariant.secondary}
-    >
+    <Button onClick={startEditing} variant="secondary">
       {t("common.table.edit")}
-    </BaseButton>
+    </Button>
   );
 
   if (notes === null || notes.trim() === "") {

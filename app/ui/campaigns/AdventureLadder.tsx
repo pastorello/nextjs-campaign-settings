@@ -17,9 +17,6 @@ import resolveOptions from "@/app/lib/utils/data/resolveOptions";
 import Select from "@/app/ui/forms/inputs/Select";
 import Modal from "@/app/ui/components/Modal";
 import PageForm from "@/app/ui/forms/PageForm";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import IconType from "@/app/ui/buttons/BaseButton/IconType";
 import SectionTitle from "@/app/ui/typography/SectionTitle";
 import type { AdventureSceneProgress } from "@/app/lib/data/campaigns/fetchAdventureSceneProgress";
@@ -28,6 +25,8 @@ import AdventureForm from "./AdventureForm";
 import CopyAdventureDialog, {
   type CopyDestination,
 } from "./CopyAdventureDialog";
+import { Button } from "@/app/components/buttons/Button";
+import Icon from "@/app/ui/components/Icon";
 
 interface AdventureLadderProps {
   campaignId: number;
@@ -124,9 +123,9 @@ export default function AdventureLadder({
     <div className="mt-8">
       <div className="mb-4 flex items-center justify-between">
         <SectionTitle>{t("adventure.ladder.title")}</SectionTitle>
-        <BaseButton onClick={() => setIsAdding(true)} size={ButtonSize.small}>
+        <Button onClick={() => setIsAdding(true)}>
           {t("adventure.ladder.addButton")}
-        </BaseButton>
+        </Button>
       </div>
 
       {isAdding && (
@@ -208,40 +207,40 @@ export default function AdventureLadder({
                     </td>
                     <td className="p-3">
                       <div className="flex items-center gap-2">
-                        <BaseButton
+                        <Button
                           onClick={() => void moveAdventure(index, -1)}
+                          variant="secondary"
+                          aria-label={t("adventure.ladder.moveUp", {
+                            title: adventure.title,
+                          })}
                           disabled={index === 0}
-                          size={ButtonSize.small}
-                          variant={ButtonVariant.secondary}
-                          icon={IconType.chevronUp}
-                          ariaLabel={t("adventure.ladder.moveUp", {
-                            title: adventure.title,
-                          })}
-                        />
-                        <BaseButton
+                          size="icon"
+                        >
+                          <Icon iconType={IconType.chevronUp} />
+                        </Button>
+                        <Button
                           onClick={() => void moveAdventure(index, 1)}
-                          disabled={index === adventures.length - 1}
-                          size={ButtonSize.small}
-                          variant={ButtonVariant.secondary}
-                          icon={IconType.chevronDown}
-                          ariaLabel={t("adventure.ladder.moveDown", {
+                          variant="secondary"
+                          aria-label={t("adventure.ladder.moveDown", {
                             title: adventure.title,
                           })}
-                        />
-                        <BaseButton
+                          disabled={index === adventures.length - 1}
+                          size="icon"
+                        >
+                          <Icon iconType={IconType.chevronDown} />
+                        </Button>
+                        <Button
                           onClick={() => setPendingCopy(adventure)}
-                          size={ButtonSize.small}
-                          variant={ButtonVariant.secondary}
+                          variant="secondary"
                         >
                           {t("campaign.copy.button")}
-                        </BaseButton>
-                        <BaseButton
+                        </Button>
+                        <Button
                           onClick={() => setPendingDelete(adventure)}
-                          size={ButtonSize.small}
-                          variant={ButtonVariant.danger}
+                          variant="danger"
                         >
                           {t("common.form.delete")}
-                        </BaseButton>
+                        </Button>
                       </div>
                     </td>
                   </tr>

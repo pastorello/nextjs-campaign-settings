@@ -19,13 +19,12 @@ import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
 import PageForm from "@/app/ui/forms/PageForm";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import IconType from "@/app/ui/buttons/BaseButton/IconType";
 
 import SceneCreatureForm from "./SceneCreatureForm";
 import CheckOffControl from "./CheckOffControl";
+import { Button } from "@/app/components/buttons/Button";
+import Icon from "@/app/ui/components/Icon";
 
 interface SceneCreatureListProps {
   /** SPEC-030: Daggerheart prices rows in Battle Points, not XP. */
@@ -139,9 +138,9 @@ export default function SceneCreatureList({
         <h4 className="font-display text-sm font-semibold">
           {t("sceneCreature.list.title")}
         </h4>
-        <BaseButton onClick={() => setIsAdding(true)} size={ButtonSize.small}>
+        <Button onClick={() => setIsAdding(true)}>
           {t("sceneCreature.list.addButton")}
-        </BaseButton>
+        </Button>
       </div>
 
       {isAdding && (
@@ -269,40 +268,40 @@ export default function SceneCreatureList({
                   )}
                 </div>
                 <div className="flex flex-wrap items-center gap-1">
-                  <BaseButton
+                  <Button
                     onClick={() => void moveCreature(index, -1)}
+                    variant="secondary"
+                    aria-label={t("sceneCreature.list.moveUp", {
+                      name: creature.name,
+                    })}
                     disabled={index === 0}
-                    size={ButtonSize.small}
-                    variant={ButtonVariant.secondary}
-                    icon={IconType.chevronUp}
-                    ariaLabel={t("sceneCreature.list.moveUp", {
-                      name: creature.name,
-                    })}
-                  />
-                  <BaseButton
+                    size="icon"
+                  >
+                    <Icon iconType={IconType.chevronUp} />
+                  </Button>
+                  <Button
                     onClick={() => void moveCreature(index, 1)}
-                    disabled={index === creatures.length - 1}
-                    size={ButtonSize.small}
-                    variant={ButtonVariant.secondary}
-                    icon={IconType.chevronDown}
-                    ariaLabel={t("sceneCreature.list.moveDown", {
+                    variant="secondary"
+                    aria-label={t("sceneCreature.list.moveDown", {
                       name: creature.name,
                     })}
-                  />
-                  <BaseButton
+                    disabled={index === creatures.length - 1}
+                    size="icon"
+                  >
+                    <Icon iconType={IconType.chevronDown} />
+                  </Button>
+                  <Button
                     onClick={() => setEditingId(creature.id)}
-                    size={ButtonSize.small}
-                    variant={ButtonVariant.secondary}
+                    variant="secondary"
                   >
                     {t("common.table.edit")}
-                  </BaseButton>
-                  <BaseButton
+                  </Button>
+                  <Button
                     onClick={() => setPendingDelete(creature)}
-                    size={ButtonSize.small}
-                    variant={ButtonVariant.danger}
+                    variant="danger"
                   >
                     {t("common.form.delete")}
-                  </BaseButton>
+                  </Button>
                 </div>
               </li>
             )
@@ -346,11 +345,10 @@ function CountControls({ creature, adjustments }: CountControlsProps) {
 
   return (
     <div className="mt-1 flex flex-wrap items-center gap-1">
-      <BaseButton
+      <Button
         onClick={() => adjustments.setExcluded(creature, !excluded)}
-        size={ButtonSize.small}
-        variant={ButtonVariant.secondary}
-        ariaLabel={t(
+        variant="secondary"
+        aria-label={t(
           excluded
             ? "sceneCreature.adjust.includeLabel"
             : "sceneCreature.adjust.excludeLabel",
@@ -362,30 +360,28 @@ function CountControls({ creature, adjustments }: CountControlsProps) {
             ? "sceneCreature.adjust.include"
             : "sceneCreature.adjust.exclude"
         )}
-      </BaseButton>
+      </Button>
       {!excluded && (
         <>
-          <BaseButton
+          <Button
             onClick={() =>
               adjustments.setCountedQuantity(creature, quantity - 1)
             }
+            variant="secondary"
+            aria-label={t("sceneCreature.adjust.decreaseLabel", { name })}
             disabled={quantity <= 1}
-            size={ButtonSize.small}
-            variant={ButtonVariant.secondary}
-            ariaLabel={t("sceneCreature.adjust.decreaseLabel", { name })}
           >
             −
-          </BaseButton>
-          <BaseButton
+          </Button>
+          <Button
             onClick={() =>
               adjustments.setCountedQuantity(creature, quantity + 1)
             }
-            size={ButtonSize.small}
-            variant={ButtonVariant.secondary}
-            ariaLabel={t("sceneCreature.adjust.increaseLabel", { name })}
+            variant="secondary"
+            aria-label={t("sceneCreature.adjust.increaseLabel", { name })}
           >
             +
-          </BaseButton>
+          </Button>
         </>
       )}
       {excluded ? (

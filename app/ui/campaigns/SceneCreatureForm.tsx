@@ -14,15 +14,13 @@ import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
 import Select from "@/app/ui/forms/inputs/Select";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
 import {
   type ChallengeRating,
   isChallengeRating,
 } from "@/app/lib/config/dnd5e/challengeRatings";
 import followChallengeRating from "@/app/lib/utils/dnd5e/followChallengeRating";
+import { Button } from "@/app/components/buttons/Button";
 
 const NONE = 0;
 
@@ -223,20 +221,14 @@ export default function SceneCreatureForm({
         onChange={(value) => setNpcId(Number(value))}
       />
       <div className="flex justify-end gap-2">
-        <BaseButton
-          buttonState={isSaving ? ButtonState.Loading : ButtonState.Default}
-        >
+        <Button type="submit" isPending={isSaving}>
           {isEditMode
             ? t("sceneCreature.form.editButton")
             : t("sceneCreature.form.createButton")}
-        </BaseButton>
-        <BaseButton
-          onClick={onCancel}
-          variant={ButtonVariant.secondary}
-          buttonState={isSaving ? ButtonState.Disabled : ButtonState.Default}
-        >
+        </Button>
+        <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
           {t("common.form.cancel")}
-        </BaseButton>
+        </Button>
       </div>
     </form>
   );

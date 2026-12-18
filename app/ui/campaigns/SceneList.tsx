@@ -15,9 +15,6 @@ import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
 import PageForm from "@/app/ui/forms/PageForm";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import IconType from "@/app/ui/buttons/BaseButton/IconType";
 import SectionTitle from "@/app/ui/typography/SectionTitle";
 
@@ -32,6 +29,8 @@ import useEncounterAdjustments from "@/app/lib/hooks/useEncounterAdjustments";
 import SceneKind from "@/app/lib/definitions/enums/campaign/SceneKind";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
+import { Button } from "@/app/components/buttons/Button";
+import Icon from "@/app/ui/components/Icon";
 
 interface SceneListProps {
   /** SPEC-030: which system's scene fields to show and edit. */
@@ -149,9 +148,9 @@ export default function SceneList({
     <div className="mt-8">
       <div className="mb-4 flex items-center justify-between">
         <SectionTitle>{t("scene.list.title")}</SectionTitle>
-        <BaseButton onClick={() => setIsAdding(true)} size={ButtonSize.small}>
+        <Button onClick={() => setIsAdding(true)}>
           {t("scene.list.addButton")}
-        </BaseButton>
+        </Button>
       </div>
 
       {isAdding && (
@@ -236,20 +235,19 @@ export default function SceneList({
                         )}
                       {adjustments?.isAdjusted(scene.creatures) && (
                         <div className="mt-1">
-                          <BaseButton
+                          <Button
                             onClick={() =>
                               adjustments.resetCreatures(
                                 scene.creatures.map((creature) => creature.id)
                               )
                             }
-                            size={ButtonSize.small}
-                            variant={ButtonVariant.secondary}
-                            ariaLabel={t("scene.encounter.resetLabel", {
+                            variant="secondary"
+                            aria-label={t("scene.encounter.resetLabel", {
                               title: scene.title,
                             })}
                           >
                             {t("scene.encounter.reset")}
-                          </BaseButton>
+                          </Button>
                         </div>
                       )}
                       <p className="mt-1 text-sm">
@@ -284,40 +282,40 @@ export default function SceneList({
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-1">
-                      <BaseButton
+                      <Button
                         onClick={() => void moveScene(index, -1)}
+                        variant="secondary"
+                        aria-label={t("scene.list.moveUp", {
+                          title: scene.title,
+                        })}
                         disabled={index === 0}
-                        size={ButtonSize.small}
-                        variant={ButtonVariant.secondary}
-                        icon={IconType.chevronUp}
-                        ariaLabel={t("scene.list.moveUp", {
-                          title: scene.title,
-                        })}
-                      />
-                      <BaseButton
+                        size="icon"
+                      >
+                        <Icon iconType={IconType.chevronUp} />
+                      </Button>
+                      <Button
                         onClick={() => void moveScene(index, 1)}
-                        disabled={index === scenes.length - 1}
-                        size={ButtonSize.small}
-                        variant={ButtonVariant.secondary}
-                        icon={IconType.chevronDown}
-                        ariaLabel={t("scene.list.moveDown", {
+                        variant="secondary"
+                        aria-label={t("scene.list.moveDown", {
                           title: scene.title,
                         })}
-                      />
-                      <BaseButton
+                        disabled={index === scenes.length - 1}
+                        size="icon"
+                      >
+                        <Icon iconType={IconType.chevronDown} />
+                      </Button>
+                      <Button
                         onClick={() => setEditingId(scene.id)}
-                        size={ButtonSize.small}
-                        variant={ButtonVariant.secondary}
+                        variant="secondary"
                       >
                         {t("common.table.edit")}
-                      </BaseButton>
-                      <BaseButton
+                      </Button>
+                      <Button
                         onClick={() => setPendingDelete(scene)}
-                        size={ButtonSize.small}
-                        variant={ButtonVariant.danger}
+                        variant="danger"
                       >
                         {t("common.form.delete")}
-                      </BaseButton>
+                      </Button>
                     </div>
                   </div>
 

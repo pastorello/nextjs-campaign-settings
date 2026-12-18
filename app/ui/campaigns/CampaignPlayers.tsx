@@ -12,10 +12,8 @@ import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors"
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link, useRouter } from "@/i18n/navigation";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import Select from "@/app/ui/forms/inputs/Select";
+import { Button } from "@/app/components/buttons/Button";
 
 /**
  * The campaign's group (SPEC-022 T5): its players, a way to add a player
@@ -92,10 +90,8 @@ export default function CampaignPlayersSection({
                   </span>
                 )}
               </span>
-              <BaseButton
-                size={ButtonSize.small}
-                variant={ButtonVariant.ghostDanger}
-                disabled={busy}
+              <Button
+                variant="ghostDanger"
                 onClick={() =>
                   void run(
                     () =>
@@ -103,9 +99,10 @@ export default function CampaignPlayersSection({
                     t("removed")
                   )
                 }
+                disabled={busy}
               >
                 {t("remove", { name: member.name })}
-              </BaseButton>
+              </Button>
             </li>
           ))}
         </ul>
@@ -131,17 +128,17 @@ export default function CampaignPlayersSection({
               label: name,
             }))}
           />
-          <BaseButton
-            disabled={busy || selected === ""}
+          <Button
             onClick={() =>
               void run(
                 () => addCampaignMember({ campaignId, userId: selected }),
                 t("added")
               )
             }
+            disabled={busy || selected === ""}
           >
             {t("add")}
-          </BaseButton>
+          </Button>
         </div>
       )}
     </section>

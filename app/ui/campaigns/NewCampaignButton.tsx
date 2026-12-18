@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import Modal from "@/app/ui/components/Modal";
-import BaseButton from "@/app/ui/buttons/BaseButton";
 import CampaignForm from "./CampaignForm";
+import { Button } from "@/app/components/buttons/Button";
 
 /**
  * "Nuova campagna" (SPEC-038 T4): the campaign list's primary action, in its
@@ -19,7 +19,7 @@ export default function NewCampaignButton() {
 
   return (
     <>
-      <BaseButton onClick={() => setIsOpen(true)}>{t("create")}</BaseButton>
+      <Button onClick={() => setIsOpen(true)}>{t("create")}</Button>
       <Modal isOpen={isOpen} setIsOpen={setIsOpen} title={t("create")}>
         <div className="w-full sm:w-lg">
           <CampaignForm

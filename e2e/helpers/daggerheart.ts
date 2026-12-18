@@ -2,6 +2,7 @@ import { expect, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
 import { chooseRowAction, ROW_ACTION } from "./rowActions";
+import { chooseStyledOption } from "./styledSelect";
 
 /**
  * Builders for SPEC-021's Daggerheart fixtures, through the admin UI, for
@@ -28,14 +29,8 @@ export const rowFor = (page: Page, name: string) =>
   page.getByRole("row").filter({ hasText: name });
 
 /** A form's select, found by its label, set to the option named `option`. */
-const pick = async (page: Page, label: string, option: string) => {
-  await page
-    .getByTestId("form-select")
-    .filter({ has: page.getByText(label, { exact: true }) })
-    .getByRole("button")
-    .click();
-  await page.getByRole("option", { name: option, exact: true }).click();
-};
+const pick = (page: Page, label: string, option: string) =>
+  chooseStyledOption(page, label, { name: option });
 
 /** A formatted-text field, typed into like a reader would. */
 const typeRichText = async (page: Page, label: string, text: string) => {

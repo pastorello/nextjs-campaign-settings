@@ -15,8 +15,8 @@ import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
  */
 const locationModal = messages.common.locationModal;
 
-const selectButton = (scope: Locator, index: number) =>
-  scope.getByTestId("form-select").nth(index).getByRole("button");
+const formSelect = (scope: Locator, index: number) =>
+  scope.getByRole("combobox").nth(index);
 
 test.describe("create a place without leaving the flow (SPEC-026)", () => {
   test("creates a landmark from an NPC's location picker, attaches the NPC to it, and leaves it unplaced", async ({
@@ -67,20 +67,22 @@ test.describe("create a place without leaving the flow (SPEC-026)", () => {
 
     // A new NPC has no location, so no parent can be inferred and none is
     // chosen for the DM (§5): pick the world's root, which `world.setup`
-    // names "E2E World <stamp>". Scoped to the open listbox: the page has
-    // native <option>s of its own (the system and locale switchers).
-    await selectButton(form, 1).click();
-    await page
-      .getByRole("listbox")
-      .getByRole("option", { name: /^E2E World / })
-      .click();
+    // names "E2E World <stamp>".
+    const parent = formSelect(form, 1);
+    const root = parent
+      .locator("option:not([hidden])")
+      .filter({ hasText: /^E2E World / })
+      .first();
+    await parent.selectOption((await root.getAttribute("value")) ?? "");
     await form
       .getByRole("button", { name: messages.geography.createPlace.create })
       .click();
 
     // §5.3: the new landmark is the one selected; saving attaches the NPC.
     await expect(form).toHaveCount(0);
-    await expect(selectButton(dialog, 1)).toContainText(placeTitle);
+    await expect(formSelect(dialog, 1).locator("option:checked")).toHaveText(
+      placeTitle
+    );
     await dialog
       .getByRole("button", { name: messages.common.form.save })
       .click();

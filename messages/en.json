@@ -1545,7 +1545,8 @@
         "progressReadout": "{awarded}/{total} scenes"
       },
       "moveUp": "Move \"{title}\" up",
-      "moveDown": "Move \"{title}\" down"
+      "moveDown": "Move \"{title}\" down",
+      "statusOf": "Status of \"{title}\""
     },
     "tier": "Tier {tier}",
     "partySize": {

@@ -25,6 +25,7 @@ vi.mock("@/app/lib/data/calendar/updateCampaignToday", () => ({
 }));
 
 import TodayPanel from "./TodayPanel";
+import chooseOption from "@/app/lib/test/chooseOption";
 
 // Headless UI's Listbox measures itself with ResizeObserver on selection,
 // which jsdom does not implement — same gap and same fix as
@@ -35,9 +36,15 @@ global.ResizeObserver = class {
   disconnect() {}
 };
 
-/** Opens the styled select labelled `name` and picks `option` (SPEC-038 T2). */
+/** Picks `option` in the select labelled `name`. */
 function choose(name: string, option: string) {
-  fireEvent.click(screen.getByLabelText(name));
+  const control = screen.getByLabelText(name);
+  if (control instanceof HTMLSelectElement) {
+    chooseOption(control, option);
+    return;
+  }
+  // Grouped options stay a listbox (SPEC-044 T12b).
+  fireEvent.click(control);
   fireEvent.click(screen.getByRole("option", { name: option }));
 }
 

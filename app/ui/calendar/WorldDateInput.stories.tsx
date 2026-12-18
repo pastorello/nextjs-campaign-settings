@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, fn, screen, waitFor } from "storybook/test";
+import { expect, fn, waitFor, within } from "storybook/test";
 
 import { day, human, month, systems } from "@/.storybook/fixtures/calendar";
 import { dateToUniversalDay } from "@/app/lib/calendar/dateToUniversalDay";
@@ -65,12 +65,12 @@ export const ChooseMonth: Story = {
     ),
   ],
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByLabelText("Mese"));
-    const months = await screen.findAllByRole("option");
+    const select = canvas.getByLabelText("Mese");
+    const months = within(select).getAllByRole("option");
     await expect(months.map((option) => option.textContent)).toEqual(
       human.monthNames
     );
-    await userEvent.click(months[1]!);
+    await userEvent.selectOptions(select, human.monthNames[1]!);
     await waitFor(() =>
       expect(args.onChange).toHaveBeenLastCalledWith({
         universalDay: dateToUniversalDay({ ...month, monthIndex: 1, day: 3 }),

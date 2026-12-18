@@ -52,6 +52,11 @@ const choose = async (
   current: string,
   option?: string
 ) => {
+  const select = page.getByRole("combobox", { name: label, exact: true });
+  if ((await select.count()) > 0 && option) {
+    await select.selectOption({ label: option });
+    return option;
+  }
   await page
     .getByRole("button", {
       name: new RegExp(`^${escape(label)}\\s*${escape(current)}`),

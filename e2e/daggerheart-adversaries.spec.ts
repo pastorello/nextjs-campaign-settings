@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 import messages from "@/messages/it.json";
 import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
+import { chooseStyledOption } from "./helpers/styledSelect";
 
 /**
  * SPEC-028 T2: a Daggerheart adversary's stat block — refused as a horde
@@ -36,26 +37,9 @@ const deleteRow = async (page: Page, name: string) => {
   await expect(row).toHaveCount(0);
 };
 
-const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-/**
- * Picks `option` in the listbox select labelled `label`, now showing
- * `current`. The button's name is the label and the value together, and
- * one label can begin another's ("Tipo", "Tipo di danno").
- */
-const choose = async (
-  page: Page,
-  label: string,
-  current: string,
-  option: string
-) => {
-  await page
-    .getByRole("button", {
-      name: new RegExp(`^${escape(label)}\\s*${escape(current)}$`),
-    })
-    .click();
-  await page.getByRole("option", { name: option, exact: true }).click();
-};
+/** Picks `option` in the select labelled `label`, now showing `_current`. */
+const choose = (page: Page, label: string, _current: string, option: string) =>
+  chooseStyledOption(page, label, { name: option });
 
 const fill = (page: Page, label: string, value: string) =>
   page.getByLabel(label, { exact: true }).fill(value);

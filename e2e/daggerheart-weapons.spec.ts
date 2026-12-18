@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 import messages from "@/messages/it.json";
 import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
+import { chooseStyledOption } from "./helpers/styledSelect";
 
 /**
  * SPEC-029 T2, T5: a Daggerheart weapon refused with half a feature, then
@@ -32,22 +33,9 @@ const deleteRow = async (page: Page, name: string) => {
   await expect(row).toHaveCount(0);
 };
 
-const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-/** Picks `option` in the select labelled `label`, now showing `current`. */
-const choose = async (
-  page: Page,
-  label: string,
-  current: string,
-  option: string
-) => {
-  await page
-    .getByRole("button", {
-      name: new RegExp(`^${escape(label)}\\s*${escape(current)}$`),
-    })
-    .click();
-  await page.getByRole("option", { name: option, exact: true }).click();
-};
+/** Picks `option` in the select labelled `label`, now showing `_current`. */
+const choose = (page: Page, label: string, _current: string, option: string) =>
+  chooseStyledOption(page, label, { name: option });
 
 test.describe("Daggerheart weapons", () => {
   test("a weapon needs a whole feature, shows as a card, and is deleted", async ({

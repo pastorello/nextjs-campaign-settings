@@ -117,6 +117,7 @@ const SortableHeader = ({
       value: isActive ? queryValue : -1,
       onChange: onFilter,
       options: [defaultOption, ...filterOptions],
+      ariaLabel: label,
     };
 
     LabelComponent = <Select {...filterProps} />;

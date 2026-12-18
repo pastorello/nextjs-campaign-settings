@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next-intl", () => ({
@@ -21,6 +21,7 @@ vi.mock("@/app/lib/data/campaigns/updateLoot", () => ({
 }));
 
 import LootForm from "./LootForm";
+import chooseOption from "@/app/lib/test/chooseOption";
 
 const magicItemOptions = [{ value: 21, label: "Cloak of Elvenkind" }];
 const treasureOptions = [{ value: 42, label: "Silver Tharun" }];
@@ -89,18 +90,13 @@ describe("LootForm (SPEC-013 T8)", () => {
       />
     );
 
-    const selects = screen.getAllByTestId("form-select");
+    const selects = screen.getAllByRole("combobox");
     // Field order: magicItemId, then treasureId.
-    fireEvent.click(within(selects[1]!).getByRole("button"));
-    fireEvent.click(screen.getByText("Silver Tharun"));
+    chooseOption(selects[1]!, "Silver Tharun");
+    chooseOption(selects[0]!, "Cloak of Elvenkind");
 
-    fireEvent.click(within(selects[0]!).getByRole("button"));
-    fireEvent.click(screen.getByText("Cloak of Elvenkind"));
-
-    // The treasure select's own button now reads its "not linked" option.
-    expect(
-      within(selects[1]!).getByText("loot.fields.treasureId.noneOption")
-    ).toBeInTheDocument();
+    // The treasure select now shows its "not linked" option.
+    expect(selects[1]).toHaveDisplayValue("loot.fields.treasureId.noneOption");
   });
 
   it("surfaces the server's mutual-exclusion rejection", async () => {
@@ -160,15 +156,11 @@ describe("LootForm (SPEC-013 T8)", () => {
     fireEvent.change(screen.getByLabelText("loot.fields.gold.label"), {
       target: { value: "12" },
     });
-    const selects = screen.getAllByTestId("form-select");
+    const selects = screen.getAllByRole("combobox");
     // Field order: weapon, armor, loot. Picking the armor clears the weapon.
-    fireEvent.click(within(selects[0]!).getByRole("button"));
-    fireEvent.click(screen.getByText("Hooked Spear"));
-    fireEvent.click(within(selects[1]!).getByRole("button"));
-    fireEvent.click(screen.getByText("Reed Mail"));
-    expect(
-      within(selects[0]!).getByText("loot.fields.dhWeaponId.noneOption")
-    ).toBeInTheDocument();
+    chooseOption(selects[0]!, "Hooked Spear");
+    chooseOption(selects[1]!, "Reed Mail");
+    expect(selects[0]).toHaveDisplayValue("loot.fields.dhWeaponId.noneOption");
 
     fireEvent.click(screen.getByText("loot.form.createButton"));
 

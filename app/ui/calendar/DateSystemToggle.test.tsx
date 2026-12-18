@@ -46,7 +46,7 @@ describe("DateSystemToggle (SPEC-014 §5.2, T4)", () => {
       />
     );
 
-    expect(screen.getByRole("button", { name: "label" })).toHaveTextContent(
+    expect(screen.getByRole("combobox", { name: "label" })).toHaveDisplayValue(
       universal.name
     );
   });
@@ -58,8 +58,6 @@ describe("DateSystemToggle (SPEC-014 §5.2, T4)", () => {
         selectedId={universal.id}
       />
     );
-
-    fireEvent.click(screen.getByRole("button", { name: "label" }));
 
     expect(
       screen.getAllByRole("option").map((option) => option.textContent)
@@ -74,11 +72,12 @@ describe("DateSystemToggle (SPEC-014 §5.2, T4)", () => {
       />
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "label" }));
-    fireEvent.click(screen.getByRole("option", { name: human.name }));
+    fireEvent.change(screen.getByRole("combobox", { name: "label" }), {
+      target: { value: String(human.id) },
+    });
 
     expect(storedChoice()).toBe(human.id);
-    expect(screen.getByRole("button", { name: "label" })).toHaveTextContent(
+    expect(screen.getByRole("combobox", { name: "label" })).toHaveDisplayValue(
       human.name
     );
     expect(refresh).toHaveBeenCalledOnce();

@@ -49,9 +49,7 @@ export default function DhDomainHeader({ domain }: { domain: DhDomain }) {
           </span>
         )}
         <div className="flex min-w-0 flex-col gap-2">
-          <h1
-            className={`${displayFont.className} text-3xl leading-tight font-bold`}
-          >
+          <h1 className={`${displayFont.className} text-3xl/tight font-bold`}>
             {domain.name}
           </h1>
           <AlsoKnownAs

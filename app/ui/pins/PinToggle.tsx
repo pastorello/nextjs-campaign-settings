@@ -84,7 +84,7 @@ export default function PinToggle({
       aria-disabled={blocked || undefined}
       title={blocked ? t("full", { cap: PIN_CAP }) : label}
       data-testid="pin-toggle"
-      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded ${
+      className={`flex size-10 shrink-0 items-center justify-center rounded ${
         blocked
           ? "cursor-not-allowed text-ink-muted opacity-50"
           : pinned
@@ -94,7 +94,7 @@ export default function PinToggle({
     >
       <Pin
         aria-hidden="true"
-        className={`h-5 w-5 ${pinned ? "fill-current" : ""}`}
+        className={`size-5 ${pinned ? "fill-current" : ""}`}
       />
     </button>
   );

@@ -82,7 +82,7 @@ export default function HeaderSelect({
           <span className="truncate">{current?.label ?? value}</span>
           <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" />
         </ListboxButton>
-        <ListboxOptions className="absolute right-0 z-[1200] mt-1 max-h-72 min-w-full overflow-auto rounded-md border border-rule-strong bg-surface-raised p-1 text-base text-ink shadow-lg focus:outline-none">
+        <ListboxOptions className="absolute right-0 z-1200 mt-1 max-h-72 min-w-full overflow-auto rounded-md border border-rule-strong bg-surface-raised p-1 text-base text-ink shadow-lg focus:outline-none">
           {options.map((option) => (
             <ListboxOption
               key={option.value}

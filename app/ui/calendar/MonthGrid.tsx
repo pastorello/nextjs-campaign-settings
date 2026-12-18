@@ -257,7 +257,7 @@ export default function MonthGrid<Event extends GridEvent>({
               const { event } = placement;
               const { className, testId } = itemStyle(event);
               const itemClass = clsx(
-                "block w-full rounded px-1 text-left text-sm break-words",
+                "block w-full rounded px-1 text-left text-sm wrap-break-word",
                 className
               );
               return (

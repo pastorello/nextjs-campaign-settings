@@ -39,8 +39,7 @@ describe("MagicItemCard", () => {
     // its height from the icon and pivoted off-centre.
     expect(box).toHaveClass(
       "flex",
-      "h-10",
-      "w-10",
+      "size-10",
       "items-center",
       "justify-center"
     );

@@ -18,10 +18,7 @@ export default function TodayWeather({ report }: { report: WeatherReport }) {
   ].filter((sentence): sentence is string => Boolean(sentence));
 
   return (
-    <p
-      className="text-base leading-relaxed text-ink"
-      data-testid="today-weather"
-    >
+    <p className="text-base/relaxed text-ink" data-testid="today-weather">
       {sentences.join(" ")}
     </p>
   );

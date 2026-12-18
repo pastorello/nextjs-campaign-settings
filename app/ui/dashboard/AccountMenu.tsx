@@ -72,7 +72,7 @@ export default function AccountMenu({
       {open && (
         <div
           id={panelId}
-          className="absolute top-full right-0 z-[1100] mt-2 flex w-64 flex-col gap-2 rounded-lg border border-rule bg-surface-raised p-2 text-ink shadow-lg"
+          className="absolute top-full right-0 z-1100 mt-2 flex w-64 flex-col gap-2 rounded-lg border border-rule bg-surface-raised p-2 text-ink shadow-lg"
         >
           {ACCOUNT_MENU_ITEMS.filter((item) =>
             isNavItemShown(item, system, player)

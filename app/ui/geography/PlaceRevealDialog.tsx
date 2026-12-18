@@ -127,7 +127,7 @@ export default function PlaceRevealDialog({
               <label className="flex items-center gap-2 text-sm">
                 <input
                   type="checkbox"
-                  className="h-4 w-4"
+                  className="size-4"
                   checked={campaign.revealed}
                   disabled={busyId !== null}
                   onChange={(event) =>

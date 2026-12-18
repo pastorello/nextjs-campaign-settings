@@ -169,7 +169,7 @@ export default function MapMeasureTool({
   if (!isActive) return null;
 
   return (
-    <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[1000] flex items-center gap-2 rounded-lg bg-surface-raised px-3 py-2 text-sm text-ink border border-rule">
+    <div className="absolute top-4 left-1/2 -translate-x-1/2 z-1000 flex items-center gap-2 rounded-lg bg-surface-raised px-3 py-2 text-sm text-ink border border-rule">
       <span>{t("hint")}</span>
       <button
         onClick={onExit}
@@ -177,7 +177,7 @@ export default function MapMeasureTool({
         title={t("exit")}
         className="rounded p-1 hover:bg-surface-alt"
       >
-        <X className="h-4 w-4 text-ink-muted" />
+        <X className="size-4 text-ink-muted" />
       </button>
     </div>
   );

@@ -27,7 +27,7 @@ export default function RecordDisplayImage(props: {
       width={props.image.width}
       height={props.image.height}
       unoptimized
-      className="h-auto max-h-96 w-auto max-w-full rounded-lg object-contain"
+      className="size-auto max-h-96 max-w-full rounded-lg object-contain"
     />
   );
 }

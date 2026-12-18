@@ -42,11 +42,11 @@ export default function MapGridToggle({
       aria-pressed={isVisible}
       title={label}
       aria-label={label}
-      className={`flex h-9 w-9 items-center justify-center rounded border border-rule hover:bg-surface-alt ${
+      className={`flex size-9 items-center justify-center rounded border border-rule hover:bg-surface-alt ${
         isVisible ? "bg-surface-alt" : "bg-surface-raised"
       }`}
     >
-      <Grid3x3 className="h-5 w-5 text-ink-muted" />
+      <Grid3x3 className="size-5 text-ink-muted" />
     </button>
   );
 }

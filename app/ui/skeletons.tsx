@@ -11,7 +11,7 @@ export function CardSkeleton() {
       className={`${shimmer} relative overflow-hidden rounded-xl bg-surface-alt p-2 shadow-sm`}
     >
       <div className="flex p-4">
-        <div className="h-5 w-5 rounded-md bg-surface-sunken" />
+        <div className="size-5 rounded-md bg-surface-sunken" />
         <div className="ml-2 h-6 w-16 rounded-md bg-surface-sunken text-sm font-medium" />
       </div>
       <div className="flex items-center justify-center truncate rounded-xl bg-surface-raised px-4 py-8">
@@ -68,15 +68,15 @@ export function TableRowSkeleton({
       </td>
 
       {Array.from({ length: cells - 2 }, (_, index) => (
-        <td key={index} className="whitespace-nowrap px-3 py-3">
+        <td key={index} className="whitespace-nowrap p-3">
           <div className="h-6 w-24 rounded bg-surface-alt"></div>
         </td>
       ))}
 
       <td className="whitespace-nowrap py-3 pl-6 pr-3">
         <div className="flex justify-end gap-3">
-          <div className="h-9.5 w-9.5 rounded bg-surface-alt"></div>
-          <div className="h-9.5 w-9.5 rounded bg-surface-alt"></div>
+          <div className="size-9.5 rounded bg-surface-alt"></div>
+          <div className="size-9.5 rounded bg-surface-alt"></div>
         </div>
       </td>
     </tr>

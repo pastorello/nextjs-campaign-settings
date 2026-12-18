@@ -35,7 +35,7 @@ export default function PlaceMapLink({
       title={label}
       className="inline-flex shrink-0 items-center text-accent hover:text-accent-strong"
     >
-      <MapIcon className="h-4 w-4" aria-hidden="true" />
+      <MapIcon className="size-4" aria-hidden="true" />
     </Link>
   );
 }

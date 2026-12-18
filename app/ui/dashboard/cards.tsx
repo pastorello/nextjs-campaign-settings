@@ -117,10 +117,7 @@ export function Card({
       </p>
       <div className="flex items-center gap-2">
         {Icon ? (
-          <Icon
-            aria-hidden="true"
-            className="h-4 w-4 flex-none text-ornament"
-          />
+          <Icon aria-hidden="true" className="size-4 flex-none text-ornament" />
         ) : null}
         {/* Under the overview's "Il tuo mondo" h2 (SPEC-037 T5). */}
         <h3 className="truncate text-ink-muted">{title}</h3>

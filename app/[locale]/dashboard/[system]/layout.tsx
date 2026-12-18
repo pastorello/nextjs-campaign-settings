@@ -57,7 +57,7 @@ export default async function Layout({
           }
         />
       </div>
-      <div className="min-h-0 grow p-6 md:overflow-y-auto md:p-12 has-[[data-full-height]]:p-3 md:has-[[data-full-height]]:p-4">
+      <div className="min-h-0 grow p-6 md:overflow-y-auto md:p-12 has-data-full-height:p-3 md:has-data-full-height:p-4">
         <ReadOnlyViewProvider readOnly={viewer.kind === "player"}>
           {children}
         </ReadOnlyViewProvider>

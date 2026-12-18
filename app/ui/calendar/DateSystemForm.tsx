@@ -16,9 +16,7 @@ import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import DateSystemInput from "@/app/lib/definitions/interfaces/calendar/DateSystemInput";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
+import { Button } from "@/app/components/buttons/Button";
 
 interface DateSystemFormProps {
   /** The system being edited; absent to create a new one. */
@@ -201,20 +199,14 @@ export default function DateSystemForm({
         </div>
       </fieldset>
       <div className="flex justify-end gap-2">
-        <BaseButton
-          buttonState={isSaving ? ButtonState.Loading : ButtonState.Default}
-        >
+        <Button type="submit" isPending={isSaving}>
           {system === undefined
             ? t("calendar.systems.form.createButton")
             : t("common.form.save")}
-        </BaseButton>
-        <BaseButton
-          onClick={onCancel}
-          variant={ButtonVariant.secondary}
-          buttonState={isSaving ? ButtonState.Disabled : ButtonState.Default}
-        >
+        </Button>
+        <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
           {t("common.form.cancel")}
-        </BaseButton>
+        </Button>
       </div>
     </form>
   );

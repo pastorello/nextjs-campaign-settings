@@ -9,11 +9,10 @@ import type CalendarMonth from "@/app/lib/calendar/CalendarMonth";
 import { monthRange } from "@/app/lib/calendar/monthRange";
 import { universalDayToDate } from "@/app/lib/calendar/universalDayToDate";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import useMonthGridHref from "./useMonthGridHref";
 import WorldDateInput from "./WorldDateInput";
+import { Button } from "@/app/components/buttons/Button";
+import { ButtonLink } from "@/app/components/buttons/ButtonLink";
 
 interface MonthGridNavigationProps {
   month: CalendarMonth;
@@ -51,30 +50,31 @@ export default function MonthGridNavigation({
   return (
     <div className="mt-4 flex flex-wrap items-end gap-4">
       <div className="flex gap-2">
-        <BaseButton
-          {...(previous && { to: hrefFor(previous) })}
-          disabled={previous === null}
-          size={ButtonSize.small}
-          variant={ButtonVariant.secondary}
-        >
-          {t("previousMonth")}
-        </BaseButton>
-        <BaseButton
-          {...(next && { to: hrefFor(next) })}
-          disabled={next === null}
-          size={ButtonSize.small}
-          variant={ButtonVariant.secondary}
-        >
-          {t("nextMonth")}
-        </BaseButton>
+        {previous === null ? (
+          <Button variant="secondary" disabled>
+            {t("previousMonth")}
+          </Button>
+        ) : (
+          <ButtonLink href={hrefFor(previous)} variant="secondary">
+            {t("previousMonth")}
+          </ButtonLink>
+        )}
+        {next === null ? (
+          <Button variant="secondary" disabled>
+            {t("nextMonth")}
+          </Button>
+        ) : (
+          <ButtonLink href={hrefFor(next)} variant="secondary">
+            {t("nextMonth")}
+          </ButtonLink>
+        )}
         {today !== null && (
-          <BaseButton
-            to={hrefFor(universalDayToDate(today))}
-            size={ButtonSize.small}
-            variant={ButtonVariant.secondary}
+          <ButtonLink
+            href={hrefFor(universalDayToDate(today))}
+            variant="secondary"
           >
             {t("today")}
-          </BaseButton>
+          </ButtonLink>
         )}
       </div>
       <JumpToDateForm
@@ -120,13 +120,9 @@ function JumpToDateForm({
         onChange={({ universalDay }) => setJumpDay(universalDay)}
         initialSystemId={displaySystem.id}
       />
-      <BaseButton
-        type="submit"
-        disabled={jumpDay === null}
-        size={ButtonSize.small}
-      >
+      <Button type="submit" disabled={jumpDay === null}>
         {t("jumpButton")}
-      </BaseButton>
+      </Button>
     </form>
   );
 }

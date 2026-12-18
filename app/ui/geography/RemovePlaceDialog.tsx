@@ -9,10 +9,8 @@ import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import type PlaceDeletionImpact from "@/app/lib/definitions/interfaces/maps/PlaceDeletionImpact";
 import RemovalOutcome from "@/app/lib/definitions/types/RemovalOutcome";
 import Modal from "@/app/ui/components/Modal";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import RemovalOutcomeChoices from "@/app/ui/geography/RemovalOutcomeChoices";
+import { Button } from "@/app/components/buttons/Button";
 
 interface RemovePlaceDialogProps {
   placeId: number;
@@ -252,30 +250,21 @@ export default function RemovePlaceDialog({
       )}
 
       <div className="flex justify-end gap-2 pt-2">
-        <BaseButton variant={ButtonVariant.neutral} onClick={closeDialog}>
+        <Button variant="neutral" onClick={closeDialog}>
           {t("cancel")}
-        </BaseButton>
-        <BaseButton
-          variant={
-            outcome === RemovalOutcome.unplace
-              ? ButtonVariant.primary
-              : ButtonVariant.danger
-          }
-          buttonState={
-            isSubmitting || isLoadingImpact
-              ? ButtonState.Loading
-              : // Nothing is preselected (§5.2), so there is nothing to
-                // confirm until the DM has answered the question.
-                outcome === null
-                ? ButtonState.Disabled
-                : ButtonState.Default
-          }
+        </Button>
+        <Button
+          variant={outcome === RemovalOutcome.unplace ? "primary" : "danger"}
+          isPending={isSubmitting || isLoadingImpact}
           onClick={() => void handleConfirm()}
+          // Nothing is preselected (§5.2), so there is nothing to
+          // confirm until the DM has answered the question.
+          disabled={outcome === null}
         >
           {outcome === RemovalOutcome.unplace
             ? t("confirmUnplace")
             : t("confirm")}
-        </BaseButton>
+        </Button>
       </div>
     </Modal>
   );

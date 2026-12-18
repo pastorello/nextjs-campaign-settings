@@ -8,10 +8,8 @@ import { notifyError } from "@/app/lib/notifications/notify";
 import type LandmarkDeletionImpact from "@/app/lib/definitions/interfaces/maps/LandmarkDeletionImpact";
 import RemovalOutcome from "@/app/lib/definitions/types/RemovalOutcome";
 import Modal from "@/app/ui/components/Modal";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import RemovalOutcomeChoices from "@/app/ui/geography/RemovalOutcomeChoices";
+import { Button } from "@/app/components/buttons/Button";
 
 interface RemoveLandmarkDialogProps {
   /** The landmark's database id — what the counts are read for. */
@@ -165,28 +163,19 @@ export default function RemoveLandmarkDialog({
       )}
 
       <div className="flex justify-end gap-2 pt-2">
-        <BaseButton variant={ButtonVariant.neutral} onClick={closeDialog}>
+        <Button variant="neutral" onClick={closeDialog}>
           {t("cancel")}
-        </BaseButton>
-        <BaseButton
-          variant={
-            outcome === RemovalOutcome.delete
-              ? ButtonVariant.danger
-              : ButtonVariant.primary
-          }
-          buttonState={
-            isLoadingImpact
-              ? ButtonState.Loading
-              : outcome === null
-                ? ButtonState.Disabled
-                : ButtonState.Default
-          }
+        </Button>
+        <Button
+          variant={outcome === RemovalOutcome.delete ? "danger" : "primary"}
           onClick={handleConfirm}
+          disabled={outcome === null}
+          isPending={isLoadingImpact}
         >
           {outcome === RemovalOutcome.unplace
             ? t("confirmUnplace")
             : t("confirm")}
-        </BaseButton>
+        </Button>
       </div>
     </Modal>
   );

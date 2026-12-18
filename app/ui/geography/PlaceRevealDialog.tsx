@@ -9,9 +9,8 @@ import type { PlaceKind } from "@/app/lib/data/visibility/placeTree";
 import type PlaceReveals from "@/app/lib/definitions/interfaces/maps/PlaceReveals";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import Modal from "@/app/ui/components/Modal";
+import { Button } from "@/app/components/buttons/Button";
 
 /**
  * Which campaigns see a place (SPEC-022 T6b), opened from the place popover
@@ -150,9 +149,9 @@ export default function PlaceRevealDialog({
         </ul>
       )}
       <div className="flex justify-end">
-        <BaseButton variant={ButtonVariant.neutral} onClick={onClose}>
+        <Button variant="neutral" onClick={onClose}>
           {t("close")}
-        </BaseButton>
+        </Button>
       </div>
     </Modal>
   );

@@ -13,9 +13,7 @@ import type { PickerPlaceInput } from "@/app/lib/data/validation/pickerPlaceSche
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import Select from "@/app/ui/forms/inputs/Select";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+import { Button } from "@/app/components/buttons/Button";
 
 type PickerPlaceKind = PickerPlaceInput["kind"];
 
@@ -117,15 +115,12 @@ export default function CreatePlaceForm({
       />
       <p className="text-sm text-ink-muted">{tCreate("unplacedNote")}</p>
       <div className="flex justify-end gap-2">
-        <BaseButton variant={ButtonVariant.neutral} onClick={onCancel}>
+        <Button variant="neutral" onClick={onCancel}>
           {tCreate("cancel")}
-        </BaseButton>
-        <BaseButton
-          buttonState={isSaving ? ButtonState.Loading : ButtonState.Default}
-          onClick={() => void handleCreate()}
-        >
+        </Button>
+        <Button onClick={() => void handleCreate()} isPending={isSaving}>
           {isSaving ? tCreate("creating") : tCreate("create")}
-        </BaseButton>
+        </Button>
       </div>
     </section>
   );

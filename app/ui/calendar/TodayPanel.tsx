@@ -29,16 +29,13 @@ import {
   EXTREME_ENVIRONMENTS,
   isWorldEnvironment,
 } from "@/app/lib/weather/WorldEnvironment";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
 import Select from "@/app/ui/forms/inputs/Select";
 import Ornament from "@/app/ui/typography/Ornament";
 import { MOON_GLYPHS, ZODIAC_GLYPHS } from "./calendarGlyphs";
 import TodayWeather from "./TodayWeather";
 import WorldDateInput from "./WorldDateInput";
+import { Button } from "@/app/components/buttons/Button";
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 /** The hour list's "no hour" entry; a listbox value cannot be `null`. */
@@ -113,7 +110,6 @@ export default function TodayPanel({
   }
 
   const { currentDay, currentHour } = today;
-  const idle = isSaving ? ButtonState.Disabled : ButtonState.Default;
   const date =
     currentDay === null
       ? null
@@ -166,29 +162,25 @@ export default function TodayPanel({
           </header>
 
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <BaseButton
-              variant={ButtonVariant.secondary}
-              size={ButtonSize.small}
+            <Button
+              variant="secondary"
               onClick={() => moveDays(-1)}
-              buttonState={currentDay === 0 ? ButtonState.Disabled : idle}
-              ariaLabel={t("previousDay")}
+              aria-label={t("previousDay")}
+              disabled={currentDay === 0 || isSaving}
             >
               <ChevronLeft aria-hidden="true" className="size-4" />
               <span className="hidden sm:inline">{t("previousDay")}</span>
-            </BaseButton>
-            <BaseButton
-              variant={ButtonVariant.secondary}
-              size={ButtonSize.small}
+            </Button>
+            <Button
+              variant="secondary"
               onClick={() => moveHours(-1)}
-              buttonState={
-                currentDay === 0 && (currentHour ?? 0) === 0
-                  ? ButtonState.Disabled
-                  : idle
+              aria-label={t("previousHour")}
+              disabled={
+                (currentDay === 0 && (currentHour ?? 0) === 0) || isSaving
               }
-              ariaLabel={t("previousHour")}
             >
               <Minus aria-hidden="true" className="size-4" />
-            </BaseButton>
+            </Button>
             <div className="w-28">
               <Select
                 ariaLabel={t("hour")}
@@ -210,25 +202,23 @@ export default function TodayPanel({
                 }
               />
             </div>
-            <BaseButton
-              variant={ButtonVariant.secondary}
-              size={ButtonSize.small}
+            <Button
+              variant="secondary"
               onClick={() => moveHours(1)}
-              buttonState={idle}
-              ariaLabel={t("nextHour")}
+              aria-label={t("nextHour")}
+              disabled={isSaving}
             >
               <Plus aria-hidden="true" className="size-4" />
-            </BaseButton>
-            <BaseButton
-              variant={ButtonVariant.secondary}
-              size={ButtonSize.small}
+            </Button>
+            <Button
+              variant="secondary"
               onClick={() => moveDays(1)}
-              buttonState={idle}
-              ariaLabel={t("nextDay")}
+              aria-label={t("nextDay")}
+              disabled={isSaving}
             >
               <span className="hidden sm:inline">{t("nextDay")}</span>
               <ChevronRight aria-hidden="true" className="size-4" />
-            </BaseButton>
+            </Button>
           </div>
 
           <dl
@@ -312,14 +302,13 @@ export default function TodayPanel({
             >
               {t("weather.title")}
             </h3>
-            <BaseButton
-              variant={ButtonVariant.secondary}
-              size={ButtonSize.small}
+            <Button
+              variant="secondary"
               onClick={() => void save({ weatherSeed: today.weatherSeed + 1 })}
-              buttonState={idle}
+              disabled={isSaving}
             >
               {t("weather.reroll")}
-            </BaseButton>
+            </Button>
           </div>
           <TodayWeather
             report={generateWeather({
@@ -352,18 +341,13 @@ export default function TodayPanel({
             initialSystemId={displaySystem.id}
           />
           <div className="flex justify-end">
-            <BaseButton
+            <Button
               onClick={jumpTo}
-              buttonState={
-                isSaving
-                  ? ButtonState.Loading
-                  : jump.universalDay === null
-                    ? ButtonState.Disabled
-                    : ButtonState.Default
-              }
+              disabled={jump.universalDay === null}
+              isPending={isSaving}
             >
               {t("setDate.button")}
-            </BaseButton>
+            </Button>
           </div>
         </div>
       </details>

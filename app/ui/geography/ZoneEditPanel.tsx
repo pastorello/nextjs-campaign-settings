@@ -15,9 +15,7 @@ import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
 import ImageInput from "@/app/ui/forms/inputs/ImageInput";
 import ClientResolvedRecordLinks from "@/app/ui/richText/ClientResolvedRecordLinks";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+import { Button } from "@/app/components/buttons/Button";
 
 interface ZoneEditPanelProps {
   placeId: number;
@@ -246,28 +244,20 @@ export default function ZoneEditPanel({
             {tPanel("area.label")}
           </span>
           <div className="flex flex-wrap gap-2">
-            <BaseButton
+            <Button
               onClick={() => void handleEditOutline()}
-              variant={ButtonVariant.secondary}
-              buttonState={
-                !hasFootprint || isSaving
-                  ? ButtonState.Disabled
-                  : ButtonState.Default
-              }
+              variant="secondary"
+              disabled={!hasFootprint || isSaving}
             >
               {tPanel("area.edit")}
-            </BaseButton>
-            <BaseButton
+            </Button>
+            <Button
               onClick={() => void handleRedraw()}
-              variant={ButtonVariant.secondary}
-              buttonState={
-                !hasFootprint || isSaving
-                  ? ButtonState.Disabled
-                  : ButtonState.Default
-              }
+              variant="secondary"
+              disabled={!hasFootprint || isSaving}
             >
               {tPanel("area.redraw")}
-            </BaseButton>
+            </Button>
           </div>
           {hasFootprint ? (
             <>
@@ -284,18 +274,12 @@ export default function ZoneEditPanel({
         </div>
 
         <div className="flex justify-end gap-2">
-          <BaseButton
-            buttonState={isSaving ? ButtonState.Loading : ButtonState.Default}
-          >
+          <Button type="submit" isPending={isSaving}>
             {tPanel("save")}
-          </BaseButton>
-          <BaseButton
-            onClick={onClose}
-            variant={ButtonVariant.secondary}
-            buttonState={isSaving ? ButtonState.Disabled : ButtonState.Default}
-          >
+          </Button>
+          <Button onClick={onClose} variant="secondary" disabled={isSaving}>
             {t("common.form.cancel")}
-          </BaseButton>
+          </Button>
         </div>
       </form>
     </Modal>

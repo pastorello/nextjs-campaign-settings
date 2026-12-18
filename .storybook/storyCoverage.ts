@@ -8,7 +8,12 @@ import { dirname, join, relative, resolve } from "node:path";
  */
 
 export const ROOT = resolve(__dirname, "..");
-const COMPONENT_ROOTS = ["app/ui", "app/components", "app/modules"];
+const COMPONENT_ROOTS = [
+  "app/ui",
+  "app/components",
+  "app/features",
+  "app/modules",
+];
 
 /** Every component file: `.tsx` under the UI roots, tests and stories aside. */
 export function componentFiles(): string[] {

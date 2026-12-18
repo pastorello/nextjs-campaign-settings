@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/ui/components/pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import EntityList from "@/app/ui/components/EntityList";
+import MagicItemForm from "@/app/ui/magicitems/MagicItemForm";
+import type MagicItem from "@/app/lib/definitions/interfaces/magicitem/MagicItem";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getMagicItemsCount } from "@/app/lib/data/magicitems/getMagicItemsCount";
@@ -52,6 +54,9 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.MagicItem}
           searchParams={props.searchParams}
+          editForm={(record: MagicItem, optionBundle) => (
+            <MagicItemForm formData={record} optionBundle={optionBundle} />
+          )}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

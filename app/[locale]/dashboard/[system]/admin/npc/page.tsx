@@ -7,6 +7,8 @@ import { TableSkeleton } from "@/app/ui/skeletons";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getNpcCount } from "@/app/lib/data/npc/getNpcCount";
 import EntityList from "@/app/ui/components/EntityList";
+import NpcForm from "@/app/ui/npc/NpcForm";
+import type NpcItem from "@/app/lib/definitions/interfaces/npc/NpcItem";
 import PageType from "@/app/lib/definitions/types/PageType";
 import PageHeader from "@/app/ui/typography/PageHeader";
 
@@ -52,6 +54,9 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.Npc}
           searchParams={props.searchParams}
+          editForm={(record: NpcItem, optionBundle) => (
+            <NpcForm formData={record} optionBundle={optionBundle} />
+          )}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

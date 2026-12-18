@@ -14,8 +14,8 @@ import OptionBundle from "@/app/lib/definitions/types/OptionBundle";
 
 interface DhCommunityFormProps {
   formData?: DhCommunity;
-  onCancel: () => void;
-  onSaveFinished: (page: DhCommunity) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: DhCommunity) => void) | undefined;
   /** The places and factions it may link to (`zone`, `faction`). */
   optionBundle?: OptionBundle | undefined;
 }

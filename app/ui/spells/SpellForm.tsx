@@ -13,8 +13,8 @@ import SpellMetaField from "@/app/lib/definitions/enums/spells/SpellMetaField";
 
 interface SpellFormProps {
   formData?: Spell;
-  onCancel: () => void;
-  onSaveFinished: (page: Spell) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: Spell) => void) | undefined;
 }
 
 export default function SpellForm({

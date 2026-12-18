@@ -13,8 +13,8 @@ import PageType from "@/app/lib/definitions/types/PageType";
 
 interface DhAncestryFormProps {
   formData?: DhAncestry;
-  onCancel: () => void;
-  onSaveFinished: (page: DhAncestry) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: DhAncestry) => void) | undefined;
 }
 
 /** A Daggerheart ancestry's form (SPEC-027 T2): its two features in order. */

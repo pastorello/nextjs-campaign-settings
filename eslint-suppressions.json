@@ -76,19 +76,6 @@
       "count": 1
     }
   },
-  "app/ui/buttons/ModalButton.test.tsx": {
-    "react/button-has-type": {
-      "count": 18
-    }
-  },
-  "app/ui/buttons/ModalButton.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/ui/buttons/SelectButtonery.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1

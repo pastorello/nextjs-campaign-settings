@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/ui/components/pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import EntityList from "@/app/ui/components/EntityList";
+import DhEnvironmentForm from "@/app/ui/dhEnvironments/DhEnvironmentForm";
+import type DhEnvironment from "@/app/lib/definitions/interfaces/daggerheart/DhEnvironment";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getDhEnvironmentsCount } from "@/app/lib/data/dhEnvironments/getDhEnvironmentsCount";
@@ -52,6 +54,9 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.DhEnvironment}
           searchParams={props.searchParams}
+          editForm={(record: DhEnvironment, optionBundle) => (
+            <DhEnvironmentForm formData={record} optionBundle={optionBundle} />
+          )}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

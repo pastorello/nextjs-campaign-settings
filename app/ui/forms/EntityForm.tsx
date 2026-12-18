@@ -5,12 +5,13 @@ import { ReactNode, useState } from "react";
 import Form from "next/form";
 import { useTranslations } from "next-intl";
 
+import { useRecordFormHandlers } from "@/app/features/records/forms/RecordFormHandlers";
+
 import PageHeader from "@/app/ui/typography/PageHeader";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import InputComponent from "@/app/ui/forms/inputs/InputComponent";
 import isValidDataArray from "@/app/lib/utils/validators/isValidDataArray";
 import isValidDataObject from "@/app/lib/utils/validators/isValidDataObject";
-import isValidFunction from "@/app/lib/utils/validators/isValidFunction";
 import usePageManager from "@/app/lib/hooks/usePageManager";
 import MetaConfigKey from "@/app/lib/definitions/types/MetaConfigKey";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
@@ -47,8 +48,10 @@ interface EntityFormProps<T extends object> {
   formData?: T | undefined;
   mutations: EntityMutations<T>;
   copy: EntityFormCopy;
-  onCancel: () => void;
-  onSaveFinished: (page: T) => void;
+  /** Default: the enclosing `RecordFormHandlersProvider`'s. */
+  onCancel?: (() => void) | undefined;
+  /** Default: the enclosing `RecordFormHandlersProvider`'s. */
+  onSaveFinished?: ((page: T) => void) | undefined;
 
   /**
    * Whether the submit button stays disabled until something is edited.
@@ -97,6 +100,9 @@ export default function EntityForm<T extends object>({
   children,
 }: EntityFormProps<T>) {
   const t = useTranslations("common.form");
+  const handlers = useRecordFormHandlers();
+  const cancel = onCancel ?? handlers?.onCancel;
+  const saveFinished = onSaveFinished ?? handlers?.onSaveFinished;
   const isEditMode = isValidDataObject(formData);
   const { page, setField, getField, editedFields } = usePageManager<T>(
     pageType,
@@ -136,9 +142,7 @@ export default function EntityForm<T extends object>({
 
     setErrors({});
 
-    if (isValidFunction(onSaveFinished)) {
-      onSaveFinished(page);
-    }
+    saveFinished?.(page);
   };
 
   const hasEdits = isValidDataArray(editedFields);
@@ -162,7 +166,7 @@ export default function EntityForm<T extends object>({
             {hasEdits ? t("unsavedChanges") : ""}
           </span>
           <div className="ml-auto flex gap-2">
-            <Button onClick={onCancel} variant="ghost">
+            <Button onClick={cancel} variant="ghost">
               {t("cancel")}
             </Button>
             <Button type="submit" disabled={disableUntilEdited && !hasEdits}>

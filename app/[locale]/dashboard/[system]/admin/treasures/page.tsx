@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/ui/components/pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import EntityList from "@/app/ui/components/EntityList";
+import TreasureForm from "@/app/ui/treasures/TreasureForm";
+import type Treasure from "@/app/lib/definitions/interfaces/treasure/Treasure";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getTreasuresCount } from "@/app/lib/data/treasure/getTreasuresCount";
@@ -52,6 +54,7 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.Treasure}
           searchParams={props.searchParams}
+          editForm={(record: Treasure) => <TreasureForm formData={record} />}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

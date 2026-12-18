@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import EntityForm from "./EntityForm";
+import { RecordFormHandlersProvider } from "@/app/features/records/forms/RecordFormHandlers";
 import PageType from "@/app/lib/definitions/types/PageType";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
 
@@ -130,6 +131,31 @@ describe("EntityForm", () => {
     fireEvent.click(screen.getByText("cancel"));
 
     expect(onCancel).toHaveBeenCalled();
+  });
+
+  it("falls back to the enclosing record form handlers", async () => {
+    const handlers = { onCancel: vi.fn(), onSaveFinished: vi.fn() };
+    render(
+      <RecordFormHandlersProvider value={handlers}>
+        <EntityForm<StubSpell>
+          pageType={PageType.Spell}
+          mutations={{
+            create: () => Promise.resolve({ ok: true }),
+            update: vi.fn(),
+          }}
+          copy={copy}
+          disableUntilEdited={false}
+        >
+          {(field) => <div>{field("name")}</div>}
+        </EntityForm>
+      </RecordFormHandlersProvider>
+    );
+
+    fireEvent.click(screen.getByText("cancel"));
+    expect(handlers.onCancel).toHaveBeenCalled();
+
+    fireEvent.click(screen.getByText("Create"));
+    await waitFor(() => expect(handlers.onSaveFinished).toHaveBeenCalled());
   });
 
   it("calls create with the full page on submit in create mode", async () => {

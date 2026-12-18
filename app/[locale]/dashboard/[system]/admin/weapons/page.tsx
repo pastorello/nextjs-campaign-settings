@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/ui/components/pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import EntityList from "@/app/ui/components/EntityList";
+import DhWeaponForm from "@/app/ui/dhWeapons/DhWeaponForm";
+import type DhWeapon from "@/app/lib/definitions/interfaces/daggerheart/DhWeapon";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getDhWeaponsCount } from "@/app/lib/data/dhWeapons/getDhWeaponsCount";
@@ -52,6 +54,7 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.DhWeapon}
           searchParams={props.searchParams}
+          editForm={(record: DhWeapon) => <DhWeaponForm formData={record} />}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

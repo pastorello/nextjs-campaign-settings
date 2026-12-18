@@ -7,6 +7,8 @@ import { TableSkeleton } from "@/app/ui/skeletons";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getSpellsCount } from "@/app/lib/data/spells/getSpellsCount";
 import EntityList from "@/app/ui/components/EntityList";
+import SpellForm from "@/app/ui/spells/SpellForm";
+import type Spell from "@/app/lib/definitions/interfaces/spells/Spell";
 import PageType from "@/app/lib/definitions/types/PageType";
 import PageHeader from "@/app/ui/typography/PageHeader";
 
@@ -52,6 +54,7 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.Spell}
           searchParams={searchParams}
+          editForm={(record: Spell) => <SpellForm formData={record} />}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

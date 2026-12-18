@@ -34,9 +34,9 @@ vi.mock("next-intl/server", () => ({
 }));
 
 // The row-level buttons pull in next/navigation, next-intl and the full
-// domain form stack (ModalButton -> *Form -> EntityForm). None of that is
+// domain form stack (EditRecordDialog -> *Form -> EntityForm). None of that is
 // EntityList's own responsibility — it is covered by SortableHeader's,
-// RowActionsMenu's and ModalButton's own suites — so they are stubbed to keep
+// RowActionsMenu's and EditRecordDialog's own suites — so they are stubbed to keep
 // this suite about EntityList's own branches: dispatch, empty state, the
 // name/subtitle cell, and the column list from listConfig. The header stub
 // echoes the two props EntityList itself decides — whether the column filters,
@@ -81,14 +81,21 @@ vi.mock("./RowActionsMenu", () => ({
 vi.mock("../buttons/ResetSearchButton", () => ({
   ResetButton: () => <button>reset</button>,
 }));
-vi.mock("../buttons/ModalButton", () => ({
-  default: ({
-    buttonLabel,
+vi.mock("@/app/features/records/EditRecordDialog", () => ({
+  EditRecordDialog: ({
+    triggerLabel,
     ariaLabel,
+    children,
   }: {
-    buttonLabel: string;
+    triggerLabel: string;
     ariaLabel?: string;
-  }) => <button aria-label={ariaLabel}>{buttonLabel}</button>,
+    children: React.ReactNode;
+  }) => (
+    <>
+      <button aria-label={ariaLabel}>{triggerLabel}</button>
+      <template>{children}</template>
+    </>
+  ),
 }));
 vi.mock("./LocationFilterControl", () => ({
   default: () => <div data-testid="location-filter-control" />,
@@ -153,6 +160,10 @@ vi.mock("@/app/lib/data/options/fetchFieldOptions", () => ({
 
 import EntityList from "./EntityList";
 
+const editForm = vi.fn((record: object) => (
+  <span>form-{(record as { name?: string }).name}</span>
+));
+
 describe("EntityList", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -166,7 +177,9 @@ describe("EntityList", () => {
     fetchFilteredDeities.mockResolvedValue([]);
     fetchFilteredMagicItems.mockResolvedValue([]);
 
-    render(await EntityList({ system: "dnd5e", pageType: PageType.Deity }));
+    render(
+      await EntityList({ editForm, system: "dnd5e", pageType: PageType.Deity })
+    );
 
     expect(fetchFilteredDeities).toHaveBeenCalled();
     expect(fetchFilteredSpells).not.toHaveBeenCalled();
@@ -180,6 +193,7 @@ describe("EntityList", () => {
 
     render(
       await EntityList({
+        editForm,
         system: "dnd5e",
         pageType: PageType.Npc,
         newItemHref: "npc/new",
@@ -201,6 +215,7 @@ describe("EntityList", () => {
 
     render(
       await EntityList({
+        editForm,
         system: "dnd5e",
         pageType: PageType.Npc,
         newItemHref: "npc/new",
@@ -231,7 +246,9 @@ describe("EntityList", () => {
       },
     ]);
 
-    render(await EntityList({ system: "dnd5e", pageType: PageType.Npc }));
+    render(
+      await EntityList({ editForm, system: "dnd5e", pageType: PageType.Npc })
+    );
 
     expect(screen.queryByTestId("empty-state")).not.toBeInTheDocument();
     // Scoped to the table: the phone-viewport list (TD-113) renders the same
@@ -239,6 +256,24 @@ describe("EntityList", () => {
     const table = within(screen.getByTestId("entity-list-table"));
     expect(table.getByText("Elminster")).toBeInTheDocument();
     expect(table.getByText("The Sage of Shadowdale")).toBeInTheDocument();
+  });
+
+  it("puts the domain's form for each row in that row's edit dialog", async () => {
+    fetchFilteredSpells.mockResolvedValue([{ id: 7, name: "Fireball" }]);
+
+    render(
+      await EntityList({ editForm, system: "dnd5e", pageType: PageType.Spell })
+    );
+
+    expect(editForm.mock.calls[0]?.[0]).toMatchObject({
+      id: 7,
+      name: "Fireball",
+    });
+    expect(
+      screen.getAllByRole("button", {
+        name: 'common.table.editItem:{"name":"Fireball"}',
+      }).length
+    ).toBeGreaterThan(0);
   });
 
   it("does not render a subtitle line for a domain with no subtitleField", async () => {
@@ -254,7 +289,9 @@ describe("EntityList", () => {
       },
     ]);
 
-    render(await EntityList({ system: "dnd5e", pageType: PageType.Deity }));
+    render(
+      await EntityList({ editForm, system: "dnd5e", pageType: PageType.Deity })
+    );
 
     const table = within(screen.getByTestId("entity-list-table"));
     expect(table.getByText("Bahamut")).toBeInTheDocument();
@@ -280,7 +317,9 @@ describe("EntityList", () => {
       new Map([[42, [{ id: 1, title: "Skreebars", kind: "city" }]]])
     );
 
-    render(await EntityList({ system: "dnd5e", pageType: PageType.Npc }));
+    render(
+      await EntityList({ editForm, system: "dnd5e", pageType: PageType.Npc })
+    );
 
     expect(fetchDerivedAncestry).toHaveBeenCalledWith("npc");
     expect(screen.getByText("Skreebars")).toBeInTheDocument();
@@ -299,7 +338,9 @@ describe("EntityList", () => {
     ]);
     fetchDerivedAncestry.mockResolvedValue(new Map());
 
-    render(await EntityList({ system: "dnd5e", pageType: PageType.Deity }));
+    render(
+      await EntityList({ editForm, system: "dnd5e", pageType: PageType.Deity })
+    );
 
     expect(fetchDerivedAncestry).toHaveBeenCalledWith("deity");
     expect(screen.getByText("common.location.unknown")).toBeInTheDocument();
@@ -308,7 +349,9 @@ describe("EntityList", () => {
   it("renders the Zone/POI filter control for Npc/Deity page types only", async () => {
     fetchFilteredNpc.mockResolvedValue([]);
 
-    render(await EntityList({ system: "dnd5e", pageType: PageType.Npc }));
+    render(
+      await EntityList({ editForm, system: "dnd5e", pageType: PageType.Npc })
+    );
 
     expect(screen.getByTestId("location-filter-control")).toBeInTheDocument();
   });
@@ -316,7 +359,13 @@ describe("EntityList", () => {
   it("renders a header for every column listConfig declares for the domain", async () => {
     fetchFilteredMagicItems.mockResolvedValue([{ id: 1, name: "Wand" }]);
 
-    render(await EntityList({ system: "dnd5e", pageType: PageType.MagicItem }));
+    render(
+      await EntityList({
+        editForm,
+        system: "dnd5e",
+        pageType: PageType.MagicItem,
+      })
+    );
 
     expect(
       screen.getByText("magicItems.fields.rarity.label")
@@ -337,7 +386,9 @@ describe("EntityList", () => {
       { value: 3, label: "Gilda dei Ladri" },
     ]);
 
-    render(await EntityList({ system: "dnd5e", pageType: PageType.Npc }));
+    render(
+      await EntityList({ editForm, system: "dnd5e", pageType: PageType.Npc })
+    );
 
     const header = screen.getByText("npc.fields.faction.label");
     expect(header).toHaveAttribute("data-filtrable", "true");
@@ -358,7 +409,11 @@ describe("EntityList", () => {
     ]);
 
     render(
-      await EntityList({ system: "daggerheart", pageType: PageType.DhSubclass })
+      await EntityList({
+        editForm,
+        system: "daggerheart",
+        pageType: PageType.DhSubclass,
+      })
     );
 
     expect(fetchFieldOptions).toHaveBeenCalledTimes(1);
@@ -393,7 +448,11 @@ describe("EntityList", () => {
     ]);
 
     render(
-      await EntityList({ system: "daggerheart", pageType: PageType.DhClass })
+      await EntityList({
+        editForm,
+        system: "daggerheart",
+        pageType: PageType.DhClass,
+      })
     );
 
     expect(fetchFieldOptions).toHaveBeenCalledTimes(1);
@@ -419,7 +478,9 @@ describe("EntityList", () => {
       },
     ]);
 
-    render(await EntityList({ system: "dnd5e", pageType: PageType.Deity }));
+    render(
+      await EntityList({ editForm, system: "dnd5e", pageType: PageType.Deity })
+    );
 
     // Both the table row and the phone-viewport row (TD-113) carry the same
     // per-item aria-label, so there are two matches — one edit control per
@@ -447,7 +508,9 @@ describe("EntityList", () => {
       new Map([[42, [{ id: 5, title: "Skreebars", kind: "city" }]]])
     );
 
-    render(await EntityList({ system: "dnd5e", pageType: PageType.Npc }));
+    render(
+      await EntityList({ editForm, system: "dnd5e", pageType: PageType.Npc })
+    );
 
     expect(
       screen.getAllByText("menu-Dexter Nemrod place:Skreebars")
@@ -473,7 +536,9 @@ describe("EntityList", () => {
       },
     ]);
 
-    render(await EntityList({ system: "dnd5e", pageType: PageType.Spell }));
+    render(
+      await EntityList({ editForm, system: "dnd5e", pageType: PageType.Spell })
+    );
 
     expect(fetchDerivedAncestry).not.toHaveBeenCalled();
     expect(screen.queryByText(/place:/)).not.toBeInTheDocument();
@@ -498,7 +563,9 @@ describe("EntityList", () => {
       },
     ]);
 
-    render(await EntityList({ system: "dnd5e", pageType: PageType.Spell }));
+    render(
+      await EntityList({ editForm, system: "dnd5e", pageType: PageType.Spell })
+    );
 
     // One instance in the table, one in the phone-viewport row (TD-113).
     expect(screen.getAllByText("common.table.edit")).toHaveLength(2);
@@ -511,7 +578,9 @@ describe("EntityList", () => {
     it("gives each row's menu a download of that record", async () => {
       fetchFilteredNpc.mockResolvedValue([guard]);
 
-      render(await EntityList({ system: "dnd5e", pageType: PageType.Npc }));
+      render(
+        await EntityList({ editForm, system: "dnd5e", pageType: PageType.Npc })
+      );
 
       for (const menu of screen.getAllByText(/^menu-Guard/)) {
         expect(menu).toHaveAttribute(
@@ -526,6 +595,7 @@ describe("EntityList", () => {
 
       render(
         await EntityList({
+          editForm,
           system: "dnd5e",
           pageType: PageType.Npc,
           searchParams: Promise.resolve({ query: "gua", page: "2" }),
@@ -545,7 +615,9 @@ describe("EntityList", () => {
     it("offers no list export when the list is empty", async () => {
       fetchFilteredNpc.mockResolvedValue([]);
 
-      render(await EntityList({ system: "dnd5e", pageType: PageType.Npc }));
+      render(
+        await EntityList({ editForm, system: "dnd5e", pageType: PageType.Npc })
+      );
 
       expect(
         screen.queryByRole("link", { name: "common.table.exportList" })
@@ -570,7 +642,9 @@ describe("EntityList", () => {
         },
       ]);
 
-      render(await EntityList({ system: "dnd5e", pageType: PageType.Npc }));
+      render(
+        await EntityList({ editForm, system: "dnd5e", pageType: PageType.Npc })
+      );
 
       const mobile = within(screen.getByTestId("entity-list-mobile"));
       expect(mobile.getByText("Elminster")).toBeInTheDocument();
@@ -600,7 +674,11 @@ describe("EntityList", () => {
       ]);
 
       const { container } = render(
-        await EntityList({ system: "dnd5e", pageType: PageType.Faction })
+        await EntityList({
+          editForm,
+          system: "dnd5e",
+          pageType: PageType.Faction,
+        })
       );
 
       expect(container.querySelectorAll("p div")).toHaveLength(0);
@@ -612,7 +690,13 @@ describe("EntityList", () => {
       { id: 1, name: "Guild", description: "<p>Traders</p>" },
     ]);
 
-    render(await EntityList({ system: "dnd5e", pageType: PageType.Faction }));
+    render(
+      await EntityList({
+        editForm,
+        system: "dnd5e",
+        pageType: PageType.Faction,
+      })
+    );
 
     expect(resolvedValues).toHaveBeenCalledWith(["<p>Traders</p>"], "dnd5e");
   });
@@ -629,7 +713,9 @@ describe("EntityList", () => {
         { id: 1, name: "Elminster", alignment: 1, faction: 1, image },
       ]);
 
-      render(await EntityList({ system: "dnd5e", pageType: PageType.Npc }));
+      render(
+        await EntityList({ editForm, system: "dnd5e", pageType: PageType.Npc })
+      );
 
       for (const scope of ["entity-list-table", "entity-list-mobile"]) {
         const thumb = within(screen.getByTestId(scope)).getByRole("img", {
@@ -648,7 +734,9 @@ describe("EntityList", () => {
         { id: 1, name: "Elminster", alignment: 1, faction: 1, image: null },
       ]);
 
-      render(await EntityList({ system: "dnd5e", pageType: PageType.Npc }));
+      render(
+        await EntityList({ editForm, system: "dnd5e", pageType: PageType.Npc })
+      );
 
       expect(screen.queryByRole("img")).not.toBeInTheDocument();
       expect(
@@ -661,7 +749,13 @@ describe("EntityList", () => {
     it("shows neither for a domain without an image field", async () => {
       fetchFilteredSpells.mockResolvedValue([{ id: 1, name: "Fireball" }]);
 
-      render(await EntityList({ system: "dnd5e", pageType: PageType.Spell }));
+      render(
+        await EntityList({
+          editForm,
+          system: "dnd5e",
+          pageType: PageType.Spell,
+        })
+      );
 
       expect(
         screen.queryByTestId("record-thumbnail-placeholder")

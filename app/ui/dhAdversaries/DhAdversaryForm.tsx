@@ -28,8 +28,8 @@ export default function DhAdversaryForm({
   onSaveFinished,
 }: {
   formData?: DhAdversary;
-  onCancel: () => void;
-  onSaveFinished: (page: DhAdversary) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: DhAdversary) => void) | undefined;
 }) {
   const t = useTranslations("dhAdversaries.form");
   const s = useTranslations("common.form.sections");

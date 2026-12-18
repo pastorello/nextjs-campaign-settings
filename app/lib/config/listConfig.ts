@@ -47,9 +47,6 @@ interface ListConfig {
   /** Title of the edit dialog opened from a row, as a message key. */
   editModalTitleKey: string;
 
-  /** Which form `ModalButton` renders — see its `modalContent` switch. */
-  modalContent: string;
-
   /** Rendered under the name in the first cell. */
   subtitleField?: ListColumn["subtitleField"];
 }
@@ -66,7 +63,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "spells.page.emptyMessage",
     pageMessagesKey: "spells.page",
     editModalTitleKey: "spells.form.editTitle",
-    modalContent: "spellform",
   },
 
   [PageType.Npc]: {
@@ -103,7 +99,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "npc.page.emptyMessage",
     pageMessagesKey: "npc.page",
     editModalTitleKey: "npc.form.editTitle",
-    modalContent: "npcform",
     subtitleField: NpcMetaField.title,
   },
 
@@ -143,7 +138,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "deities.page.emptyMessage",
     pageMessagesKey: "deities.page",
     editModalTitleKey: "deities.form.editTitle",
-    modalContent: "deityform",
   },
 
   [PageType.MagicItem]: {
@@ -180,7 +174,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "magicItems.page.emptyMessage",
     pageMessagesKey: "magicItems.page",
     editModalTitleKey: "magicItems.form.editTitle",
-    modalContent: "magicitemform",
   },
 
   [PageType.Faction]: {
@@ -206,7 +199,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "factions.page.emptyMessage",
     pageMessagesKey: "factions.page",
     editModalTitleKey: "factions.form.editTitle",
-    modalContent: "factionform",
   },
 
   [PageType.Treasure]: {
@@ -227,7 +219,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "treasure.page.emptyMessage",
     pageMessagesKey: "treasure.page",
     editModalTitleKey: "treasure.form.editTitle",
-    modalContent: "treasureform",
   },
 
   [PageType.DhDomain]: {
@@ -244,7 +235,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "dhDomains.page.emptyMessage",
     pageMessagesKey: "dhDomains.page",
     editModalTitleKey: "dhDomains.form.editTitle",
-    modalContent: "dhdomainform",
   },
 
   // The four header filters SPEC-021 §5 asks for: domain, level, type,
@@ -277,7 +267,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "dhDomainCards.page.emptyMessage",
     pageMessagesKey: "dhDomainCards.page",
     editModalTitleKey: "dhDomainCards.form.editTitle",
-    modalContent: "dhdomaincardform",
   },
 
   [PageType.DhClass]: {
@@ -309,7 +298,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "dhClasses.page.emptyMessage",
     pageMessagesKey: "dhClasses.page",
     editModalTitleKey: "dhClasses.form.editTitle",
-    modalContent: "dhclassform",
   },
 
   [PageType.DhSubclass]: {
@@ -332,7 +320,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "dhSubclasses.page.emptyMessage",
     pageMessagesKey: "dhSubclasses.page",
     editModalTitleKey: "dhSubclasses.form.editTitle",
-    modalContent: "dhsubclassform",
   },
 
   // SPEC-027 T2. The features are long text, read on the card view.
@@ -356,7 +343,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "dhAncestries.page.emptyMessage",
     pageMessagesKey: "dhAncestries.page",
     editModalTitleKey: "dhAncestries.form.editTitle",
-    modalContent: "dhancestryform",
   },
 
   // SPEC-027 T3. Places and factions filter (§5.4), but cannot sort: they
@@ -386,7 +372,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "dhCommunities.page.emptyMessage",
     pageMessagesKey: "dhCommunities.page",
     editModalTitleKey: "dhCommunities.form.editTitle",
-    modalContent: "dhcommunityform",
   },
 
   // SPEC-028 T2. The header filters are §5's tier, type and origin; the
@@ -414,7 +399,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "dhAdversaries.page.emptyMessage",
     pageMessagesKey: "dhAdversaries.page",
     editModalTitleKey: "dhAdversaries.form.editTitle",
-    modalContent: "dhadversaryform",
   },
 
   // SPEC-028 T3. The header filters are §5's tier, type, origin and place;
@@ -442,7 +426,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "dhEnvironments.page.emptyMessage",
     pageMessagesKey: "dhEnvironments.page",
     editModalTitleKey: "dhEnvironments.form.editTitle",
-    modalContent: "dhenvironmentform",
   },
 
   // SPEC-029 T2. Every §5 filter is a column's header filter.
@@ -480,7 +463,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "dhWeapons.page.emptyMessage",
     pageMessagesKey: "dhWeapons.page",
     editModalTitleKey: "dhWeapons.form.editTitle",
-    modalContent: "dhweaponform",
   },
 
   // SPEC-029 T3. The header filters are §5's tier and origin.
@@ -513,7 +495,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "dhArmor.page.emptyMessage",
     pageMessagesKey: "dhArmor.page",
     editModalTitleKey: "dhArmor.form.editTitle",
-    modalContent: "dharmorform",
   },
 
   // SPEC-029 T4. Kind, rarity and origin filter; the roll value sorts, so
@@ -541,7 +522,6 @@ const listConfig: Record<PageType, ListConfig> = {
     emptyMessageKey: "dhLoot.page.emptyMessage",
     pageMessagesKey: "dhLoot.page",
     editModalTitleKey: "dhLoot.form.editTitle",
-    modalContent: "dhlootform",
   },
 };
 

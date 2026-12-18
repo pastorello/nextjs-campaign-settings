@@ -23,7 +23,11 @@ import EntityList from "./EntityList";
  */
 const meta = {
   component: EntityList,
-  args: { pageType: PageType.Spell, system: "dnd5e" },
+  args: {
+    pageType: PageType.Spell,
+    system: "dnd5e",
+    editForm: () => <p>Modulo di modifica</p>,
+  },
   parameters: { layout: "fullscreen" },
   beforeEach: () => {
     mocked(getViewer).mockResolvedValue(dm);

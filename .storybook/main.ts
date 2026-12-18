@@ -54,6 +54,11 @@ const config: StorybookConfig = {
       files: "**/*.@(mdx|stories.@(ts|tsx))",
     },
     {
+      directory: "../app/features",
+      titlePrefix: "Features",
+      files: "**/*.@(mdx|stories.@(ts|tsx))",
+    },
+    {
       directory: "../app/modules",
       titlePrefix: "Modules",
       files: "**/*.@(mdx|stories.@(ts|tsx))",

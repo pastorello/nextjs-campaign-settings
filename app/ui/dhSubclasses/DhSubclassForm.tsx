@@ -17,8 +17,8 @@ import DhSubclassFeatureList from "./DhSubclassFeatureList";
 interface DhSubclassFormProps {
   formData?: DhSubclass;
   optionBundle?: OptionBundle | undefined;
-  onCancel: () => void;
-  onSaveFinished: (page: DhSubclass) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: DhSubclass) => void) | undefined;
 }
 
 /**

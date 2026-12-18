@@ -14,8 +14,8 @@ import OptionBundle from "@/app/lib/definitions/types/OptionBundle";
 
 interface NpcFormProps {
   formData?: NpcItem;
-  onCancel: () => void;
-  onSaveFinished: (page: NpcItem) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: NpcItem) => void) | undefined;
   /** Resolves `NpcMetaField.faction`'s select — absent renders it empty. */
   optionBundle?: OptionBundle | undefined;
 }

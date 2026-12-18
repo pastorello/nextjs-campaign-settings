@@ -13,8 +13,8 @@ import type OptionBundle from "@/app/lib/definitions/types/OptionBundle";
 
 interface FactionFormProps {
   formData?: Faction;
-  onCancel: () => void;
-  onSaveFinished: (page: Faction) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: Faction) => void) | undefined;
   /** The campaigns a record can be revealed to (SPEC-022 T6). */
   optionBundle?: OptionBundle | undefined;
 }

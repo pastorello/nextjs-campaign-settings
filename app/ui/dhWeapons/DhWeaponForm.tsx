@@ -20,8 +20,8 @@ export default function DhWeaponForm({
   onSaveFinished,
 }: {
   formData?: DhWeapon;
-  onCancel: () => void;
-  onSaveFinished: (page: DhWeapon) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: DhWeapon) => void) | undefined;
 }) {
   const t = useTranslations("dhWeapons.form");
   const s = useTranslations("common.form.sections");

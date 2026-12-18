@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Isolates this suite from Modal's own animation/Dialog machinery (its own
-// suite covers that) — mirrors ModalButton.test.tsx's approach.
+// suite covers that) — the same stubbing approach as EntityList.test.tsx.
 vi.mock("@/app/ui/components/Modal", () => ({
   default: ({
     isOpen,

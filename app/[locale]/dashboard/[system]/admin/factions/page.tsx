@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/ui/components/pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import EntityList from "@/app/ui/components/EntityList";
+import FactionForm from "@/app/ui/factions/FactionForm";
+import type Faction from "@/app/lib/definitions/interfaces/faction/Faction";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getFactionsCount } from "@/app/lib/data/faction/getFactionsCount";
@@ -52,6 +54,9 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.Faction}
           searchParams={props.searchParams}
+          editForm={(record: Faction, optionBundle) => (
+            <FactionForm formData={record} optionBundle={optionBundle} />
+          )}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

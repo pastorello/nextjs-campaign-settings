@@ -34,7 +34,7 @@ export const Open: Story = {
 
 export const Small: Story = { args: { size: "small" } };
 
-/** Opened and closed by its owner's state, as `ModalButton` does. */
+/** Opened and closed by its owner's state, as `EditRecordDialog` does. */
 export const Controlled: Story = {
   render: function Render(args) {
     const [isOpen, setIsOpen] = useState(false);

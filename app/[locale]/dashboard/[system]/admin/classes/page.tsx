@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/ui/components/pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import EntityList from "@/app/ui/components/EntityList";
+import DhClassForm from "@/app/ui/dhClasses/DhClassForm";
+import type DhClass from "@/app/lib/definitions/interfaces/daggerheart/DhClass";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getDhClassesCount } from "@/app/lib/data/dhClasses/getDhClassesCount";
@@ -52,6 +54,9 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.DhClass}
           searchParams={props.searchParams}
+          editForm={(record: DhClass, optionBundle) => (
+            <DhClassForm formData={record} optionBundle={optionBundle} />
+          )}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

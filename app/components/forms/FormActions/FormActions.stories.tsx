@@ -37,3 +37,7 @@ export const LongLabels: Story = {
     cancelLabel: "Annulla le modifiche",
   },
 };
+
+export const CancelAsLink: Story = {
+  args: { cancelHref: "/spells" },
+};

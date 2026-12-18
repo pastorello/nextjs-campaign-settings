@@ -1,5 +1,6 @@
 import fetchFieldOptions from "@/app/lib/data/options/fetchFieldOptions";
-import NewDhCommunityForm from "./NewDhCommunityForm";
+import { NewRecordPage } from "@/app/features/records/NewRecordPage";
+import DhCommunityForm from "@/app/ui/dhCommunities/DhCommunityForm";
 
 // Server component so the place and faction selects are populated on first
 // paint, as the new-NPC page does for factions (SPEC-006 §7, decision 10).
@@ -9,5 +10,9 @@ export default async function Page() {
     fetchFieldOptions("faction"),
   ]);
 
-  return <NewDhCommunityForm optionBundle={{ zone, faction }} />;
+  return (
+    <NewRecordPage listPath="/admin/communities">
+      <DhCommunityForm optionBundle={{ zone, faction }} />
+    </NewRecordPage>
+  );
 }

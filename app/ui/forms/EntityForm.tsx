@@ -104,6 +104,7 @@ export default function EntityForm<T extends object>({
   const tRoot = useTranslations();
   const handlers = useRecordFormHandlers();
   const cancel = onCancel ?? handlers?.onCancel;
+  const cancelHref = onCancel ? undefined : handlers?.cancelHref;
   const saveFinished = onSaveFinished ?? handlers?.onSaveFinished;
   const isEditMode = isValidDataObject(formData);
   const { page, setField, getField, editedFields } = usePageManager<T>(
@@ -174,6 +175,7 @@ export default function EntityForm<T extends object>({
             submitLabel={isEditMode ? copy.editButton : copy.createButton}
             cancelLabel={t("cancel")}
             onCancel={cancel}
+            cancelHref={cancelHref}
             isSubmitDisabled={disableUntilEdited && !hasEdits}
           />
         </div>

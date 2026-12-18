@@ -5,6 +5,7 @@ import messages from "@/messages/it.json";
 
 import { ensureCampaignPath } from "./helpers/ensureCampaign";
 import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
+import { chooseStyledOption } from "./helpers/styledSelect";
 
 /**
  * SPEC-030 T5: a Daggerheart adventure, end to end. An invented Bruiser
@@ -134,14 +135,11 @@ test("a Daggerheart fight is budgeted in Battle Points and its loot in gold", as
       .getByRole("button", { name: messages.sceneCreature.list.addButton })
       .click();
     const creatureForm = page.locator("form");
-    await creatureForm
-      .getByRole("button", {
-        name: new RegExp(
-          `^${escape(messages.sceneCreature.fields.dhAdversaryId.label)}\\s*${escape(messages.sceneCreature.fields.dhAdversaryId.noneOption)}$`
-        ),
-      })
-      .click();
-    await page.getByRole("option", { name: adversary, exact: true }).click();
+    await chooseStyledOption(
+      creatureForm,
+      messages.sceneCreature.fields.dhAdversaryId.label,
+      { name: adversary }
+    );
     await expect(
       creatureForm.getByLabel(messages.sceneCreature.fields.name.label, {
         exact: true,

@@ -3,6 +3,7 @@ import { test, expect, type Page } from "@playwright/test";
 import messages from "@/messages/it.json";
 import { createCampaignInDialog } from "./helpers/ensureCampaign";
 import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
+import { chooseStyledOption } from "./helpers/styledSelect";
 
 /**
  * SPEC-032 T2: several campaigns in one system. Two campaigns are created
@@ -203,8 +204,7 @@ test("an adventure and a campaign are copied", async ({ page }) => {
   // --- Copy the adventure into the other campaign -----------------------
   await page.getByRole("button", { name: copy.button }).click();
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("button", { name: /E2E/ }).first().click();
-  await page.getByRole("option", { name: target }).click();
+  await chooseStyledOption(dialog, copy.destination, { name: target });
   await dialog.getByRole("button", { name: copy.confirm, exact: true }).click();
   await page.waitForURL(/\/dashboard\/dnd5e\/adventure\/\d+/);
 

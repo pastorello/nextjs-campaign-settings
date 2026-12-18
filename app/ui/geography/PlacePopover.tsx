@@ -175,6 +175,14 @@ interface PlacePopoverProps {
  * `updatePOI`/`deletePOI`) are both singletons WorldMap already owns, so
  * there is nothing for this popover to embed, only a target to hand back.
  */
+/** A native modal dialog, or a Headless UI portal, contains the target. */
+function insideModal(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    target.closest("dialog[open], [data-headlessui-portal]") !== null
+  );
+}
+
 export default function PlacePopover({
   target,
   returnFocusTo = null,
@@ -239,7 +247,8 @@ export default function PlacePopover({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      // Escape inside a modal opened from here closes that modal only.
+      if (event.key === "Escape" && !insideModal(event.target)) onClose();
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
@@ -248,14 +257,11 @@ export default function PlacePopover({
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node;
-      // `AttachEntityButton`'s modal (T4) is Headless UI, which portals its
-      // content to a root at `document.body` — outside `popoverRef` in the
-      // DOM regardless of where the component sits in the React tree — so
-      // a click inside it would otherwise read as "outside" and close the
-      // popover out from under the modal it just opened.
-      const insidePortal =
-        target instanceof Element &&
-        target.closest("[data-headlessui-portal]") !== null;
+      // A modal opened from here (the attach and reveal dialogs) renders
+      // at `document.body`, outside `popoverRef` in the DOM, so a click in
+      // it would otherwise read as "outside" and close the popover out from
+      // under the modal it just opened.
+      const insidePortal = insideModal(target);
       if (
         popoverRef.current &&
         !popoverRef.current.contains(target) &&

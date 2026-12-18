@@ -2,6 +2,7 @@
 
 import clsx from "clsx";
 import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 export interface DialogProps {
   title: string;
@@ -38,7 +39,9 @@ export function Dialog({
     };
   }, []);
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <dialog
       ref={dialog}
       aria-labelledby={titleId}
@@ -62,6 +65,7 @@ export function Dialog({
         {description && <p id={descriptionId}>{description}</p>}
         {children}
       </div>
-    </dialog>
+    </dialog>,
+    document.body
   );
 }

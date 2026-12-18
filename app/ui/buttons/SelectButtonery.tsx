@@ -26,7 +26,7 @@ interface SelectButtoneryProps {
 // rest, filled ink when it is the active filter.
 const CHIP_BASE =
   "inline-flex min-h-9 items-center justify-center rounded-full border px-3.5 text-[15px] " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+  "focus-ring";
 const CHIP_REST =
   "border-rule-strong bg-surface-raised text-ink hover:border-accent hover:text-accent";
 const CHIP_ACTIVE = "border-ink bg-ink text-surface-raised";
@@ -64,7 +64,7 @@ const SelectButtonery = ({
         <div className="relative">
           <select
             id={selectId}
-            className="min-h-10 appearance-none rounded-md border border-rule-strong bg-surface-raised py-1 pr-9 pl-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="min-h-10 appearance-none rounded-md border border-rule-strong bg-surface-raised py-1 pr-9 pl-3 text-ink focus-ring"
             value={isActive ? String(filterValue) : "-1"}
             onChange={(event) => onFilter(event.target.value)}
           >

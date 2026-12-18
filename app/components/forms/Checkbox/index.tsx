@@ -40,7 +40,7 @@ export function Checkbox({
           aria-describedby={describedBy}
           aria-invalid={error ? true : undefined}
           onChange={(event) => onChange?.(event.target.checked)}
-          className="size-5 shrink-0 cursor-[inherit] accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          className="size-5 shrink-0 cursor-[inherit] accent-accent focus-ring"
         />
         {label}
       </label>

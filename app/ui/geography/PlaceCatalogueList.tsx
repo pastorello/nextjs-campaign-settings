@@ -1,5 +1,6 @@
 "use client";
 
+import { Eyebrow } from "@/app/components/typography/Eyebrow";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -55,9 +56,9 @@ export default function PlaceCatalogueList({
 
   return (
     <section className="mb-3" aria-label={t(titleKey)}>
-      <h3 className="mb-1 font-display text-sm font-semibold uppercase tracking-[.08em] text-ink-muted">
+      <Eyebrow as="h3" className="mb-1">
         {t(titleKey)}
-      </h3>
+      </Eyebrow>
       <ul className="flex flex-wrap gap-x-2 text-sm">
         {records.map((record) => (
           <li key={record.id}>

@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
 
+import { Eyebrow } from "@/app/components/typography/Eyebrow";
 import Card from "./Card";
 
 /** The small-caps label used above a value in a data card. */
-export const dataLabelClass =
-  "font-display text-sm font-semibold uppercase tracking-[0.12em] text-ink-muted";
 
 export interface DataCardEntry {
   label: string;
@@ -35,12 +34,12 @@ const DataCard = ({
   const lines = shown.filter(({ figure }) => !figure);
   return (
     <Card compact className="flex flex-col gap-4">
-      <h2 className={dataLabelClass}>{title}</h2>
+      <Eyebrow as="h2">{title}</Eyebrow>
       {figures.length > 0 && (
         <dl className="grid grid-cols-2 gap-3">
           {figures.map(({ label, value }) => (
             <div key={label} className="rounded-md bg-surface-sunken p-3">
-              <dt className={dataLabelClass}>{label}</dt>
+              <Eyebrow as="dt">{label}</Eyebrow>
               <dd className="font-display text-3xl font-bold">{value}</dd>
             </div>
           ))}
@@ -50,7 +49,7 @@ const DataCard = ({
         <dl className="flex flex-col gap-3">
           {lines.map(({ label, value }) => (
             <div key={label}>
-              <dt className={dataLabelClass}>{label}</dt>
+              <Eyebrow as="dt">{label}</Eyebrow>
               <dd className="mt-1">{value}</dd>
             </div>
           ))}

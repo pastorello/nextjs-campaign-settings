@@ -28,7 +28,7 @@ export default function EditToggle() {
   return (
     <Link
       href={toggle.href}
-      className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-md border border-rule-strong bg-surface-raised px-4 font-display text-sm font-bold tracking-wide text-ink hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-md border border-rule-strong bg-surface-raised px-4 font-display text-sm font-bold tracking-wide text-ink hover:border-accent hover:text-accent focus-ring"
     >
       <Icon aria-hidden="true" className="size-5" />
       {t(toggle.mode === "edit" ? "edit" : "doneEditing")}

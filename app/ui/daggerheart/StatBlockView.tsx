@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react";
 
+import { Eyebrow } from "@/app/components/typography/Eyebrow";
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
 import AlsoKnownAs from "../components/AlsoKnownAs";
 import RecordThumbnail from "../components/RecordThumbnail";
@@ -66,9 +67,7 @@ export function StatBlockNumber({
 }) {
   return (
     <div className="flex flex-col">
-      <dt className="font-display text-sm font-semibold tracking-[.08em] text-ink-muted uppercase">
-        {label}
-      </dt>
+      <Eyebrow as="dt">{label}</Eyebrow>
       <dd className="text-base font-bold">{value}</dd>
     </div>
   );

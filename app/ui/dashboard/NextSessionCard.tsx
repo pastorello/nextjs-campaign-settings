@@ -1,4 +1,5 @@
 import { CalendarDaysIcon } from "@heroicons/react/24/outline";
+import { Eyebrow } from "@/app/components/typography/Eyebrow";
 import { useTranslations } from "next-intl";
 
 import type GameSystem from "@/app/lib/definitions/GameSystem";
@@ -8,7 +9,6 @@ import { dashboardPath } from "@/i18n/dashboardPath";
 import WorldDate from "@/app/ui/calendar/WorldDate";
 import EmptyState from "@/app/ui/components/EmptyState";
 import Card from "@/app/ui/containers/Card";
-import { dataLabelClass } from "@/app/ui/containers/DataCard";
 import { displayFont } from "@/app/ui/fonts";
 import { ButtonLink } from "@/app/components/buttons/ButtonLink";
 
@@ -59,7 +59,7 @@ export default function NextSessionCard({
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <p className={dataLabelClass}>{t("eyebrow")}</p>
+          <Eyebrow>{t("eyebrow")}</Eyebrow>
           <h2
             id="next-session-title"
             className={`${displayFont.className} text-2xl font-bold`}
@@ -83,7 +83,7 @@ export default function NextSessionCard({
       </div>
       <dl className="grid grid-cols-1 gap-4 border-y border-rule py-4 sm:grid-cols-3">
         <div>
-          <dt className={dataLabelClass}>{t("worldDate")}</dt>
+          <Eyebrow as="dt">{t("worldDate")}</Eyebrow>
           <dd className="mt-1 font-semibold">
             {session.currentDay !== null && dateSystem ? (
               <WorldDate
@@ -97,13 +97,13 @@ export default function NextSessionCard({
           </dd>
         </div>
         <div>
-          <dt className={dataLabelClass}>{t("scenes")}</dt>
+          <Eyebrow as="dt">{t("scenes")}</Eyebrow>
           <dd className="mt-1 font-semibold">
             {adventure ? t("sceneCount", { count: adventure.sceneCount }) : "—"}
           </dd>
         </div>
         <div>
-          <dt className={dataLabelClass}>{t("players")}</dt>
+          <Eyebrow as="dt">{t("players")}</Eyebrow>
           <dd className="mt-1 font-semibold">
             {t("party", { partySize: session.partySize })}
           </dd>

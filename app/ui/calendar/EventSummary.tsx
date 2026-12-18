@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { Tag } from "@/app/components/labels/Tag";
 import { useTranslations } from "next-intl";
 
 import CalendarEventBase from "@/app/lib/definitions/interfaces/calendar/CalendarEventBase";
@@ -19,9 +20,9 @@ interface EventSummaryProps {
 /** A small pill after an event's title. */
 export function EventBadge({ children }: { children: ReactNode }) {
   return (
-    <span className="ml-2 rounded-full border border-ornament px-2 py-0.5 text-sm font-medium text-ornament uppercase">
+    <Tag isUppercase className="ml-2">
       {children}
-    </span>
+    </Tag>
   );
 }
 

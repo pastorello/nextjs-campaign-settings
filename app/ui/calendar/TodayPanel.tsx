@@ -1,5 +1,6 @@
 "use client";
 
+import { Eyebrow } from "@/app/components/typography/Eyebrow";
 import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
@@ -364,9 +365,7 @@ function SkyFact({
 }) {
   return (
     <div>
-      <dt className="font-display text-sm tracking-[.08em] text-ink-muted uppercase">
-        {label}
-      </dt>
+      <Eyebrow as="dt">{label}</Eyebrow>
       <dd className="text-ink">{children}</dd>
     </div>
   );

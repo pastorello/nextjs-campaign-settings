@@ -43,7 +43,7 @@ export function Select<TValue extends string | number>({
       }}
       className={clsx(
         "min-h-11 w-full rounded-md border border-rule-strong bg-surface-raised px-3 text-ink",
-        "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
+        "focus-ring",
         "disabled:opacity-60 aria-invalid:border-danger",
         className
       )}

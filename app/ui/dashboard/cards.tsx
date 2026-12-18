@@ -110,7 +110,7 @@ export function Card({
   return (
     <Link
       href={dashboardPath(system, pathMap[type])}
-      className="flex flex-col gap-1 rounded-lg border border-rule bg-surface-raised px-4 py-3 text-ink transition-colors hover:border-rule-strong hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      className="flex flex-col gap-1 rounded-lg border border-rule bg-surface-raised px-4 py-3 text-ink transition-colors hover:border-rule-strong hover:bg-surface-alt focus-ring"
     >
       <p className={`${displayFont.className} truncate text-3xl font-bold`}>
         {value}

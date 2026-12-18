@@ -15,11 +15,10 @@ import renderRichText from "@/app/lib/utils/data/renderRichText";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
 import PageForm from "@/app/ui/forms/PageForm";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import IconType from "@/app/ui/buttons/BaseButton/IconType";
 import DhFeatureForm from "@/app/ui/dhClasses/DhFeatureForm";
+import { Button } from "@/app/components/buttons/Button";
+import Icon from "@/app/ui/components/Icon";
 
 interface DhSubclassFeatureListProps {
   subclassId: number;
@@ -113,15 +112,14 @@ export default function DhSubclassFeatureList({
             <h3 className="text-sm font-semibold">
               {t(`dhSubclasses.tiers.${tier}`)}
             </h3>
-            <BaseButton
+            <Button
               onClick={() => setAddingTier(tier)}
-              size={ButtonSize.small}
-              ariaLabel={t("dhSubclasses.features.addToTier", {
+              aria-label={t("dhSubclasses.features.addToTier", {
                 tier: t(`dhSubclasses.tiers.${tier}`),
               })}
             >
               {t("dhSubclasses.features.addButton")}
-            </BaseButton>
+            </Button>
           </div>
 
           {addingTier === tier && (
@@ -184,46 +182,46 @@ export default function DhSubclassFeatureList({
                       <div>{renderRichText(feature.text)}</div>
                     </div>
                     <div className="flex items-center gap-1">
-                      <BaseButton
+                      <Button
                         onClick={() => void moveFeature(tier, rows, index, -1)}
+                        variant="secondary"
+                        aria-label={t("dhClasses.features.moveUp", {
+                          name: feature.name,
+                        })}
                         disabled={index === 0}
-                        size={ButtonSize.small}
-                        variant={ButtonVariant.secondary}
-                        icon={IconType.chevronUp}
-                        ariaLabel={t("dhClasses.features.moveUp", {
-                          name: feature.name,
-                        })}
-                      />
-                      <BaseButton
+                        size="icon"
+                      >
+                        <Icon iconType={IconType.chevronUp} />
+                      </Button>
+                      <Button
                         onClick={() => void moveFeature(tier, rows, index, 1)}
-                        disabled={index === rows.length - 1}
-                        size={ButtonSize.small}
-                        variant={ButtonVariant.secondary}
-                        icon={IconType.chevronDown}
-                        ariaLabel={t("dhClasses.features.moveDown", {
+                        variant="secondary"
+                        aria-label={t("dhClasses.features.moveDown", {
                           name: feature.name,
                         })}
-                      />
-                      <BaseButton
+                        disabled={index === rows.length - 1}
+                        size="icon"
+                      >
+                        <Icon iconType={IconType.chevronDown} />
+                      </Button>
+                      <Button
                         onClick={() => setEditingId(feature.id)}
-                        size={ButtonSize.small}
-                        variant={ButtonVariant.secondary}
-                        ariaLabel={t("common.table.editItem", {
+                        variant="secondary"
+                        aria-label={t("common.table.editItem", {
                           name: feature.name,
                         })}
                       >
                         {t("common.table.edit")}
-                      </BaseButton>
-                      <BaseButton
+                      </Button>
+                      <Button
                         onClick={() => setPendingDelete(feature)}
-                        size={ButtonSize.small}
-                        variant={ButtonVariant.danger}
-                        ariaLabel={t("common.table.deleteItem", {
+                        variant="danger"
+                        aria-label={t("common.table.deleteItem", {
                           name: feature.name,
                         })}
                       >
                         {t("common.form.delete")}
-                      </BaseButton>
+                      </Button>
                     </div>
                   </li>
                 )

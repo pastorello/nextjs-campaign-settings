@@ -8,11 +8,10 @@ import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
 import UserRole, { USER_ROLES } from "@/app/lib/definitions/UserRole";
 import { useRouter } from "@/i18n/navigation";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import Select from "@/app/ui/forms/inputs/Select";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
+import { Button } from "@/app/components/buttons/Button";
 
 /**
  * Creates an account (SPEC-022 T3). A player by default: the DM's own
@@ -102,12 +101,9 @@ export default function NewAccountForm() {
           label: t(`roles.${option}`),
         }))}
       />
-      <BaseButton
-        type="submit"
-        buttonState={saving ? ButtonState.Loading : ButtonState.Default}
-      >
+      <Button type="submit" isPending={saving}>
         {t("page.create")}
-      </BaseButton>
+      </Button>
     </form>
   );
 }

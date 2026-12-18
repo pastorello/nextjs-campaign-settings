@@ -142,12 +142,14 @@ describe("PageForm — characterisation (SPEC-044 T4)", () => {
     expect(screen.getByText("errorPrefix")).toBeInTheDocument();
   });
 
-  it("D4: disables the save button while saving", () => {
+  it("D4: keeps the save button focusable and busy while saving", () => {
     render(
       <PageForm onCancel={vi.fn()} onSaveFinished={vi.fn()} hasEdits isSaving>
         <div>field</div>
       </PageForm>
     );
-    expect(screen.getByRole("button", { name: "saving" })).toBeDisabled();
+    const save = screen.getByRole("button", { name: "saving" });
+    expect(save).toBeEnabled();
+    expect(save).toHaveAttribute("aria-busy", "true");
   });
 });

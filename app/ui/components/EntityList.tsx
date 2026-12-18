@@ -18,8 +18,6 @@ import type DerivedPlacement from "@/app/lib/definitions/interfaces/maps/Derived
 
 import SortableHeader from "../buttons/SortableHeader";
 import ModalButton from "../buttons/ModalButton";
-import BaseButton from "../buttons/BaseButton";
-import ButtonSize from "../buttons/BaseButton/ButtonSize";
 import ButtonVariant from "../buttons/BaseButton/ButtonVariant";
 import { ResetButton } from "../buttons/ResetSearchButton";
 import EmptyState from "./EmptyState";
@@ -29,6 +27,8 @@ import ResolvedRecordLinks from "../richText/ResolvedRecordLinks";
 import RecordThumbnail from "./RecordThumbnail";
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
 import richTextValuesOf from "@/app/lib/utils/richText/richTextValuesOf";
+import { ButtonLink } from "@/app/components/buttons/ButtonLink";
+import { DownloadLink } from "@/app/components/buttons/DownloadLink";
 
 const NAME_FIELD = "name";
 
@@ -169,9 +169,9 @@ export default async function EntityList(props: {
           description={t(`${config.pageMessagesKey}.emptyDescription`)}
           action={
             props.newItemHref && (
-              <BaseButton to={props.newItemHref}>
+              <ButtonLink href={props.newItemHref}>
                 {t(`${config.pageMessagesKey}.createFirst`)}
-              </BaseButton>
+              </ButtonLink>
             )
           }
         />
@@ -195,15 +195,13 @@ export default async function EntityList(props: {
         {!isEmpty && (
           // Every page of the list under its current filter (SPEC-033 T1).
           <div className="mb-2 flex justify-end">
-            <BaseButton
-              to={exportHref(props.pageType, locale, listParams)}
-              download
-              size={ButtonSize.small}
-              variant={ButtonVariant.secondary}
+            <DownloadLink
+              href={exportHref(props.pageType, locale, listParams)}
+              variant="secondary"
             >
               <ArrowDownTrayIcon className="mr-1 size-4" aria-hidden="true" />
               {t("common.table.exportList")}
-            </BaseButton>
+            </DownloadLink>
           </div>
         )}
         <div className="block min-w-full align-middle md:inline-block">

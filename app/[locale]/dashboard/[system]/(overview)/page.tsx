@@ -16,13 +16,12 @@ import { resolveDisplayDateSystem } from "@/app/lib/calendar/resolveDisplayDateS
 import NextSessionCard from "@/app/ui/dashboard/NextSessionCard";
 import RecentlyUpdated from "@/app/ui/dashboard/RecentlyUpdated";
 import fetchRecentlyUpdated from "@/app/lib/data/search/fetchRecentlyUpdated";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import {
   ArrowDownTrayIcon,
   ArrowUpTrayIcon,
 } from "@heroicons/react/24/outline";
+import { ButtonLink } from "@/app/components/buttons/ButtonLink";
+import { DownloadLink } from "@/app/components/buttons/DownloadLink";
 
 // The cards below are live record counts. Without this the page has no dynamic
 // input — no searchParams, no cookies — so Next prerenders it at build time and
@@ -75,26 +74,23 @@ export default async function Page(
           // the DM's alone.
           viewer?.kind === "dm" && (
             <>
-              <BaseButton
-                to={getPathname({
+              <ButtonLink
+                href={getPathname({
                   href: dashboardPath(system, "/import"),
                   locale,
                 })}
-                size={ButtonSize.small}
-                variant={ButtonVariant.secondary}
+                variant="secondary"
               >
                 <ArrowUpTrayIcon className="mr-1 size-4" aria-hidden="true" />
                 {tImport("action")}
-              </BaseButton>
-              <BaseButton
-                to={`/api/export?locale=${locale}`}
-                download
-                size={ButtonSize.small}
-                variant={ButtonVariant.secondary}
+              </ButtonLink>
+              <DownloadLink
+                href={`/api/export?locale=${locale}`}
+                variant="secondary"
               >
                 <ArrowDownTrayIcon className="mr-1 size-4" aria-hidden="true" />
                 {tExport("setting")}
-              </BaseButton>
+              </DownloadLink>
             </>
           )
         }

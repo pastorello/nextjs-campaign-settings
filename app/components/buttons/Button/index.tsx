@@ -8,9 +8,9 @@ import { buttonClasses, type ButtonLook } from "../partials/buttonClasses";
 
 export interface ButtonProps
   extends Omit<ComponentProps<"button">, "type">, ButtonLook {
-  type?: "button" | "submit";
+  type?: "button" | "submit" | undefined;
   /** Busy: stays focusable, announces `aria-busy` and ignores activation. */
-  isPending?: boolean;
+  isPending?: boolean | undefined;
 }
 
 export function Button({

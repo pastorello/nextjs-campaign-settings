@@ -1,7 +1,7 @@
-import BaseButton from "../buttons/BaseButton";
 import { ResetButton } from "../buttons/ResetSearchButton";
 import Search from "../search";
 import EditToggle from "../dashboard/EditToggle";
+import { ButtonLink } from "@/app/components/buttons/ButtonLink";
 
 interface AdminListHeaderProps {
   searchPlaceholder: string;
@@ -46,7 +46,7 @@ export default function AdminListHeader({
           <ResetButton />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <BaseButton to={newItemHref}>{newItemLabel}</BaseButton>
+          <ButtonLink href={newItemHref}>{newItemLabel}</ButtonLink>
           {/* SPEC-037 §5.2: back to the public list. */}
           <EditToggle />
         </div>

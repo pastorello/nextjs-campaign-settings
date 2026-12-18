@@ -9,12 +9,11 @@ import type PinnableDomain from "@/app/lib/definitions/types/PinnableDomain";
 import recordHref from "@/app/lib/utils/search/recordHref";
 import { Link } from "@/i18n/navigation";
 
-import BaseButton from "../buttons/BaseButton";
-import ButtonSize from "../buttons/BaseButton/ButtonSize";
-import ButtonVariant from "../buttons/BaseButton/ButtonVariant";
 import IconType from "../buttons/BaseButton/IconType";
 import PinToggle from "./PinToggle";
 import QuickReferenceClose from "./QuickReferenceClose";
+import { Button } from "@/app/components/buttons/Button";
+import Icon from "@/app/ui/components/Icon";
 
 /**
  * A pinned row's own controls in the quick-reference panel (SPEC-040
@@ -57,22 +56,24 @@ export default function PinnedRowControls({
         {t(`${recordDomain}.page.itemSingular`)}
       </span>
       {!first && (
-        <BaseButton
+        <Button
           onClick={() => onMove(-1)}
-          size={ButtonSize.small}
-          variant={ButtonVariant.secondary}
-          icon={IconType.chevronUp}
-          ariaLabel={t("quickReference.panel.moveUp", { name })}
-        />
+          variant="secondary"
+          aria-label={t("quickReference.panel.moveUp", { name })}
+          size="icon"
+        >
+          <Icon iconType={IconType.chevronUp} />
+        </Button>
       )}
       {!last && (
-        <BaseButton
+        <Button
           onClick={() => onMove(1)}
-          size={ButtonSize.small}
-          variant={ButtonVariant.secondary}
-          icon={IconType.chevronDown}
-          ariaLabel={t("quickReference.panel.moveDown", { name })}
-        />
+          variant="secondary"
+          aria-label={t("quickReference.panel.moveDown", { name })}
+          size="icon"
+        >
+          <Icon iconType={IconType.chevronDown} />
+        </Button>
       )}
       <Link
         href={recordHref(system, recordDomain, { id: recordId, name })}

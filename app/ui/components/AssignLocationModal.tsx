@@ -6,8 +6,6 @@ import { useTranslations } from "next-intl";
 import Modal from "@/app/ui/components/Modal";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import Select from "@/app/ui/forms/inputs/Select";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import fetchZones from "@/app/lib/data/maps/fetchZones";
 import fetchZoneLandmarks from "@/app/lib/data/maps/fetchZoneLandmarks";
 import type AssignLocationInput from "@/app/lib/definitions/interfaces/maps/AssignLocationInput";
@@ -18,6 +16,7 @@ import type ZoneOption from "@/app/lib/definitions/interfaces/maps/ZoneOption";
 import type { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import type { PickerPlace } from "@/app/lib/definitions/interfaces/maps/PickerPlace";
 import CreatePlaceForm from "@/app/ui/geography/CreatePlaceForm";
+import { Button } from "@/app/components/buttons/Button";
 
 const NO_LANDMARK = 0;
 const NO_ZONE = 0;
@@ -207,12 +206,12 @@ function AssignLocationModalBody({
       )}
       {!isCreatingPlace && (
         <div className="flex justify-end gap-2">
-          <BaseButton onClick={() => void handleSubmit()} disabled={isSaving}>
+          <Button onClick={() => void handleSubmit()} disabled={isSaving}>
             {isSaving ? tForm("saving") : tForm("save")}
-          </BaseButton>
-          <BaseButton onClick={onClose} variant={ButtonVariant.secondary}>
+          </Button>
+          <Button onClick={onClose} variant="secondary">
             {tForm("cancel")}
-          </BaseButton>
+          </Button>
         </div>
       )}
     </div>

@@ -4,9 +4,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-import BaseButton from "./BaseButton";
-import ButtonSize from "./BaseButton/ButtonSize";
-import ButtonVariant from "./BaseButton/ButtonVariant";
 import AssignLocationModal from "@/app/ui/components/AssignLocationModal";
 import { useReadOnlyView } from "@/app/ui/dashboard/ReadOnlyView";
 import assignNpcLocation from "@/app/lib/data/npc/assignLocation";
@@ -14,6 +11,7 @@ import assignDeityLocation from "@/app/lib/data/deities/assignLocation";
 import PageType from "@/app/lib/definitions/types/PageType";
 import type AssignLocationInput from "@/app/lib/definitions/interfaces/maps/AssignLocationInput";
 import type MutationResult from "@/app/lib/definitions/types/MutationResult";
+import { Button } from "@/app/components/buttons/Button";
 
 type LocatableEntityPageType = PageType.Npc | PageType.Deity;
 
@@ -77,13 +75,9 @@ export default function AssignLocationButton({
           {currentLocationLabel}
         </button>
       ) : (
-        <BaseButton
-          onClick={() => setIsOpen(true)}
-          size={ButtonSize.small}
-          variant={ButtonVariant.secondary}
-        >
+        <Button onClick={() => setIsOpen(true)} variant="secondary">
           {t("assignLocation")}
-        </BaseButton>
+        </Button>
       )}
       <AssignLocationModal
         isOpen={isOpen}

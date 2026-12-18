@@ -1,7 +1,6 @@
 import { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import SearchParams from "@/app/lib/definitions/interfaces/pages/SearchParams";
-import BaseButton from "../buttons/BaseButton";
 import { ResetButton } from "../buttons/ResetSearchButton";
 import Pagination from "../components/pagination";
 import Search from "../search";
@@ -9,6 +8,7 @@ import { ItemCount } from "@/app/lib/data/getItemsCount";
 import PageHeader from "../typography/PageHeader";
 import EditToggle from "../dashboard/EditToggle";
 import EmptyState from "../components/EmptyState";
+import { ButtonLink } from "@/app/components/buttons/ButtonLink";
 
 interface ListPageProps {
   title: string;
@@ -61,9 +61,9 @@ export const ListPage = async ({
           <ResetButton />
         </div>
         {newItemRoute && (
-          <BaseButton to={`${newItemRoute}/new`}>
+          <ButtonLink href={`${newItemRoute}/new`}>
             {t("newItem", { item: itemNameSingular })}
-          </BaseButton>
+          </ButtonLink>
         )}
       </div>
       {/* SPEC-037 §5.6: nothing to show is a titled state, not a blank

@@ -7,10 +7,8 @@ import type ArchiveProblem from "@/app/lib/import/ArchiveProblem";
 import type { ImportSummary } from "@/app/lib/import/summarizeArchive";
 import type { ExportDomain } from "@/app/lib/utils/export/exportManifest";
 import Card from "@/app/ui/containers/Card";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import FileDropZone from "@/app/ui/forms/inputs/FileDropZone";
+import { Button } from "@/app/components/buttons/Button";
 
 export type ImportActionResult =
   | { ok: true; summary: ImportSummary }
@@ -137,13 +135,9 @@ export default function ImportSettingForm({
               </li>
             ))}
           </ul>
-          <BaseButton
-            className="mt-4"
-            variant={ButtonVariant.secondary}
-            onClick={reset}
-          >
+          <Button className="mt-4" variant="secondary" onClick={reset}>
             {t("chooseAnother")}
-          </BaseButton>
+          </Button>
         </Card>
       )}
 
@@ -223,21 +217,12 @@ export default function ImportSettingForm({
 
           {step.kind === "confirm" && (
             <div className="mt-6 flex flex-wrap gap-2">
-              <BaseButton
-                onClick={confirm}
-                buttonState={
-                  pending ? ButtonState.Loading : ButtonState.Default
-                }
-              >
+              <Button onClick={confirm} isPending={pending}>
                 {t("confirm")}
-              </BaseButton>
-              <BaseButton
-                variant={ButtonVariant.secondary}
-                onClick={reset}
-                disabled={pending}
-              >
+              </Button>
+              <Button variant="secondary" onClick={reset} disabled={pending}>
                 {t("chooseAnother")}
-              </BaseButton>
+              </Button>
             </div>
           )}
         </Card>

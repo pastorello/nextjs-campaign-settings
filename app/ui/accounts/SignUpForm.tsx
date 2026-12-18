@@ -8,10 +8,9 @@ import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
 import { notifyError } from "@/app/lib/notifications/notify";
 import { Link } from "@/i18n/navigation";
 import { displayFont } from "@/app/ui/fonts";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
+import { Button } from "@/app/components/buttons/Button";
 
 /**
  * The logged-out DM sign-up (SPEC-022 T4). The account it asks for is
@@ -106,13 +105,9 @@ export default function SignUpForm() {
         onChange={(value) => setPassword(String(value ?? ""))}
       />
       <p className="text-sm text-ink-muted">{t("passwordHint")}</p>
-      <BaseButton
-        type="submit"
-        className="w-full"
-        buttonState={saving ? ButtonState.Loading : ButtonState.Default}
-      >
+      <Button type="submit" className="w-full" isPending={saving}>
         {t("submit")}
-      </BaseButton>
+      </Button>
       <Link href="/login" className="block text-sm text-accent underline">
         {t("backToLogin")}
       </Link>

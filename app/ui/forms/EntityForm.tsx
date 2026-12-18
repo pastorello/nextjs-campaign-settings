@@ -5,8 +5,6 @@ import { ReactNode, useState } from "react";
 import Form from "next/form";
 import { useTranslations } from "next-intl";
 
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import PageHeader from "@/app/ui/typography/PageHeader";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import InputComponent from "@/app/ui/forms/inputs/InputComponent";
@@ -18,6 +16,7 @@ import MetaConfigKey from "@/app/lib/definitions/types/MetaConfigKey";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import PageType from "@/app/lib/definitions/types/PageType";
 import OptionBundle from "@/app/lib/definitions/types/OptionBundle";
+import { Button } from "@/app/components/buttons/Button";
 
 /** The four strings a domain form shows. Kept together so TD-21 can lift them. */
 interface EntityFormCopy {
@@ -163,12 +162,12 @@ export default function EntityForm<T extends object>({
             {hasEdits ? t("unsavedChanges") : ""}
           </span>
           <div className="ml-auto flex gap-2">
-            <BaseButton onClick={onCancel} variant={ButtonVariant.ghost}>
+            <Button onClick={onCancel} variant="ghost">
               {t("cancel")}
-            </BaseButton>
-            <BaseButton disabled={disableUntilEdited && !hasEdits}>
+            </Button>
+            <Button type="submit" disabled={disableUntilEdited && !hasEdits}>
               {isEditMode ? copy.editButton : copy.createButton}
-            </BaseButton>
+            </Button>
           </div>
         </div>
       </Form>

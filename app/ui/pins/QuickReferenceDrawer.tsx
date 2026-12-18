@@ -55,7 +55,8 @@ export default function QuickReferenceDrawer({
       if (!isQuickReferenceKey(event)) return;
       // Another dialog owns the keyboard (§5.3, edge cases); ours, when
       // open, is the one dialog on the page, and `p` closes it.
-      if (!open && document.querySelector('[role="dialog"]')) return;
+      if (!open && document.querySelector('dialog[open], [role="dialog"]'))
+        return;
       event.preventDefault();
       setOpen((wasOpen) => !wasOpen);
     };

@@ -29,7 +29,7 @@ import {
   EXTREME_ENVIRONMENTS,
   isWorldEnvironment,
 } from "@/app/lib/weather/WorldEnvironment";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import Select from "@/app/ui/forms/inputs/Select";
 import Ornament from "@/app/ui/typography/Ornament";
 import { MOON_GLYPHS, ZODIAC_GLYPHS } from "./calendarGlyphs";
@@ -118,7 +118,7 @@ export default function TodayPanel({
 
   return (
     <div className="w-full space-y-5 sm:w-136" data-testid="today-panel">
-      <BespokeFormErrorSummary errors={errors} meta={campaignCalendarMeta} />
+      <FormErrorSummary errors={errors} meta={campaignCalendarMeta} />
 
       {date === null || currentDay === null ? (
         <p className="text-center text-ink-muted" data-testid="today-unset">

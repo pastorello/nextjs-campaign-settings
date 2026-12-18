@@ -11,7 +11,7 @@ import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors";
 import Modal from "@/app/ui/components/Modal";
-import PageForm from "@/app/ui/forms/PageForm";
+import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 
 import DateSystemForm from "./DateSystemForm";
 import { Button } from "@/app/components/buttons/Button";
@@ -216,10 +216,10 @@ export default function DateSystemsPanel({ systems }: DateSystemsPanelProps) {
           description={t("common.deleteButton.confirmDescription")}
           size="small"
         >
-          <PageForm
+          <ConfirmDeleteForm
             onCancel={() => setPendingDelete(null)}
-            onSaveFinished={() => void handleDelete()}
-            isSaving={isDeleting}
+            onConfirm={() => void handleDelete()}
+            isPending={isDeleting}
           />
         </Modal>
       )}

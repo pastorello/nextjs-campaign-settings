@@ -22,10 +22,10 @@ vi.mock("@/app/lib/notifications/notify", () => ({
   notifyError,
 }));
 
-// Modal and PageForm have their own suites. The dialog's own logic — the
-// fetch call, and how it reports success/failure — runs on PageForm's
-// confirm, so the stubs expose exactly that: the title, and a button that
-// fires `onSaveFinished`.
+// Modal and ConfirmDeleteForm have their own suites. The dialog's own logic
+// — the fetch call, and how it reports success/failure — runs on the
+// confirmation, so the stubs expose exactly that: the title, and a button
+// that fires `onConfirm`.
 vi.mock("./Modal", () => ({
   default: ({
     isOpen,
@@ -42,16 +42,16 @@ vi.mock("./Modal", () => ({
       </div>
     ) : null,
 }));
-vi.mock("../forms/PageForm", () => ({
-  default: ({
-    onSaveFinished,
+vi.mock("@/app/features/records/ConfirmDeleteForm", () => ({
+  ConfirmDeleteForm: ({
+    onConfirm,
     onCancel,
   }: {
-    onSaveFinished: () => void;
+    onConfirm: () => void;
     onCancel: () => void;
   }) => (
     <>
-      <button onClick={onSaveFinished}>confirm-delete</button>
+      <button onClick={onConfirm}>confirm-delete</button>
       <button onClick={onCancel}>cancel</button>
     </>
   ),

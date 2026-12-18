@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -15,8 +16,7 @@ import DateSystemMetaField from "@/app/lib/definitions/enums/calendar/DateSystem
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import DateSystemInput from "@/app/lib/definitions/interfaces/calendar/DateSystemInput";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
-import { Button } from "@/app/components/buttons/Button";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 
 interface DateSystemFormProps {
   /** The system being edited; absent to create a new one. */
@@ -128,7 +128,7 @@ export default function DateSystemForm({
 
   return (
     <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
-      <BespokeFormErrorSummary errors={errors} meta={dateSystemMeta} />
+      <FormErrorSummary errors={errors} meta={dateSystemMeta} />
       <div className="grid gap-3 sm:grid-cols-2">
         {textInput(DateSystemMetaField.name)}
         {!isUniversal && textInput(DateSystemMetaField.anchorEvent)}
@@ -198,16 +198,16 @@ export default function DateSystemForm({
           ))}
         </div>
       </fieldset>
-      <div className="flex justify-end gap-2">
-        <Button type="submit" isPending={isSaving}>
-          {system === undefined
+      <FormActions
+        submitLabel={
+          system === undefined
             ? t("calendar.systems.form.createButton")
-            : t("common.form.save")}
-        </Button>
-        <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
-          {t("common.form.cancel")}
-        </Button>
-      </div>
+            : t("common.form.save")
+        }
+        cancelLabel={t("common.form.cancel")}
+        onCancel={onCancel}
+        isPending={isSaving}
+      />
     </form>
   );
 }

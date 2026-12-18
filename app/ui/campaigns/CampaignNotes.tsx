@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -11,7 +12,7 @@ import useMutationSubmit from "@/app/lib/hooks/useMutationSubmit";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import EmptyState from "@/app/ui/components/EmptyState";
 import Card from "@/app/ui/containers/Card";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
 import { Button } from "@/app/components/buttons/Button";
 
@@ -66,24 +67,18 @@ export default function CampaignNotes({
         className="flex flex-col gap-4"
         data-testid="campaign-notes-form"
       >
-        <BespokeFormErrorSummary errors={errors} meta={campaignMeta} />
+        <FormErrorSummary errors={errors} meta={campaignMeta} />
         <RichTextInput
           label={label}
           value={draft}
           onChange={(value) => setDraft(String(value))}
         />
-        <div className="flex justify-end gap-2">
-          <Button type="submit" isPending={isSaving}>
-            {t("common.form.save")}
-          </Button>
-          <Button
-            onClick={() => setIsEditing(false)}
-            variant="secondary"
-            disabled={isSaving}
-          >
-            {t("common.form.cancel")}
-          </Button>
-        </div>
+        <FormActions
+          submitLabel={t("common.form.save")}
+          cancelLabel={t("common.form.cancel")}
+          onCancel={() => setIsEditing(false)}
+          isPending={isSaving}
+        />
       </form>
     );
   }

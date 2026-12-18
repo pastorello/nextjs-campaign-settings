@@ -14,7 +14,7 @@ import richTextFirstLine from "@/app/lib/utils/richText/richTextFirstLine";
 import EmptyState from "@/app/ui/components/EmptyState";
 import Modal from "@/app/ui/components/Modal";
 import Pagination from "@/app/ui/components/pagination";
-import PageForm from "@/app/ui/forms/PageForm";
+import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 import SectionTitle from "@/app/ui/typography/SectionTitle";
 import WorldDate from "@/app/ui/calendar/WorldDate";
 
@@ -253,10 +253,10 @@ export default function SessionNoteList({
           description={t("common.deleteButton.confirmDescription")}
           size="small"
         >
-          <PageForm
+          <ConfirmDeleteForm
             onCancel={() => setPendingDelete(null)}
-            onSaveFinished={() => void handleDelete()}
-            isSaving={isDeleting}
+            onConfirm={() => void handleDelete()}
+            isPending={isDeleting}
           />
         </Modal>
       )}

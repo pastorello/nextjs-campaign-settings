@@ -9,8 +9,8 @@ import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import DhStatBlockRowField from "@/app/lib/definitions/enums/daggerheart/DhStatBlockRowField";
 import { dhAdversaryExperienceMeta } from "@/app/lib/config/daggerheart/dhStatBlockRowMetas";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
-import InlineRowFormButtons from "@/app/ui/daggerheart/InlineRowFormButtons";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import { FormActions } from "@/app/components/forms/FormActions";
 
 export interface ExperienceValues {
   name: string;
@@ -51,7 +51,7 @@ export default function DhAdversaryExperienceForm({
 
   return (
     <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
-      <BespokeFormErrorSummary errors={errors} meta={meta} />
+      <FormErrorSummary errors={errors} meta={meta} />
       <TextInput
         label={t(meta[DhStatBlockRowField.name].labelKey)}
         value={name}
@@ -62,10 +62,11 @@ export default function DhAdversaryExperienceForm({
         value={bonus}
         onChange={(value) => setBonus(String(value))}
       />
-      <InlineRowFormButtons
+      <FormActions
         submitLabel={submitLabel}
-        isSaving={isSaving}
+        cancelLabel={t("common.form.cancel")}
         onCancel={onDone}
+        isPending={isSaving}
       />
     </form>
   );

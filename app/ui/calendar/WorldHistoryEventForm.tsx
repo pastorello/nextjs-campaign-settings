@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -17,10 +18,9 @@ import MetaValue from "@/app/lib/definitions/types/MetaValue";
 import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import resolveFieldErrors from "@/app/lib/utils/i18n/resolveFieldErrors";
 import Select from "@/app/ui/forms/inputs/Select";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import { draftFromEvent, draftToInput } from "./calendarEventDraft";
 import CalendarEventFields from "./CalendarEventFields";
-import { Button } from "@/app/components/buttons/Button";
 
 /** The options each link multiselect offers, read by the page. */
 export interface WorldHistoryLinkOptions {
@@ -103,7 +103,7 @@ export default function WorldHistoryEventForm({
 
   return (
     <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
-      <BespokeFormErrorSummary errors={errors} meta={formMeta} />
+      <FormErrorSummary errors={errors} meta={formMeta} />
       <CalendarEventFields
         draft={draft}
         onChange={(changes) =>
@@ -143,16 +143,16 @@ export default function WorldHistoryEventForm({
           onChange={(value) => setFactionIds(toIds(value))}
         />
       </div>
-      <div className="flex justify-end gap-2">
-        <Button type="submit" isPending={isSaving}>
-          {isEditMode
+      <FormActions
+        submitLabel={
+          isEditMode
             ? t("calendar.event.form.editButton")
-            : t("calendar.event.form.createButton")}
-        </Button>
-        <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
-          {t("common.form.cancel")}
-        </Button>
-      </div>
+            : t("calendar.event.form.createButton")
+        }
+        cancelLabel={t("common.form.cancel")}
+        onCancel={onCancel}
+        isPending={isSaving}
+      />
     </form>
   );
 }

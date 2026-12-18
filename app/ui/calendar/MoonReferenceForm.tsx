@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -9,7 +10,7 @@ import calendarSettingsMeta from "@/app/lib/config/calendar/calendarSettingsMeta
 import setMoonReferenceDay from "@/app/lib/data/calendar/setMoonReferenceDay";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import Modal from "@/app/ui/components/Modal";
 import WorldDateInput from "./WorldDateInput";
 import { Button } from "@/app/components/buttons/Button";
@@ -104,10 +105,7 @@ export default function MoonReferenceForm({
           className="space-y-3"
           data-testid="moon-reference-dialog"
         >
-          <BespokeFormErrorSummary
-            errors={errors}
-            meta={calendarSettingsMeta}
-          />
+          <FormErrorSummary errors={errors} meta={calendarSettingsMeta} />
           <WorldDateInput
             key={inputKey}
             legend={t(calendarSettingsMeta.moonNewMoonDay.labelKey)}
@@ -116,18 +114,13 @@ export default function MoonReferenceForm({
             onChange={setValue}
             initialSystemId={displaySystemId}
           />
-          <div className="flex justify-end gap-2">
-            <Button onClick={closeDialog} variant="neutral">
-              {t("common.form.cancel")}
-            </Button>
-            <Button
-              type="submit"
-              disabled={value.universalDay === null}
-              isPending={isSaving}
-            >
-              {t("common.form.save")}
-            </Button>
-          </div>
+          <FormActions
+            submitLabel={t("common.form.save")}
+            cancelLabel={t("common.form.cancel")}
+            onCancel={closeDialog}
+            isSubmitDisabled={value.universalDay === null}
+            isPending={isSaving}
+          />
         </form>
       </Modal>
     </>

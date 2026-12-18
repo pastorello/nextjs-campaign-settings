@@ -18,7 +18,7 @@ import MetaConfigKey from "@/app/lib/definitions/types/MetaConfigKey";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import PageType from "@/app/lib/definitions/types/PageType";
 import OptionBundle from "@/app/lib/definitions/types/OptionBundle";
-import { Button } from "@/app/components/buttons/Button";
+import { FormActions } from "@/app/components/forms/FormActions";
 
 /** The four strings a domain form shows. Kept together so TD-21 can lift them. */
 interface EntityFormCopy {
@@ -169,14 +169,13 @@ export default function EntityForm<T extends object>({
           <span className="text-[15px] text-ink-muted" aria-live="polite">
             {hasEdits ? t("unsavedChanges") : ""}
           </span>
-          <div className="ml-auto flex gap-2">
-            <Button onClick={cancel} variant="ghost">
-              {t("cancel")}
-            </Button>
-            <Button type="submit" disabled={disableUntilEdited && !hasEdits}>
-              {isEditMode ? copy.editButton : copy.createButton}
-            </Button>
-          </div>
+          <FormActions
+            className="ml-auto"
+            submitLabel={isEditMode ? copy.editButton : copy.createButton}
+            cancelLabel={t("cancel")}
+            onCancel={cancel}
+            isSubmitDisabled={disableUntilEdited && !hasEdits}
+          />
         </div>
       </Form>
     </div>

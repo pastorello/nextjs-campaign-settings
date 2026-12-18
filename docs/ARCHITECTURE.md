@@ -77,20 +77,20 @@ app/lib/config/pagesConfig.ts           Record<PageType, MetaConfigKey[]>
     ▼               ▼               ▼                  ▼
   Forms          Lists           Filters            Queries
   EntityForm     EntityList      useFilterController getQuery.ts
-  PageForm       EntityLibrary                       → Prisma where/orderBy
+                 EntityLibrary                       → Prisma where/orderBy
   InputComponent SortableHeader
 ```
 
 ### Consumers
 
-| Consumer               | File                                                      | What it uses                                                     |
-| ---------------------- | --------------------------------------------------------- | ---------------------------------------------------------------- |
-| Form rendering         | `app/ui/forms/PageForm.tsx` → `inputs/InputComponent.tsx` | `controlType`, `label`, `placeholder`, `defaultValue`, `options` |
-| Value display          | `app/ui/components/ItemMeta.tsx`, `XxxCard.tsx`           | `getDatum`                                                       |
-| List columns & sorting | `app/ui/components/EntityList.tsx`, `SortableHeader.tsx`  | `label`, `metaField`, `options`/`optionTable`, via `listConfig`  |
-| Filtering              | `app/lib/hooks/useFilterController.ts`                    | `fieldType`, `options`                                           |
-| Query building         | `app/lib/data/getQuery.ts`                                | `fieldType` → `hasSome` for arrays, equality otherwise           |
-| Reader scope           | `app/lib/data/visibility/readerQuery.ts`                  | `dmOnly`: blanked, unfilterable and unsortable for a player      |
+| Consumer               | File                                                        | What it uses                                                     |
+| ---------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------- |
+| Form rendering         | `app/ui/forms/EntityForm.tsx` → `inputs/InputComponent.tsx` | `controlType`, `label`, `placeholder`, `defaultValue`, `options` |
+| Value display          | `app/ui/components/ItemMeta.tsx`, `XxxCard.tsx`             | `getDatum`                                                       |
+| List columns & sorting | `app/ui/components/EntityList.tsx`, `SortableHeader.tsx`    | `label`, `metaField`, `options`/`optionTable`, via `listConfig`  |
+| Filtering              | `app/lib/hooks/useFilterController.ts`                      | `fieldType`, `options`                                           |
+| Query building         | `app/lib/data/getQuery.ts`                                  | `fieldType` → `hasSome` for arrays, equality otherwise           |
+| Reader scope           | `app/lib/data/visibility/readerQuery.ts`                    | `dmOnly`: blanked, unfilterable and unsortable for a player      |
 
 ### The boundary: what the layer does not cover (ADR-0011)
 
@@ -119,7 +119,7 @@ Every `PageMeta` carries a Zod schema, and since TD-02 those schemas actually ru
 - `buildCreateSchema(pageType)` — the full payload, every declared field required.
 - `buildUpdateSchema(pageType)` — the same fields made optional, plus a required positive `id`, because an update only carries the fields the user edited.
 
-Each `create*` / `update*` mutation `safeParse`s first and returns a `MutationResult` — `{ ok: true }`, or `{ ok: false, errors }` carrying a field-keyed map of **message keys, never prose** (`FieldErrors`, TD-124): `toFieldErrors(parsed.error)` turns Zod's issues into keys under `common.fieldErrors`, a schema's custom `message` is itself such a key, and the data layer's own refusals are written with `fieldError("key", values)`. The keys are listed once in `FIELD_ERROR_KEYS`; `FormErrorSummary` / `BespokeFormErrorSummary` (or `resolveFirstFieldError`, for a one-line toast) translate them at the render boundary, per ADR-0007. Nothing reaches Prisma on failure. Route `:id` segments go through `parseIdParam`, which returns 400 rather than letting `parseInt("abc")` reach a query as `NaN`.
+Each `create*` / `update*` mutation `safeParse`s first and returns a `MutationResult` — `{ ok: true }`, or `{ ok: false, errors }` carrying a field-keyed map of **message keys, never prose** (`FieldErrors`, TD-124): `toFieldErrors(parsed.error)` turns Zod's issues into keys under `common.fieldErrors`, a schema's custom `message` is itself such a key, and the data layer's own refusals are written with `fieldError("key", values)`. The keys are listed once in `FIELD_ERROR_KEYS`; `FormErrorSummary` (given the domain's own `meta` outside the metadata layer, ADR-0011; or `resolveFirstFieldError`, for a one-line toast) translate them at the render boundary, per ADR-0007. Nothing reaches Prisma on failure. Route `:id` segments go through `parseIdParam`, which returns 400 rather than letting `parseInt("abc")` reach a query as `NaN`.
 
 **Note for anyone extending this:** the schema is keyed by each field's real name, and since TD-08 that key is compiler-verified — `MetaConfigKey` is the union of the actual registry keys, so a wrong one is a compile error rather than a filter that silently stops filtering. `buildEntitySchema` reads `pagesConfig` directly; the duplicate field list TD-02 had to carry as a workaround is gone.
 
@@ -176,7 +176,6 @@ The list is declared once in `app/lib/config/queryFields.ts` and read by both. A
 app/ui/
 ├── containers/ListPage.tsx      generic list page shell
 ├── forms/
-│   ├── PageForm.tsx             metadata-driven form
 │   ├── EntityForm.tsx           generic form shell (state, submit, errors, buttons)
 │   └── inputs/                  TextInput, TextareaInput, RichTextInput (+ richText/), CheckboxInput, Select
 ├── components/                  Modal, Spinner, pagination, Icon, ItemMeta,
@@ -189,7 +188,7 @@ app/ui/
                                  NextSessionCard (overview, SPEC-037 T5)
 ```
 
-**Target layout (2026-12-18, [ADR-0030](./adr/0030-components-by-family-features-by-domain.md), [SPEC-044](./specs/044-ui-kit-and-features.md)).** The tree above is being split: domain-free pieces move to `app/components/<family>/<Component>/` (`buttons`, `forms`, `cards`, `labels`, `images`, `icons`, `feedback`, `overlays`, `navigation`, `layout`, `data-display`, `typography`), everything that knows a domain to `app/features/<domain>/`, the header and navigation to `app/features/app-shell/`, and `EntityList`/`EntityLibrary`/`EntityForm`/`PageForm` with the metadata-driven inputs to `app/features/records/`. Lint forbids `components/` from importing `features/` or server code. Until SPEC-044 closes, both trees exist.
+**Target layout (2026-12-18, [ADR-0030](./adr/0030-components-by-family-features-by-domain.md), [SPEC-044](./specs/044-ui-kit-and-features.md)).** The tree above is being split: domain-free pieces move to `app/components/<family>/<Component>/` (`buttons`, `forms`, `cards`, `labels`, `images`, `icons`, `feedback`, `overlays`, `navigation`, `layout`, `data-display`, `typography`), everything that knows a domain to `app/features/<domain>/`, the header and navigation to `app/features/app-shell/`, and `EntityList`/`EntityLibrary`/`EntityForm` with the metadata-driven inputs to `app/features/records/`. Lint forbids `components/` from importing `features/` or server code. Until SPEC-044 closes, both trees exist.
 
 ### ✅ Closed: the per-domain quartets were ~80% duplicated (TD-09)
 
@@ -324,7 +323,7 @@ Route (Server Component)
             └─ Prisma (single shared where-clause for rows + count)
 
 UI
-  └─ Generic metadata-driven components (EntityList, EntityCard, PageForm)
+  └─ Generic metadata-driven components (EntityList, EntityCard, EntityForm)
        └─ Domain config supplies the difference, not duplicated components
 ```
 

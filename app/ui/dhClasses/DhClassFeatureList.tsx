@@ -11,7 +11,7 @@ import reorderDhClassFeatures from "@/app/lib/data/dhClasses/reorderDhClassFeatu
 import DhClassFeature from "@/app/lib/definitions/interfaces/daggerheart/DhClassFeature";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
-import PageForm from "@/app/ui/forms/PageForm";
+import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 import IconType from "@/app/ui/buttons/BaseButton/IconType";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 
@@ -202,10 +202,10 @@ export default function DhClassFeatureList({
           description={t("common.deleteButton.confirmDescription")}
           size="small"
         >
-          <PageForm
+          <ConfirmDeleteForm
             onCancel={() => setPendingDelete(null)}
-            onSaveFinished={() => void handleDelete()}
-            isSaving={isDeleting}
+            onConfirm={() => void handleDelete()}
+            isPending={isDeleting}
           />
         </Modal>
       )}

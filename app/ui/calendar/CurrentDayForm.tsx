@@ -9,7 +9,7 @@ import campaignCalendarMeta from "@/app/lib/config/calendar/campaignCalendarMeta
 import setCampaignCurrentDay from "@/app/lib/data/calendar/setCampaignCurrentDay";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import Modal from "@/app/ui/components/Modal";
 import WorldDate from "./WorldDate";
 import WorldDateInput from "./WorldDateInput";
@@ -136,10 +136,7 @@ export default function CurrentDayForm({
           className="space-y-3"
           data-testid="current-day-dialog"
         >
-          <BespokeFormErrorSummary
-            errors={errors}
-            meta={campaignCalendarMeta}
-          />
+          <FormErrorSummary errors={errors} meta={campaignCalendarMeta} />
           <WorldDateInput
             key={inputKey}
             legend={t(campaignCalendarMeta.currentDay.labelKey)}

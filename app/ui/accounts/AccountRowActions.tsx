@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -158,14 +159,12 @@ export default function AccountRowActions({ account }: { account: Account }) {
               label: t(`roles.${option}`),
             }))}
           />
-          <div className="flex justify-end gap-2">
-            <Button variant="neutral" onClick={() => setDialog(null)}>
-              {t("page.cancel")}
-            </Button>
-            <Button type="submit" disabled={busy}>
-              {t("page.save")}
-            </Button>
-          </div>
+          <FormActions
+            submitLabel={t("page.save")}
+            cancelLabel={t("page.cancel")}
+            onCancel={() => setDialog(null)}
+            isSubmitDisabled={busy}
+          />
         </form>
       </Modal>
 
@@ -199,14 +198,12 @@ export default function AccountRowActions({ account }: { account: Account }) {
           <p className="text-sm text-ink-muted">
             {t("page.firstPasswordHint")}
           </p>
-          <div className="flex justify-end gap-2">
-            <Button variant="neutral" onClick={() => setDialog(null)}>
-              {t("page.cancel")}
-            </Button>
-            <Button type="submit" disabled={busy}>
-              {t("page.save")}
-            </Button>
-          </div>
+          <FormActions
+            submitLabel={t("page.save")}
+            cancelLabel={t("page.cancel")}
+            onCancel={() => setDialog(null)}
+            isSubmitDisabled={busy}
+          />
         </form>
       </Modal>
 
@@ -220,24 +217,20 @@ export default function AccountRowActions({ account }: { account: Account }) {
         size="small"
       >
         <FormErrorSummary errors={errors} labels={labels} />
-        <div className="flex justify-end gap-2">
-          <Button variant="neutral" onClick={() => setDialog(null)}>
-            {t("page.cancel")}
-          </Button>
-          <Button
-            variant="danger"
-            onClick={() =>
-              void run(
-                () => deleteAccount({ id: account.id }),
-                t("page.deleted"),
-                { inDialog: true }
-              )
-            }
-            disabled={busy}
-          >
-            {t("page.confirmDelete")}
-          </Button>
-        </div>
+        <FormActions
+          submitLabel={t("page.confirmDelete")}
+          cancelLabel={t("page.cancel")}
+          onCancel={() => setDialog(null)}
+          onSubmit={() =>
+            void run(
+              () => deleteAccount({ id: account.id }),
+              t("page.deleted"),
+              { inDialog: true }
+            )
+          }
+          isSubmitDisabled={busy}
+          isDestructive
+        />
       </Modal>
     </div>
   );

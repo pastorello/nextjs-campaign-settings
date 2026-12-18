@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -18,9 +19,8 @@ import {
 import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
 import Select from "@/app/ui/forms/inputs/Select";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
-import { Button } from "@/app/components/buttons/Button";
 
 const NONE = 0;
 
@@ -175,7 +175,7 @@ export default function LootForm({
 
   return (
     <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
-      <BespokeFormErrorSummary errors={errors} meta={lootMeta} />
+      <FormErrorSummary errors={errors} meta={lootMeta} />
       <TextInput
         label={t(lootMeta[LootMetaField.description].labelKey ?? "")}
         value={description}
@@ -236,14 +236,14 @@ export default function LootForm({
           />
         </>
       )}
-      <div className="flex justify-end gap-2">
-        <Button type="submit" isPending={isSaving}>
-          {isEditMode ? t("loot.form.editButton") : t("loot.form.createButton")}
-        </Button>
-        <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
-          {t("common.form.cancel")}
-        </Button>
-      </div>
+      <FormActions
+        submitLabel={
+          isEditMode ? t("loot.form.editButton") : t("loot.form.createButton")
+        }
+        cancelLabel={t("common.form.cancel")}
+        onCancel={onCancel}
+        isPending={isSaving}
+      />
     </form>
   );
 }

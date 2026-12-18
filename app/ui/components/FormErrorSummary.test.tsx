@@ -49,4 +49,19 @@ describe("FormErrorSummary (TD-124)", () => {
       "Email: common.fieldErrors.emailTaken"
     );
   });
+
+  // ADR-0011: `title` is also an NPC field in the global registry; a campaign
+  // form must name its own (SPEC-044 T13 folded BespokeFormErrorSummary in).
+  it("names a field by the domain meta it is given, not the global registry", () => {
+    render(
+      <FormErrorSummary
+        errors={{ title: [{ key: "invalid" }] }}
+        meta={{ title: { labelKey: "campaign.fields.title.label" } as never }}
+      />
+    );
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "campaign.fields.title.label: common.fieldErrors.invalid"
+    );
+  });
 });

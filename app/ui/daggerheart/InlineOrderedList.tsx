@@ -7,7 +7,7 @@ import { useRouter } from "@/i18n/navigation";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
-import PageForm from "@/app/ui/forms/PageForm";
+import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 import IconType from "@/app/ui/buttons/BaseButton/IconType";
 import { Button } from "@/app/components/buttons/Button";
 import Icon from "@/app/ui/components/Icon";
@@ -181,10 +181,10 @@ export default function InlineOrderedList<
           description={t("common.deleteButton.confirmDescription")}
           size="small"
         >
-          <PageForm
+          <ConfirmDeleteForm
             onCancel={() => setPendingDelete(null)}
-            onSaveFinished={() => void handleDelete()}
-            isSaving={isDeleting}
+            onConfirm={() => void handleDelete()}
+            isPending={isDeleting}
           />
         </Modal>
       )}

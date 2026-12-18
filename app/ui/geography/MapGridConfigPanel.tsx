@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
 import { FormEvent, useState } from "react";
 import { Field, Select } from "@headlessui/react";
@@ -15,8 +16,7 @@ import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
 import FormLabel from "@/app/ui/forms/inputs/FormLabel";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
-import { Button } from "@/app/components/buttons/Button";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 
 interface MapGridConfigPanelProps {
   placeId: number;
@@ -55,7 +55,7 @@ function toInitialScale(gridScale: string | null): GridScale {
  * `zoneGridMeta`'s validators and label keys rather than restating them —
  * validation runs server-side in `updateZoneGrid`, which builds its schema
  * from those same validators, and field errors come back through
- * `BespokeFormErrorSummary` keyed by the same meta.
+ * `FormErrorSummary` keyed by the same meta.
  *
  * The height in squares is derived, never asked (§5 step 3): shown
  * read-only from `deriveGridRows` so the DM can sanity-check the width
@@ -153,7 +153,7 @@ export default function MapGridConfigPanel({
         onSubmit={(event) => void handleSubmit(event)}
         className="flex flex-col gap-4"
       >
-        <BespokeFormErrorSummary errors={errors} meta={zoneGridMeta} />
+        <FormErrorSummary errors={errors} meta={zoneGridMeta} />
         <TextInput
           label={t(zoneGridMeta[ZoneGridMetaField.gridColumns].labelKey ?? "")}
           value={columns}
@@ -183,14 +183,12 @@ export default function MapGridConfigPanel({
             {derivedRows === null ? "—" : String(derivedRows)}
           </span>
         </p>
-        <div className="flex justify-end gap-2">
-          <Button type="submit" isPending={isSaving}>
-            {tPanel("save")}
-          </Button>
-          <Button onClick={onClose} variant="secondary" disabled={isSaving}>
-            {t("common.form.cancel")}
-          </Button>
-        </div>
+        <FormActions
+          submitLabel={tPanel("save")}
+          cancelLabel={t("common.form.cancel")}
+          onCancel={onClose}
+          isPending={isSaving}
+        />
       </form>
     </Modal>
   );

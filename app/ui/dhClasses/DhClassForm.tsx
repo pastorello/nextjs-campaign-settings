@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
 import FormSection from "@/app/ui/forms/FormSection";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
 import createDhClass from "@/app/lib/data/dhClasses/createDhClass";
@@ -125,7 +125,7 @@ export default function DhClassForm({
                 title={t("dhClasses.firstFeature.legend")}
                 description={t("dhClasses.firstFeature.hint")}
               >
-                <BespokeFormErrorSummary
+                <FormErrorSummary
                   errors={firstFeatureErrors}
                   meta={firstFeatureMeta}
                 />

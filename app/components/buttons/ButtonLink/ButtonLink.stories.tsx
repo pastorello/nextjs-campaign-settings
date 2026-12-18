@@ -4,7 +4,7 @@ import { ButtonLink } from ".";
 
 const meta = {
   component: ButtonLink,
-  args: { href: "/dashboard/dnd5e/spells/new", children: "Nuovo incantesimo" },
+  args: { href: "/spells/new", children: "Nuovo incantesimo" },
 } satisfies Meta<typeof ButtonLink>;
 
 export default meta;

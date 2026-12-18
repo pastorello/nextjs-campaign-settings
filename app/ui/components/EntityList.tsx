@@ -18,7 +18,6 @@ import type DerivedPlacement from "@/app/lib/definitions/interfaces/maps/Derived
 
 import SortableHeader from "../buttons/SortableHeader";
 import ModalButton from "../buttons/ModalButton";
-import ButtonVariant from "../buttons/BaseButton/ButtonVariant";
 import { ResetButton } from "../buttons/ResetSearchButton";
 import EmptyState from "./EmptyState";
 import RowActionsMenu from "./RowActionsMenu";
@@ -134,7 +133,7 @@ export default async function EntityList(props: {
         modalContent={config.modalContent}
         componentProps={{ formData: item }}
         optionBundle={optionBundle}
-        buttonVariant={ButtonVariant.secondary}
+        buttonVariant="secondary"
       />
       <RowActionsMenu
         pageType={props.pageType}

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import BaseButton from "../buttons/BaseButton";
+import { ButtonLink } from "@/app/components/buttons/ButtonLink";
 import EmptyState from "./EmptyState";
 
 /**
@@ -36,7 +36,7 @@ export const Default: Story = {
 export const WithCreateFirst: Story = {
   args: {
     action: (
-      <BaseButton to="adversaries/new">Crea il primo avversario</BaseButton>
+      <ButtonLink href="adversaries/new">Crea il primo avversario</ButtonLink>
     ),
   },
   play: async ({ canvas }) => {

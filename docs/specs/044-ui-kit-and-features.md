@@ -107,7 +107,7 @@ One PR each, merged before the next starts (AGENT_WORKFLOW).
   - [x] T6: record lists, forms, accounts, dashboard, Daggerheart lists, pins, import, buttons (26 files). Mapping: `to` → `ButtonLink`, `to` + `download` → `DownloadLink`; no `onClick` → `type="submit"` (the implicit submit made explicit); `Loading` → `isPending`, `Disabled` → `disabled`; every old size → `md`, an icon-only button → `size="icon"` (44 × 44). Icons stay the hand-drawn `Icon` until T17.
   - [x] T7: campaigns (22 files), same mapping as T6.
   - [x] T8: geography, calendar, map (21 files). A month link with no month to go to is a disabled `Button` instead of a link that cannot be followed.
-- [ ] **T9** — Remove `BaseButton`, `ButtonState`, `getCSSClasses`.
+- [x] **T9** — Remove `BaseButton`, `ButtonState`, `getCSSClasses` (and `ButtonVariant`, now the kit's union type). `IconType` and `ButtonSize` stay in `buttons/BaseButton/` because the hand-drawn `Icon` still reads them; T17 removes them with it.
 - [ ] **T10** — `overlays/Dialog` on `<dialog>` (D2).
 - [ ] **T11** — Remove `ModalButton`'s switch: `EditRecordDialog` takes the form as children.
 - [ ] **T12** — `forms/Field` and the controls (D1, D7, D8); per-type resolvers.

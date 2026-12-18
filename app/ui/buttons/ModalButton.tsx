@@ -3,7 +3,7 @@
 import { ReactNode, useState } from "react";
 
 import Modal from "../components/Modal";
-import ButtonVariant from "./BaseButton/ButtonVariant";
+import type { ButtonVariant } from "@/app/components/buttons/partials/buttonClasses";
 import ListItem from "@/app/lib/definitions/interfaces/ListItem";
 import MagicItemForm from "../magicitems/MagicItemForm";
 import PageForm from "../forms/PageForm";
@@ -61,7 +61,7 @@ const ModalButton = ({
   buttonLabel,
   modalTitle,
   modalContent,
-  buttonVariant = ButtonVariant.primary,
+  buttonVariant = "primary",
   modalDescription = "",
   modalSize = "medium",
   componentProps,

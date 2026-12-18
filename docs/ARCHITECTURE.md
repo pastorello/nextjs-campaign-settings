@@ -183,7 +183,7 @@ app/ui/
 │                                EntityList, EntityLibrary
 ├── containers/                  Card, ListPage, FilterBar; DetailLayout + DataCard +
 │                                OnThisPage (record side column), TabNav (SPEC-037 T5)
-├── buttons/BaseButton/          variant/size/state-driven button
+├── buttons/BaseButton/          IconType, ButtonSize only (the button moved to app/components/buttons, SPEC-044 T9)
 ├── <domain>/                    XxxCard + the form's field layout  (×4 domains)
 └── dashboard/                   DashboardHeader + navSections (SPEC-037), cards,
                                  NextSessionCard (overview, SPEC-037 T5)

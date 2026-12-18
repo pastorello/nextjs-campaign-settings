@@ -2,8 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, screen, userEvent, waitFor } from "storybook/test";
 
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import BaseButton from "../buttons/BaseButton";
-import ButtonVariant from "../buttons/BaseButton/ButtonVariant";
+import { Button } from "@/app/components/buttons/Button";
 import Toaster from "./Toaster";
 
 /**
@@ -18,15 +17,15 @@ const meta = {
   parameters: { a11y: { context: "body" } },
   render: () => (
     <div className="flex gap-2">
-      <BaseButton onClick={() => notifySuccess("Incantesimo salvato")}>
+      <Button onClick={() => notifySuccess("Incantesimo salvato")}>
         Successo
-      </BaseButton>
-      <BaseButton
-        variant={ButtonVariant.danger}
+      </Button>
+      <Button
+        variant="danger"
         onClick={() => notifyError("Salvataggio non riuscito")}
       >
         Errore
-      </BaseButton>
+      </Button>
     </div>
   ),
 } satisfies Meta<typeof Toaster>;

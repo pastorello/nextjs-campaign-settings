@@ -81,7 +81,6 @@ vi.mock("./RowActionsMenu", () => ({
 vi.mock("../buttons/ResetSearchButton", () => ({
   ResetButton: () => <button>reset</button>,
 }));
-vi.mock("../buttons/BaseButton", async (importOriginal) => importOriginal());
 vi.mock("../buttons/ModalButton", () => ({
   default: ({
     buttonLabel,

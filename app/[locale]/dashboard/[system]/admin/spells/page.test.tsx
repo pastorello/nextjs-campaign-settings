@@ -9,7 +9,7 @@ import PageType from "@/app/lib/definitions/types/PageType";
 
 // Representative of the admin list-page pattern shared by admin/deities,
 // admin/magicitems and admin/npc: a generateMetadata call, an item-count
-// fetch, and composition of Search/BaseButton/ResetButton/EntityList/
+// fetch, and composition of Search/ButtonLink/ResetButton/EntityList/
 // Pagination around a "new" route. One domain covers the shape (TD-45).
 
 vi.mock("next-intl/server", () => ({
@@ -29,11 +29,6 @@ vi.mock("@/app/ui/components/pagination", () => ({
 vi.mock("@/app/ui/search", () => ({
   default: ({ placeholder }: { placeholder: string }) => (
     <input data-testid="search" placeholder={placeholder} />
-  ),
-}));
-vi.mock("@/app/ui/buttons/BaseButton", () => ({
-  default: ({ to, children }: { to: string; children: React.ReactNode }) => (
-    <a href={to}>{children}</a>
   ),
 }));
 vi.mock("@/app/ui/buttons/ResetSearchButton", () => ({

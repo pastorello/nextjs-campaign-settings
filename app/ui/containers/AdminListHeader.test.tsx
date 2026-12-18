@@ -15,11 +15,6 @@ vi.mock("../search", () => ({
 vi.mock("../buttons/ResetSearchButton", () => ({
   ResetButton: () => <button>reset</button>,
 }));
-vi.mock("../buttons/BaseButton", () => ({
-  default: ({ children, to }: { children: React.ReactNode; to?: string }) => (
-    <a href={to}>{children}</a>
-  ),
-}));
 
 import AdminListHeader from "./AdminListHeader";
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -17,8 +18,7 @@ import { dashboardPath } from "@/i18n/dashboardPath";
 import Select from "@/app/ui/forms/inputs/Select";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
-import { Button } from "@/app/components/buttons/Button";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 
 interface CampaignFormProps {
   campaign?: Campaign | undefined;
@@ -94,7 +94,7 @@ export default function CampaignForm({
       onSubmit={(event) => void handleSubmit(event)}
       className="max-w-md space-y-4"
     >
-      <BespokeFormErrorSummary errors={errors} meta={campaignMeta} />
+      <FormErrorSummary errors={errors} meta={campaignMeta} />
       <TextInput
         label={t(campaignMeta[CampaignMetaField.title].labelKey ?? "")}
         value={title}
@@ -120,18 +120,16 @@ export default function CampaignForm({
           }}
         />
       )}
-      <div className="flex justify-end gap-2">
-        <Button type="submit" isPending={isSaving}>
-          {isEditMode
+      <FormActions
+        submitLabel={
+          isEditMode
             ? t("campaign.form.editButton")
-            : t("campaign.form.createButton")}
-        </Button>
-        {onCancel && (
-          <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
-            {t("common.form.cancel")}
-          </Button>
-        )}
-      </div>
+            : t("campaign.form.createButton")
+        }
+        cancelLabel={t("common.form.cancel")}
+        onCancel={onCancel}
+        isPending={isSaving}
+      />
     </form>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -13,7 +14,6 @@ import type { PickerPlaceInput } from "@/app/lib/data/validation/pickerPlaceSche
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import Select from "@/app/ui/forms/inputs/Select";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
-import { Button } from "@/app/components/buttons/Button";
 
 type PickerPlaceKind = PickerPlaceInput["kind"];
 
@@ -114,14 +114,13 @@ export default function CreatePlaceForm({
         ]}
       />
       <p className="text-sm text-ink-muted">{tCreate("unplacedNote")}</p>
-      <div className="flex justify-end gap-2">
-        <Button variant="neutral" onClick={onCancel}>
-          {tCreate("cancel")}
-        </Button>
-        <Button onClick={() => void handleCreate()} isPending={isSaving}>
-          {isSaving ? tCreate("creating") : tCreate("create")}
-        </Button>
-      </div>
+      <FormActions
+        submitLabel={isSaving ? tCreate("creating") : tCreate("create")}
+        cancelLabel={tCreate("cancel")}
+        onCancel={onCancel}
+        onSubmit={() => void handleCreate()}
+        isPending={isSaving}
+      />
     </section>
   );
 }

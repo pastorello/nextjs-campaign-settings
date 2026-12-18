@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -17,9 +18,8 @@ import TextInput from "@/app/ui/forms/inputs/TextInput";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
 import Select from "@/app/ui/forms/inputs/Select";
 import CheckboxInput from "@/app/ui/forms/inputs/CheckboxInput";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import WorldDateInput from "@/app/ui/calendar/WorldDateInput";
-import { Button } from "@/app/components/buttons/Button";
 
 const NONE = 0;
 
@@ -116,7 +116,7 @@ export default function SessionNoteForm({
       className="space-y-4"
       data-testid="session-note-form"
     >
-      <BespokeFormErrorSummary errors={errors} meta={sessionNoteMeta} />
+      <FormErrorSummary errors={errors} meta={sessionNoteMeta} />
       <div className="grid gap-4 sm:grid-cols-[12rem_1fr]">
         <TextInput
           label={label(SessionNoteMetaField.playedOn)}
@@ -172,16 +172,16 @@ export default function SessionNoteForm({
         value={visibleToPlayers}
         onChange={(value) => setVisibleToPlayers(value === true)}
       />
-      <div className="flex justify-end gap-2">
-        <Button type="submit" isPending={isSaving}>
-          {note
+      <FormActions
+        submitLabel={
+          note
             ? t("sessionNote.form.editButton")
-            : t("sessionNote.form.createButton")}
-        </Button>
-        <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
-          {t("common.form.cancel")}
-        </Button>
-      </div>
+            : t("sessionNote.form.createButton")
+        }
+        cancelLabel={t("common.form.cancel")}
+        onCancel={onCancel}
+        isPending={isSaving}
+      />
     </form>
   );
 }

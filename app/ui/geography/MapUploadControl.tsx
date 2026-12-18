@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -136,21 +137,17 @@ export default function MapUploadControl({
         description={t("confirmReplaceDescription")}
         size="small"
       >
-        <div className="flex justify-end gap-2">
-          <Button variant="neutral" onClick={() => setIsConfirmOpen(false)}>
-            {t("confirmReplaceCancel")}
-          </Button>
-          <Button
-            variant="danger"
-            onClick={() => {
-              setIsConfirmOpen(false);
-              void submit();
-            }}
-            isPending={isSubmitting}
-          >
-            {t("confirmReplaceConfirm")}
-          </Button>
-        </div>
+        <FormActions
+          submitLabel={t("confirmReplaceConfirm")}
+          cancelLabel={t("confirmReplaceCancel")}
+          onCancel={() => setIsConfirmOpen(false)}
+          onSubmit={() => {
+            setIsConfirmOpen(false);
+            void submit();
+          }}
+          isPending={isSubmitting}
+          isDestructive
+        />
       </Modal>
     </>
   );

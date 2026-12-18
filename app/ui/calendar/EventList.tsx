@@ -10,7 +10,7 @@ import { systemYearFromUniversalYear } from "@/app/lib/calendar/systemYear";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
-import PageForm from "@/app/ui/forms/PageForm";
+import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 import { Button } from "@/app/components/buttons/Button";
 
 /** What the list needs of an item: where it sorts, and a name to confirm. */
@@ -179,10 +179,10 @@ export default function EventList<Event extends ListedEvent>({
           description={t("common.deleteButton.confirmDescription")}
           size="small"
         >
-          <PageForm
+          <ConfirmDeleteForm
             onCancel={() => setPendingDelete(null)}
-            onSaveFinished={() => void handleDelete()}
-            isSaving={isDeleting}
+            onConfirm={() => void handleDelete()}
+            isPending={isDeleting}
           />
         </Modal>
       )}

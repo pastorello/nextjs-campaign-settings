@@ -14,7 +14,7 @@ import groupFeaturesByTier from "@/app/lib/utils/daggerheart/groupFeaturesByTier
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
-import PageForm from "@/app/ui/forms/PageForm";
+import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 import IconType from "@/app/ui/buttons/BaseButton/IconType";
 import DhFeatureForm from "@/app/ui/dhClasses/DhFeatureForm";
 import { Button } from "@/app/components/buttons/Button";
@@ -243,10 +243,10 @@ export default function DhSubclassFeatureList({
           description={t("common.deleteButton.confirmDescription")}
           size="small"
         >
-          <PageForm
+          <ConfirmDeleteForm
             onCancel={() => setPendingDelete(null)}
-            onSaveFinished={() => void handleDelete()}
-            isSaving={isDeleting}
+            onConfirm={() => void handleDelete()}
+            isPending={isDeleting}
           />
         </Modal>
       )}

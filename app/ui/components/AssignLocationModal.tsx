@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -16,7 +17,6 @@ import type ZoneOption from "@/app/lib/definitions/interfaces/maps/ZoneOption";
 import type { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import type { PickerPlace } from "@/app/lib/definitions/interfaces/maps/PickerPlace";
 import CreatePlaceForm from "@/app/ui/geography/CreatePlaceForm";
-import { Button } from "@/app/components/buttons/Button";
 
 const NO_LANDMARK = 0;
 const NO_ZONE = 0;
@@ -205,14 +205,13 @@ function AssignLocationModalBody({
         </button>
       )}
       {!isCreatingPlace && (
-        <div className="flex justify-end gap-2">
-          <Button onClick={() => void handleSubmit()} disabled={isSaving}>
-            {isSaving ? tForm("saving") : tForm("save")}
-          </Button>
-          <Button onClick={onClose} variant="secondary">
-            {tForm("cancel")}
-          </Button>
-        </div>
+        <FormActions
+          submitLabel={isSaving ? tForm("saving") : tForm("save")}
+          cancelLabel={tForm("cancel")}
+          onCancel={onClose}
+          onSubmit={() => void handleSubmit()}
+          isPending={isSaving}
+        />
       )}
     </div>
   );

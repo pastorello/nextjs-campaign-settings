@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -14,7 +15,7 @@ import TextareaInput from "@/app/ui/forms/inputs/TextareaInput";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
 import ImageInput from "@/app/ui/forms/inputs/ImageInput";
 import ClientResolvedRecordLinks from "@/app/ui/richText/ClientResolvedRecordLinks";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import { Button } from "@/app/components/buttons/Button";
 
 interface ZoneEditPanelProps {
@@ -66,7 +67,7 @@ interface ZoneEditPanelProps {
  * (ADR-0011) that consumes `zoneMeta`'s validators and label keys rather
  * than restating them — validation runs server-side in `updateZoneDetails`,
  * which builds its schema from those same validators, and field errors come
- * back through `BespokeFormErrorSummary` keyed by the same meta.
+ * back through `FormErrorSummary` keyed by the same meta.
  *
  * One entry, not two, decided by the DM on 2026-08-30: before this, the
  * name and description had no edit surface anywhere in the application, and
@@ -197,7 +198,7 @@ export default function ZoneEditPanel({
         onSubmit={(event) => void handleSubmit(event)}
         className="flex flex-col gap-4"
       >
-        <BespokeFormErrorSummary errors={errors} meta={zoneMeta} />
+        <FormErrorSummary errors={errors} meta={zoneMeta} />
         <TextInput
           label={t(zoneMeta[ZoneMetaField.title].labelKey ?? "")}
           value={name}
@@ -273,14 +274,12 @@ export default function ZoneEditPanel({
           )}
         </div>
 
-        <div className="flex justify-end gap-2">
-          <Button type="submit" isPending={isSaving}>
-            {tPanel("save")}
-          </Button>
-          <Button onClick={onClose} variant="secondary" disabled={isSaving}>
-            {t("common.form.cancel")}
-          </Button>
-        </div>
+        <FormActions
+          submitLabel={tPanel("save")}
+          cancelLabel={t("common.form.cancel")}
+          onCancel={onClose}
+          isPending={isSaving}
+        />
       </form>
     </Modal>
   );

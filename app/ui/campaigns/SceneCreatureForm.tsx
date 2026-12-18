@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -13,14 +14,13 @@ import SceneCreature from "@/app/lib/definitions/interfaces/campaign/SceneCreatu
 import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
 import Select from "@/app/ui/forms/inputs/Select";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
 import {
   type ChallengeRating,
   isChallengeRating,
 } from "@/app/lib/config/dnd5e/challengeRatings";
 import followChallengeRating from "@/app/lib/utils/dnd5e/followChallengeRating";
-import { Button } from "@/app/components/buttons/Button";
 
 const NONE = 0;
 
@@ -154,7 +154,7 @@ export default function SceneCreatureForm({
 
   return (
     <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
-      <BespokeFormErrorSummary errors={errors} meta={sceneCreatureMeta} />
+      <FormErrorSummary errors={errors} meta={sceneCreatureMeta} />
       <TextInput
         label={t(sceneCreatureMeta[SceneCreatureMetaField.name].labelKey ?? "")}
         value={name}
@@ -220,16 +220,16 @@ export default function SceneCreatureForm({
         options={npcSelectOptions}
         onChange={(value) => setNpcId(Number(value))}
       />
-      <div className="flex justify-end gap-2">
-        <Button type="submit" isPending={isSaving}>
-          {isEditMode
+      <FormActions
+        submitLabel={
+          isEditMode
             ? t("sceneCreature.form.editButton")
-            : t("sceneCreature.form.createButton")}
-        </Button>
-        <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
-          {t("common.form.cancel")}
-        </Button>
-      </div>
+            : t("sceneCreature.form.createButton")
+        }
+        cancelLabel={t("common.form.cancel")}
+        onCancel={onCancel}
+        isPending={isSaving}
+      />
     </form>
   );
 }

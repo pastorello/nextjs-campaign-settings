@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 
 import { fieldMeta } from "@/app/lib/config/pageMetaFields";
+import type PageMeta from "@/app/lib/definitions/interfaces/meta/PageMeta";
 import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
 import resolveFieldErrors from "@/app/lib/utils/i18n/resolveFieldErrors";
 
@@ -13,6 +14,12 @@ interface FormErrorSummaryProps {
    * otherwise show their raw key (SPEC-022's account forms).
    */
   labels?: Record<string, string>;
+  /**
+   * The domain's own meta record (`campaignMeta`, `adventureMeta`, …) for a
+   * domain outside the metadata layer (ADR-0011): looked up in the global
+   * registry, a key like `title` would name whichever other domain declares it.
+   */
+  meta?: Record<string, PageMeta>;
 }
 
 /**
@@ -24,6 +31,7 @@ interface FormErrorSummaryProps {
 export default function FormErrorSummary({
   errors,
   labels,
+  meta = fieldMeta,
 }: FormErrorSummaryProps) {
   const t = useTranslations();
   const entries = Object.entries(resolveFieldErrors(errors, t));
@@ -41,9 +49,7 @@ export default function FormErrorSummary({
           <li key={field}>
             <span className="font-medium">
               {labels?.[field] ??
-                (fieldMeta[field]?.labelKey
-                  ? t(fieldMeta[field].labelKey)
-                  : field)}
+                (meta[field]?.labelKey ? t(meta[field].labelKey) : field)}
             </span>
             {": "}
             {messages.join(", ")}

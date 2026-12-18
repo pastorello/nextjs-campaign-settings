@@ -247,7 +247,7 @@ list worth trusting.
 
 **The "meta" system** is the most interesting idea in the codebase and its main differentiator. Each domain declares its fields once in `app/lib/config/<domain>/<domain>Meta.ts` (field type, label, control type, options). That single declaration drives:
 
-- form rendering (`PageForm` → `InputComponent` → `Select`/`TextInput`/…)
+- form rendering (`EntityForm` → `InputComponent` → `Select`/`TextInput`/…)
 - list columns and sorting
 - filter controls
 - Prisma `where` clause construction (`app/lib/data/getQuery.ts`)

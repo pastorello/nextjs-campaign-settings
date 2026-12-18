@@ -18,9 +18,9 @@ vi.mock("@/app/ui/components/Modal", () => ({
     <div>{children}</div>
   ),
 }));
-vi.mock("@/app/ui/forms/PageForm", () => ({
-  default: ({ onSaveFinished }: { onSaveFinished: () => void }) => (
-    <button onClick={onSaveFinished}>confirm</button>
+vi.mock("@/app/features/records/ConfirmDeleteForm", () => ({
+  ConfirmDeleteForm: ({ onConfirm }: { onConfirm: () => void }) => (
+    <button onClick={onConfirm}>confirm</button>
   ),
 }));
 

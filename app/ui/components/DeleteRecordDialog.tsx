@@ -8,7 +8,7 @@ import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import PageType from "@/app/lib/definitions/types/PageType";
 import type FieldErrorMessage from "@/app/lib/definitions/types/FieldErrorMessage";
 import Modal from "./Modal";
-import PageForm from "../forms/PageForm";
+import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 
 interface DeleteRecordDialogProps {
   pageName: string;
@@ -73,9 +73,9 @@ const DeleteRecordDialog = ({
       description={t("deleteButton.confirmDescription")}
       size="small"
     >
-      <PageForm
+      <ConfirmDeleteForm
         onCancel={() => setIsOpen(false)}
-        onSaveFinished={() => {
+        onConfirm={() => {
           setIsOpen(false);
           void handleDelete();
         }}

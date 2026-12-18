@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -19,9 +20,8 @@ import resolveOptions from "@/app/lib/utils/data/resolveOptions";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
 import Select from "@/app/ui/forms/inputs/Select";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
-import { Button } from "@/app/components/buttons/Button";
 
 interface AdventureInfoFormProps {
   adventure: Adventure;
@@ -125,7 +125,7 @@ export default function AdventureInfoForm({
       onSubmit={(event) => void handleSubmit(event)}
       className="max-w-md space-y-4"
     >
-      <BespokeFormErrorSummary errors={errors} meta={adventureMeta} />
+      <FormErrorSummary errors={errors} meta={adventureMeta} />
       <TextInput
         label={t(adventureMeta[AdventureMetaField.title].labelKey ?? "")}
         value={title}
@@ -197,14 +197,12 @@ export default function AdventureInfoForm({
         value={consumableTarget}
         onChange={(value) => setConsumableTarget(String(value))}
       />
-      <div className="flex justify-end gap-2">
-        <Button type="submit" isPending={isSaving}>
-          {t("adventure.form.editButton")}
-        </Button>
-        <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
-          {t("common.form.cancel")}
-        </Button>
-      </div>
+      <FormActions
+        submitLabel={t("adventure.form.editButton")}
+        cancelLabel={t("common.form.cancel")}
+        onCancel={onCancel}
+        isPending={isSaving}
+      />
     </form>
   );
 }

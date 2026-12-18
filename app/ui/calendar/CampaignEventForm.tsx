@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -17,10 +18,9 @@ import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import LinkedRow from "@/app/lib/definitions/interfaces/calendar/LinkedRow";
 import resolveFieldErrors from "@/app/lib/utils/i18n/resolveFieldErrors";
 import Select from "@/app/ui/forms/inputs/Select";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import { draftFromEvent, draftToInput } from "./calendarEventDraft";
 import CalendarEventFields from "./CalendarEventFields";
-import { Button } from "@/app/components/buttons/Button";
 
 /** The adventures and scenes an event may name — the campaign's own. */
 export interface CampaignEventOwnerOptions {
@@ -115,7 +115,7 @@ export default function CampaignEventForm({
 
   return (
     <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
-      <BespokeFormErrorSummary errors={errors} meta={formMeta} />
+      <FormErrorSummary errors={errors} meta={formMeta} />
       <CalendarEventFields
         draft={draft}
         onChange={(changes) =>
@@ -154,16 +154,16 @@ export default function CampaignEventForm({
           onChange={(value) => setSceneId(Number(value))}
         />
       </div>
-      <div className="flex justify-end gap-2">
-        <Button type="submit" isPending={isSaving}>
-          {isEditMode
+      <FormActions
+        submitLabel={
+          isEditMode
             ? t("calendar.event.form.editButton")
-            : t("calendar.event.form.createButton")}
-        </Button>
-        <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
-          {t("common.form.cancel")}
-        </Button>
-      </div>
+            : t("calendar.event.form.createButton")
+        }
+        cancelLabel={t("common.form.cancel")}
+        onCancel={onCancel}
+        isPending={isSaving}
+      />
     </form>
   );
 }

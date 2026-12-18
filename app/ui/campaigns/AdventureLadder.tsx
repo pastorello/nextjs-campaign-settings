@@ -16,7 +16,7 @@ import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import resolveOptions from "@/app/lib/utils/data/resolveOptions";
 import Select from "@/app/ui/forms/inputs/Select";
 import Modal from "@/app/ui/components/Modal";
-import PageForm from "@/app/ui/forms/PageForm";
+import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 import IconType from "@/app/ui/buttons/BaseButton/IconType";
 import SectionTitle from "@/app/ui/typography/SectionTitle";
 import type { AdventureSceneProgress } from "@/app/lib/data/campaigns/fetchAdventureSceneProgress";
@@ -276,10 +276,10 @@ export default function AdventureLadder({
           description={t("common.deleteButton.confirmDescription")}
           size="small"
         >
-          <PageForm
+          <ConfirmDeleteForm
             onCancel={() => setPendingDelete(null)}
-            onSaveFinished={() => void handleDelete()}
-            isSaving={isDeleting}
+            onConfirm={() => void handleDelete()}
+            isPending={isDeleting}
           />
         </Modal>
       )}

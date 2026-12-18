@@ -1,5 +1,6 @@
 "use client";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -18,12 +19,11 @@ import TextInput from "@/app/ui/forms/inputs/TextInput";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
 import Select from "@/app/ui/forms/inputs/Select";
 import CheckboxInput from "@/app/ui/forms/inputs/CheckboxInput";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
 import { dhBattleAdjustments } from "@/app/lib/config/daggerheart/dhBattlePoints";
 import { knownAdjustments } from "@/app/lib/utils/daggerheart/battlePoints";
 import type DhBattleAdjustment from "@/app/lib/definitions/enums/daggerheart/DhBattleAdjustment";
-import { Button } from "@/app/components/buttons/Button";
 
 const NONE = 0;
 
@@ -122,7 +122,7 @@ export default function SceneForm({
 
   return (
     <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
-      <BespokeFormErrorSummary errors={errors} meta={sceneMeta} />
+      <FormErrorSummary errors={errors} meta={sceneMeta} />
       <Select
         label={t(sceneMeta[SceneMetaField.kind].labelKey ?? "")}
         value={kind}
@@ -190,16 +190,14 @@ export default function SceneForm({
         options={zoneSelectOptions}
         onChange={(value) => setZoneId(Number(value))}
       />
-      <div className="flex justify-end gap-2">
-        <Button type="submit" isPending={isSaving}>
-          {isEditMode
-            ? t("scene.form.editButton")
-            : t("scene.form.createButton")}
-        </Button>
-        <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
-          {t("common.form.cancel")}
-        </Button>
-      </div>
+      <FormActions
+        submitLabel={
+          isEditMode ? t("scene.form.editButton") : t("scene.form.createButton")
+        }
+        cancelLabel={t("common.form.cancel")}
+        onCancel={onCancel}
+        isPending={isSaving}
+      />
     </form>
   );
 }

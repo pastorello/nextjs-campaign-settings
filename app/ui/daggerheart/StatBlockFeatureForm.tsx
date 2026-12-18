@@ -18,9 +18,9 @@ import TextInput from "@/app/ui/forms/inputs/TextInput";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
 import CheckboxInput from "@/app/ui/forms/inputs/CheckboxInput";
 import Select from "@/app/ui/forms/inputs/Select";
-import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
+import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 
-import InlineRowFormButtons from "./InlineRowFormButtons";
+import { FormActions } from "@/app/components/forms/FormActions";
 
 export interface StatBlockFeatureValues {
   kind: DhFeatureKind;
@@ -76,7 +76,7 @@ export default function StatBlockFeatureForm({
 
   return (
     <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
-      <BespokeFormErrorSummary errors={errors} meta={meta} />
+      <FormErrorSummary errors={errors} meta={meta} />
       <Select
         label={t(meta[DhStatBlockRowField.kind].labelKey)}
         value={kind}
@@ -109,10 +109,11 @@ export default function StatBlockFeatureForm({
           onChange={(value) => setQuestions(String(value))}
         />
       )}
-      <InlineRowFormButtons
+      <FormActions
         submitLabel={submitLabel}
-        isSaving={isSaving}
+        cancelLabel={t("common.form.cancel")}
         onCancel={onDone}
+        isPending={isSaving}
       />
     </form>
   );

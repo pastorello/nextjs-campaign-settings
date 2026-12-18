@@ -338,26 +338,16 @@ test("the map grid configuration panel has no accessibility violations", async (
     .getByRole("button", { name: messages.geography.gridConfig.trigger })
     .click();
 
-  // The Dialog root itself is a zero-height `relative` wrapper (its panel
-  // is `fixed`-positioned), which Playwright reports as hidden — so the
-  // wait anchors on the panel's visible title instead.
+  // A native modal <dialog> since SPEC-044 T10: no fade to wait out, so
+  // the scan can start once the panel is open and its title visible.
+  await expect(page.locator("dialog[open]")).toBeVisible();
   await expect(
     page.getByText(messages.geography.gridConfig.title)
   ).toBeVisible();
 
-  // Scan a settled panel: it opens through a framer-motion fade
-  // (opacity 0 → 1), and a scan that races the animation reads the text
-  // against the backdrop *through* the still-translucent panel, flagging
-  // every node in it — nondeterministically, depending on where the fade
-  // had got to. Same lesson as the networkidle wait above.
-  await page.waitForFunction(() => {
-    const panel = document.querySelector('[role="dialog"] .bg-surface-raised');
-    return panel !== null && getComputedStyle(panel).opacity === "1";
-  });
-
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .include('[role="dialog"]')
+    .include('dialog, [role="dialog"]')
     .analyze();
 
   const summary = results.violations.map(
@@ -459,7 +449,7 @@ test("the place popover has no accessibility violations", async ({ page }) => {
 
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .include('[role="dialog"]')
+    .include('dialog, [role="dialog"]')
     .analyze();
 
   const summary = results.violations.map(
@@ -543,40 +533,16 @@ test("the attach-character dialog has no accessibility violations", async ({
     await popover
       .getByRole("button", { name: messages.geography.popover.attach })
       .click();
-    // Same lesson as the grid configuration panel above: `Modal`'s
-    // `Dialog` root is a zero-height `relative` wrapper (its panel is
-    // `fixed`-positioned), which Playwright reports as hidden even when
-    // open — so the wait anchors on a control inside it instead. This is
-    // also the accessible-name assertion the fix is about: the type
-    // select is only reachable this way once it has a real label.
+    // The accessible-name assertion the fix is about: the type select is
+    // only reachable this way once it has a real label.
     const typeSelect = page.getByLabel(
       messages.geography.attachEntity.typeLabel
     );
     await expect(typeSelect).toBeVisible();
 
-    // Scan a settled dialog, as the grid configuration panel above does:
-    // `Modal`'s panel fades in through framer-motion, and a scan that races
-    // the fade measures text through a still-translucent panel — the
-    // "Annulla" button read 4.43:1 that way on a CI run (PR #445), well
-    // under what the same colours give on the opaque panel.
-    await typeSelect.evaluate(
-      (select) =>
-        new Promise<void>((resolve) => {
-          const settled = () => {
-            for (let el: Element | null = select; el; el = el.parentElement) {
-              if (getComputedStyle(el).opacity !== "1") return false;
-            }
-            return true;
-          };
-          const poll = () =>
-            settled() ? resolve() : requestAnimationFrame(poll);
-          poll();
-        })
-    );
-
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-      .include('[role="dialog"]')
+      .include('dialog, [role="dialog"]')
       .analyze();
 
     expect(
@@ -586,8 +552,8 @@ test("the attach-character dialog has no accessibility violations", async ({
       "axe violations on the attach-character dialog"
     ).toEqual([]);
 
-    // Headless UI's `Dialog` closes the attach modal on Escape, returning
-    // to the popover underneath.
+    // The native dialog closes the attach modal on Escape, returning to
+    // the popover underneath.
     await page.keyboard.press("Escape");
     await expect(typeSelect).not.toBeVisible();
   } finally {

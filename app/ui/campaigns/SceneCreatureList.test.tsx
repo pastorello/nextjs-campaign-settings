@@ -189,8 +189,8 @@ describe("SceneCreatureList (SPEC-013 T8)", () => {
     );
 
     const checkboxes = screen.getAllByRole("checkbox");
-    expect(checkboxes[0]).toHaveAttribute("aria-checked", "false");
-    expect(checkboxes[1]).toHaveAttribute("aria-checked", "true");
+    expect(checkboxes[0]).not.toBeChecked();
+    expect(checkboxes[1]).toBeChecked();
 
     fireEvent.click(checkboxes[0]!);
 

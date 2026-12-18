@@ -49,7 +49,7 @@ describe("TextareaInput", () => {
   it("uses the default height when not marked tall", () => {
     render(<TextareaInput value="" onChange={vi.fn()} label="Descrizione" />);
 
-    expect(screen.getByRole("textbox")).toHaveClass("h-[150px]");
+    expect(screen.getByRole("textbox")).toHaveClass("h-38");
   });
 
   it("grows to a taller box when tall (TD-120, long-form fields)", () => {
@@ -57,7 +57,7 @@ describe("TextareaInput", () => {
       <TextareaInput value="" onChange={vi.fn()} label="Descrizione" tall />
     );
 
-    expect(screen.getByRole("textbox")).toHaveClass("h-[280px]");
+    expect(screen.getByRole("textbox")).toHaveClass("h-70");
   });
 
   it("describes the box with the given help text (SPEC-041)", () => {
@@ -79,5 +79,23 @@ describe("TextareaInput", () => {
     render(<TextareaInput value="" onChange={vi.fn()} label="Note" />);
 
     expect(screen.getByRole("textbox")).not.toHaveAccessibleDescription();
+  });
+
+  it("submits under its name and is described by its own error (SPEC-044 T12c)", () => {
+    render(
+      <TextareaInput
+        value=""
+        onChange={vi.fn()}
+        label="Descrizione"
+        name="description"
+        id="description"
+        error="Obbligatorio"
+      />
+    );
+
+    const box = screen.getByRole("textbox", { name: "Descrizione" });
+    expect(box).toHaveAttribute("name", "description");
+    expect(box).toBeInvalid();
+    expect(box).toHaveAccessibleDescription("Obbligatorio");
   });
 });

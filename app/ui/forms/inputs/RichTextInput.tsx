@@ -10,7 +10,6 @@ import {
   useState,
 } from "react";
 import { EditorContent, useEditor } from "@tiptap/react";
-import clsx from "clsx";
 
 import MetaValue from "@/app/lib/definitions/types/MetaValue";
 import isValidString from "@/app/lib/utils/validators/isValidString";
@@ -21,6 +20,7 @@ import DeletedRecordLinksContext from "@/app/ui/richText/DeletedRecordLinksConte
 import RichTextToolbar from "./richText/RichTextToolbar";
 import type { RecordLinkAttributes } from "./richText/recordLinkMark";
 import richTextExtensions from "./richText/richTextExtensions";
+import editorAttributes from "./richText/editorAttributes";
 
 /**
  * Loaded on first open: the picker pulls in the search Server Action (and,
@@ -37,6 +37,10 @@ interface RichTextInputProps {
   placeholder?: string;
   /** See `PageMeta.tall` (TD-120) — a taller box for long-form content. */
   tall?: boolean;
+  /** The label's id stem; the registry passes the field's key. */
+  id?: string | undefined;
+  /** This field's own validation message, announced with the editor. */
+  error?: string | undefined;
 }
 
 /**
@@ -69,8 +73,18 @@ const RichTextInput = ({
   onChange,
   placeholder,
   tall,
+  id,
+  error,
 }: RichTextInputProps) => {
-  const labelId = useId();
+  const generatedId = useId();
+  const labelId = id ?? generatedId;
+  const errorId = `${labelId}-error`;
+  const attributes = editorAttributes({
+    labelId: isValidString(label) ? labelId : undefined,
+    errorId: isValidString(error) ? errorId : undefined,
+    isTall: tall === true,
+  });
+  const attributesKey = JSON.stringify(attributes);
   const [linkPickerOpen, setLinkPickerOpen] = useState(false);
   const stringValue = typeof value === "string" ? value : "";
   const deleted = useContext(DeletedRecordLinksContext);
@@ -93,21 +107,7 @@ const RichTextInput = ({
     immediatelyRender: false,
     enableInputRules: false,
     enablePasteRules: false,
-    editorProps: {
-      attributes: {
-        role: "textbox",
-        "aria-multiline": "true",
-        ...(isValidString(label) ? { "aria-labelledby": labelId } : {}),
-        class: clsx(
-          "overflow-y-auto px-[5px] py-1 focus:outline-none focus:bg-surface-alt",
-          tall ? "h-[280px]" : "h-[150px]",
-          "space-y-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5",
-          "[&_h3]:text-base [&_h3]:font-semibold [&_h4]:text-sm [&_h4]:font-semibold [&_strong]:font-semibold",
-          "[&_a]:text-accent [&_a]:underline",
-          "[&_p.is-editor-empty:first-child]:before:pointer-events-none [&_p.is-editor-empty:first-child]:before:float-left [&_p.is-editor-empty:first-child]:before:h-0 [&_p.is-editor-empty:first-child]:before:text-ink-muted [&_p.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]"
-        ),
-      },
-    },
+    editorProps: { attributes },
     onUpdate: ({ editor: current }) => {
       edited.current = true;
       const next = editorHtmlToRichText(current.getHTML());
@@ -116,6 +116,17 @@ const RichTextInput = ({
       onChangeRef.current(next);
     },
   });
+
+  // An error that arrives after mount reaches the editor's own attributes.
+  useEffect(() => {
+    if (editor === null) return;
+    editor.setOptions({
+      editorProps: {
+        ...editor.options.editorProps,
+        attributes: JSON.parse(attributesKey) as Record<string, string>,
+      },
+    });
+  }, [editor, attributesKey]);
 
   useEffect(() => {
     if (editor === null || stringValue === lastEmitted.current) return;
@@ -148,7 +159,7 @@ const RichTextInput = ({
           {label}
         </div>
       )}
-      <div className="rounded-md border border-rule-strong bg-surface-raised text-ink focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-focus">
+      <div className="rounded-md border border-rule-strong bg-surface-raised has-aria-invalid:border-danger text-ink focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-focus">
         {editor !== null && (
           <RichTextToolbar
             editor={editor}
@@ -157,6 +168,11 @@ const RichTextInput = ({
         )}
         <EditorContent editor={editor} />
       </div>
+      {isValidString(error) && (
+        <p id={errorId} className="mt-1 text-sm text-danger">
+          {error}
+        </p>
+      )}
       {/* Mounted only while open: it reads the route's game system, and
           nothing about it is worth keeping between openings. */}
       {linkPickerOpen && (

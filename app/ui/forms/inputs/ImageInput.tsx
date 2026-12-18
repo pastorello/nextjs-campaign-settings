@@ -43,6 +43,8 @@ interface ImageInputProps {
   onChange: (value: MetaValue) => void;
   label?: string;
   id?: string;
+  /** This field's own validation message; an upload refusal shows first. */
+  error?: string | undefined;
 }
 
 /**
@@ -70,6 +72,7 @@ export default function ImageInput({
   onChange,
   label,
   id,
+  error: fieldError,
 }: ImageInputProps) {
   const t = useTranslations();
   const generatedId = useId();
@@ -148,7 +151,7 @@ export default function ImageInput({
         )
       }
       hint={isUploading ? t("common.fields.image.uploading") : undefined}
-      error={error === null ? null : t(`common.fieldErrors.${error}`)}
+      error={error === null ? fieldError : t(`common.fieldErrors.${error}`)}
     />
   );
 }

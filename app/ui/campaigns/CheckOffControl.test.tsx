@@ -27,10 +27,7 @@ describe("CheckOffControl (SPEC-013 §5.7, T9)", () => {
         errorMessage="failed"
       />
     );
-    expect(screen.getByRole("checkbox")).toHaveAttribute(
-      "aria-checked",
-      "false"
-    );
+    expect(screen.getByRole("checkbox")).not.toBeChecked();
 
     rerender(
       <CheckOffControl
@@ -40,10 +37,7 @@ describe("CheckOffControl (SPEC-013 §5.7, T9)", () => {
         errorMessage="failed"
       />
     );
-    expect(screen.getByRole("checkbox")).toHaveAttribute(
-      "aria-checked",
-      "true"
-    );
+    expect(screen.getByRole("checkbox")).toBeChecked();
   });
 
   it("calls onToggle with the next state on click and refreshes", async () => {
@@ -74,10 +68,13 @@ describe("CheckOffControl (SPEC-013 §5.7, T9)", () => {
       />
     );
 
+    // A native checkbox: the browser turns Space into the click below
+    // (jsdom does not, so the keypress itself is the kit Checkbox's story).
     const checkbox = screen.getByRole("checkbox");
+    expect(checkbox).toBeInstanceOf(HTMLInputElement);
     checkbox.focus();
     expect(checkbox).toHaveFocus();
-    fireEvent.keyUp(checkbox, { key: " " });
+    fireEvent.click(checkbox);
 
     await waitFor(() => expect(onToggle).toHaveBeenCalledWith(true));
   });
@@ -99,10 +96,7 @@ describe("CheckOffControl (SPEC-013 §5.7, T9)", () => {
 
     fireEvent.click(screen.getByRole("checkbox"));
     await waitFor(() => expect(onToggle).toHaveBeenCalledWith(true));
-    expect(screen.getByRole("checkbox")).toHaveAttribute(
-      "aria-checked",
-      "false"
-    );
+    expect(screen.getByRole("checkbox")).not.toBeChecked();
 
     rerender(
       <CheckOffControl
@@ -112,10 +106,7 @@ describe("CheckOffControl (SPEC-013 §5.7, T9)", () => {
         errorMessage="failed"
       />
     );
-    expect(screen.getByRole("checkbox")).toHaveAttribute(
-      "aria-checked",
-      "true"
-    );
+    expect(screen.getByRole("checkbox")).toBeChecked();
   });
 
   it("notifies an error and does not refresh when the mutation fails", async () => {

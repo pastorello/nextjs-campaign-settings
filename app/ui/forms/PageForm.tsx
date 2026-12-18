@@ -1,11 +1,7 @@
 import { ReactNode } from "react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
-
-import ButtonVariant from "../buttons/BaseButton/ButtonVariant";
-import ButtonState from "../buttons/BaseButton/ButtonState";
-
-import BaseButton from "../buttons/BaseButton";
+import { Button } from "@/app/components/buttons/Button";
 
 interface PageFormProps {
   lastError?: { message: string };
@@ -48,23 +44,17 @@ const PageForm = ({
       {/* SPEC-037 §5.5: "Annulla" as a ghost button, the action on the
           right. */}
       <div className="flex justify-end gap-2">
-        <BaseButton
-          onClick={onCancel}
-          variant={ButtonVariant.ghost}
-          buttonState={isSaving ? ButtonState.Disabled : ButtonState.Default}
-        >
+        <Button onClick={onCancel} variant="ghost" disabled={isSaving}>
           {t("cancel")}
-        </BaseButton>
-        <BaseButton
+        </Button>
+        <Button
           onClick={onSaveFinished}
+          variant={isDeletingMode ? "danger" : "primary"}
           disabled={!(hasEdits || isDeletingMode)}
-          buttonState={isSaving ? ButtonState.Loading : ButtonState.Default}
-          variant={
-            isDeletingMode ? ButtonVariant.danger : ButtonVariant.primary
-          }
+          isPending={isSaving}
         >
           {isSaving ? saveButtonLabels.doingIt : saveButtonLabels.doIt}
-        </BaseButton>
+        </Button>
       </div>
     </div>
   );

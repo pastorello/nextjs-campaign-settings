@@ -1,8 +1,7 @@
 import { useTranslations } from "next-intl";
-import BaseButton from "./BaseButton";
+import { Button } from "@/app/components/buttons/Button";
+import Icon from "../components/Icon";
 import IconType from "./BaseButton/IconType";
-import ButtonSize from "./BaseButton/ButtonSize";
-import ButtonVariant from "./BaseButton/ButtonVariant";
 import SortOrder from "@/app/lib/definitions/types/SortOrder";
 
 interface SortButtonProps {
@@ -20,23 +19,23 @@ const SortButton = ({
   label,
 }: SortButtonProps) => {
   const t = useTranslations("common.sort");
+  const sortIcon = !isActive
+    ? IconType.chevronUpDown
+    : sortOrder === SortOrder.asc
+      ? IconType.chevronUp
+      : IconType.chevronDown;
 
   return (
-    <BaseButton
+    // Icon-only: without a name a screen reader hears "button" once per
+    // column heading and nothing more (TD-15).
+    <Button
       onClick={onClick}
-      icon={
-        isActive
-          ? sortOrder !== SortOrder.asc
-            ? IconType.chevronDown
-            : IconType.chevronUp
-          : IconType.chevronUpDown
-      }
-      // Icon-only: without a name a screen reader hears "button" once per
-      // column heading and nothing more (TD-15).
-      ariaLabel={t("ariaLabel", { field: label.toLowerCase() })}
-      size={ButtonSize.small}
-      variant={ButtonVariant.neutral}
-    />
+      aria-label={t("ariaLabel", { field: label.toLowerCase() })}
+      variant="neutral"
+      size="icon"
+    >
+      <Icon iconType={sortIcon} />
+    </Button>
   );
 };
 

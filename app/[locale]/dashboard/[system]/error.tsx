@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 
-import BaseButton from "@/app/ui/buttons/BaseButton";
 import DatabaseUnreachableError from "@/app/lib/errors/DatabaseUnreachableError";
+import { Button } from "@/app/components/buttons/Button";
 
 /**
  * Tells "the database is down" apart from "a query failed" (TD-25).
@@ -42,9 +42,9 @@ export default function Error({
       {/* TD-117: was a hand-rolled blue-500 button, the same TD-112-broken
           shade as the old tutorial `Button` — BaseButton's primary violet is
           the app's one primary colour now. */}
-      <BaseButton className="mt-4" onClick={() => reset()}>
+      <Button className="mt-4" onClick={() => reset()}>
         {t("retry")}
-      </BaseButton>
+      </Button>
     </main>
   );
 }

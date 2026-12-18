@@ -5,13 +5,12 @@ import type GameSystem from "@/app/lib/definitions/GameSystem";
 import type DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import type { NextSession } from "@/app/lib/data/campaigns/fetchNextSession";
 import { dashboardPath } from "@/i18n/dashboardPath";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import WorldDate from "@/app/ui/calendar/WorldDate";
 import EmptyState from "@/app/ui/components/EmptyState";
 import Card from "@/app/ui/containers/Card";
 import { dataLabelClass } from "@/app/ui/containers/DataCard";
 import { displayFont } from "@/app/ui/fonts";
+import { ButtonLink } from "@/app/components/buttons/ButtonLink";
 
 /**
  * The overview's lead card (SPEC-037 §5.7): the next session of the most
@@ -39,9 +38,9 @@ export default function NextSessionCard({
         title={t("emptyTitle")}
         description={t("emptyDescription")}
         action={
-          <BaseButton to={dashboardPath(system, "/campaign")}>
+          <ButtonLink href={dashboardPath(system, "/campaign")}>
             {t("emptyAction")}
-          </BaseButton>
+          </ButtonLink>
         }
       />
     );
@@ -115,23 +114,22 @@ export default function NextSessionCard({
       </dl>
       <div className="flex flex-wrap gap-3">
         {adventure ? (
-          <BaseButton to={dashboardPath(system, `/adventure/${adventure.id}`)}>
+          <ButtonLink
+            href={dashboardPath(system, `/adventure/${adventure.id}`)}
+          >
             {t("openAdventure")}
-          </BaseButton>
+          </ButtonLink>
         ) : (
-          <BaseButton to={campaignPath}>{t("openCampaign")}</BaseButton>
+          <ButtonLink href={campaignPath}>{t("openCampaign")}</ButtonLink>
         )}
-        <BaseButton
-          to={`${campaignPath}/calendar`}
-          variant={ButtonVariant.secondary}
-        >
+        <ButtonLink href={`${campaignPath}/calendar`} variant="secondary">
           <CalendarDaysIcon aria-hidden="true" className="mr-2 size-5" />
           {t("calendar")}
-        </BaseButton>
+        </ButtonLink>
         {adventure && (
-          <BaseButton to={campaignPath} variant={ButtonVariant.ghost}>
+          <ButtonLink href={campaignPath} variant="ghost">
             {t("openCampaign")}
-          </BaseButton>
+          </ButtonLink>
         )}
       </div>
     </Card>

@@ -104,6 +104,9 @@ One PR each, merged before the next starts (AGENT_WORKFLOW).
 - [x] **T4** — Characterisation tests for `BaseButton`, `Modal`, `TextInput`, `Select`, `PageForm`, `AccountMenu`: a `characterisation (SPEC-044 T4)` block in each test file (`Modal.test.tsx` and `AccountMenu.test.tsx` are new). Tests named after a defect (D1–D8) pin today's wrong behaviour on purpose; the task that fixes it changes that test in its behaviour commit.
 - [x] **T5** — `buttons/Button`, `ButtonLink`, `DownloadLink` beside `BaseButton` (D3–D6, D10). One class map in `buttons/partials/buttonClasses.ts`, the six variants unchanged; sizes `md` (44 px) and `lg` (56 px). A toggle passes the native `aria-pressed`, which also draws the selected look. `isPending` keeps the button focusable (`aria-busy`, `aria-disabled`, clicks ignored). Storybook and story coverage now scan `app/components`.
 - [ ] **T6–T8** — Migrate the button call sites, one area per PR.
+  - [x] T6: record lists, forms, accounts, dashboard, Daggerheart lists, pins, import, buttons (26 files). Mapping: `to` → `ButtonLink`, `to` + `download` → `DownloadLink`; no `onClick` → `type="submit"` (the implicit submit made explicit); `Loading` → `isPending`, `Disabled` → `disabled`; every old size → `md`, an icon-only button → `size="icon"` (44 × 44). Icons stay the hand-drawn `Icon` until T17.
+  - [ ] T7: campaigns.
+  - [ ] T8: geography, calendar, map.
 - [ ] **T9** — Remove `BaseButton`, `ButtonState`, `getCSSClasses`.
 - [ ] **T10** — `overlays/Dialog` on `<dialog>` (D2).
 - [ ] **T11** — Remove `ModalButton`'s switch: `EditRecordDialog` takes the form as children.

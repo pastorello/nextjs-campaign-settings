@@ -5,9 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { ALLOWED_IMAGE_CONTENT_TYPES } from "@/app/lib/storage/imageUploadRules";
 import isValidString from "@/app/lib/utils/validators/isValidString";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
+import { Button } from "@/app/components/buttons/Button";
 
 interface FileDropZoneProps {
   /** Called with the file chosen through the button or dropped on the zone. */
@@ -110,13 +108,13 @@ export default function FileDropZone({
             }}
           />
           <div className="flex flex-wrap gap-2">
-            <BaseButton
+            <Button
               onClick={() => fileInput.current?.click()}
-              variant={ButtonVariant.secondary}
-              buttonState={busy ? ButtonState.Loading : ButtonState.Default}
+              variant="secondary"
+              isPending={busy}
             >
               {buttonLabel ?? t("upload")}
-            </BaseButton>
+            </Button>
             {actions}
           </div>
           {isValidString(fileName) && (

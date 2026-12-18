@@ -13,10 +13,8 @@ import {
   MAX_IMAGE_BYTES,
 } from "@/app/lib/storage/imageUploadRules";
 import { recordImageByIdUrl } from "@/app/lib/utils/images/recordImageUrls";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import FileDropZone from "./FileDropZone";
+import { Button } from "@/app/components/buttons/Button";
 
 const UPLOAD_ROUTE = "/api/record-images";
 
@@ -137,18 +135,16 @@ export default function ImageInput({
       }
       actions={
         imageId !== null && (
-          <BaseButton
+          <Button
             onClick={() => {
               setError(null);
               onChange(null as unknown as MetaValue);
             }}
-            variant={ButtonVariant.secondary}
-            buttonState={
-              isUploading ? ButtonState.Disabled : ButtonState.Default
-            }
+            variant="secondary"
+            disabled={isUploading}
           >
             {t("common.fields.image.remove")}
-          </BaseButton>
+          </Button>
         )
       }
       hint={isUploading ? t("common.fields.image.uploading") : undefined}

@@ -7,10 +7,9 @@ import changeOwnPassword from "@/app/lib/data/accounts/changeOwnPassword";
 import updateOwnName from "@/app/lib/data/accounts/updateOwnName";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
+import { Button } from "@/app/components/buttons/Button";
 
 /**
  * The signed-in DM's own account (SPEC-022 T2): their name, and their
@@ -107,12 +106,9 @@ export default function OwnAccountForms({
           {t("ownPage.email")}: {email}
         </p>
         <p className="text-sm text-ink-muted">{t("ownPage.emailHint")}</p>
-        <BaseButton
-          type="submit"
-          buttonState={savingName ? ButtonState.Loading : ButtonState.Default}
-        >
+        <Button type="submit" isPending={savingName}>
           {t("ownPage.saveName")}
-        </BaseButton>
+        </Button>
       </form>
 
       <form
@@ -151,14 +147,9 @@ export default function OwnAccountForms({
           onChange={(value) => setNewPassword(String(value ?? ""))}
         />
         <p className="text-sm text-ink-muted">{t("ownPage.passwordHint")}</p>
-        <BaseButton
-          type="submit"
-          buttonState={
-            savingPassword ? ButtonState.Loading : ButtonState.Default
-          }
-        >
+        <Button type="submit" isPending={savingPassword}>
           {t("ownPage.changePassword")}
-        </BaseButton>
+        </Button>
       </form>
     </div>
   );

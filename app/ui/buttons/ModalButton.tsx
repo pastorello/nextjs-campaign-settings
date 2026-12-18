@@ -2,9 +2,7 @@
 
 import { ReactNode, useState } from "react";
 
-import BaseButton from "./BaseButton";
 import Modal from "../components/Modal";
-import ButtonSize from "./BaseButton/ButtonSize";
 import ButtonVariant from "./BaseButton/ButtonVariant";
 import ListItem from "@/app/lib/definitions/interfaces/ListItem";
 import MagicItemForm from "../magicitems/MagicItemForm";
@@ -26,6 +24,7 @@ import DhWeaponForm from "../dhWeapons/DhWeaponForm";
 import DhArmorForm from "../dhArmor/DhArmorForm";
 import DhLootForm from "../dhLoot/DhLootForm";
 import OptionBundle from "@/app/lib/definitions/types/OptionBundle";
+import { Button } from "@/app/components/buttons/Button";
 
 interface ModalButtonProps {
   onSave?: (item: object) => void;
@@ -82,14 +81,13 @@ const ModalButton = ({
 
   return (
     <>
-      <BaseButton
+      <Button
         onClick={openModal}
-        size={ButtonSize.small}
         variant={buttonVariant}
-        ariaLabel={ariaLabel}
+        aria-label={ariaLabel}
       >
         {icon ?? buttonLabel}
-      </BaseButton>
+      </Button>
       {isOpen && (
         <Modal
           isOpen={isOpen}

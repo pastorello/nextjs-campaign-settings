@@ -15,9 +15,7 @@ import TextInput from "@/app/ui/forms/inputs/TextInput";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
 import Select from "@/app/ui/forms/inputs/Select";
 import BespokeFormErrorSummary from "@/app/ui/forms/BespokeFormErrorSummary";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
-import ButtonState from "@/app/ui/buttons/BaseButton/ButtonState";
+import { Button } from "@/app/components/buttons/Button";
 
 export interface DhFeatureValues {
   name: string;
@@ -92,18 +90,12 @@ export default function DhFeatureForm({
         onChange={(value) => setText(String(value))}
       />
       <div className="flex justify-end gap-2">
-        <BaseButton
-          buttonState={isSaving ? ButtonState.Loading : ButtonState.Default}
-        >
+        <Button type="submit" isPending={isSaving}>
           {submitLabel}
-        </BaseButton>
-        <BaseButton
-          onClick={onCancel}
-          variant={ButtonVariant.secondary}
-          buttonState={isSaving ? ButtonState.Disabled : ButtonState.Default}
-        >
+        </Button>
+        <Button onClick={onCancel} variant="secondary" disabled={isSaving}>
           {t("common.form.cancel")}
-        </BaseButton>
+        </Button>
       </div>
     </form>
   );

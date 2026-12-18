@@ -3,7 +3,7 @@ import clsx from "clsx";
 export type ButtonVariant =
   "primary" | "secondary" | "danger" | "neutral" | "ghost" | "ghostDanger";
 
-export type ButtonSize = "md" | "lg";
+export type ButtonSize = "md" | "lg" | "icon";
 
 export interface ButtonLook {
   variant?: ButtonVariant | undefined;
@@ -12,7 +12,7 @@ export interface ButtonLook {
 }
 
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-md border px-4 font-display text-sm font-bold tracking-wide " +
+  "inline-flex items-center justify-center gap-2 rounded-md border font-display text-sm font-bold tracking-wide " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus " +
   "disabled:cursor-not-allowed disabled:border-rule disabled:bg-surface-alt disabled:text-ink-muted aria-busy:cursor-wait";
 
@@ -32,8 +32,9 @@ const VARIANTS: Record<ButtonVariant, string> = {
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  md: "min-h-11",
-  lg: "min-h-14",
+  md: "min-h-11 px-4",
+  lg: "min-h-14 px-4",
+  icon: "size-11",
 };
 
 /** The classes shared by `Button`, `ButtonLink` and `DownloadLink`. */

@@ -14,14 +14,12 @@ import UserRole, { USER_ROLES } from "@/app/lib/definitions/UserRole";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors";
 import { useRouter } from "@/i18n/navigation";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import ActionsMenu from "@/app/ui/components/ActionsMenu";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import Modal from "@/app/ui/components/Modal";
 import Select from "@/app/ui/forms/inputs/Select";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
+import { Button } from "@/app/components/buttons/Button";
 
 type Dialog = "edit" | "password" | "delete" | null;
 
@@ -92,13 +90,9 @@ export default function AccountRowActions({ account }: { account: Account }) {
 
   return (
     <div className="flex items-center gap-2">
-      <BaseButton
-        size={ButtonSize.small}
-        variant={ButtonVariant.secondary}
-        onClick={() => open("edit")}
-      >
+      <Button variant="secondary" onClick={() => open("edit")}>
         {t("page.edit", { name: account.name })}
-      </BaseButton>
+      </Button>
       <ActionsMenu
         label={tRoot("common.table.moreActions", { name: account.name })}
         items={[
@@ -165,15 +159,12 @@ export default function AccountRowActions({ account }: { account: Account }) {
             }))}
           />
           <div className="flex justify-end gap-2">
-            <BaseButton
-              variant={ButtonVariant.neutral}
-              onClick={() => setDialog(null)}
-            >
+            <Button variant="neutral" onClick={() => setDialog(null)}>
               {t("page.cancel")}
-            </BaseButton>
-            <BaseButton type="submit" disabled={busy}>
+            </Button>
+            <Button type="submit" disabled={busy}>
               {t("page.save")}
-            </BaseButton>
+            </Button>
           </div>
         </form>
       </Modal>
@@ -209,15 +200,12 @@ export default function AccountRowActions({ account }: { account: Account }) {
             {t("page.firstPasswordHint")}
           </p>
           <div className="flex justify-end gap-2">
-            <BaseButton
-              variant={ButtonVariant.neutral}
-              onClick={() => setDialog(null)}
-            >
+            <Button variant="neutral" onClick={() => setDialog(null)}>
               {t("page.cancel")}
-            </BaseButton>
-            <BaseButton type="submit" disabled={busy}>
+            </Button>
+            <Button type="submit" disabled={busy}>
               {t("page.save")}
-            </BaseButton>
+            </Button>
           </div>
         </form>
       </Modal>
@@ -233,15 +221,11 @@ export default function AccountRowActions({ account }: { account: Account }) {
       >
         <FormErrorSummary errors={errors} labels={labels} />
         <div className="flex justify-end gap-2">
-          <BaseButton
-            variant={ButtonVariant.neutral}
-            onClick={() => setDialog(null)}
-          >
+          <Button variant="neutral" onClick={() => setDialog(null)}>
             {t("page.cancel")}
-          </BaseButton>
-          <BaseButton
-            variant={ButtonVariant.danger}
-            disabled={busy}
+          </Button>
+          <Button
+            variant="danger"
             onClick={() =>
               void run(
                 () => deleteAccount({ id: account.id }),
@@ -249,9 +233,10 @@ export default function AccountRowActions({ account }: { account: Account }) {
                 { inDialog: true }
               )
             }
+            disabled={busy}
           >
             {t("page.confirmDelete")}
-          </BaseButton>
+          </Button>
         </div>
       </Modal>
     </div>

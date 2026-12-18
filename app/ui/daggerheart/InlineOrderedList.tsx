@@ -8,10 +8,9 @@ import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
 import PageForm from "@/app/ui/forms/PageForm";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import IconType from "@/app/ui/buttons/BaseButton/IconType";
+import { Button } from "@/app/components/buttons/Button";
+import Icon from "@/app/ui/components/Icon";
 
 export interface InlineOrderedListCopy {
   title: string;
@@ -110,9 +109,7 @@ export default function InlineOrderedList<
         <h2 id={titleId} className="text-lg font-semibold">
           {copy.title}
         </h2>
-        <BaseButton onClick={() => setIsAdding(true)} size={ButtonSize.small}>
-          {copy.addButton}
-        </BaseButton>
+        <Button onClick={() => setIsAdding(true)}>{copy.addButton}</Button>
       </div>
 
       {isAdding && (
@@ -134,38 +131,38 @@ export default function InlineOrderedList<
             >
               <div className="flex-1">{renderItem(item)}</div>
               <div className="flex items-center gap-1">
-                <BaseButton
+                <Button
                   onClick={() => void move(index, -1)}
+                  variant="secondary"
+                  aria-label={copy.moveUp(item.name)}
                   disabled={index === 0}
-                  size={ButtonSize.small}
-                  variant={ButtonVariant.secondary}
-                  icon={IconType.chevronUp}
-                  ariaLabel={copy.moveUp(item.name)}
-                />
-                <BaseButton
+                  size="icon"
+                >
+                  <Icon iconType={IconType.chevronUp} />
+                </Button>
+                <Button
                   onClick={() => void move(index, 1)}
+                  variant="secondary"
+                  aria-label={copy.moveDown(item.name)}
                   disabled={index === items.length - 1}
-                  size={ButtonSize.small}
-                  variant={ButtonVariant.secondary}
-                  icon={IconType.chevronDown}
-                  ariaLabel={copy.moveDown(item.name)}
-                />
-                <BaseButton
+                  size="icon"
+                >
+                  <Icon iconType={IconType.chevronDown} />
+                </Button>
+                <Button
                   onClick={() => setEditingId(item.id)}
-                  size={ButtonSize.small}
-                  variant={ButtonVariant.secondary}
-                  ariaLabel={t("common.table.editItem", { name: item.name })}
+                  variant="secondary"
+                  aria-label={t("common.table.editItem", { name: item.name })}
                 >
                   {t("common.table.edit")}
-                </BaseButton>
-                <BaseButton
+                </Button>
+                <Button
                   onClick={() => setPendingDelete(item)}
-                  size={ButtonSize.small}
-                  variant={ButtonVariant.danger}
-                  ariaLabel={t("common.table.deleteItem", { name: item.name })}
+                  variant="danger"
+                  aria-label={t("common.table.deleteItem", { name: item.name })}
                 >
                   {t("common.form.delete")}
-                </BaseButton>
+                </Button>
               </div>
             </li>
           )

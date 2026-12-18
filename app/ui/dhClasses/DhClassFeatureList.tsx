@@ -12,13 +12,12 @@ import DhClassFeature from "@/app/lib/definitions/interfaces/daggerheart/DhClass
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
 import PageForm from "@/app/ui/forms/PageForm";
-import BaseButton from "@/app/ui/buttons/BaseButton";
-import ButtonSize from "@/app/ui/buttons/BaseButton/ButtonSize";
-import ButtonVariant from "@/app/ui/buttons/BaseButton/ButtonVariant";
 import IconType from "@/app/ui/buttons/BaseButton/IconType";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 
 import DhFeatureForm from "./DhFeatureForm";
+import { Button } from "@/app/components/buttons/Button";
+import Icon from "@/app/ui/components/Icon";
 
 interface DhClassFeatureListProps {
   classId: number;
@@ -98,9 +97,9 @@ export default function DhClassFeatureList({
         <h2 id="dh-class-features-title" className="text-lg font-semibold">
           {t("dhClasses.features.title")}
         </h2>
-        <BaseButton onClick={() => setIsAdding(true)} size={ButtonSize.small}>
+        <Button onClick={() => setIsAdding(true)}>
           {t("dhClasses.features.addButton")}
-        </BaseButton>
+        </Button>
       </div>
 
       {isAdding && (
@@ -145,44 +144,46 @@ export default function DhClassFeatureList({
                 <div>{renderRichText(feature.text)}</div>
               </div>
               <div className="flex items-center gap-1">
-                <BaseButton
+                <Button
                   onClick={() => void moveFeature(index, -1)}
+                  variant="secondary"
+                  aria-label={t("dhClasses.features.moveUp", {
+                    name: feature.name,
+                  })}
                   disabled={index === 0}
-                  size={ButtonSize.small}
-                  variant={ButtonVariant.secondary}
-                  icon={IconType.chevronUp}
-                  ariaLabel={t("dhClasses.features.moveUp", {
-                    name: feature.name,
-                  })}
-                />
-                <BaseButton
+                  size="icon"
+                >
+                  <Icon iconType={IconType.chevronUp} />
+                </Button>
+                <Button
                   onClick={() => void moveFeature(index, 1)}
-                  disabled={index === features.length - 1}
-                  size={ButtonSize.small}
-                  variant={ButtonVariant.secondary}
-                  icon={IconType.chevronDown}
-                  ariaLabel={t("dhClasses.features.moveDown", {
+                  variant="secondary"
+                  aria-label={t("dhClasses.features.moveDown", {
                     name: feature.name,
                   })}
-                />
-                <BaseButton
+                  disabled={index === features.length - 1}
+                  size="icon"
+                >
+                  <Icon iconType={IconType.chevronDown} />
+                </Button>
+                <Button
                   onClick={() => setEditingId(feature.id)}
-                  size={ButtonSize.small}
-                  variant={ButtonVariant.secondary}
-                  ariaLabel={t("common.table.editItem", { name: feature.name })}
+                  variant="secondary"
+                  aria-label={t("common.table.editItem", {
+                    name: feature.name,
+                  })}
                 >
                   {t("common.table.edit")}
-                </BaseButton>
-                <BaseButton
+                </Button>
+                <Button
                   onClick={() => setPendingDelete(feature)}
-                  size={ButtonSize.small}
-                  variant={ButtonVariant.danger}
-                  ariaLabel={t("common.table.deleteItem", {
+                  variant="danger"
+                  aria-label={t("common.table.deleteItem", {
                     name: feature.name,
                   })}
                 >
                   {t("common.form.delete")}
-                </BaseButton>
+                </Button>
               </div>
             </li>
           )

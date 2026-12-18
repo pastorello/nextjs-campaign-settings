@@ -8,13 +8,13 @@ import {
 } from "@heroicons/react/24/outline";
 import { ArrowRightIcon } from "@heroicons/react/20/solid";
 import { useTranslations } from "next-intl";
-import BaseButton from "@/app/ui/buttons/BaseButton";
 import { useActionState } from "react";
 import { authenticate } from "@/app/lib/actions/authenticate";
 import { useSearchParams } from "next/navigation";
 import { DEFAULT_GAME_SYSTEM } from "@/app/lib/definitions/GameSystem";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link } from "@/i18n/navigation";
+import { Button } from "@/app/components/buttons/Button";
 
 export default function LoginForm() {
   const t = useTranslations("common.auth");
@@ -82,10 +82,10 @@ export default function LoginForm() {
             everywhere else. `disabled` (not `aria-disabled`) also stops a
             second submit landing mid-request, which the old aria-only
             disable never did. */}
-        <BaseButton className="mt-4 w-full" disabled={isPending}>
+        <Button className="mt-4 w-full" type="submit" disabled={isPending}>
           {t("submit")}{" "}
           <ArrowRightIcon className="ml-auto size-5 text-on-accent" />
-        </BaseButton>
+        </Button>
         <div className="flex h-8 items-end space-x-1">
           {errorMessage && (
             <>

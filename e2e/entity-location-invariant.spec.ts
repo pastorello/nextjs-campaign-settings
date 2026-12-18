@@ -25,8 +25,7 @@ import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 const locationModal = messages.common.locationModal;
 const fieldErrors = messages.common.fieldErrors;
 
-const zoneSelectButton = (dialog: Locator) =>
-  dialog.getByTestId("form-select").first().getByRole("button");
+const zoneSelect = (dialog: Locator) => dialog.getByRole("combobox").first();
 
 const save = (dialog: Locator) =>
   dialog.getByRole("button", { name: messages.common.form.save }).click();
@@ -70,12 +69,13 @@ test.describe("an entity's location is single-valued (TD-93)", () => {
 
     // First attachment: the row is detached, so the guarded write matches it.
     let dialog = await openModal();
-    await zoneSelectButton(dialog).click();
-    await dialog
-      .getByRole("option")
+    const firstZone = zoneSelect(dialog)
+      .locator("option:not([hidden])")
       .filter({ hasNotText: locationModal.zoneNoneOption })
-      .first()
-      .click();
+      .first();
+    await zoneSelect(dialog).selectOption(
+      (await firstZone.getAttribute("value")) ?? ""
+    );
     await save(dialog);
     await expect(dialog).toHaveCount(0);
 
@@ -90,18 +90,15 @@ test.describe("an entity's location is single-valued (TD-93)", () => {
       fieldErrors.alreadyAtLocation
     );
     // Still mounted: a refusal keeps the modal open with the message in it,
-    // it does not close as a successful save does. (`toHaveCount`, not
-    // `toBeVisible`: Headless UI's outer dialog element measures as hidden
-    // while its panel is on screen.)
+    // it does not close as a successful save does.
     await expect(dialog).toHaveCount(1);
 
     // The removal the refusal points at, on this same surface — without it
     // the invariant would be a dead end here (the map's popover X is the
     // other way out, SPEC-016 T3).
-    await zoneSelectButton(dialog).click();
-    await dialog
-      .getByRole("option", { name: locationModal.zoneNoneOption })
-      .click();
+    await zoneSelect(dialog).selectOption({
+      label: locationModal.zoneNoneOption,
+    });
     await save(dialog);
     await expect(dialog).toHaveCount(0);
 

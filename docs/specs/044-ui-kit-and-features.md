@@ -112,7 +112,7 @@ One PR each, merged before the next starts (AGENT_WORKFLOW).
 - [x] **T11** — Remove `ModalButton`'s switch: `EditRecordDialog` takes the form as children.
 - [ ] **T12** — `forms/Field` and the controls (D1, D7, D8); per-type resolvers. Split in three PRs:
   - [x] **T12a** — `components/forms/Field` and `components/forms/TextInput`; the registry's text control is an adapter over them, submits under its field's name and id (D1), and carries its own error as `aria-invalid` + description (D8 for text). `EntityForm` hands each field its resolved error.
-  - [ ] **T12b** — Native `forms/Select` for single choice (D7); the Listbox stays for multiple selection and groups.
+  - [x] **T12b** — Native `components/forms/Select` for single choice (D7); the Listbox stays for multiple selection and groups, and shows the placeholder when empty too. Selects that had no name now carry one (the table header filters, the adventure ladder's status).
   - [ ] **T12c** — Textarea, checkbox, rich text and image inside `Field` (D8 for the rest); one resolver per control type out of `InputComponent`.
 - [ ] **T13** — `FormActions` and `ConfirmDeleteForm` replace `PageForm`; one `FormErrorSummary`.
 - [ ] **T14** — One `NewRecordPage` for the 18 create pages; "Annulla" becomes a link (D11).

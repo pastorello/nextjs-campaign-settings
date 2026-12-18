@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import SpellMetaField from "@/app/lib/definitions/enums/spells/SpellMetaField";
@@ -25,6 +25,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 import SortableHeader from "./SortableHeader";
+import chooseOption from "@/app/lib/test/chooseOption";
 
 // Headless UI's Listbox measures itself with ResizeObserver on selection,
 // which jsdom does not implement — the same gap Select's own suite avoids by
@@ -41,7 +42,7 @@ describe("SortableHeader", () => {
     render(<SortableHeader label="Name" fieldKey="name" isFiltrable={false} />);
 
     expect(screen.getByText("Name")).toBeInTheDocument();
-    expect(screen.queryByTestId("form-select")).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
   });
 
   it("renders a filter select for a filtrable field with declared options", () => {
@@ -54,7 +55,9 @@ describe("SortableHeader", () => {
       />
     );
 
-    expect(screen.getByTestId("form-select")).toBeInTheDocument();
+    expect(
+      screen.getByRole("combobox", { name: "Classes" })
+    ).toBeInTheDocument();
   });
 
   it("hides the sort button when isSortable is false", () => {
@@ -95,8 +98,10 @@ describe("SortableHeader", () => {
       <SortableHeader label="Classes" fieldKey={SpellMetaField.classes} />
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Classes" }));
-    fireEvent.click(screen.getByText("spells.classes.bard"));
+    chooseOption(
+      screen.getByRole("combobox", { name: "Classes" }),
+      "spells.classes.bard"
+    );
 
     expect(replace).toHaveBeenCalledWith(
       "/dashboard/dnd5e/spells?classes=0&page=1"
@@ -121,9 +126,9 @@ describe("SortableHeader", () => {
       />
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Fazione" }));
+    const filter = screen.getByRole("combobox", { name: "Fazione" });
     expect(screen.getByText("Ordine del Sole")).toBeInTheDocument();
-    fireEvent.click(screen.getByText("Gilda dei Ladri"));
+    chooseOption(filter, "Gilda dei Ladri");
 
     expect(replace).toHaveBeenCalledWith(
       "/dashboard/dnd5e/spells?faction=3&page=1"
@@ -134,8 +139,10 @@ describe("SortableHeader", () => {
     searchParams = new URLSearchParams();
     render(<SortableHeader label="Fazione" fieldKey={NpcMetaField.faction} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Fazione" }));
-
-    expect(screen.getAllByRole("option")).toHaveLength(1);
+    expect(
+      within(screen.getByRole("combobox", { name: "Fazione" })).getAllByRole(
+        "option"
+      )
+    ).toHaveLength(1);
   });
 });

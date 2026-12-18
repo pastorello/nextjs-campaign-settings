@@ -45,8 +45,8 @@ export const SubclassFeature: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByDisplayValue("Sentinella")).toBeVisible();
     await expect(
-      canvas.getByRole("button", { name: "Grado" })
-    ).toHaveTextContent("Fondamento");
+      canvas.getByRole("combobox", { name: "Grado" })
+    ).toHaveDisplayValue("Fondamento");
   },
 };
 

@@ -54,6 +54,8 @@ export default function AdventureLadder({
   copyDestinations,
 }: AdventureLadderProps) {
   const t = useTranslations();
+  const statusLabel = (title: string) =>
+    t("adventure.ladder.statusOf", { title });
   const router = useRouter();
   const system = useGameSystem();
 
@@ -193,6 +195,7 @@ export default function AdventureLadder({
                     <td className="p-3">
                       <Select
                         value={adventure.status}
+                        ariaLabel={statusLabel(adventure.title)}
                         options={statusOptions}
                         onChange={(value) =>
                           void handleStatusChange(adventure, String(value))

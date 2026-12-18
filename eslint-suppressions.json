@@ -569,9 +569,6 @@
   "app/ui/forms/inputs/Select/index.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
     }
   },
   "app/ui/forms/inputs/TextareaInput.tsx": {

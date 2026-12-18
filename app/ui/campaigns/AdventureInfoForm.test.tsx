@@ -1,10 +1,4 @@
-import {
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-  within,
-} from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import AdventureStatus from "@/app/lib/definitions/enums/campaign/AdventureStatus";
@@ -24,6 +18,7 @@ vi.mock("@/app/lib/data/campaigns/updateAdventure", () => ({
 }));
 
 import AdventureInfoForm from "./AdventureInfoForm";
+import chooseOption from "@/app/lib/test/chooseOption";
 
 // Headless UI's Listbox measures itself with ResizeObserver on selection,
 // which jsdom does not implement — same gap and same fix as
@@ -108,9 +103,10 @@ describe("AdventureInfoForm (SPEC-013 T8)", () => {
     // Starts at 10 gold (100 stored silver). Switching to silver must
     // re-display it as 100, not leave "10" sitting there to be
     // misread as 10 silver (100 stored) on save.
-    const unitSelect = screen.getAllByTestId("form-select")[0]!;
-    fireEvent.click(within(unitSelect).getByRole("button"));
-    fireEvent.click(screen.getByText("adventure.currencyUnits.silver"));
+    chooseOption(
+      screen.getAllByRole("combobox")[0]!,
+      "adventure.currencyUnits.silver"
+    );
 
     expect(
       screen.getByLabelText("adventure.fields.currencyTarget.label")

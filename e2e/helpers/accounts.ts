@@ -4,6 +4,7 @@ import messages from "@/messages/it.json";
 
 import { ensureCampaignPath } from "./ensureCampaign";
 import { chooseRowAction } from "./rowActions";
+import { chooseStyledOption } from "./styledSelect";
 
 const t = messages.accounts.page;
 
@@ -70,8 +71,7 @@ export async function addPlayerToCampaign(
   const campaign = await ensureCampaignPath(page, system);
   await page.goto(`${campaign}?tab=players`);
   const section = page.getByRole("region", { name: players.title });
-  await section.getByRole("button", { name: players.candidate }).click();
-  await page.getByRole("option", { name }).click();
+  await chooseStyledOption(section, players.candidate, { name });
   await section.getByRole("button", { name: players.add }).click();
   await expect(
     section.getByRole("button", {

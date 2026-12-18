@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import messages from "@/messages/it.json";
 
 import { ensureCampaignPath } from "./helpers/ensureCampaign";
+import { chooseStyledOption, selectedText } from "./helpers/styledSelect";
 
 /**
  * SPEC-031 T5: a 5e fight, end to end. An invented creature's challenge
@@ -17,17 +18,13 @@ import { ensureCampaignPath } from "./helpers/ensureCampaign";
 const encounter = messages.scene.encounter;
 const adjust = messages.sceneCreature.adjust;
 
-const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
 /** "Difficoltà: <band>" for one of the four bands. */
 const difficulty = (band: keyof typeof encounter.bands) =>
   encounter.difficulty.replace("{band}", encounter.bands[band]);
 
-/** A Headless UI listbox's button: its label, then its current value. */
-const listbox = (page: Page, label: string, value: string) =>
-  page.getByRole("button", {
-    name: new RegExp(`^${escape(label)}\\s*${escape(value)}$`),
-  });
+/** The value the select labelled `label` shows. */
+const shown = (page: Page, label: string) =>
+  expect.poll(() => selectedText(page, label));
 
 const choose = async (
   page: Page,
@@ -35,9 +32,9 @@ const choose = async (
   current: string,
   next: string
 ) => {
-  await listbox(page, label, current).click();
-  await page.getByRole("option", { name: next, exact: true }).click();
-  await expect(listbox(page, label, next)).toBeVisible();
+  await shown(page, label).toBe(current);
+  await chooseStyledOption(page, label, { name: next });
+  await shown(page, label).toBe(next);
 };
 
 const partySize = messages.adventure.partySize.label;
@@ -148,7 +145,7 @@ test("a 5e fight's difficulty follows the party and the counted creatures", asyn
     // The party size is the browser's, and survives a reload.
     await page.reload();
     await page.waitForLoadState("networkidle");
-    await expect(listbox(page, partySize, "2")).toBeVisible();
+    await shown(page, partySize).toBe("2");
     await expect(page.getByText(difficulty("high"))).toBeVisible();
 
     // --- Counted twice instead of four times: 400 XP, Media ------------
@@ -198,7 +195,7 @@ test("a 5e fight's difficulty follows the party and the counted creatures", asyn
     await page
       .getByRole("button", { name: messages.adventure.partySize.reset })
       .click();
-    await expect(listbox(page, partySize, "4")).toBeVisible();
+    await shown(page, partySize).toBe("4");
     await expect(page.getByText(difficulty("moderate"))).toBeVisible();
   } finally {
     if (campaign) await deleteAdventure(page, campaign, adventure);

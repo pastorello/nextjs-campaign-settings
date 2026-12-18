@@ -33,7 +33,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvas }) => {
     await expect(
-      await canvas.findByRole("button", { name: "Numero di personaggi" })
+      await canvas.findByRole("combobox", { name: "Numero di personaggi" })
     ).toBeVisible();
     await expect(canvas.getByText(/Dal gruppo: 4/)).toBeVisible();
     // Nothing to reset until the party size is changed.

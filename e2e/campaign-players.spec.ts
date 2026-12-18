@@ -27,8 +27,9 @@ test("the DM adds a player to the campaign and takes them out again", async ({
   try {
     await page.goto(`${campaign}?tab=players`);
     const section = page.getByRole("region", { name: t.title });
-    await section.getByRole("button", { name: t.candidate }).click();
-    await page.getByRole("option", { name }).click();
+    await section
+      .getByRole("combobox", { name: t.candidate })
+      .selectOption({ label: name });
     await section.getByRole("button", { name: t.add }).click();
 
     const remove = section.getByRole("button", {

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import Select from ".";
@@ -11,57 +11,120 @@ global.ResizeObserver = class {
   disconnect() {}
 };
 
-describe("Select", () => {
-  it("display void options", () => {
-    render(<Select value={0} onChange={vi.fn()} options={[]} />);
-
-    const selectElement = screen.getByTestId("form-select");
-    expect(selectElement).toBeInTheDocument();
-
-    fireEvent.click(selectElement);
-    expect(screen.queryByText("asd")).not.toBeInTheDocument();
-  });
-
-  it("display 1 option", () => {
-    render(
-      <Select
-        value={0}
-        onChange={vi.fn()}
-        options={[{ value: 0, label: "asd" }]}
-      />
-    );
-
-    const selectElement = screen.getByTestId("form-select");
-    expect(selectElement).toBeInTheDocument();
-
-    fireEvent.click(selectElement);
-
-    const listbox = screen.getByText("asd");
-    expect(listbox).toBeInTheDocument();
-  });
-});
-
 const SPELL_SCHOOLS = [
   { value: "evocation", label: "Evocation" },
   { value: "abjuration", label: "Abjuration" },
 ];
 
-// SPEC-044 T4: what Select does today, pinned before T12's native select
-// replaces it for single choice. D7 is the defect T12 fixes.
-describe("Select — characterisation (SPEC-044 T4)", () => {
-  it("D7: shows the first option given, as if chosen, when nothing is", () => {
-    render(<Select value="" onChange={vi.fn()} options={SPELL_SCHOOLS} />);
-    expect(screen.getByRole("button")).toHaveTextContent("Evocation");
+const optionLabels = () =>
+  within(screen.getByRole("combobox"))
+    .getAllByRole("option")
+    .filter((option) => !option.hidden)
+    .map((option) => option.textContent);
+
+describe("Select — single choice (native)", () => {
+  it("D7: shows the placeholder, not the first option, when nothing is chosen", () => {
+    render(
+      <Select
+        value=""
+        label="School"
+        onChange={vi.fn()}
+        options={SPELL_SCHOOLS}
+      />
+    );
+
+    const select = screen.getByRole("combobox", { name: "School" });
+    expect(select).toHaveValue("");
+    expect(
+      within(select).getByRole("option", { hidden: true, selected: true })
+    ).toHaveTextContent("placeholder");
   });
 
-  it("shows the placeholder when nothing is chosen in a multiple select", () => {
+  it("shows the chosen option", () => {
+    render(
+      <Select value="abjuration" onChange={vi.fn()} options={SPELL_SCHOOLS} />
+    );
+    expect(screen.getByRole("combobox")).toHaveValue("abjuration");
+  });
+
+  it("sorts options by label unless keepOrder is set", () => {
+    const { unmount } = render(
+      <Select value="" onChange={vi.fn()} options={SPELL_SCHOOLS} />
+    );
+    expect(optionLabels()).toEqual(["Abjuration", "Evocation"]);
+    unmount();
+
+    render(
+      <Select value="" keepOrder onChange={vi.fn()} options={SPELL_SCHOOLS} />
+    );
+    expect(optionLabels()).toEqual(["Evocation", "Abjuration"]);
+  });
+
+  it("calls onChange with the chosen option's own value, numbers included", () => {
+    const onChange = vi.fn();
+    render(
+      <Select
+        value={0}
+        onChange={onChange}
+        options={[
+          { value: 1, label: "One" },
+          { value: 2, label: "Two" },
+        ]}
+      />
+    );
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "2" } });
+    expect(onChange).toHaveBeenCalledWith(2);
+  });
+
+  it("is named by a hidden label when no visible one is drawn", () => {
+    render(
+      <Select
+        value="evocation"
+        ariaLabel="School"
+        onChange={vi.fn()}
+        options={SPELL_SCHOOLS}
+      />
+    );
+    expect(screen.getByRole("combobox")).toHaveAccessibleName("School");
+  });
+
+  it("D8: carries its own error", () => {
+    render(
+      <Select
+        value=""
+        label="School"
+        error="Scegli una scuola."
+        onChange={vi.fn()}
+        options={SPELL_SCHOOLS}
+      />
+    );
+    const select = screen.getByRole("combobox", { name: "School" });
+    expect(select).toHaveAttribute("aria-invalid", "true");
+    expect(select).toHaveAccessibleDescription("Scegli una scuola.");
+  });
+
+  it("submits under the name it is given", () => {
+    render(
+      <Select
+        value=""
+        name="school"
+        onChange={vi.fn()}
+        options={SPELL_SCHOOLS}
+      />
+    );
+    expect(screen.getByRole("combobox")).toHaveAttribute("name", "school");
+  });
+});
+
+describe("Select — multiple choice and groups (listbox)", () => {
+  it("shows the placeholder when nothing is chosen", () => {
     render(
       <Select value={[]} multiple onChange={vi.fn()} options={SPELL_SCHOOLS} />
     );
     expect(screen.getByRole("button")).toHaveTextContent("placeholder");
   });
 
-  it("shows the first chosen label and how many more in a multiple select", () => {
+  it("shows the first chosen label and how many more", () => {
     render(
       <Select
         value={["evocation", "abjuration"]}
@@ -73,43 +136,15 @@ describe("Select — characterisation (SPEC-044 T4)", () => {
     expect(screen.getByRole("button")).toHaveTextContent("Evocation +1");
   });
 
-  it("sorts options by label unless keepOrder is set", () => {
-    const { unmount } = render(
-      <Select value="" onChange={vi.fn()} options={SPELL_SCHOOLS} />
-    );
-    fireEvent.click(screen.getByRole("button"));
-    expect(
-      screen.getAllByRole("option").map((option) => option.textContent)
-    ).toEqual(["Abjuration", "Evocation"]);
-    unmount();
-
-    render(
-      <Select value="" keepOrder onChange={vi.fn()} options={SPELL_SCHOOLS} />
-    );
-    fireEvent.click(screen.getByRole("button"));
-    expect(
-      screen.getAllByRole("option").map((option) => option.textContent)
-    ).toEqual(["Evocation", "Abjuration"]);
-  });
-
-  it("calls onChange with the chosen option's value", () => {
-    const onChange = vi.fn();
-    render(<Select value="" onChange={onChange} options={SPELL_SCHOOLS} />);
-    fireEvent.click(screen.getByRole("button"));
-    fireEvent.click(screen.getByRole("option", { name: "Evocation" }));
-    expect(onChange).toHaveBeenCalledWith("evocation");
-  });
-
-  it("names the button from a hidden label", () => {
+  it("D7: a grouped select shows the placeholder when nothing is chosen", () => {
     render(
       <Select
-        value="evocation"
-        ariaLabel="School"
+        value=""
         onChange={vi.fn()}
-        options={SPELL_SCHOOLS}
+        groups={[{ label: "Arcane", options: SPELL_SCHOOLS }]}
       />
     );
-    expect(screen.getByRole("button")).toHaveAccessibleName(/^School/);
+    expect(screen.getByRole("button")).toHaveTextContent("placeholder");
   });
 
   it("puts grouped options under a named group", () => {

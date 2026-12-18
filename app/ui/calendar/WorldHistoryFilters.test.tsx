@@ -16,6 +16,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 import WorldHistoryFilters from "./WorldHistoryFilters";
+import chooseOption from "@/app/lib/test/chooseOption";
 
 // Headless UI's Listbox measures itself with ResizeObserver on selection,
 // which jsdom does not implement — same stub as `LootForm.test.tsx`.
@@ -58,8 +59,7 @@ describe("WorldHistoryFilters (SPEC-014 T5)", () => {
   it("filters by a place through the URL, back on the first page", () => {
     renderFilters();
 
-    fireEvent.click(screen.getAllByRole("button")[0]!);
-    fireEvent.click(screen.getByRole("option", { name: "Kang" }));
+    chooseOption(screen.getAllByRole("combobox")[0]!, "Kang");
 
     expect(replace).toHaveBeenCalledWith(
       "/en/dashboard/dnd5e/world/history?place=9"

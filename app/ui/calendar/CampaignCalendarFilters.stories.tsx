@@ -16,9 +16,8 @@ type Story = StoryObj<typeof meta>;
 export const AllAdventures: Story = {
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("button", { name: "Avventura" })
-    ).toBeVisible();
-    await expect(canvas.getByText("Tutte le avventure")).toBeVisible();
+      canvas.getByRole("combobox", { name: "Avventura" })
+    ).toHaveDisplayValue("Tutte le avventure");
   },
 };
 

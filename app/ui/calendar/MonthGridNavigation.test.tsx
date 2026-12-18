@@ -20,6 +20,7 @@ vi.mock("next/navigation", () => ({
 
 import CalendarViewSwitch from "./CalendarViewSwitch";
 import MonthGridNavigation from "./MonthGridNavigation";
+import chooseOption from "@/app/lib/test/chooseOption";
 
 // Headless UI's Listbox measures itself with ResizeObserver on selection,
 // which jsdom does not implement — same gap and same fix as
@@ -102,8 +103,7 @@ describe("MonthGridNavigation (SPEC-014 T7)", () => {
     fireEvent.change(screen.getByLabelText("Year"), {
       target: { value: "-330" },
     });
-    fireEvent.click(screen.getByLabelText("Month"));
-    fireEvent.click(screen.getByRole("option", { name: human.monthNames[5]! }));
+    chooseOption(screen.getByLabelText("Month"), human.monthNames[5]!);
     fireEvent.click(screen.getByRole("button", { name: "Go" }));
 
     // Year −330 of the human count is universal year 5440.

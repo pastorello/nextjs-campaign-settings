@@ -49,8 +49,8 @@ const PNG_FILE = {
 };
 
 const locationModal = messages.common.locationModal;
-const formSelectButton = (dialog: Locator, index: number) =>
-  dialog.getByTestId("form-select").nth(index).getByRole("button");
+const formSelect = (dialog: Locator, index: number) =>
+  dialog.getByRole("combobox").nth(index);
 
 test.describe("moving a place from one map to another (SPEC-017)", () => {
   test("moves a landmark to another map, and the NPC standing at it follows", async ({
@@ -198,10 +198,8 @@ test.describe("moving a place from one map to another (SPEC-017)", () => {
     await expect(row).toBeVisible();
     await chooseRowAction(page, row, ROW_ACTION.place);
     const assignDialog = page.getByRole("dialog");
-    await formSelectButton(assignDialog, 0).click();
-    await assignDialog.getByRole("option", { name: fromTitle }).click();
-    await formSelectButton(assignDialog, 1).click();
-    await assignDialog.getByRole("option", { name: landmarkTitle }).click();
+    await formSelect(assignDialog, 0).selectOption({ label: fromTitle });
+    await formSelect(assignDialog, 1).selectOption({ label: landmarkTitle });
     await assignDialog
       .getByRole("button", { name: messages.common.form.save })
       .click();

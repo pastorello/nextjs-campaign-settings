@@ -9,6 +9,7 @@ import {
 import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
 import en from "@/messages/en.json";
 import WorldDateInput from "./WorldDateInput";
+import chooseOption from "@/app/lib/test/chooseOption";
 
 vi.mock("next-intl", async () => await vi.importActual("next-intl"));
 
@@ -36,10 +37,9 @@ function renderInput(value: WorldDateValue, error?: string) {
 
 const field = (name: string) => screen.getByLabelText(name);
 
-/** Opens the styled select labelled `name` and picks `option` (SPEC-038 T2). */
+/** Picks `option` by its text in the select labelled `name`. */
 function choose(name: string, option: string) {
-  fireEvent.click(field(name));
-  fireEvent.click(screen.getByRole("option", { name: option }));
+  chooseOption(field(name), option);
 }
 
 // Headless UI's Listbox measures itself with ResizeObserver on selection,

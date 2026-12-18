@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 
 import messages from "@/messages/it.json";
 import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
+import { chooseStyledOption } from "./helpers/styledSelect";
 
 /**
  * The NPC admin list's Fazione header filter (TD-78). SPEC-006 T7 made
@@ -57,12 +58,7 @@ const createNpc = async (page: Page, name: string, faction?: string) => {
     .getByLabel(messages.common.fields.name.label, { exact: true })
     .fill(name);
   if (faction !== undefined) {
-    await page
-      .getByTestId("form-select")
-      .filter({ has: page.getByText(FACTION_LABEL, { exact: true }) })
-      .getByRole("button")
-      .click();
-    await page.getByRole("option", { name: faction, exact: true }).click();
+    await chooseStyledOption(page, FACTION_LABEL, { name: faction });
   }
   await page
     .getByRole("button", { name: messages.npc.form.createButton })
@@ -103,9 +99,8 @@ test.describe("NPC admin list", () => {
 
     await page
       .getByRole("columnheader")
-      .getByRole("button", { name: FACTION_LABEL, exact: true })
-      .click();
-    await page.getByRole("option", { name: factionName, exact: true }).click();
+      .getByRole("combobox", { name: FACTION_LABEL, exact: true })
+      .selectOption({ label: factionName });
 
     await page.waitForURL(/[?&]faction=\d+/);
     // The URL changes before the server component streams the narrowed rows,

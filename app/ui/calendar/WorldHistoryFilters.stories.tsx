@@ -19,7 +19,7 @@ type Story = StoryObj<typeof meta>;
 export const Unfiltered: Story = {
   play: async ({ canvas }) => {
     for (const name of ["Luogo", "PNG", "Divinità", "Fazione"]) {
-      await expect(canvas.getByRole("button", { name })).toBeVisible();
+      await expect(canvas.getByRole("combobox", { name })).toBeVisible();
     }
     await expect(
       canvas.queryByRole("button", { name: "Rimuovi filtri" })

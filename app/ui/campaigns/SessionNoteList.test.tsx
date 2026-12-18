@@ -150,7 +150,13 @@ describe("SessionNoteList (SPEC-039 T3)", () => {
       })
     );
     expect(deleteSessionNoteById).not.toHaveBeenCalled();
-    fireEvent.click(await screen.findByRole("button", { name: "Delete" }));
+    // jsdom does not make the page inert behind a modal <dialog>, so the
+    // confirmation is looked up inside the dialog.
+    fireEvent.click(
+      within(await screen.findByRole("dialog")).getByRole("button", {
+        name: "Delete",
+      })
+    );
 
     await waitFor(() => expect(deleteSessionNoteById).toHaveBeenCalledWith(2));
     expect(refresh).toHaveBeenCalled();

@@ -108,7 +108,7 @@ One PR each, merged before the next starts (AGENT_WORKFLOW).
   - [x] T7: campaigns (22 files), same mapping as T6.
   - [x] T8: geography, calendar, map (21 files). A month link with no month to go to is a disabled `Button` instead of a link that cannot be followed.
 - [x] **T9** — Remove `BaseButton`, `ButtonState`, `getCSSClasses` (and `ButtonVariant`, now the kit's union type). `IconType` and `ButtonSize` stay in `buttons/BaseButton/` because the hand-drawn `Icon` still reads them; T17 removes them with it.
-- [ ] **T10** — `overlays/Dialog` on `<dialog>` (D2).
+- [x] **T10** — `overlays/Dialog` on `<dialog>` (D2): `showModal()` while mounted, `closedby="any"` for Esc and a click outside (both arrive as `cancel`), focus back to the opener on unmount, content-sized up to 25 rem (`sm`) or 56.25 rem (`md`). `Modal` keeps its API as an adapter over it until its call sites move. jsdom has no `showModal()`, so `vitest.setup.ts` stands in for it; jsdom also does not make the page inert behind the dialog, so a test looks its controls up inside the dialog.
 - [ ] **T11** — Remove `ModalButton`'s switch: `EditRecordDialog` takes the form as children.
 - [ ] **T12** — `forms/Field` and the controls (D1, D7, D8); per-type resolvers.
 - [ ] **T13** — `FormActions` and `ConfirmDeleteForm` replace `PageForm`; one `FormErrorSummary`.

@@ -32,6 +32,8 @@ interface InputComponentProps {
   value: MetaValue;
   /** Resolves a table-backed field's select — absent renders it empty. */
   optionBundle?: OptionBundle | undefined;
+  /** This field's own validation message, resolved for display. */
+  error?: string | undefined;
 }
 
 const InputComponent = ({
@@ -39,6 +41,7 @@ const InputComponent = ({
   setField,
   value,
   optionBundle,
+  error,
 }: InputComponentProps) => {
   const t = useTranslations();
 
@@ -162,7 +165,13 @@ const InputComponent = ({
 
   const Component = controlComponents[field.type];
   return (
-    <Component {...field} name={fieldName} id={fieldName} key={fieldName} />
+    <Component
+      {...field}
+      name={fieldName}
+      id={fieldName}
+      error={error}
+      key={fieldName}
+    />
   );
 };
 

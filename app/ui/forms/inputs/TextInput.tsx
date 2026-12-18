@@ -1,10 +1,6 @@
-import { Field, Input } from "@headlessui/react";
-
 import MetaValue from "@/app/lib/definitions/types/MetaValue";
-import IconType from "../../buttons/BaseButton/IconType";
-import Icon from "../../components/Icon";
-import FormLabel from "./FormLabel";
-import isValidString from "@/app/lib/utils/validators/isValidString";
+import { Field } from "@/app/components/forms/Field";
+import { TextInput as KitTextInput } from "@/app/components/forms/TextInput";
 
 interface TextInputProps {
   // MetaValue rather than string: the registry that renders this hands every
@@ -14,7 +10,12 @@ interface TextInputProps {
   label?: string;
   onChange: (value: MetaValue) => void;
   placeholder?: string;
-  icon?: IconType;
+  /** The submitted name; the registry passes the field's key. */
+  name?: string | undefined;
+  /** The input's id; the registry passes the field's key. */
+  id?: string | undefined;
+  /** This field's own validation message, announced with the input. */
+  error?: string | undefined;
   /**
    * The input's HTML `type`: `password` hides what is typed (SPEC-022's
    * account forms), `date` asks for a calendar date (SPEC-039). Not
@@ -28,38 +29,38 @@ interface TextInputProps {
   inputMode?: "numeric";
 }
 
+/** The registry's text control: `forms/Field` around `forms/TextInput` (SPEC-044 T12). */
 const TextInput = ({
   value,
   label,
   onChange,
   placeholder,
-  icon,
+  name,
+  id,
+  error,
   inputType = "text",
   autoComplete,
   inputMode,
 }: TextInputProps) => {
-  return (
-    <Field className="w-full">
-      {isValidString(label) && <FormLabel label={label} />}
-      <div className="relative">
-        <Input
-          placeholder={isValidString(placeholder) ? placeholder : ""}
-          className="flex h-[32px] w-full items-center truncate rounded-md border border-rule-strong bg-surface-raised px-[5px] text-ink placeholder:text-ink-muted focus:outline-2 focus:outline-offset-1 focus:outline-focus"
-          name="label"
-          type={inputType}
-          autoComplete={autoComplete}
-          inputMode={inputMode}
-          onChange={(event) => onChange(event.target.value)}
-          value={String(value ?? "")}
-        />
-        {isValidString(icon) && (
-          <Icon
-            iconType={icon}
-            className="absolute top-0 right-0 flex h-full items-center pr-3 text-ink-muted"
-          />
-        )}
-      </div>
+  const input = (control: object = {}) => (
+    <KitTextInput
+      {...control}
+      name={name}
+      type={inputType}
+      placeholder={placeholder}
+      autoComplete={autoComplete}
+      inputMode={inputMode}
+      onChange={onChange}
+      value={String(value ?? "")}
+    />
+  );
+
+  return label ? (
+    <Field label={label} error={error} id={id}>
+      {input}
     </Field>
+  ) : (
+    <div className="w-full">{input({ id })}</div>
   );
 };
 

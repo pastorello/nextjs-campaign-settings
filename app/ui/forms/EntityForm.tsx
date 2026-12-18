@@ -9,6 +9,7 @@ import { useRecordFormHandlers } from "@/app/features/records/forms/RecordFormHa
 
 import PageHeader from "@/app/ui/typography/PageHeader";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import resolveFieldErrors from "@/app/lib/utils/i18n/resolveFieldErrors";
 import InputComponent from "@/app/ui/forms/inputs/InputComponent";
 import isValidDataArray from "@/app/lib/utils/validators/isValidDataArray";
 import isValidDataObject from "@/app/lib/utils/validators/isValidDataObject";
@@ -100,6 +101,7 @@ export default function EntityForm<T extends object>({
   children,
 }: EntityFormProps<T>) {
   const t = useTranslations("common.form");
+  const tRoot = useTranslations();
   const handlers = useRecordFormHandlers();
   const cancel = onCancel ?? handlers?.onCancel;
   const saveFinished = onSaveFinished ?? handlers?.onSaveFinished;
@@ -110,6 +112,7 @@ export default function EntityForm<T extends object>({
   );
 
   const [errors, setErrors] = useState<FieldErrors>({});
+  const fieldErrors = resolveFieldErrors(errors, tRoot);
 
   const field: FieldRenderer = (fieldName) => (
     <InputComponent
@@ -117,6 +120,7 @@ export default function EntityForm<T extends object>({
       setField={setField}
       value={getField(fieldName)}
       optionBundle={optionBundle}
+      error={fieldErrors[fieldName]?.join(", ")}
     />
   );
 

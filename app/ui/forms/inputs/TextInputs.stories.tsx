@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, fn } from "storybook/test";
 
-import IconType from "@/app/ui/buttons/BaseButton/IconType";
 import type MetaValue from "@/app/lib/definitions/types/MetaValue";
 import FormLabel from "./FormLabel";
 import TextareaInput from "./TextareaInput";
@@ -54,8 +53,13 @@ export const Text: Story = {
 
 export const Filled: Story = { args: { value: "Lama di brina" } };
 
-export const WithIcon: Story = {
-  args: { label: "Cerca", icon: IconType.search, placeholder: "Cerca..." },
+export const WithError: Story = {
+  args: { label: "Nome", error: "Il nome è obbligatorio." },
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole("textbox", { name: "Nome" });
+    await expect(input).toHaveAttribute("aria-invalid", "true");
+    await expect(input).toHaveAccessibleDescription("Il nome è obbligatorio.");
+  },
 };
 
 export const Password: Story = {

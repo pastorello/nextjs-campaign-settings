@@ -39,6 +39,8 @@ vi.mock("@/app/ui/components/EntityList", () => ({
     <div data-testid="entity-list">{pageType}</div>
   ),
 }));
+// The edit form reaches Server Actions and auth; its own suite covers it.
+vi.mock("@/app/ui/spells/SpellForm", () => ({ default: () => null }));
 
 import Page, { generateMetadata } from "./page";
 

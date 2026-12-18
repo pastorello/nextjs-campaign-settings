@@ -1,12 +1,7 @@
 {
   "app/[locale]/dashboard/[system]/admin/daggerheartAdminPages.test.tsx": {
     "react/button-has-type": {
-      "count": 2
-    }
-  },
-  "app/[locale]/dashboard/[system]/admin/spells/new/page.test.tsx": {
-    "react/button-has-type": {
-      "count": 2
+      "count": 1
     }
   },
   "app/[locale]/dashboard/[system]/admin/spells/page.test.tsx": {

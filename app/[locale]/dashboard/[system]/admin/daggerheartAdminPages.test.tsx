@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import PageType from "@/app/lib/definitions/types/PageType";
+import { useRecordFormHandlers } from "@/app/features/records/forms/RecordFormHandlers";
 
 // SPEC-021's Daggerheart admin routes: the four list pages (the admin
 // list-page pattern `admin/spells/page.test.tsx` covers for 5e), their
@@ -17,7 +18,14 @@ vi.mock("next-intl/server", () => ({
   getTranslations: () => Promise.resolve((key: string) => key),
 }));
 const { push } = vi.hoisted(() => ({ push: vi.fn() }));
-vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ push }) }));
+vi.mock("@/i18n/navigation", () => ({
+  useRouter: () => ({ push }),
+  getPathname: ({ href }: { href: string }) => href,
+}));
+vi.mock("next-intl", () => ({
+  useTranslations: () => (key: string) => key,
+  useLocale: () => "it",
+}));
 vi.mock("@/app/lib/hooks/useGameSystem", () => ({
   default: () => "daggerheart",
 }));
@@ -102,28 +110,35 @@ vi.mock("@/app/ui/components/pagination", () => ({
   ),
 }));
 
-// Each domain form, reduced to what the new page hands it.
+// Each domain form, reduced to what the new page hands it: its options, and
+// (through NewRecordPage's context, SPEC-044 T14) where cancel and save lead.
 const { formStub } = vi.hoisted(() => ({
   formStub:
     (name: string) =>
     ({
       optionBundle,
-      onCancel,
-      onSaveFinished,
     }: {
       optionBundle?: Record<string, { label: string }[]>;
-      onCancel: () => void;
-      onSaveFinished: () => void;
-    }) => (
-      <div>
-        <p>
-          {name}:{Object.keys(optionBundle ?? {}).join(",")}
-        </p>
-        <button onClick={onCancel}>cancel</button>
-        <button onClick={onSaveFinished}>saved</button>
-      </div>
-    ),
+    }) => <FormStub name={name} optionBundle={optionBundle} />,
 }));
+function FormStub({
+  name,
+  optionBundle,
+}: {
+  name: string;
+  optionBundle: Record<string, { label: string }[]> | undefined;
+}) {
+  const handlers = useRecordFormHandlers();
+  return (
+    <div>
+      <p>
+        {name}:{Object.keys(optionBundle ?? {}).join(",")}
+      </p>
+      <a href={handlers?.cancelHref}>cancel</a>
+      <button onClick={() => handlers?.onSaveFinished({})}>saved</button>
+    </div>
+  );
+}
 vi.mock("@/app/ui/dhDomains/DhDomainForm", () => ({
   default: formStub("DhDomainForm"),
 }));
@@ -365,12 +380,12 @@ describe("the Daggerheart new-record pages (SPEC-021 T2–T5)", () => {
       expect(screen.getByText(`${form}:${table}`)).toBeInTheDocument();
       if (table) expect(fetchFieldOptions).toHaveBeenCalledWith(table);
 
-      fireEvent.click(screen.getByRole("button", { name: "cancel" }));
+      expect(screen.getByRole("link", { name: "cancel" })).toHaveAttribute(
+        "href",
+        `/dashboard/daggerheart${listPath}`
+      );
       fireEvent.click(screen.getByRole("button", { name: "saved" }));
-      expect(push.mock.calls).toEqual([
-        [`/dashboard/daggerheart${listPath}`],
-        [`/dashboard/daggerheart${listPath}`],
-      ]);
+      expect(push.mock.calls).toEqual([[`/dashboard/daggerheart${listPath}`]]);
     }
   );
 });
@@ -388,8 +403,8 @@ describe("the new-community page (SPEC-027 T3)", () => {
 
     expect(fetchFieldOptions).toHaveBeenCalledWith("zone");
     expect(fetchFieldOptions).toHaveBeenCalledWith("faction");
-    fireEvent.click(screen.getByRole("button", { name: "cancel" }));
-    expect(push).toHaveBeenCalledWith(
+    expect(screen.getByRole("link", { name: "cancel" })).toHaveAttribute(
+      "href",
       "/dashboard/daggerheart/admin/communities"
     );
   });
@@ -408,8 +423,8 @@ describe("the new-environment page (SPEC-028 T3)", () => {
 
     expect(fetchFieldOptions).toHaveBeenCalledWith("dhAdversary");
     expect(fetchFieldOptions).toHaveBeenCalledWith("zone");
-    fireEvent.click(screen.getByRole("button", { name: "cancel" }));
-    expect(push).toHaveBeenCalledWith(
+    expect(screen.getByRole("link", { name: "cancel" })).toHaveAttribute(
+      "href",
       "/dashboard/daggerheart/admin/environments"
     );
   });

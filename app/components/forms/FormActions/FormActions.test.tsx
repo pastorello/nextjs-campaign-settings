@@ -75,4 +75,21 @@ describe("FormActions", () => {
     );
     expect(screen.getByRole("button", { name: "Annulla" })).toBeDisabled();
   });
+
+  it("cancels through a link when given cancelHref", () => {
+    render(
+      <FormActions
+        submitLabel="Salva"
+        cancelLabel="Annulla"
+        cancelHref="/dashboard/dnd5e/admin/spells"
+        onCancel={vi.fn()}
+      />
+    );
+
+    expect(screen.getByRole("link", { name: "Annulla" })).toHaveAttribute(
+      "href",
+      "/dashboard/dnd5e/admin/spells"
+    );
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+  });
 });

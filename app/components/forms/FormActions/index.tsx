@@ -1,12 +1,15 @@
 import clsx from "clsx";
 
 import { Button } from "@/app/components/buttons/Button";
+import { ButtonLink } from "@/app/components/buttons/ButtonLink";
 
 export interface FormActionsProps {
   submitLabel: string;
   cancelLabel?: string | undefined;
-  /** Without it there is no cancel button. */
+  /** Without it, or `cancelHref`, there is no cancel. */
   onCancel?: (() => void) | undefined;
+  /** Cancel navigates here, as a link. */
+  cancelHref?: string | undefined;
   /** Without it the action submits the surrounding form. */
   onSubmit?: (() => void) | undefined;
   isPending?: boolean | undefined;
@@ -21,6 +24,7 @@ export function FormActions({
   submitLabel,
   cancelLabel,
   onCancel,
+  cancelHref,
   onSubmit,
   isPending = false,
   isSubmitDisabled = false,
@@ -29,7 +33,12 @@ export function FormActions({
 }: FormActionsProps) {
   return (
     <div className={clsx("flex justify-end gap-2", className)}>
-      {onCancel && (
+      {cancelHref !== undefined && (
+        <ButtonLink href={cancelHref} variant="ghost">
+          {cancelLabel}
+        </ButtonLink>
+      )}
+      {cancelHref === undefined && onCancel && (
         <Button onClick={onCancel} variant="ghost" disabled={isPending}>
           {cancelLabel}
         </Button>

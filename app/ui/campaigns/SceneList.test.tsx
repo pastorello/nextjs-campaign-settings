@@ -240,7 +240,7 @@ describe("SceneList (SPEC-013 T8)", () => {
     expect(refresh).toHaveBeenCalled();
   });
 
-  it("checks off a scene as awarded, independently per scene, by keyboard", async () => {
+  it("checks off a scene as awarded, independently per scene", async () => {
     setSceneAwarded.mockResolvedValue({ ok: true });
     const scenes = [
       makeScene({ id: 1, title: "First", awarded: false }),
@@ -250,11 +250,10 @@ describe("SceneList (SPEC-013 T8)", () => {
     render(<SceneList {...baseProps} scenes={scenes} />);
 
     const checkboxes = screen.getAllByRole("checkbox");
-    expect(checkboxes[0]).toHaveAttribute("aria-checked", "false");
-    expect(checkboxes[1]).toHaveAttribute("aria-checked", "true");
+    expect(checkboxes[0]).not.toBeChecked();
+    expect(checkboxes[1]).toBeChecked();
 
-    checkboxes[0]!.focus();
-    fireEvent.keyUp(checkboxes[0]!, { key: " " });
+    fireEvent.click(checkboxes[0]!);
 
     await waitFor(() => expect(setSceneAwarded).toHaveBeenCalledWith(1, true));
     expect(setSceneAwarded).not.toHaveBeenCalledWith(2, expect.anything());

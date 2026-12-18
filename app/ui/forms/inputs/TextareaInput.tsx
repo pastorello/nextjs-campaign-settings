@@ -1,10 +1,6 @@
 import MetaValue from "@/app/lib/definitions/types/MetaValue";
-import { Fragment } from "react";
-import { Description, Field, Textarea } from "@headlessui/react";
-
-import FormLabel from "./FormLabel";
-import isValidString from "@/app/lib/utils/validators/isValidString";
-import clsx from "clsx";
+import { Field } from "@/app/components/forms/Field";
+import { TextArea } from "@/app/components/forms/TextArea";
 
 interface TextareaInputProps {
   // See TextInput: every control takes MetaValue and narrows it itself.
@@ -16,7 +12,15 @@ interface TextareaInputProps {
   tall?: boolean;
   /** A line of help under the box (`PageMeta.helpKey`, SPEC-041). */
   help?: string;
+  /** The submitted name; the registry passes the field's key. */
+  name?: string | undefined;
+  /** The box's id; the registry passes the field's key. */
+  id?: string | undefined;
+  /** This field's own validation message, announced with the box. */
+  error?: string | undefined;
 }
+
+/** The registry's long-text control: `forms/Field` around `forms/TextArea` (SPEC-044 T12c). */
 const TextareaInput = ({
   value,
   label,
@@ -24,36 +28,22 @@ const TextareaInput = ({
   placeholder,
   tall,
   help,
-}: TextareaInputProps) => {
-  return (
-    <Field className="w-full">
-      {isValidString(label) && <FormLabel label={label} />}
-      <div className="relative">
-        <Textarea as={Fragment}>
-          {({ focus, hover }) => (
-            <textarea
-              onChange={(event) => onChange(event.target.value)}
-              value={String(value ?? "")}
-              placeholder={isValidString(placeholder) ? placeholder : ""}
-              className={clsx(
-                "flex w-full resize-none! items-center rounded-md border border-rule-strong bg-surface-raised px-[5px] text-ink placeholder:text-ink-muted focus:outline-2 focus:outline-offset-1 focus:outline-focus",
-                tall ? "h-[280px]" : "h-[150px]",
-                {
-                  "bg-surface-alt": focus,
-                  shadow: hover,
-                }
-              )}
-            ></textarea>
-          )}
-        </Textarea>
-      </div>
-      {isValidString(help) && (
-        <Description className="mt-1 text-sm text-ink-muted">
-          {help}
-        </Description>
-      )}
-    </Field>
-  );
-};
+  name,
+  id,
+  error,
+}: TextareaInputProps) => (
+  <Field label={label} hint={help} error={error} id={id}>
+    {(control) => (
+      <TextArea
+        {...control}
+        name={name}
+        placeholder={placeholder}
+        isTall={tall}
+        onChange={onChange}
+        value={String(value ?? "")}
+      />
+    )}
+  </Field>
+);
 
 export default TextareaInput;

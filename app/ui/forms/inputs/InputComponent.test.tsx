@@ -40,7 +40,7 @@ describe("InputComponent", () => {
       <InputComponent fieldName="description" setField={setField} value="" />
     );
 
-    expect(screen.getByRole("textbox")).toHaveClass("h-[280px]");
+    expect(screen.getByRole("textbox")).toHaveClass("h-70");
   });
 
   // Browser QA sweep, 2026-12-17: every number field opened the full

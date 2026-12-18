@@ -60,6 +60,9 @@ export default function FileDropZone({
   const t = useTranslations("common.fields.image");
   const generatedId = useId();
   const inputId = id ?? generatedId;
+  const hintId = `${inputId}-hint`;
+  const errorId = `${inputId}-error`;
+  const hasError = isValidString(error);
   const fileInput = useRef<HTMLInputElement>(null);
   const [isDragOver, setIsDragOver] = useState(false);
 
@@ -100,6 +103,8 @@ export default function FileDropZone({
             type="file"
             accept={accept}
             className="sr-only"
+            aria-describedby={hasError ? `${hintId} ${errorId}` : hintId}
+            aria-invalid={hasError ? true : undefined}
             onChange={(event) => {
               const file = event.target.files?.[0];
               // Cleared so choosing the same file again still fires.
@@ -125,9 +130,11 @@ export default function FileDropZone({
               {fileName}
             </p>
           )}
-          <p className="text-sm text-ink-muted">{hint ?? t("dropHint")}</p>
-          {isValidString(error) && (
-            <p role="alert" className="text-sm text-danger">
+          <p id={hintId} className="text-sm text-ink-muted">
+            {hint ?? t("dropHint")}
+          </p>
+          {hasError && (
+            <p id={errorId} role="alert" className="text-sm text-danger">
               {error}
             </p>
           )}

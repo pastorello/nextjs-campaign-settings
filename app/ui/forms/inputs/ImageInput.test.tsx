@@ -199,4 +199,20 @@ describe("ImageInput (SPEC-020 T3)", () => {
 
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it("shows the field's own error on the file input (SPEC-044 T12c)", () => {
+    render(
+      <ImageInput
+        value={null}
+        onChange={vi.fn()}
+        label="Image"
+        id="imageId"
+        error="Required"
+      />
+    );
+
+    const input = screen.getByLabelText("Image");
+    expect(input).toBeInvalid();
+    expect(input).toHaveAccessibleDescription(/Required/);
+  });
 });

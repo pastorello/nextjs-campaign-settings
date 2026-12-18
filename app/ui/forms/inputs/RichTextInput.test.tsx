@@ -334,4 +334,23 @@ describe("RichTextInput", () => {
       expect(onChange).not.toHaveBeenCalled();
     });
   });
+
+  it("is invalid and described by its own error, also when it arrives later (SPEC-044 T12c)", async () => {
+    const { textbox, rerender } = await renderEditor();
+    expect(textbox).not.toHaveAttribute("aria-invalid");
+
+    rerender(
+      <RichTextInput
+        value=""
+        onChange={vi.fn()}
+        label="Description"
+        id="description"
+        error="Required"
+      />
+    );
+
+    const current = screen.getByRole("textbox", { name: "Description" });
+    expect(current).toHaveAttribute("aria-invalid", "true");
+    expect(current).toHaveAccessibleDescription("Required");
+  });
 });

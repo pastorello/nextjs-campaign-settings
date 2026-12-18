@@ -553,11 +553,6 @@
       "count": 1
     }
   },
-  "app/ui/forms/inputs/InputComponent.tsx": {
-    "max-lines-per-function": {
-      "count": 2
-    }
-  },
   "app/ui/forms/inputs/RichTextInput.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1

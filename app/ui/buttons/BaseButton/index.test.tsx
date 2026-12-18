@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import BaseButton from "./index";
@@ -105,5 +105,82 @@ describe("BaseButton — download links (SPEC-033 T1)", () => {
     render(<BaseButton to="/dashboard">Home</BaseButton>);
 
     expect(screen.getByRole("link")).not.toHaveAttribute("download");
+  });
+});
+
+// SPEC-044 T4: what BaseButton does today, pinned before `Button` replaces it.
+// Lines marked with a defect id (D3–D6) are the behaviour T5 changes.
+describe("BaseButton — characterisation (SPEC-044 T4)", () => {
+  it("is a type=button that calls onClick once when it has onClick", () => {
+    const onClick = vi.fn();
+    render(<BaseButton onClick={onClick}>Save</BaseButton>);
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button).toHaveAttribute("type", "button");
+    fireEvent.click(button);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("D3: is an implicit submit, and submits its form, without onClick", () => {
+    const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <BaseButton>Send</BaseButton>
+      </form>
+    );
+    const button = screen.getByRole("button", { name: "Send" });
+    expect(button).toHaveAttribute("type", "submit");
+    fireEvent.click(button);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
+  it("D4: is disabled, and shows a spinner, while loading", () => {
+    const { container } = render(
+      <BaseButton onClick={vi.fn()} buttonState={ButtonState.Loading}>
+        Save
+      </BaseButton>
+    );
+    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    expect(container.querySelector("svg.animate-spin")).not.toBeNull();
+  });
+
+  it("is disabled by the disabled prop and by ButtonState.Disabled", () => {
+    render(
+      <>
+        <BaseButton onClick={vi.fn()} disabled>
+          A
+        </BaseButton>
+        <BaseButton onClick={vi.fn()} buttonState={ButtonState.Disabled}>
+          B
+        </BaseButton>
+      </>
+    );
+    expect(screen.getByRole("button", { name: "A" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "B" })).toBeDisabled();
+  });
+
+  it("D6: wraps its content in a div inside the button", () => {
+    render(<BaseButton onClick={vi.fn()}>Save</BaseButton>);
+    expect(
+      screen.getByRole("button", { name: "Save" }).querySelector("div")
+    ).toHaveTextContent("Save");
+  });
+
+  it("takes its accessible name from ariaLabel", () => {
+    render(<BaseButton onClick={vi.fn()} ariaLabel="Sort by name" />);
+    expect(
+      screen.getByRole("button", { name: "Sort by name" })
+    ).toBeInTheDocument();
+  });
+
+  it("renders a link, unfocusable and aria-disabled, when disabled with to", () => {
+    render(
+      <BaseButton to="/spells" disabled>
+        Spells
+      </BaseButton>
+    );
+    const link = screen.getByText("Spells").closest("a");
+    expect(link).toHaveAttribute("href", "/spells");
+    expect(link).toHaveAttribute("aria-disabled", "true");
+    expect(link).toHaveAttribute("tabindex", "-1");
   });
 });

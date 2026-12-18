@@ -109,3 +109,45 @@ describe("PageForm", () => {
     expect(screen.queryByText("errorPrefix")).not.toBeInTheDocument();
   });
 });
+
+// SPEC-044 T4: what PageForm does today, pinned before T13's FormActions and
+// ConfirmDeleteForm replace it.
+describe("PageForm — characterisation (SPEC-044 T4)", () => {
+  it("draws no form: both actions are type=button, so Enter saves nothing", () => {
+    const { container } = render(
+      <PageForm onCancel={vi.fn()} onSaveFinished={vi.fn()} hasEdits>
+        <input aria-label="name" />
+      </PageForm>
+    );
+    expect(container.querySelector("form")).toBeNull();
+    expect(screen.getByRole("button", { name: "cancel" })).toHaveAttribute(
+      "type",
+      "button"
+    );
+    expect(screen.getByRole("button", { name: "save" })).toHaveAttribute(
+      "type",
+      "button"
+    );
+  });
+
+  it("shows the error as plain text, not as an alert", () => {
+    render(
+      <PageForm
+        onCancel={vi.fn()}
+        onSaveFinished={vi.fn()}
+        lastError={{ message: "boom" }}
+      />
+    );
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByText("errorPrefix")).toBeInTheDocument();
+  });
+
+  it("D4: disables the save button while saving", () => {
+    render(
+      <PageForm onCancel={vi.fn()} onSaveFinished={vi.fn()} hasEdits isSaving>
+        <div>field</div>
+      </PageForm>
+    );
+    expect(screen.getByRole("button", { name: "saving" })).toBeDisabled();
+  });
+});

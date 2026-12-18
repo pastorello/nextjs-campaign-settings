@@ -69,3 +69,24 @@ describe("TextInput", () => {
     expect(input).toHaveAttribute("autocomplete", "new-password");
   });
 });
+
+// SPEC-044 T4: what TextInput does today, pinned before `forms/Field` and
+// `forms/TextInput` replace it (T12). D1 and D8 are the defects T12 fixes.
+describe("TextInput — characterisation (SPEC-044 T4)", () => {
+  it("is named by its visible label", () => {
+    render(<TextInput value="" label="Name" onChange={vi.fn()} />);
+    expect(screen.getByRole("textbox", { name: "Name" })).toBeInTheDocument();
+  });
+
+  it('D1: always submits under name="label"', () => {
+    render(<TextInput value="" label="Name" onChange={vi.fn()} />);
+    expect(screen.getByRole("textbox")).toHaveAttribute("name", "label");
+  });
+
+  it("D8: has no aria-invalid and no description to carry an error", () => {
+    render(<TextInput value="" label="Name" onChange={vi.fn()} />);
+    const input = screen.getByRole("textbox");
+    expect(input).not.toHaveAttribute("aria-invalid");
+    expect(input).not.toHaveAttribute("aria-describedby");
+  });
+});

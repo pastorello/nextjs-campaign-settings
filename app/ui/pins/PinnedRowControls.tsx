@@ -78,7 +78,7 @@ export default function PinnedRowControls({
         href={recordHref(system, recordDomain, { id: recordId, name })}
         onClick={close}
         aria-label={t("quickReference.panel.openInListLabel", { name })}
-        className="rounded px-2 py-2 text-sm text-ink underline underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+        className="rounded p-2 text-sm text-ink underline underline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
       >
         {t("quickReference.panel.openInList")}
       </Link>

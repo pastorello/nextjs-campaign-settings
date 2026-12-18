@@ -80,7 +80,7 @@ export default function RemovalOutcomeChoices({
               value={option.outcome}
               checked={isSelected}
               onChange={() => onChange(option.outcome)}
-              className="mt-1 h-4 w-4"
+              className="mt-1 size-4"
             />
             <div className="space-y-1">
               <label

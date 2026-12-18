@@ -41,7 +41,7 @@ export default function RecordThumbnail(props: {
         aria-hidden="true"
         className={`${size.className} flex shrink-0 items-center justify-center rounded-md bg-surface-alt text-rule-strong`}
       >
-        <PhotoIcon className="h-1/2 w-1/2" />
+        <PhotoIcon className="size-1/2" />
       </div>
     );
   }

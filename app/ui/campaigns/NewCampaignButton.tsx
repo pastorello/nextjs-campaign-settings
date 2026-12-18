@@ -21,7 +21,7 @@ export default function NewCampaignButton() {
     <>
       <BaseButton onClick={() => setIsOpen(true)}>{t("create")}</BaseButton>
       <Modal isOpen={isOpen} setIsOpen={setIsOpen} title={t("create")}>
-        <div className="w-full sm:w-[32rem]">
+        <div className="w-full sm:w-lg">
           <CampaignForm
             onCancel={() => setIsOpen(false)}
             onSaved={() => setIsOpen(false)}

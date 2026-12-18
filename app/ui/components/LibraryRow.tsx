@@ -112,7 +112,7 @@ export default function LibraryRow({
     />
   );
   const chevron = (
-    <span className="flex h-10 w-10 shrink-0 items-center justify-center">
+    <span className="flex size-10 shrink-0 items-center justify-center">
       {icon}
     </span>
   );
@@ -146,7 +146,7 @@ export default function LibraryRow({
           <>
             {controls}
             <DisclosureButton
-              className="group flex h-10 w-10 shrink-0 items-center justify-center"
+              className="group flex size-10 shrink-0 items-center justify-center"
               aria-label={t("common.card.toggleDetails")}
             >
               {icon}

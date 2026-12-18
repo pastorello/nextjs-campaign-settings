@@ -131,7 +131,7 @@ export default function ImageInput({
             width={96}
             height={96}
             unoptimized
-            className="h-24 w-24 shrink-0 rounded-md object-cover"
+            className="size-24 shrink-0 rounded-md object-cover"
           />
         )
       }

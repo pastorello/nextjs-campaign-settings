@@ -20,7 +20,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="h-[40rem] p-4">
+      <div className="h-160 p-4">
         <Story />
       </div>
     ),

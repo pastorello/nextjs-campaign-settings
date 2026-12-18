@@ -598,11 +598,11 @@ function WorldMap({
     // viewport-sized either.
     // SPEC-038 T6: a row of the map and its place list, which sits beside
     // it from `lg` and over it, behind a button, below.
-    <div className="relative flex h-full w-full overflow-hidden">
+    <div className="relative flex size-full overflow-hidden">
       <div className="relative h-full min-w-0 flex-1 overflow-hidden">
         {/* Map */}
         <LeafletMap
-          className="w-full h-full"
+          className="size-full"
           // Fractional zoom, so the opening view can fill the area exactly
           // (cover) instead of rounding to a whole zoom level, and a drag
           // stops at the image's edge rather than showing blank canvas.
@@ -670,7 +670,7 @@ function WorldMap({
           <button
             type="button"
             onClick={clearMarkers}
-            className="absolute top-16 right-4 z-[1000] flex items-center gap-2 rounded-lg bg-surface-raised px-3 py-2 text-sm font-medium text-ink border border-rule hover:bg-surface-alt transition-colors lg:top-4"
+            className="absolute top-16 right-4 z-1000 flex items-center gap-2 rounded-lg bg-surface-raised px-3 py-2 text-sm font-medium text-ink border border-rule hover:bg-surface-alt transition-colors lg:top-4"
           >
             {tTemporaryMarkers("clear", { count: markers.length })}
           </button>

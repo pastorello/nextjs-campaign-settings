@@ -41,7 +41,7 @@ const meta = {
   },
   render: (args) => (
     <MapProvider>
-      <div className="relative h-[40rem] w-full">
+      <div className="relative h-160 w-full">
         <WorldMap {...args} />
       </div>
     </MapProvider>

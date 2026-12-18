@@ -32,7 +32,7 @@ const PageHeader = ({
     >
       <div className="flex flex-col gap-2">
         <h1
-          className={`${displayFont.className} text-3xl leading-tight font-bold text-ink`}
+          className={`${displayFont.className} text-3xl/tight font-bold text-ink`}
         >
           {children}
         </h1>

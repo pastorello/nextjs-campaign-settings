@@ -80,7 +80,7 @@ export default function QuickReferenceDrawer({
         {count > 0 && (
           <span
             aria-hidden="true"
-            className="absolute top-0.5 right-0.5 min-w-5 rounded-full bg-surface-raised px-1 text-center text-sm leading-5 font-bold text-accent"
+            className="absolute top-0.5 right-0.5 min-w-5 rounded-full bg-surface-raised px-1 text-center text-sm/5 font-bold text-accent"
           >
             {count}
           </span>
@@ -94,13 +94,13 @@ export default function QuickReferenceDrawer({
           open
           onClose={close}
           initialFocus={heading}
-          className="relative z-[1200]"
+          className="relative z-1200"
         >
           <DialogBackdrop className="fixed inset-0 bg-ink/40" />
           <div className="fixed inset-0 flex justify-end">
             <DialogPanel
               data-testid="quick-reference-panel"
-              className="flex h-full w-full flex-col border-l border-rule bg-surface text-ink shadow-xl md:w-[28rem]"
+              className="flex size-full flex-col border-l border-rule bg-surface text-ink shadow-xl md:w-md"
             >
               <div className="flex flex-none items-center justify-between gap-4 border-b border-rule px-4 py-3">
                 <DialogTitle

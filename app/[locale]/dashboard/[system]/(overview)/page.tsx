@@ -83,7 +83,7 @@ export default async function Page(
                 size={ButtonSize.small}
                 variant={ButtonVariant.secondary}
               >
-                <ArrowUpTrayIcon className="mr-1 h-4 w-4" aria-hidden="true" />
+                <ArrowUpTrayIcon className="mr-1 size-4" aria-hidden="true" />
                 {tImport("action")}
               </BaseButton>
               <BaseButton
@@ -92,10 +92,7 @@ export default async function Page(
                 size={ButtonSize.small}
                 variant={ButtonVariant.secondary}
               >
-                <ArrowDownTrayIcon
-                  className="mr-1 h-4 w-4"
-                  aria-hidden="true"
-                />
+                <ArrowDownTrayIcon className="mr-1 size-4" aria-hidden="true" />
                 {tExport("setting")}
               </BaseButton>
             </>

@@ -202,7 +202,7 @@ export default function RichTextToolbar({
             !action.enabled && "cursor-not-allowed opacity-40"
           )}
         >
-          <action.Icon aria-hidden="true" className="h-4 w-4" />
+          <action.Icon aria-hidden="true" className="size-4" />
         </button>
       ))}
     </div>

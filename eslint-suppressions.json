@@ -1,9 +1,4 @@
 {
-  "app/[locale]/dashboard/[system]/(overview)/page.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 4
-    }
-  },
   "app/[locale]/dashboard/[system]/admin/daggerheartAdminPages.test.tsx": {
     "react/button-has-type": {
       "count": 2
@@ -43,11 +38,6 @@
   "app/[locale]/dashboard/[system]/campaign/page.test.tsx": {
     "react/button-has-type": {
       "count": 1
-    }
-  },
-  "app/[locale]/dashboard/[system]/layout.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
     }
   },
   "app/[locale]/dashboard/[system]/world/history/page.tsx": {
@@ -163,9 +153,6 @@
     "@typescript-eslint/naming-convention": {
       "count": 1
     },
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 1
-    },
     "max-lines": {
       "count": 1
     },
@@ -179,19 +166,11 @@
     }
   },
   "app/ui/calendar/TodayPanel.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 1
-    },
     "max-lines": {
       "count": 1
     },
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "app/ui/calendar/TodayWeather.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
     }
   },
   "app/ui/calendar/WorldDateInput.tsx": {
@@ -229,9 +208,6 @@
     }
   },
   "app/ui/campaigns/AdventureLadder.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 12
-    },
     "max-lines": {
       "count": 1
     },
@@ -293,11 +269,6 @@
     },
     "max-lines-per-function": {
       "count": 2
-    }
-  },
-  "app/ui/campaigns/NewCampaignButton.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 1
     }
   },
   "app/ui/campaigns/PlayerDiary.tsx": {
@@ -366,9 +337,6 @@
   "app/ui/components/ActionsMenu.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 2
-    },
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 1
     }
   },
   "app/ui/components/AssignLocationModal.tsx": {
@@ -403,9 +371,6 @@
     }
   },
   "app/ui/components/EntityList.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 4
-    },
     "max-lines": {
       "count": 1
     },
@@ -414,41 +379,13 @@
     }
   },
   "app/ui/components/LibraryRow.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 4
-    },
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "app/ui/components/Modal.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 1
-    }
-  },
-  "app/ui/components/RecordDisplayImage.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
-    }
-  },
-  "app/ui/components/RecordThumbnail.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
-    }
-  },
-  "app/ui/components/Spinner.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 4
     }
   },
   "app/ui/components/cardImages.test.tsx": {
     "react/button-has-type": {
       "count": 1
-    }
-  },
-  "app/ui/components/pagination.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 4
     }
   },
   "app/ui/containers/AdminListHeader.test.tsx": {
@@ -497,19 +434,11 @@
   "app/ui/dashboard/AccountMenu.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
-    },
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 1
     }
   },
   "app/ui/dashboard/CampaignSelector.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
-    }
-  },
-  "app/ui/dashboard/DashboardHeader.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
     }
   },
   "app/ui/dashboard/HeaderSections.tsx": {
@@ -519,9 +448,6 @@
   },
   "app/ui/dashboard/HeaderSelect.tsx": {
     "@typescript-eslint/naming-convention": {
-      "count": 1
-    },
-    "better-tailwindcss/enforce-canonical-classes": {
       "count": 1
     }
   },
@@ -534,17 +460,11 @@
     "@typescript-eslint/naming-convention": {
       "count": 1
     },
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 1
-    },
     "max-lines-per-function": {
       "count": 1
     }
   },
   "app/ui/dashboard/NextSessionCard.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
-    },
     "max-lines-per-function": {
       "count": 1
     }
@@ -562,11 +482,6 @@
   "app/ui/dashboard/SystemSwitcher.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
-    }
-  },
-  "app/ui/dashboard/cards.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
     }
   },
   "app/ui/deities/DeityCard.test.tsx": {
@@ -623,11 +538,6 @@
       "count": 1
     }
   },
-  "app/ui/dhDomains/DhDomainHeader.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
-    }
-  },
   "app/ui/dhEnvironments/DhEnvironmentFeatureList.test.tsx": {
     "react/button-has-type": {
       "count": 1
@@ -656,11 +566,6 @@
       "count": 1
     }
   },
-  "app/ui/forms/FormSection.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
-    }
-  },
   "app/ui/forms/inputs/FileDropZone.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
@@ -673,9 +578,6 @@
     }
   },
   "app/ui/forms/inputs/ImageInput.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
-    },
     "max-lines-per-function": {
       "count": 1
     }
@@ -715,9 +617,6 @@
     "@typescript-eslint/naming-convention": {
       "count": 2
     },
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
-    },
     "max-lines": {
       "count": 1
     },
@@ -741,15 +640,7 @@
       "count": 1
     }
   },
-  "app/ui/geography/GeographyExplorer.stories.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 1
-    }
-  },
   "app/ui/geography/GeographyExplorer.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 1
-    },
     "max-lines-per-function": {
       "count": 1
     }
@@ -763,25 +654,16 @@
     }
   },
   "app/ui/geography/MapGridOverlay.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 1
-    },
     "max-lines-per-function": {
       "count": 1
     }
   },
   "app/ui/geography/MapGridToggle.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 4
-    },
     "react/button-has-type": {
       "count": 1
     }
   },
   "app/ui/geography/MapMeasureTool.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 3
-    },
     "max-lines-per-function": {
       "count": 2
     },
@@ -790,17 +672,11 @@
     }
   },
   "app/ui/geography/MapOptionsButton.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 4
-    },
     "react/button-has-type": {
       "count": 5
     }
   },
   "app/ui/geography/MapPlaceList.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 6
-    },
     "max-lines-per-function": {
       "count": 1
     }
@@ -810,22 +686,9 @@
       "count": 1
     }
   },
-  "app/ui/geography/OutlineEditBar.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 1
-    }
-  },
   "app/ui/geography/PlaceEntityList.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
-    },
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "app/ui/geography/PlaceMapLink.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
     }
   },
   "app/ui/geography/PlacePopover.test.tsx": {
@@ -834,9 +697,6 @@
     }
   },
   "app/ui/geography/PlacePopover.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 3
-    },
     "max-lines": {
       "count": 1
     },
@@ -845,16 +705,8 @@
     }
   },
   "app/ui/geography/PlaceRevealDialog.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
-    },
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "app/ui/geography/RemovalOutcomeChoices.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
     }
   },
   "app/ui/geography/RemoveLandmarkDialog.tsx": {
@@ -870,15 +722,7 @@
       "count": 1
     }
   },
-  "app/ui/geography/WorldMap.stories.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 1
-    }
-  },
   "app/ui/geography/WorldMap.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 5
-    },
     "max-lines": {
       "count": 1
     },
@@ -903,9 +747,6 @@
     }
   },
   "app/ui/login-form.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 8
-    },
     "max-lines-per-function": {
       "count": 1
     }
@@ -923,16 +764,10 @@
   "app/ui/pins/PinToggle.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 2
-    },
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 4
     }
   },
   "app/ui/pins/PinnedRowControls.tsx": {
     "@typescript-eslint/naming-convention": {
-      "count": 2
-    },
-    "better-tailwindcss/enforce-canonical-classes": {
       "count": 2
     }
   },
@@ -942,16 +777,8 @@
     }
   },
   "app/ui/pins/QuickReferenceDrawer.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 6
-    },
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "app/ui/search.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
     }
   },
   "app/ui/search/CrossEntitySearchResults.tsx": {
@@ -959,19 +786,9 @@
       "count": 1
     }
   },
-  "app/ui/skeletons.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 8
-    }
-  },
   "app/ui/spells/SpellCard.tsx": {
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "app/ui/typography/PageHeader.tsx": {
-    "better-tailwindcss/enforce-canonical-classes": {
-      "count": 2
     }
   }
 }

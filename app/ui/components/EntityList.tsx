@@ -201,7 +201,7 @@ export default async function EntityList(props: {
               size={ButtonSize.small}
               variant={ButtonVariant.secondary}
             >
-              <ArrowDownTrayIcon className="mr-1 h-4 w-4" aria-hidden="true" />
+              <ArrowDownTrayIcon className="mr-1 size-4" aria-hidden="true" />
               {t("common.table.exportList")}
             </BaseButton>
           </div>
@@ -280,7 +280,7 @@ export default async function EntityList(props: {
                       </div>
                     </td>
                     {config.columns.map((column) => (
-                      <td key={column.fieldKey} className="px-3 py-3">
+                      <td key={column.fieldKey} className="p-3">
                         {renderFieldValue(
                           column.fieldKey,
                           item[column.fieldKey],

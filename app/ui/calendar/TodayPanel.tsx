@@ -121,7 +121,7 @@ export default function TodayPanel({
   const underground = today.environment === "underground";
 
   return (
-    <div className="w-full space-y-5 sm:w-[34rem]" data-testid="today-panel">
+    <div className="w-full space-y-5 sm:w-136" data-testid="today-panel">
       <BespokeFormErrorSummary errors={errors} meta={campaignCalendarMeta} />
 
       {date === null || currentDay === null ? (

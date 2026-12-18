@@ -69,7 +69,7 @@ export default async function DashboardHeader({
 
   return (
     <header className="border-b border-rule bg-surface-sunken">
-      <div className="flex items-center gap-2 bg-accent px-2 py-2 text-on-accent md:flex-wrap md:gap-4 md:px-8">
+      <div className="flex items-center gap-2 bg-accent p-2 text-on-accent md:flex-wrap md:gap-4 md:px-8">
         <div className="md:hidden">
           <MobileNav
             player={player}

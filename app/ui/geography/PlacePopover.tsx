@@ -323,7 +323,7 @@ export default function PlacePopover({
       ref={popoverRef}
       // SPEC-035 §5.3: the map's place panel is a featured card — the
       // double frame (page ground, then rule) instead of a drop shadow.
-      className="absolute z-[1100] w-72 rounded-lg border border-rule bg-surface-raised p-3 text-ink shadow-[0_0_0_4px_var(--color-surface),0_0_0_5px_var(--color-rule)]"
+      className="absolute z-1100 w-72 rounded-lg border border-rule bg-surface-raised p-3 text-ink shadow-[0_0_0_4px_var(--color-surface),0_0_0_5px_var(--color-rule)]"
       style={{ left: screenPosition.x, top: screenPosition.y }}
       role="dialog"
       aria-label={title}
@@ -342,7 +342,7 @@ export default function PlacePopover({
           aria-label={t("close")}
           className="rounded p-1 text-ink-muted hover:bg-surface-alt"
         >
-          <X className="h-4 w-4" />
+          <X className="size-4" />
         </button>
       </div>
 

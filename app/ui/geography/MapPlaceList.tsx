@@ -58,7 +58,7 @@ export default function MapPlaceList({
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="absolute top-4 right-4 z-[1000] flex items-center gap-2 rounded-lg border border-rule bg-surface-raised px-3 py-2 text-sm font-medium text-ink hover:bg-surface-alt lg:hidden"
+        className="absolute top-4 right-4 z-1000 flex items-center gap-2 rounded-lg border border-rule bg-surface-raised px-3 py-2 text-sm font-medium text-ink hover:bg-surface-alt lg:hidden"
       >
         <ListBulletIcon aria-hidden="true" className="size-5" />
         {t("open", { count: places.length })}
@@ -66,7 +66,7 @@ export default function MapPlaceList({
       <aside
         aria-label={t("title")}
         data-testid="map-place-list"
-        className={`${isOpen ? "absolute inset-y-0 right-0 z-[1001] flex shadow-lg" : "hidden"} w-72 min-h-0 flex-col border-l border-rule bg-surface-raised lg:static lg:z-auto lg:flex lg:shadow-none`}
+        className={`${isOpen ? "absolute inset-y-0 right-0 z-1001 flex shadow-lg" : "hidden"} w-72 min-h-0 flex-col border-l border-rule bg-surface-raised lg:static lg:z-auto lg:flex lg:shadow-none`}
       >
         <div className="flex items-center justify-between gap-2 border-b border-rule px-4 py-3">
           <h2 className="font-display text-lg font-semibold">{t("title")}</h2>
@@ -107,7 +107,7 @@ export default function MapPlaceList({
                       onChoose(place.key);
                       setIsOpen(false);
                     }}
-                    className="flex w-full items-baseline justify-between gap-2 rounded-md px-2 py-2 text-left hover:bg-surface-alt aria-[current=true]:bg-surface-alt aria-[current=true]:font-semibold"
+                    className="flex w-full items-baseline justify-between gap-2 rounded-md p-2 text-left hover:bg-surface-alt aria-current:bg-surface-alt aria-current:font-semibold"
                   >
                     <span className="min-w-0 truncate text-ink">
                       {place.title}

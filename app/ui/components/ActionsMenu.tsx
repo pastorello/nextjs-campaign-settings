@@ -75,7 +75,7 @@ export default function ActionsMenu({
       </MenuButton>
       <MenuItems
         anchor="bottom end"
-        className="z-[1100] w-56 rounded-lg border border-rule-strong bg-surface-raised p-1.5 shadow-lg [--anchor-gap:4px] focus:outline-none"
+        className="z-1100 w-56 rounded-lg border border-rule-strong bg-surface-raised p-1.5 shadow-lg [--anchor-gap:4px] focus:outline-none"
       >
         {safe.map(entry)}
         {safe.length > 0 && danger.length > 0 && (

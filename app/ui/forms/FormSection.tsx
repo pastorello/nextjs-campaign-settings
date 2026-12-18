@@ -30,7 +30,7 @@ export default function FormSection({
     // "Descrizione" or "Attacco" are also field labels, and a named region
     // would answer `getByLabel` for them too. The heading carries the
     // structure.
-    <section className="flex flex-col gap-4 rounded-lg border border-rule bg-surface-raised px-5 py-5 sm:px-7 sm:py-6">
+    <section className="flex flex-col gap-4 rounded-lg border border-rule bg-surface-raised p-5 sm:px-7 sm:py-6">
       <header>
         <h2 className="font-display text-lg font-semibold">{title}</h2>
         {description && (

@@ -1947,7 +1947,7 @@ describe("WorldMap — sized to its container, not the viewport (TD-84)", () => 
     // was always taller than the space actually available, clipping every
     // `absolute bottom-*` control anchored to it below the fold.
     const root = container.firstElementChild;
-    expect(root).toHaveClass("h-full");
+    expect(root).toHaveClass("size-full");
     expect(root).not.toHaveClass("h-screen");
   });
 });

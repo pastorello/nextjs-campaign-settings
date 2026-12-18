@@ -55,9 +55,9 @@ export default function MapOptionsButton({
         onClick={() => setIsOpen((open) => !open)}
         aria-label={t("trigger")}
         title={t("trigger")}
-        className="flex h-9 w-9 items-center justify-center rounded bg-surface-raised border border-rule hover:bg-surface-alt"
+        className="flex size-9 items-center justify-center rounded bg-surface-raised border border-rule hover:bg-surface-alt"
       >
-        <Pencil className="h-5 w-5 text-ink-muted" />
+        <Pencil className="size-5 text-ink-muted" />
       </button>
 
       {isOpen && (

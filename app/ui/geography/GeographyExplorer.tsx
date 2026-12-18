@@ -153,7 +153,7 @@ export default function GeographyExplorer({
             once descended, so it can't live somewhere that scrolls away
             from the thing it acts on. */}
         {stack.length > 1 && (
-          <div className="absolute top-4 left-4 z-[1000]">
+          <div className="absolute top-4 left-4 z-1000">
             <BaseButton icon={IconType.chevronUp} onClick={handleAscend}>
               {t("up")}
             </BaseButton>

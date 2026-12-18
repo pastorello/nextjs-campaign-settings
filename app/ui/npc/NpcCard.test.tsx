@@ -127,8 +127,7 @@ describe("NpcCard", () => {
     // takes its height from the icon.
     expect(toggleButton).toHaveClass(
       "flex",
-      "h-10",
-      "w-10",
+      "size-10",
       "items-center",
       "justify-center"
     );

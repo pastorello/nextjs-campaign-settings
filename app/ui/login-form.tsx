@@ -52,7 +52,7 @@ export default function LoginForm() {
                 placeholder={t("emailPlaceholder")}
                 required
               />
-              <AtSymbolIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-ink-muted peer-focus:text-ink" />
+              <AtSymbolIcon className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-ink-muted peer-focus:text-ink" />
             </div>
           </div>
           <div className="mt-4">
@@ -72,7 +72,7 @@ export default function LoginForm() {
                 required
                 minLength={6}
               />
-              <KeyIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-ink-muted peer-focus:text-ink" />
+              <KeyIcon className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-ink-muted peer-focus:text-ink" />
             </div>
           </div>
         </div>
@@ -84,12 +84,12 @@ export default function LoginForm() {
             disable never did. */}
         <BaseButton className="mt-4 w-full" disabled={isPending}>
           {t("submit")}{" "}
-          <ArrowRightIcon className="ml-auto h-5 w-5 text-on-accent" />
+          <ArrowRightIcon className="ml-auto size-5 text-on-accent" />
         </BaseButton>
         <div className="flex h-8 items-end space-x-1">
           {errorMessage && (
             <>
-              <ExclamationCircleIcon className="h-5 w-5 text-danger" />
+              <ExclamationCircleIcon className="size-5 text-danger" />
               <p className="text-sm text-danger">{errorMessage}</p>
             </>
           )}

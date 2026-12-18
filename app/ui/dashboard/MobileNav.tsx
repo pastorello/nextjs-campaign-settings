@@ -71,7 +71,7 @@ export default function MobileNav({
           stopped the map's own dialogs from making the page behind them
           inert (found by e2e/player-map.spec.ts). */}
       {open && (
-        <Dialog open onClose={setOpen} className="relative z-[1200]">
+        <Dialog open onClose={setOpen} className="relative z-1200">
           <div aria-hidden="true" className="fixed inset-0 bg-ink/45" />
           <DialogPanel className="fixed inset-y-0 left-0 flex w-80 max-w-[85vw] flex-col gap-3 overflow-y-auto bg-surface-sunken p-4 text-ink shadow-xl">
             <div className="flex items-center justify-between">

@@ -29,11 +29,11 @@ const Spinner = ({
   const t = useTranslations("common");
 
   return (
-    <div className="flex items-center justify-center h-full w-full min-h-100">
+    <div className="flex items-center justify-center size-full min-h-100">
       <div className={`relative ${SIZE_CLASSES[size]}`}>
         {/* Rotating bar group, animated smoothly */}
         <motion.div
-          className="absolute top-0 left-0 w-full h-full"
+          className="absolute top-0 left-0 size-full"
           animate={{ rotate: 360 }}
           transition={{
             duration: 1.5,

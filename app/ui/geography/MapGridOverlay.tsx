@@ -135,7 +135,7 @@ export default function MapGridOverlay({
   const squareMeters = metersPerSquare(scale);
 
   return (
-    <div className="absolute bottom-24 sm:bottom-8 left-4 z-[1000] rounded-lg bg-surface-raised px-3 py-2 text-sm text-ink border border-rule">
+    <div className="absolute bottom-24 sm:bottom-8 left-4 z-1000 rounded-lg bg-surface-raised px-3 py-2 text-sm text-ink border border-rule">
       <p>
         {t("squareEquals", { distance: formatMeters(squareMeters, locale) })}
       </p>

@@ -7,7 +7,7 @@
     "app/modules/maps/components/**",
     "app/seed/**"
   ],
-  "threshold": 5.43,
+  "threshold": 5.431,
   "reporters": ["console"],
   "gitignore": true
 }

@@ -76,7 +76,7 @@ function PaginationNumber({
 }) {
   const t = useTranslations("common.pagination");
   const className = clsx(
-    "flex h-10 w-10 items-center justify-center border border-rule-strong",
+    "flex size-10 items-center justify-center border border-rule-strong",
     {
       "rounded-l-md": position === "first" || position === "single",
       "rounded-r-md": position === "last" || position === "single",
@@ -113,7 +113,7 @@ function PaginationArrow({
 }) {
   const t = useTranslations("common.pagination");
   const className = clsx(
-    "flex h-10 w-10 items-center justify-center rounded-md border border-rule-strong bg-surface-raised",
+    "flex size-10 items-center justify-center rounded-md border border-rule-strong bg-surface-raised",
     {
       "pointer-events-none text-rule": isDisabled,
       "text-ink hover:bg-surface-alt": !isDisabled,

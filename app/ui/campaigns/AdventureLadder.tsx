@@ -178,9 +178,9 @@ export default function AdventureLadder({
                     key={adventure.id}
                     className="border-b border-rule even:bg-surface-alt last:border-none"
                   >
-                    <td className="px-3 py-3">{adventure.position}</td>
-                    <td className="px-3 py-3">{adventure.targetLevel}</td>
-                    <td className="px-3 py-3">
+                    <td className="p-3">{adventure.position}</td>
+                    <td className="p-3">{adventure.targetLevel}</td>
+                    <td className="p-3">
                       <Link
                         href={dashboardPath(
                           system,
@@ -191,7 +191,7 @@ export default function AdventureLadder({
                         {adventure.title}
                       </Link>
                     </td>
-                    <td className="px-3 py-3">
+                    <td className="p-3">
                       <Select
                         value={adventure.status}
                         options={statusOptions}
@@ -200,13 +200,13 @@ export default function AdventureLadder({
                         }
                       />
                     </td>
-                    <td className="px-3 py-3">
+                    <td className="p-3">
                       {t("adventure.ladder.columns.progressReadout", {
                         awarded: rowProgress.awarded,
                         total: rowProgress.total,
                       })}
                     </td>
-                    <td className="px-3 py-3">
+                    <td className="p-3">
                       <div className="flex items-center gap-2">
                         <BaseButton
                           onClick={() => void moveAdventure(index, -1)}

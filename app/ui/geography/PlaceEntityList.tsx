@@ -171,7 +171,7 @@ export default function PlaceEntityList({
                   aria-label={t("detach", { name: entity.name })}
                   className="rounded p-1 text-ink-muted hover:bg-surface-alt hover:text-danger disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <X className="size-3.5" />
                 </button>
               )}
             </li>

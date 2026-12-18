@@ -14,8 +14,8 @@ import DeityMetaField from "@/app/lib/definitions/enums/deities/DeityMetaField";
 
 interface DeityFormProps {
   formData?: Deity;
-  onCancel: () => void;
-  onSaveFinished: (page: Deity) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: Deity) => void) | undefined;
   /** The campaigns a record can be revealed to (SPEC-022 T6). */
   optionBundle?: OptionBundle | undefined;
 }

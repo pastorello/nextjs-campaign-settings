@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowDownTrayIcon } from "@heroicons/react/24/outline";
 
@@ -10,6 +11,8 @@ import PageType from "@/app/lib/definitions/types/PageType";
 import { SearchParamsInput } from "@/app/lib/data/validateParams";
 import fetchListItems from "@/app/lib/data/lists/fetchListItems";
 import fetchOptionBundle from "@/app/lib/data/options/fetchOptionBundle";
+import type OptionBundle from "@/app/lib/definitions/types/OptionBundle";
+import { EditRecordDialog } from "@/app/features/records/EditRecordDialog";
 import exportHref from "@/app/lib/utils/export/exportHref";
 
 import fetchDerivedAncestry from "@/app/lib/data/maps/fetchDerivedAncestry";
@@ -17,7 +20,6 @@ import { toDerivedPlacements } from "@/app/modules/maps/lib/utils/deriveEntityAn
 import type DerivedPlacement from "@/app/lib/definitions/interfaces/maps/DerivedPlacement";
 
 import SortableHeader from "../buttons/SortableHeader";
-import ModalButton from "../buttons/ModalButton";
 import { ResetButton } from "../buttons/ResetSearchButton";
 import EmptyState from "./EmptyState";
 import RowActionsMenu from "./RowActionsMenu";
@@ -63,7 +65,7 @@ function featureTextsOf(items: readonly ListItem[]): string[] {
   );
 }
 
-export default async function EntityList(props: {
+export default async function EntityList<T extends object>(props: {
   pageType: PageType;
   /** The route's game system: record links resolve within it (SPEC-019). */
   system: string;
@@ -73,6 +75,8 @@ export default async function EntityList(props: {
    * primo…" links to (SPEC-037 §5.6). The admin lists are a DM's only.
    */
   newItemHref?: string | undefined;
+  /** The domain's form for one row, shown in the row's edit dialog. */
+  editForm: (record: T, optionBundle: OptionBundle | undefined) => ReactNode;
 }) {
   const t = await getTranslations();
   const locale = await getLocale();
@@ -124,17 +128,16 @@ export default async function EntityList(props: {
   // the same pair.
   const renderRowActions = (item: ListItem) => (
     <>
-      <ModalButton
-        buttonLabel={t("common.table.edit")}
+      <EditRecordDialog
+        triggerLabel={t("common.table.edit")}
         ariaLabel={t("common.table.editItem", {
           name: item.name as string,
         })}
-        modalTitle={t(config.editModalTitleKey)}
-        modalContent={config.modalContent}
-        componentProps={{ formData: item }}
-        optionBundle={optionBundle}
-        buttonVariant="secondary"
-      />
+        title={t(config.editModalTitleKey)}
+      >
+        {/* A row is the domain's record; `fetchListItems` only types it by field name. */}
+        {props.editForm(item as T, optionBundle)}
+      </EditRecordDialog>
       <RowActionsMenu
         pageType={props.pageType}
         id={item.id as number}

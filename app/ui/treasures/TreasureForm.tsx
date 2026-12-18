@@ -13,8 +13,8 @@ import PageType from "@/app/lib/definitions/types/PageType";
 
 interface TreasureFormProps {
   formData?: Treasure;
-  onCancel: () => void;
-  onSaveFinished: (page: Treasure) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: Treasure) => void) | undefined;
 }
 
 export default function TreasureForm({

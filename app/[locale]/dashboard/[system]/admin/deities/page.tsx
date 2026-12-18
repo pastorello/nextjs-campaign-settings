@@ -7,6 +7,8 @@ import Pagination from "@/app/ui/components/pagination";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 
 import EntityList from "@/app/ui/components/EntityList";
+import DeityForm from "@/app/ui/deities/DeityForm";
+import type Deity from "@/app/lib/definitions/interfaces/deities/Deity";
 import PageType from "@/app/lib/definitions/types/PageType";
 import { getDeitiesCount } from "@/app/lib/data/deities/getDeitiesCount";
 import PageHeader from "@/app/ui/typography/PageHeader";
@@ -53,6 +55,9 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.Deity}
           searchParams={props.searchParams}
+          editForm={(record: Deity, optionBundle) => (
+            <DeityForm formData={record} optionBundle={optionBundle} />
+          )}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

@@ -20,8 +20,8 @@ export default function DhLootForm({
   onSaveFinished,
 }: {
   formData?: DhLoot;
-  onCancel: () => void;
-  onSaveFinished: (page: DhLoot) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: DhLoot) => void) | undefined;
 }) {
   const t = useTranslations("dhLoot.form");
   const s = useTranslations("common.form.sections");

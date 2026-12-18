@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/ui/components/pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import EntityList from "@/app/ui/components/EntityList";
+import DhSubclassForm from "@/app/ui/dhSubclasses/DhSubclassForm";
+import type DhSubclass from "@/app/lib/definitions/interfaces/daggerheart/DhSubclass";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getDhSubclassesCount } from "@/app/lib/data/dhSubclasses/getDhSubclassesCount";
@@ -54,6 +56,9 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.DhSubclass}
           searchParams={props.searchParams}
+          editForm={(record: DhSubclass, optionBundle) => (
+            <DhSubclassForm formData={record} optionBundle={optionBundle} />
+          )}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

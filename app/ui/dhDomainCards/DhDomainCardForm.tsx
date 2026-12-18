@@ -14,8 +14,8 @@ import PageType from "@/app/lib/definitions/types/PageType";
 
 interface DhDomainCardFormProps {
   formData?: DhDomainCard;
-  onCancel: () => void;
-  onSaveFinished: (page: DhDomainCard) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: DhDomainCard) => void) | undefined;
   /** Resolves the domain select — absent renders it empty. */
   optionBundle?: OptionBundle | undefined;
 }

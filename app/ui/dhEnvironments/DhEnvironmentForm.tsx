@@ -31,8 +31,8 @@ export default function DhEnvironmentForm({
   formData?: DhEnvironment;
   /** The adversaries and places it may link to (`dhAdversary`, `zone`). */
   optionBundle?: OptionBundle | undefined;
-  onCancel: () => void;
-  onSaveFinished: (page: DhEnvironment) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: DhEnvironment) => void) | undefined;
 }) {
   const t = useTranslations("dhEnvironments.form");
   const s = useTranslations("common.form.sections");

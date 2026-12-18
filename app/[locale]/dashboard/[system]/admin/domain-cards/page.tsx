@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/ui/components/pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import EntityList from "@/app/ui/components/EntityList";
+import DhDomainCardForm from "@/app/ui/dhDomainCards/DhDomainCardForm";
+import type DhDomainCard from "@/app/lib/definitions/interfaces/daggerheart/DhDomainCard";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getDhDomainCardsCount } from "@/app/lib/data/dhDomainCards/getDhDomainCardsCount";
@@ -52,6 +54,9 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.DhDomainCard}
           searchParams={props.searchParams}
+          editForm={(record: DhDomainCard, optionBundle) => (
+            <DhDomainCardForm formData={record} optionBundle={optionBundle} />
+          )}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

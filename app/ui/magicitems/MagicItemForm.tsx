@@ -14,8 +14,8 @@ import type OptionBundle from "@/app/lib/definitions/types/OptionBundle";
 
 interface MagicItemFormProps {
   formData?: MagicItem;
-  onCancel: () => void;
-  onSaveFinished: (page: MagicItem) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: MagicItem) => void) | undefined;
   /** The campaigns a record can be revealed to (SPEC-022 T6). */
   optionBundle?: OptionBundle | undefined;
 }

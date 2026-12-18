@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/ui/components/pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import EntityList from "@/app/ui/components/EntityList";
+import DhArmorForm from "@/app/ui/dhArmor/DhArmorForm";
+import type DhArmor from "@/app/lib/definitions/interfaces/daggerheart/DhArmor";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getDhArmorCount } from "@/app/lib/data/dhArmor/getDhArmorCount";
@@ -52,6 +54,7 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.DhArmor}
           searchParams={props.searchParams}
+          editForm={(record: DhArmor) => <DhArmorForm formData={record} />}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

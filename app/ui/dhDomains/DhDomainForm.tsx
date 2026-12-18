@@ -13,8 +13,8 @@ import PageType from "@/app/lib/definitions/types/PageType";
 
 interface DhDomainFormProps {
   formData?: DhDomain;
-  onCancel: () => void;
-  onSaveFinished: (page: DhDomain) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: DhDomain) => void) | undefined;
 }
 
 /** A Daggerheart domain's form (SPEC-021 T2). */

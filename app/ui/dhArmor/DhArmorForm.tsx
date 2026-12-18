@@ -20,8 +20,8 @@ export default function DhArmorForm({
   onSaveFinished,
 }: {
   formData?: DhArmor;
-  onCancel: () => void;
-  onSaveFinished: (page: DhArmor) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: DhArmor) => void) | undefined;
 }) {
   const t = useTranslations("dhArmor.form");
   const s = useTranslations("common.form.sections");

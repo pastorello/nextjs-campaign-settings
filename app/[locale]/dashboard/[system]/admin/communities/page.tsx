@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/ui/components/pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import EntityList from "@/app/ui/components/EntityList";
+import DhCommunityForm from "@/app/ui/dhCommunities/DhCommunityForm";
+import type DhCommunity from "@/app/lib/definitions/interfaces/daggerheart/DhCommunity";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getDhCommunitiesCount } from "@/app/lib/data/dhCommunities/getDhCommunitiesCount";
@@ -52,6 +54,9 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.DhCommunity}
           searchParams={props.searchParams}
+          editForm={(record: DhCommunity, optionBundle) => (
+            <DhCommunityForm formData={record} optionBundle={optionBundle} />
+          )}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

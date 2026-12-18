@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/ui/components/pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import EntityList from "@/app/ui/components/EntityList";
+import DhAncestryForm from "@/app/ui/dhAncestries/DhAncestryForm";
+import type DhAncestry from "@/app/lib/definitions/interfaces/daggerheart/DhAncestry";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getDhAncestriesCount } from "@/app/lib/data/dhAncestries/getDhAncestriesCount";
@@ -52,6 +54,9 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.DhAncestry}
           searchParams={props.searchParams}
+          editForm={(record: DhAncestry) => (
+            <DhAncestryForm formData={record} />
+          )}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

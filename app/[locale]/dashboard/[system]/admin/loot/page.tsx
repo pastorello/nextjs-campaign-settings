@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/ui/components/pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import EntityList from "@/app/ui/components/EntityList";
+import DhLootForm from "@/app/ui/dhLoot/DhLootForm";
+import type DhLoot from "@/app/lib/definitions/interfaces/daggerheart/DhLoot";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getDhLootCount } from "@/app/lib/data/dhLoot/getDhLootCount";
@@ -52,6 +54,7 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.DhLoot}
           searchParams={props.searchParams}
+          editForm={(record: DhLoot) => <DhLootForm formData={record} />}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

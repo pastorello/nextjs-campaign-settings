@@ -25,8 +25,8 @@ import DhClassFeatureList from "./DhClassFeatureList";
 interface DhClassFormProps {
   formData?: DhClass;
   optionBundle?: OptionBundle | undefined;
-  onCancel: () => void;
-  onSaveFinished: (page: DhClass) => void;
+  onCancel?: (() => void) | undefined;
+  onSaveFinished?: ((page: DhClass) => void) | undefined;
 }
 
 /** The first feature's inputs, keyed as `createDhClass` reports them. */

@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/ui/components/pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import EntityList from "@/app/ui/components/EntityList";
+import DhAdversaryForm from "@/app/ui/dhAdversaries/DhAdversaryForm";
+import type DhAdversary from "@/app/lib/definitions/interfaces/daggerheart/DhAdversary";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getDhAdversariesCount } from "@/app/lib/data/dhAdversaries/getDhAdversariesCount";
@@ -52,6 +54,9 @@ export default async function Page(props: {
           system={system}
           pageType={PageType.DhAdversary}
           searchParams={props.searchParams}
+          editForm={(record: DhAdversary) => (
+            <DhAdversaryForm formData={record} />
+          )}
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">

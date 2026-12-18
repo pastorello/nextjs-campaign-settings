@@ -1,0 +1,977 @@
+{
+  "app/[locale]/dashboard/[system]/(overview)/page.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 4
+    }
+  },
+  "app/[locale]/dashboard/[system]/admin/daggerheartAdminPages.test.tsx": {
+    "react/button-has-type": {
+      "count": 2
+    }
+  },
+  "app/[locale]/dashboard/[system]/admin/spells/new/page.test.tsx": {
+    "react/button-has-type": {
+      "count": 2
+    }
+  },
+  "app/[locale]/dashboard/[system]/admin/spells/page.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/[locale]/dashboard/[system]/adventure/[adventureId]/page.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/[locale]/dashboard/[system]/campaign/[campaignId]/calendar/page.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/[locale]/dashboard/[system]/campaign/[campaignId]/page.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/[locale]/dashboard/[system]/campaign/page.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/[locale]/dashboard/[system]/layout.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    }
+  },
+  "app/[locale]/dashboard/[system]/world/history/page.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/accounts/AccountRowActions.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/accounts/NewAccountForm.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/accounts/OwnAccountForms.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/accounts/SignUpForm.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/buttons/AssignLocationButton.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/buttons/BaseButton/index.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/buttons/ModalButton.test.tsx": {
+    "react/button-has-type": {
+      "count": 18
+    }
+  },
+  "app/ui/buttons/ModalButton.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/buttons/SelectButtonery.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/buttons/SortableHeader.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/calendar/CampaignCalendarList.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/calendar/CampaignEventForm.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/calendar/CurrentDayForm.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/calendar/DateSystemForm.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/calendar/DateSystemsPanel.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "app/ui/calendar/EventList.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/calendar/MonthGrid.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "app/ui/calendar/MoonReferenceForm.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/calendar/TodayPanel.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/calendar/TodayWeather.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    }
+  },
+  "app/ui/calendar/WorldDateInput.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/calendar/WorldHistoryEventForm.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/AdventureHeader.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/AdventureInfoForm.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/AdventureLadder.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/AdventureLadder.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 12
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/BudgetPanel.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/CampaignActions.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/CampaignForm.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/CampaignHeader.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/CampaignNotes.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/CampaignPlayers.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/CopyAdventureDialog.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/LootForm.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/LootList.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/LootList.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "app/ui/campaigns/NewCampaignButton.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/PlayerDiary.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/SceneCreatureForm.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/SceneCreatureList.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/SceneCreatureList.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "app/ui/campaigns/SceneForm.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/SceneList.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/SceneList.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "app/ui/campaigns/SessionNoteForm.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/campaigns/SessionNoteList.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "app/ui/components/ActionsMenu.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    },
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 1
+    }
+  },
+  "app/ui/components/AssignLocationModal.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/components/DeleteRecordDialog.test.tsx": {
+    "react/button-has-type": {
+      "count": 2
+    }
+  },
+  "app/ui/components/DeleteRecordDialog.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/components/EntityLibrary.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/components/EntityList.test.tsx": {
+    "react/button-has-type": {
+      "count": 3
+    }
+  },
+  "app/ui/components/EntityList.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 4
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/components/LibraryRow.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 4
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/components/Modal.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 1
+    }
+  },
+  "app/ui/components/RecordDisplayImage.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    }
+  },
+  "app/ui/components/RecordThumbnail.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    }
+  },
+  "app/ui/components/Spinner.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 4
+    }
+  },
+  "app/ui/components/cardImages.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/components/pagination.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 4
+    }
+  },
+  "app/ui/containers/AdminListHeader.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/containers/Card.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    }
+  },
+  "app/ui/containers/DataCard.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/containers/ListPage.test.tsx": {
+    "react/button-has-type": {
+      "count": 2
+    }
+  },
+  "app/ui/daggerheart/InlineOrderedList.test.tsx": {
+    "react/button-has-type": {
+      "count": 2
+    }
+  },
+  "app/ui/daggerheart/InlineOrderedList.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/daggerheart/StatBlockFeatureForm.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/daggerheart/StatBlockFeatureLine.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/dashboard/AccountMenu.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 1
+    }
+  },
+  "app/ui/dashboard/CampaignSelector.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/dashboard/DashboardHeader.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    }
+  },
+  "app/ui/dashboard/HeaderSections.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/dashboard/HeaderSelect.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 1
+    }
+  },
+  "app/ui/dashboard/LocaleSwitcher.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/dashboard/MobileNav.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/dashboard/NextSessionCard.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/dashboard/SectionItems.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/dashboard/SignOutButton.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/dashboard/SystemSwitcher.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/dashboard/cards.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    }
+  },
+  "app/ui/deities/DeityCard.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/deities/DeityCard.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/dhAdversaries/DhAdversaryRowLists.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/dhAdversaries/DhAdversaryStatBlock.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/dhClasses/DhClassFeatureList.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/dhClasses/DhClassFeatureList.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/dhClasses/DhClassForm.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/dhClasses/DhClassPageView.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/dhClasses/DhFeatureForm.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/dhDomains/DhDomainHeader.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    }
+  },
+  "app/ui/dhEnvironments/DhEnvironmentFeatureList.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/dhEnvironments/DhEnvironmentStatBlock.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/dhSubclasses/DhSubclassFeatureList.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/dhSubclasses/DhSubclassFeatureList.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "app/ui/forms/EntityForm.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/forms/FormSection.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    }
+  },
+  "app/ui/forms/inputs/FileDropZone.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/forms/inputs/ImageInput.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/forms/inputs/InputComponent.tsx": {
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "app/ui/forms/inputs/RichTextInput.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/forms/inputs/Select/index.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/forms/inputs/TextareaInput.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/forms/inputs/richText/RecordLinkPicker.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/forms/inputs/richText/RichTextToolbar.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    },
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/AttachEntityButton.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/AttachEntityButton.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/GeographyExplorer.stories.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/GeographyExplorer.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/MapGridConfigPanel.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/MapGridOverlay.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/MapGridToggle.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 4
+    },
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/MapMeasureTool.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/MapOptionsButton.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 4
+    },
+    "react/button-has-type": {
+      "count": 5
+    }
+  },
+  "app/ui/geography/MapPlaceList.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 6
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/MapUploadControl.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/OutlineEditBar.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/PlaceEntityList.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/PlaceMapLink.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    }
+  },
+  "app/ui/geography/PlacePopover.test.tsx": {
+    "react/button-has-type": {
+      "count": 5
+    }
+  },
+  "app/ui/geography/PlacePopover.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 3
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/PlaceRevealDialog.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/RemovalOutcomeChoices.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    }
+  },
+  "app/ui/geography/RemoveLandmarkDialog.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/RemovePlaceDialog.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/WorldMap.stories.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/WorldMap.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 5
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/geography/ZoneEditPanel.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/import/ImportSettingForm.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/login-form.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 8
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/npc/NpcCard.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/ui/npc/NpcCard.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/pins/PinToggle.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    },
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 4
+    }
+  },
+  "app/ui/pins/PinnedRowControls.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    },
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    }
+  },
+  "app/ui/pins/PinsProvider.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/ui/pins/QuickReferenceDrawer.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 6
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/search.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    }
+  },
+  "app/ui/search/CrossEntitySearchResults.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "app/ui/skeletons.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 8
+    }
+  },
+  "app/ui/spells/SpellCard.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/ui/typography/PageHeader.tsx": {
+    "better-tailwindcss/enforce-canonical-classes": {
+      "count": 2
+    }
+  }
+}

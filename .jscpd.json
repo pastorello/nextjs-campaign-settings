@@ -1,0 +1,13 @@
+{
+  "path": ["app"],
+  "pattern": "**/*.{ts,tsx}",
+  "ignore": [
+    "**/*.test.*",
+    "**/*.stories.*",
+    "app/modules/maps/components/**",
+    "app/seed/**"
+  ],
+  "threshold": 5.43,
+  "reporters": ["console"],
+  "gitignore": true
+}

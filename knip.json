@@ -1,0 +1,7 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "project": ["app/ui/**/*.{ts,tsx}"],
+  "ignore": [".storybook/**"],
+  "ignoreDependencies": [".*"],
+  "playwright": false
+}

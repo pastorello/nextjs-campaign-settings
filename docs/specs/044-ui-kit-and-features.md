@@ -98,7 +98,7 @@ The folder mapping, the kit choices and the glossary are in [ADR-0030](../adr/00
 One PR each, merged before the next starts (AGENT_WORKFLOW).
 
 - [ ] **T0** — This spec, ADR-0030, CLAUDE.md rule 4 and "Where things live", ARCHITECTURE §4.
-- [ ] **T1** — Lint tooling at warn with a ratchet baseline: `eslint-plugin-better-tailwindcss`, stricter `jsx-a11y`, `react/button-has-type`, layer `no-restricted-imports`, `max-lines` 150/80, boolean naming, `jscpd`, `knip`.
+- [x] **T1** — Lint tooling as a ratchet: `eslint-plugin-better-tailwindcss` (canonical and known classes), stricter `jsx-a11y`, `react/button-has-type`, a `summary`-as-popup ban, `no-restricted-imports` for `app/components/`, `max-lines` 150/80, boolean naming — all errors, with today's violations in ESLint's bulk-suppressions file `eslint-suppressions.json` (a fix must `pnpm lint:prune`; an unused suppression fails). `jscpd` at 5.43% duplicated lines and `knip --max-issues 10` on `app/ui`, both in CI's static job. The feature-to-feature import ban lands with T21, when `app/features/` exists.
 - [ ] **T2** — Canonical classes: `--fix` of class names only.
 - [ ] **T3** — `import "server-only"` in every Prisma module that is not a `"use server"` module.
 - [ ] **T4** — Characterisation tests for `BaseButton`, `Modal`, `TextInput`, `Select`, `PageForm`, `AccountMenu`.

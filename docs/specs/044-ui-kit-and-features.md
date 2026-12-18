@@ -110,7 +110,10 @@ One PR each, merged before the next starts (AGENT_WORKFLOW).
 - [x] **T9** — Remove `BaseButton`, `ButtonState`, `getCSSClasses` (and `ButtonVariant`, now the kit's union type). `IconType` and `ButtonSize` stay in `buttons/BaseButton/` because the hand-drawn `Icon` still reads them; T17 removes them with it.
 - [x] **T10** — `overlays/Dialog` on `<dialog>` (D2): `showModal()` while mounted, `closedby="any"` for Esc and a click outside (both arrive as `cancel`), focus back to the opener on unmount, content-sized up to 25 rem (`sm`) or 56.25 rem (`md`). `Modal` keeps its API as an adapter over it until its call sites move. jsdom has no `showModal()`, so `vitest.setup.ts` stands in for it; jsdom also does not make the page inert behind the dialog, so a test looks its controls up inside the dialog.
 - [x] **T11** — Remove `ModalButton`'s switch: `EditRecordDialog` takes the form as children.
-- [ ] **T12** — `forms/Field` and the controls (D1, D7, D8); per-type resolvers.
+- [ ] **T12** — `forms/Field` and the controls (D1, D7, D8); per-type resolvers. Split in three PRs:
+  - [x] **T12a** — `components/forms/Field` and `components/forms/TextInput`; the registry's text control is an adapter over them, submits under its field's name and id (D1), and carries its own error as `aria-invalid` + description (D8 for text). `EntityForm` hands each field its resolved error.
+  - [ ] **T12b** — Native `forms/Select` for single choice (D7); the Listbox stays for multiple selection and groups.
+  - [ ] **T12c** — Textarea, checkbox, rich text and image inside `Field` (D8 for the rest); one resolver per control type out of `InputComponent`.
 - [ ] **T13** — `FormActions` and `ConfirmDeleteForm` replace `PageForm`; one `FormErrorSummary`.
 - [ ] **T14** — One `NewRecordPage` for the 18 create pages; "Annulla" becomes a link (D11).
 - [ ] **T15** — `labels/Tag` with `tone`, `typography/Eyebrow`, the `focus-ring` utility.

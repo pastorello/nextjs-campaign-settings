@@ -2,7 +2,6 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import TextInput from "./TextInput";
-import IconType from "../../buttons/BaseButton/IconType";
 
 describe("TextInput", () => {
   it("renders the current value", () => {
@@ -36,16 +35,6 @@ describe("TextInput", () => {
     expect(screen.getByPlaceholderText("Cerca...")).toBeInTheDocument();
   });
 
-  it("renders an icon only when one is given", () => {
-    const { container, rerender } = render(
-      <TextInput value="" onChange={vi.fn()} />
-    );
-    expect(container.querySelector("svg")).not.toBeInTheDocument();
-
-    rerender(<TextInput value="" onChange={vi.fn()} icon={IconType.search} />);
-    expect(container.querySelector("svg")).toBeInTheDocument();
-  });
-
   it("is a plain text field unless told otherwise", () => {
     render(<TextInput value="" onChange={() => {}} label="Name" />);
 
@@ -70,23 +59,45 @@ describe("TextInput", () => {
   });
 });
 
-// SPEC-044 T4: what TextInput does today, pinned before `forms/Field` and
-// `forms/TextInput` replace it (T12). D1 and D8 are the defects T12 fixes.
+// SPEC-044 T4 pinned TextInput before `forms/Field` and `forms/TextInput`
+// replaced it; T12 fixed D1 and D8.
 describe("TextInput — characterisation (SPEC-044 T4)", () => {
   it("is named by its visible label", () => {
     render(<TextInput value="" label="Name" onChange={vi.fn()} />);
     expect(screen.getByRole("textbox", { name: "Name" })).toBeInTheDocument();
   });
 
-  it('D1: always submits under name="label"', () => {
-    render(<TextInput value="" label="Name" onChange={vi.fn()} />);
-    expect(screen.getByRole("textbox")).toHaveAttribute("name", "label");
+  it("D1: submits under the name and id it is given", () => {
+    render(
+      <TextInput
+        value=""
+        label="Name"
+        name="castingTime"
+        id="castingTime"
+        onChange={vi.fn()}
+      />
+    );
+    const input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("name", "castingTime");
+    expect(input).toHaveAttribute("id", "castingTime");
   });
 
-  it("D8: has no aria-invalid and no description to carry an error", () => {
-    render(<TextInput value="" label="Name" onChange={vi.fn()} />);
-    const input = screen.getByRole("textbox");
-    expect(input).not.toHaveAttribute("aria-invalid");
-    expect(input).not.toHaveAttribute("aria-describedby");
+  it("D8: is invalid and described by its own error", () => {
+    const { rerender } = render(
+      <TextInput value="" label="Name" onChange={vi.fn()} />
+    );
+    expect(screen.getByRole("textbox")).not.toHaveAttribute("aria-invalid");
+
+    rerender(
+      <TextInput
+        value=""
+        label="Name"
+        error="Obbligatorio"
+        onChange={vi.fn()}
+      />
+    );
+    const input = screen.getByRole("textbox", { name: "Name" });
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAccessibleDescription("Obbligatorio");
   });
 });

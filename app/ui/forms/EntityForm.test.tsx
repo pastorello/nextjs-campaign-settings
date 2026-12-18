@@ -238,4 +238,30 @@ describe("EntityForm", () => {
     await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
     expect(onSaveFinished).not.toHaveBeenCalled();
   });
+
+  it("D8: marks the refused field invalid, described by its own error", async () => {
+    render(
+      <EntityForm<StubSpell>
+        pageType={PageType.Spell}
+        mutations={{
+          create: () =>
+            Promise.resolve({
+              ok: false,
+              errors: { name: [{ key: "invalidType" }] },
+            }),
+          update: vi.fn(),
+        }}
+        copy={copy}
+        disableUntilEdited={false}
+      >
+        {(field) => <div>{field("name")}</div>}
+      </EntityForm>
+    );
+
+    fireEvent.click(screen.getByText("Create"));
+
+    const input = screen.getByRole("textbox");
+    await waitFor(() => expect(input).toHaveAttribute("aria-invalid", "true"));
+    expect(input).toHaveAccessibleDescription("common.fieldErrors.invalidType");
+  });
 });

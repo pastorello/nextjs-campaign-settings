@@ -16,4 +16,6 @@ import FormField from "./FormField";
 export default interface ControlProps extends FormField {
   name: string;
   id: string;
+  /** The field's own validation message; text controls show it (SPEC-044 T12). */
+  error?: string | undefined;
 }

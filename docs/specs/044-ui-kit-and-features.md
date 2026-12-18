@@ -114,7 +114,7 @@ One PR each, merged before the next starts (AGENT_WORKFLOW).
   - [x] **T12a** — `components/forms/Field` and `components/forms/TextInput`; the registry's text control is an adapter over them, submits under its field's name and id (D1), and carries its own error as `aria-invalid` + description (D8 for text). `EntityForm` hands each field its resolved error.
   - [x] **T12b** — Native `components/forms/Select` for single choice (D7); the Listbox stays for multiple selection and groups, and shows the placeholder when empty too. Selects that had no name now carry one (the table header filters, the adventure ladder's status).
   - [x] **T12c** — `forms/TextArea` and `forms/Checkbox` (native `input type="checkbox"`, label beside it) in the kit; the registry's textarea, checkbox, rich text and image controls take `name`/`id`/`error` and mark themselves invalid, described by the error (D8 for the rest). The rich-text editor is a `contenteditable`, so it keeps its own `aria-labelledby` label instead of `Field`.
-  - [ ] **T12d** — One resolver per control type out of `InputComponent` (split from T12c, 2026-12-18, to keep each PR one concern).
+  - [x] **T12d** — One resolver per control type out of `InputComponent` (split from T12c, 2026-12-18, to keep each PR one concern): `app/ui/forms/inputs/controlResolvers/`, one `Record<ControlType, ControlResolver>`.
 - [ ] **T13** — `FormActions` and `ConfirmDeleteForm` replace `PageForm`; one `FormErrorSummary`.
 - [ ] **T14** — One `NewRecordPage` for the 18 create pages; "Annulla" becomes a link (D11).
 - [ ] **T15** — `labels/Tag` with `tone`, `typography/Eyebrow`, the `focus-ring` utility.

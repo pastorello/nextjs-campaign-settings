@@ -15,7 +15,7 @@ import UserRole, { USER_ROLES } from "@/app/lib/definitions/UserRole";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors";
 import { useRouter } from "@/i18n/navigation";
-import ActionsMenu from "@/app/ui/components/ActionsMenu";
+import ActionsMenu from "@/app/components/overlays/ActionsMenu";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import { Dialog } from "@/app/components/overlays/Dialog";
 import Select from "@/app/ui/forms/inputs/Select";

@@ -9,7 +9,7 @@ import assignNpcLocation from "@/app/lib/data/npc/assignLocation";
 import assignDeityLocation from "@/app/lib/data/deities/assignLocation";
 import type DerivedPlacement from "@/app/lib/definitions/interfaces/maps/DerivedPlacement";
 import { useReadOnlyView } from "@/app/ui/dashboard/ReadOnlyView";
-import ActionsMenu from "./ActionsMenu";
+import ActionsMenu from "@/app/components/overlays/ActionsMenu";
 import AssignLocationModal from "./AssignLocationModal";
 import DeleteRecordDialog from "./DeleteRecordDialog";
 

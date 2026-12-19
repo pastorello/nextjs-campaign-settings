@@ -310,7 +310,7 @@
       "count": 2
     }
   },
-  "app/ui/components/ActionsMenu.tsx": {
+  "app/components/overlays/ActionsMenu/index.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 2
     }

@@ -1,4 +1,4 @@
-import LoginForm from "@/app/ui/login-form";
+import LoginForm from "@/app/features/auth/LoginForm";
 import { Suspense } from "react";
 import { Metadata } from "next";
 import AuthBrandPanel from "@/app/features/accounts/AuthBrandPanel";

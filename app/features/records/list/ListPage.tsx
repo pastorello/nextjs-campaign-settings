@@ -6,7 +6,7 @@ import Pagination from "@/app/components/navigation/Pagination";
 import Search from "@/app/features/records/filters/search";
 import { ItemCount } from "@/app/lib/data/getItemsCount";
 import PageHeader from "@/app/components/typography/PageHeader";
-import EditToggle from "@/app/ui/dashboard/EditToggle";
+import EditToggle from "@/app/features/app-shell/EditToggle";
 import EmptyState from "@/app/components/feedback/EmptyState";
 import { ButtonLink } from "@/app/components/buttons/ButtonLink";
 

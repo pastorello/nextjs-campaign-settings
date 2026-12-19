@@ -3,15 +3,15 @@ import { MotionGlobalConfig } from "framer-motion";
 import { NextIntlClientProvider } from "next-intl";
 
 import Toaster from "@/app/components/feedback/Toaster";
-import { ReadOnlyViewProvider } from "../app/ui/dashboard/ReadOnlyView";
-import { displayFont, textFont } from "../app/ui/fonts";
+import { ReadOnlyViewProvider } from "@/app/features/app-shell/ReadOnlyView";
+import { displayFont, textFont } from "@/app/styles/fonts";
 import {
   STORY_TIME_ZONE,
   setStoryLocale,
   storyMessages,
 } from "./mocks/nextIntlServer";
 
-import "../app/ui/global.css";
+import "@/app/styles/global.css";
 import { dashboardPath } from "../i18n/dashboardPath";
 
 // Under `pnpm test:storybook` (Vite's "test" mode) every framer-motion

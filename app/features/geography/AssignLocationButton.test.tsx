@@ -36,7 +36,7 @@ vi.mock("@/app/features/geography/AssignLocationModal", () => ({
 }));
 
 import AssignLocationButton from "./AssignLocationButton";
-import { ReadOnlyViewProvider } from "@/app/ui/dashboard/ReadOnlyView";
+import { ReadOnlyViewProvider } from "@/app/features/app-shell/ReadOnlyView";
 import PageType from "@/app/lib/definitions/types/PageType";
 
 describe("AssignLocationButton", () => {

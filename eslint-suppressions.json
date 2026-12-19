@@ -652,32 +652,32 @@
       "count": 2
     }
   },
-  "app/ui/dashboard/AccountMenu.tsx": {
+  "app/features/app-shell/AccountMenu.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
-  "app/ui/dashboard/CampaignSelector.tsx": {
+  "app/features/app-shell/CampaignSelector.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
-  "app/ui/dashboard/HeaderSections.tsx": {
+  "app/features/app-shell/HeaderSections.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
-  "app/ui/dashboard/HeaderSelect.tsx": {
+  "app/features/app-shell/HeaderSelect.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
-  "app/ui/dashboard/LocaleSwitcher.tsx": {
+  "app/features/app-shell/LocaleSwitcher.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
-  "app/ui/dashboard/MobileNav.tsx": {
+  "app/features/app-shell/MobileNav.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     },
@@ -685,22 +685,22 @@
       "count": 1
     }
   },
-  "app/ui/dashboard/NextSessionCard.tsx": {
+  "app/features/dashboard/NextSessionCard.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
   },
-  "app/ui/dashboard/SectionItems.tsx": {
+  "app/features/app-shell/SectionItems.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
-  "app/ui/dashboard/SignOutButton.tsx": {
+  "app/features/app-shell/SignOutButton.tsx": {
     "react/button-has-type": {
       "count": 1
     }
   },
-  "app/ui/dashboard/SystemSwitcher.tsx": {
+  "app/features/app-shell/SystemSwitcher.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     }
@@ -713,7 +713,7 @@
       "count": 1
     }
   },
-  "app/ui/login-form.tsx": {
+  "app/features/auth/LoginForm.tsx": {
     "max-lines-per-function": {
       "count": 1
     }

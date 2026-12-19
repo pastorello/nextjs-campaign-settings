@@ -181,7 +181,7 @@ export default tseslint.config(
     ignores: [VENDORED_MAP_PRIMITIVES, "app/modules/maps/components/map/**"],
     plugins: { "better-tailwindcss": betterTailwind },
     settings: {
-      "better-tailwindcss": { entryPoint: "app/ui/global.css" },
+      "better-tailwindcss": { entryPoint: "app/styles/global.css" },
     },
     rules: {
       "better-tailwindcss/enforce-canonical-classes": "error",

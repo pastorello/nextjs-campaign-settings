@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, mocked, waitFor } from "storybook/test";
 
 import { authenticate } from "@/app/lib/actions/authenticate";
-import LoginForm from "./login-form";
+import LoginForm from "./LoginForm";
 import { dashboardPath } from "@/i18n/dashboardPath";
 
 /**

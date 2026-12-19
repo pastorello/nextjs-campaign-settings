@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { displayFont } from "@/app/ui/fonts";
+import { displayFont } from "@/app/styles/fonts";
 import clsx from "clsx";
 
 export default async function CampaignSettingsLogo(props: {

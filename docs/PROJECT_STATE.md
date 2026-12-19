@@ -115,7 +115,7 @@ pipelines.
 
 **The look and the navigation (SPEC-035, SPEC-037) shipped 2026-12-09 and
 2026-12-11.** [SPEC-035](./specs/035-design-system.md) is the "Pergamena e
-inchiostro" design system: semantic colour tokens declared in `app/ui/global.css`'s
+inchiostro" design system: semantic colour tokens declared in `app/styles/global.css`'s
 `@theme` ([ADR-0022](./adr/0022-semantic-colour-tokens-in-theme.md)) — parchment
 ground, ink, a rubric-red accent — with Cinzel for display and EB Garamond for
 text, loaded through `next/font`. The app is light-only. Components use the

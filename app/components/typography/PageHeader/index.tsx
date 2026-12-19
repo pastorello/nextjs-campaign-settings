@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import clsx from "clsx";
 
-import { displayFont } from "@/app/ui/fonts";
+import { displayFont } from "@/app/styles/fonts";
 import Ornament from "@/app/components/typography/Ornament";
 
 /**

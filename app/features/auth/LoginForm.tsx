@@ -6,7 +6,7 @@ import {
   CircleAlertIcon,
   KeyRoundIcon,
 } from "lucide-react";
-import { displayFont } from "@/app/ui/fonts";
+import { displayFont } from "@/app/styles/fonts";
 import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { authenticate } from "@/app/lib/actions/authenticate";

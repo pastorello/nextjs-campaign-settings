@@ -152,7 +152,7 @@ Playwright's browser, the same one E2E uses:
 ```bash
 pnpm exec playwright install chromium   # once, and again after a Playwright bump
 pnpm test:storybook                      # every story
-pnpm test:storybook app/ui/buttons       # just the stories you touched
+pnpm test:storybook app/components/buttons      # just the stories you touched
 ```
 
 `pnpm storybook` serves the catalogue on port 6006; its _Testing_ widget runs the same tests from

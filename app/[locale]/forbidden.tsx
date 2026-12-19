@@ -1,7 +1,7 @@
 import { BanIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-import SignOutButton from "@/app/ui/dashboard/SignOutButton";
+import SignOutButton from "@/app/features/app-shell/SignOutButton";
 
 /**
  * What `forbidden()` renders, with a 403 (SPEC-022): a signed-in account

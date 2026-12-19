@@ -86,7 +86,7 @@ app/lib/config/pagesConfig.ts           Record<PageType, MetaConfigKey[]>
 | Consumer               | File                                                                      | What it uses                                                     |
 | ---------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | Form rendering         | `app/features/records/forms/EntityForm.tsx` → `inputs/InputComponent.tsx` | `controlType`, `label`, `placeholder`, `defaultValue`, `options` |
-| Value display          | `app/ui/components/ItemMeta.tsx`, `XxxCard.tsx`                           | `getDatum`                                                       |
+| Value display          | `app/components/data-display/ItemMeta/`, `XxxCard.tsx`                    | `getDatum`                                                       |
 | List columns & sorting | `app/features/records/list/EntityList.tsx`, `SortableHeader.tsx`          | `label`, `metaField`, `options`/`optionTable`, via `listConfig`  |
 | Filtering              | `app/lib/hooks/useFilterController.ts`                                    | `fieldType`, `options`                                           |
 | Query building         | `app/lib/data/getQuery.ts`                                                | `fieldType` → `hasSome` for arrays, equality otherwise           |
@@ -173,22 +173,22 @@ The list is declared once in `app/lib/config/queryFields.ts` and read by both. A
 ## 4. Presentation layer
 
 ```
-app/ui/
-├── containers/ListPage.tsx      generic list page shell
-├── forms/
-│   ├── EntityForm.tsx           generic form shell (state, submit, errors, buttons)
-│   └── inputs/                  TextInput, TextareaInput, RichTextInput (+ richText/), CheckboxInput, Select
-├── components/                  Modal, Spinner, pagination, Icon, ItemMeta,
-│                                EntityList, EntityLibrary
-├── containers/                  Card, ListPage, FilterBar; DetailLayout + DataCard +
-│                                OnThisPage (record side column), TabNav (SPEC-037 T5)
-├── buttons/BaseButton/          IconType, ButtonSize only (the button moved to app/components/buttons, SPEC-044 T9)
-├── <domain>/                    XxxCard + the form's field layout  (×4 domains)
-└── dashboard/                   DashboardHeader + navSections (SPEC-037), cards,
-                                 NextSessionCard (overview, SPEC-037 T5)
+app/components/<family>/<Name>/   domain-free kit: buttons, forms (Field, TextInput, Select, …),
+                                  cards, labels, images, icons, feedback, overlays (Dialog,
+                                  DisclosureMenu, ActionsMenu), navigation, layout, data-display,
+                                  typography — one folder per component, story and test beside it
+app/features/records/             the metadata-driven machinery: list/ (EntityList, EntityLibrary,
+                                  ListPage, LibraryRow), filters/, dialogs/, forms/ (EntityForm,
+                                  inputs/, controlResolvers), EditRecordDialog, NewRecordPage
+app/features/<domain>/            XxxCard + the form's field layout, and a domain's bespoke pages
+                                  (campaigns, calendar, geography, daggerheart/<domain>, …)
+app/features/app-shell/           DashboardHeader + navSections (SPEC-037), switchers, account menu
+app/features/dashboard/           overview cards, NextSessionCard, RecentlyUpdated
+app/features/auth/                LoginForm
+app/styles/                       global.css (@theme tokens, @utility), fonts.ts, Foundations story
 ```
 
-**Target layout (2026-12-18, [ADR-0030](./adr/0030-components-by-family-features-by-domain.md), [SPEC-044](./specs/044-ui-kit-and-features.md)).** The tree above is being split: domain-free pieces move to `app/components/<family>/<Component>/` (`buttons`, `forms`, `cards`, `labels`, `images`, `icons`, `feedback`, `overlays`, `navigation`, `layout`, `data-display`, `typography`), everything that knows a domain to `app/features/<domain>/`, the header and navigation to `app/features/app-shell/`, and `EntityList`/`EntityLibrary`/`EntityForm` with the metadata-driven inputs to `app/features/records/`. Lint forbids `components/` from importing `features/` or server code. Until SPEC-044 closes, both trees exist.
+**Layout since SPEC-044 ([ADR-0030](./adr/0030-components-by-family-features-by-domain.md)).** `app/ui/` is gone (T22). Lint forbids `components/` from importing `features/` or server code.
 
 ### ✅ Closed: the per-domain quartets were ~80% duplicated (TD-09)
 

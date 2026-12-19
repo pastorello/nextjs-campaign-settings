@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next-intl/server", () => ({
   getTranslations: () => Promise.resolve((key: string) => key),
 }));
-vi.mock("@/app/ui/dashboard/SignOutButton", () => ({
+vi.mock("@/app/features/app-shell/SignOutButton", () => ({
   default: () => <button type="submit">signOut</button>,
 }));
 

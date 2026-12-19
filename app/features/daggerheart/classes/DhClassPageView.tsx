@@ -8,7 +8,7 @@ import renderRichText from "@/app/lib/utils/data/renderRichText";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link } from "@/i18n/navigation";
-import { displayFont } from "@/app/ui/fonts";
+import { displayFont } from "@/app/styles/fonts";
 import PageHeader from "@/app/components/typography/PageHeader";
 import AlsoKnownAs from "@/app/features/records/list/AlsoKnownAs";
 import { splitSearchAliases } from "@/app/lib/utils/validators/searchAliasesValidator";

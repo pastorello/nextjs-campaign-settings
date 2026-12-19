@@ -7,7 +7,7 @@ import {
   UsersIcon,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { displayFont } from "@/app/ui/fonts";
+import { displayFont } from "@/app/styles/fonts";
 import { Link } from "@/i18n/navigation";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import type GameSystem from "@/app/lib/definitions/GameSystem";

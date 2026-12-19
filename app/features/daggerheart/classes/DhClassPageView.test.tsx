@@ -15,7 +15,7 @@ vi.mock("@/i18n/navigation", () => ({
     <a href={href}>{children}</a>
   ),
 }));
-vi.mock("@/app/ui/fonts", () => ({ displayFont: { className: "" } }));
+vi.mock("@/app/styles/fonts", () => ({ displayFont: { className: "" } }));
 
 import DhClassPageView from "./DhClassPageView";
 

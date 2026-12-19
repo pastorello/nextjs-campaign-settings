@@ -7,6 +7,7 @@ import { textSizeRule } from "./eslint/textSizeFloor.mjs";
 import { TEXT_SIZE_ALLOW_LIST } from "./eslint/textSizeAllowList.mjs";
 import storybook from "eslint-plugin-storybook";
 import betterTailwind from "eslint-plugin-better-tailwindcss";
+import { featureImportBan } from "./eslint/featureImportBan.mjs";
 import { summaryPopupRule } from "./eslint/summaryPopupRule.mjs";
 
 const CLASS_RULE_FILES = ["app/**/*.{ts,tsx}", ".storybook/**/*.{ts,tsx}"];
@@ -258,6 +259,8 @@ export default tseslint.config(
       ],
     },
   },
+
+  ...featureImportBan,
 
   // CSF rules for `*.stories.tsx` and `.storybook/main.ts` (ADR-0021): a story
   // file must default-export its meta, export only stories, and use only

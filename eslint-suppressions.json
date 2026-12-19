@@ -347,14 +347,6 @@
       "count": 1
     }
   },
-  "app/features/geography/PlacePopover.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/features/geography/PlaceRevealDialog.tsx": {
     "max-lines-per-function": {
       "count": 1

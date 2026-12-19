@@ -52,7 +52,6 @@ pnpm dev                # dev server (Turbopack)
 pnpm build              # production build
 pnpm typecheck          # next typegen && tsc on tsconfig.typecheck.json — MUST pass
 pnpm lint               # eslint .              — MUST pass
-pnpm lint:prune         # drop suppressions a fix made obsolete (SPEC-044 ratchet)
 pnpm check:dupes        # jscpd duplicated-line threshold   — MUST pass
 pnpm check:unused       # knip on the UI, max-issues ratchet — MUST pass
 pnpm test               # vitest run --project unit       — MUST pass

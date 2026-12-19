@@ -171,12 +171,8 @@ export default tseslint.config(
     },
   },
 
-  // SPEC-044 T1: the UI rules (R2–R7, layer boundaries, size). Every rule here
-  // is an error, and today's violations are listed in
-  // `eslint-suppressions.json` (ESLint's bulk suppressions). That file is the
-  // ratchet: a new violation fails, and so does a suppression that no longer
-  // matches anything, so each fix must prune it
-  // (`pnpm lint:prune`) and the count only goes down. SPEC-044 T23 deletes it.
+  // SPEC-044: the UI rules (R2–R7, layer boundaries, size), all errors. They
+  // shipped with a bulk-suppressions baseline that T23e deleted once empty.
   {
     files: ["app/**/*.{ts,tsx}"],
     ignores: [VENDORED_MAP_PRIMITIVES, "app/modules/maps/components/map/**"],

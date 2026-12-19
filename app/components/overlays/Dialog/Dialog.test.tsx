@@ -60,4 +60,16 @@ describe("Dialog", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(opener).toHaveFocus();
   });
+
+  it("D2: paints one backdrop and sizes the panel itself", () => {
+    render(
+      <Dialog title="Delete spell" size="sm" onClose={vi.fn()}>
+        body
+      </Dialog>
+    );
+    const dialog = screen.getByRole("dialog");
+    expect(dialog.className).toContain("backdrop:");
+    expect(dialog.className).toContain("max-w-[min(25rem");
+    expect(document.body.querySelectorAll(".fixed.inset-0")).toHaveLength(0);
+  });
 });

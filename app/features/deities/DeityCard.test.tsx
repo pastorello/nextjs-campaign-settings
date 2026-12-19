@@ -34,7 +34,7 @@ vi.mock(
   () =>
     ({
       default: (props: { currentLocationLabel: string }) => (
-        <button data-testid="assign-location-trigger">
+        <button type="button" data-testid="assign-location-trigger">
           {props.currentLocationLabel}
         </button>
       ),

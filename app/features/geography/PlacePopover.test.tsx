@@ -97,7 +97,9 @@ vi.mock("@/app/features/geography/AttachEntityButton", () => ({
   }) => {
     attachEntityProps({ zoneId, poiId: poiId ?? null, isOpen });
     return isOpen ? (
-      <button onClick={() => onAttached?.()}>simulate-attach</button>
+      <button type="button" onClick={() => onAttached?.()}>
+        simulate-attach
+      </button>
     ) : null;
   },
 }));
@@ -137,8 +139,12 @@ vi.mock("@/app/features/geography/RemovePlaceDialog", () => ({
     });
     return isOpen ? (
       <>
-        <button onClick={() => onUnplace?.()}>simulate-unplace</button>
-        <button onClick={() => onDeleted()}>simulate-delete</button>
+        <button type="button" onClick={() => onUnplace?.()}>
+          simulate-unplace
+        </button>
+        <button type="button" onClick={() => onDeleted()}>
+          simulate-delete
+        </button>
       </>
     ) : null;
   },
@@ -166,8 +172,12 @@ vi.mock("@/app/features/geography/RemoveLandmarkDialog", () => ({
     removeLandmarkProps({ landmarkId, landmarkTitle, parentTitle, isOpen });
     return isOpen ? (
       <>
-        <button onClick={onUnplace}>simulate-landmark-unplace</button>
-        <button onClick={onDelete}>simulate-landmark-delete</button>
+        <button type="button" onClick={onUnplace}>
+          simulate-landmark-unplace
+        </button>
+        <button type="button" onClick={onDelete}>
+          simulate-landmark-delete
+        </button>
       </>
     ) : null;
   },

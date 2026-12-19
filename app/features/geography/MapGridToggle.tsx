@@ -38,6 +38,7 @@ export default function MapGridToggle({
 
   return (
     <button
+      type="button"
       onClick={() => (isConfigured ? onToggle() : onConfigure())}
       aria-pressed={isVisible}
       title={label}

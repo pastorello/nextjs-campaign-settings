@@ -13,7 +13,7 @@ vi.mock("@/app/features/records/filters/search", () => ({
   ),
 }));
 vi.mock("@/app/features/records/filters/ResetSearchButton", () => ({
-  ResetButton: () => <button>reset</button>,
+  ResetButton: () => <button type="button">reset</button>,
 }));
 
 import AdminListHeader from "./AdminListHeader";

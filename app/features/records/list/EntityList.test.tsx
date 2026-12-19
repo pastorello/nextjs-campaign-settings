@@ -71,7 +71,7 @@ vi.mock("./RowActionsMenu", () => ({
     exportHref: string;
     placement?: { current?: { place: string }; unknownLabel: string };
   }) => (
-    <button data-export={exportHref}>
+    <button type="button" data-export={exportHref}>
       menu-{name}
       {placement &&
         ` place:${placement.current?.place ?? placement.unknownLabel}`}
@@ -79,7 +79,7 @@ vi.mock("./RowActionsMenu", () => ({
   ),
 }));
 vi.mock("@/app/features/records/filters/ResetSearchButton", () => ({
-  ResetButton: () => <button>reset</button>,
+  ResetButton: () => <button type="button">reset</button>,
 }));
 vi.mock("@/app/features/records/EditRecordDialog", () => ({
   EditRecordDialog: ({
@@ -92,7 +92,9 @@ vi.mock("@/app/features/records/EditRecordDialog", () => ({
     children: React.ReactNode;
   }) => (
     <>
-      <button aria-label={ariaLabel}>{triggerLabel}</button>
+      <button type="button" aria-label={ariaLabel}>
+        {triggerLabel}
+      </button>
       <template>{children}</template>
     </>
   ),

@@ -36,6 +36,7 @@ vi.mock(
         currentPoiId: number | null;
       }) => (
         <button
+          type="button"
           data-testid="assign-location-trigger"
           data-zone-id={props.currentZoneId ?? undefined}
           data-poi-id={props.currentPoiId ?? undefined}

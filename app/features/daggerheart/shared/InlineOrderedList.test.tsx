@@ -20,7 +20,9 @@ vi.mock("@/app/components/overlays/Dialog", () => ({
 }));
 vi.mock("@/app/features/records/ConfirmDeleteForm", () => ({
   ConfirmDeleteForm: ({ onConfirm }: { onConfirm: () => void }) => (
-    <button onClick={onConfirm}>confirm</button>
+    <button type="button" onClick={onConfirm}>
+      confirm
+    </button>
   ),
 }));
 
@@ -45,7 +47,9 @@ function renderList() {
       }}
       renderItem={(item) => <span>{item.name}</span>}
       renderForm={(item, onDone) => (
-        <button onClick={onDone}>{item ? `edit ${item.name}` : "new"}</button>
+        <button type="button" onClick={onDone}>
+          {item ? `edit ${item.name}` : "new"}
+        </button>
       )}
       reorder={reorder}
       remove={remove}

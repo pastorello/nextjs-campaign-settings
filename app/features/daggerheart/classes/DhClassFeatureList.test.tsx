@@ -41,7 +41,9 @@ vi.mock("@/app/components/overlays/Dialog", () => ({
 }));
 vi.mock("@/app/features/records/ConfirmDeleteForm", () => ({
   ConfirmDeleteForm: ({ onConfirm }: { onConfirm: () => void }) => (
-    <button onClick={onConfirm}>confirm</button>
+    <button type="button" onClick={onConfirm}>
+      confirm
+    </button>
   ),
 }));
 vi.mock("./DhFeatureForm", () => ({

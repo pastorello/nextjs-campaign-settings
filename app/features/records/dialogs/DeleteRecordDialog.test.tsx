@@ -51,8 +51,12 @@ vi.mock("@/app/features/records/ConfirmDeleteForm", () => ({
     onCancel: () => void;
   }) => (
     <>
-      <button onClick={onConfirm}>confirm-delete</button>
-      <button onClick={onCancel}>cancel</button>
+      <button type="button" onClick={onConfirm}>
+        confirm-delete
+      </button>
+      <button type="button" onClick={onCancel}>
+        cancel
+      </button>
     </>
   ),
 }));

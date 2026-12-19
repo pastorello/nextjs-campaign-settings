@@ -19,7 +19,10 @@ export default function SignOutButton() {
         await signOut({ redirectTo: "/" });
       }}
     >
-      <button className="flex min-h-11 w-full items-center gap-2 rounded-md px-3 text-base font-medium text-ink hover:bg-surface-alt hover:text-accent focus-visible:outline-2 focus-visible:outline-focus">
+      <button
+        type="submit"
+        className="flex min-h-11 w-full items-center gap-2 rounded-md px-3 text-base font-medium text-ink hover:bg-surface-alt hover:text-accent focus-visible:outline-2 focus-visible:outline-focus"
+      >
         <PowerIcon className="w-6" aria-hidden="true" />
         {t("signOut")}
       </button>

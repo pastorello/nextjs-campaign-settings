@@ -172,6 +172,7 @@ export default function MapMeasureTool({
     <div className="absolute top-4 left-1/2 -translate-x-1/2 z-1000 flex items-center gap-2 rounded-lg bg-surface-raised px-3 py-2 text-sm text-ink border border-rule">
       <span>{t("hint")}</span>
       <button
+        type="button"
         onClick={onExit}
         aria-label={t("exit")}
         title={t("exit")}

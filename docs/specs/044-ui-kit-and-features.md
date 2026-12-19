@@ -130,6 +130,11 @@ One PR each, merged before the next starts (AGENT_WORKFLOW).
   - [x] **T21c** — The remaining domain folders keep their names under `app/features/`: `campaigns`, `calendar`, `pins`, `sessionMentions`, `richText`, `search`, `import`, `accounts`. Comments and `ARCHITECTURE.md` paths that named the old folders now name the new ones; the closed specs keep their history.
   - [x] **T22** — The last of `app/ui/` and the folder itself: the header, navigation, switchers and account menu to `app/features/app-shell/`; the overview cards, `NextSessionCard` and `RecentlyUpdated` to `app/features/dashboard/`; `login-form` to `app/features/auth/LoginForm`; `global.css`, `fonts.ts`, the Foundations story and the `dark:` scan to `app/styles/`. Storybook's `UI` root became `Styles`; the ESLint Tailwind entry point, knip, story coverage and the docs follow. The generic hooks stay in `app/lib/hooks/` (most are record or campaign hooks, not generic).
 - [ ] **T23** — Split `WorldMap.tsx` and `PlacePopover.tsx`; delete the baseline; every rule an error.
+  - [x] **T23a** — Every `<button>` states its `type` (41 suppressions gone, `react/button-has-type` no longer in the baseline). All were `type="button"` — test doubles and the map's control buttons — except the sign-out row, which submits its form and says `type="submit"`.
+  - [ ] **T23b** — Boolean props renamed to `is*`/`has*` (the `naming-convention` suppressions).
+  - [ ] **T23c** — `WorldMap.tsx` and `PlacePopover.tsx` split.
+  - [ ] **T23d** — The remaining long files and functions; the feature-to-feature import ban.
+  - [ ] **T23e** — `eslint-suppressions.json` deleted, every rule an error, §11 Outcome.
 
 ## 11. Outcome
 

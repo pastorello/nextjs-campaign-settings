@@ -32,7 +32,7 @@ vi.mock("@/app/features/records/filters/search", () => ({
   ),
 }));
 vi.mock("@/app/features/records/filters/ResetSearchButton", () => ({
-  ResetButton: () => <button>reset</button>,
+  ResetButton: () => <button type="button">reset</button>,
 }));
 vi.mock("@/app/features/records/list/EntityList", () => ({
   default: ({ pageType }: { pageType: PageType }) => (

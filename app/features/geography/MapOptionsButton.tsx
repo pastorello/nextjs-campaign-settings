@@ -52,6 +52,7 @@ export default function MapOptionsButton({
   return (
     <div className="relative">
       <button
+        type="button"
         onClick={() => setIsOpen((open) => !open)}
         aria-label={t("trigger")}
         title={t("trigger")}
@@ -63,6 +64,7 @@ export default function MapOptionsButton({
       {isOpen && (
         <div className="absolute bottom-0 right-full mr-2 flex w-56 flex-col gap-1 rounded-lg bg-surface-raised p-2 border border-rule">
           <button
+            type="button"
             onClick={() => {
               setIsOpen(false);
               onReplaceMap();
@@ -73,6 +75,7 @@ export default function MapOptionsButton({
           </button>
           {hasMap && (
             <button
+              type="button"
               onClick={() => {
                 setIsOpen(false);
                 onConfigureGrid();
@@ -86,6 +89,7 @@ export default function MapOptionsButton({
               child, but nothing else reaches the root, and a player sees
               nothing until it is revealed (SPEC-022 T7). */}
           <button
+            type="button"
             onClick={() => {
               setIsOpen(false);
               onReveal();
@@ -96,6 +100,7 @@ export default function MapOptionsButton({
           </button>
           {!isRoot && (
             <button
+              type="button"
               onClick={() => {
                 setIsOpen(false);
                 onDeleteMap();

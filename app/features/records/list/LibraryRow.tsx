@@ -61,6 +61,21 @@ interface LibraryRowProps {
   "data-testid"?: string;
 }
 
+/** The row's own controls, with the pin toggle last when pins are mounted. */
+function useRowControls(
+  actions: ReactNode,
+  pin: LibraryRowProps["pin"]
+): ReactNode {
+  const renderPin = useContext(PinsContext);
+  if (!pin || !renderPin) return actions;
+  return (
+    <>
+      {actions}
+      {renderPin(pin.domain, pin.id)}
+    </>
+  );
+}
+
 /**
  * The one compendium row (SPEC-038 T3): a 48px image or the domain's
  * placeholder, the name left-aligned with a subtitle under it, the metadata
@@ -93,16 +108,7 @@ export default function LibraryRow({
   "data-testid": testId = "library-row",
 }: LibraryRowProps) {
   const t = useTranslations();
-  const renderPin = useContext(PinsContext);
-  const controls =
-    pin && renderPin ? (
-      <>
-        {actions}
-        {renderPin(pin.domain, pin.id)}
-      </>
-    ) : (
-      actions
-    );
+  const controls = useRowControls(actions, pin);
   const thumbnail = <RecordThumbnail image={image} name={name} size="row" />;
   const icon = (
     <ChevronDownIcon className="size-7 transition-transform group-data-open:rotate-180" />

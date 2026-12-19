@@ -11,16 +11,13 @@ import {
 
 import SortOrder from "@/app/lib/definitions/types/SortOrder";
 import SortButton from "./SortButton";
+import headerFilterOptions from "./headerFilterOptions";
 import Select from "@/app/features/records/forms/inputs/Select";
-import { fieldMeta } from "@/app/lib/config/pageMetaFields";
-import isValidDataArray from "@/app/lib/utils/validators/isValidDataArray";
 import getSearchParam from "@/app/lib/utils/data/getSearchParam";
-import resolveOptions from "@/app/lib/utils/data/resolveOptions";
 import MetaValue from "@/app/lib/definitions/types/MetaValue";
 import SelectValueType from "@/app/lib/definitions/types/SelectValueType";
 import QueryParam from "@/app/lib/definitions/interfaces/pages/QueryParam";
 import OptionBundle from "@/app/lib/definitions/types/OptionBundle";
-import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 
 interface SortableHeaderProps {
   label: string;
@@ -35,6 +32,27 @@ interface SortableHeaderProps {
   optionBundle?: OptionBundle | undefined;
 }
 
+/** Writes query terms into the URL, debounced, back to page 1 on a filter. */
+function useReplaceQuery() {
+  const pathname = usePathname();
+  const router = useRouter();
+  return useDebouncedCallback(
+    (queryTerms: QueryParam[], searchParams: ReadonlyURLSearchParams) => {
+      const params = new URLSearchParams(searchParams);
+      queryTerms.forEach((item: QueryParam) => {
+        if (item.value && Number(item.value) !== -1) {
+          params.set(item.term, item.value);
+          params.set("page", "1");
+        } else {
+          params.delete(item.term);
+        }
+      });
+      router.replace(`${pathname}?${params.toString()}`);
+    },
+    300
+  );
+}
+
 const SortableHeader = ({
   label,
   fieldKey,
@@ -44,8 +62,6 @@ const SortableHeader = ({
 }: SortableHeaderProps) => {
   const t = useTranslations();
   const searchParams = useSearchParams();
-  const pathname = usePathname();
-  const router = useRouter();
 
   const sortParam = searchParams.get("sort");
   const queryValue = getSearchParam(
@@ -55,26 +71,9 @@ const SortableHeader = ({
   const sortValue =
     sortParam === SortOrder.desc ? SortOrder.desc : SortOrder.asc;
   const isActive = queryValue !== null;
-  const defaultOption = { value: -1, label: label };
   let LabelComponent = <span>{label}</span>;
 
-  const setSearchParams = useDebouncedCallback(
-    (queryTerms: QueryParam[], searchParams: ReadonlyURLSearchParams) => {
-      const params = new URLSearchParams(searchParams);
-
-      queryTerms.forEach((item: QueryParam) => {
-        if (item.value && Number(item.value) !== -1) {
-          params.set(item.term, item.value);
-          params.set("page", "1");
-        } else {
-          params.delete(item.term);
-        }
-      });
-
-      router.replace(`${pathname}?${params.toString()}`);
-    },
-    300
-  );
+  const setSearchParams = useReplaceQuery();
 
   // MetaValue: this goes to a <Select>, and every control takes MetaValue
   // since TD-08 step 4. It is stringified for the URL regardless.
@@ -101,26 +100,17 @@ const SortableHeader = ({
   };
 
   if (isFiltrable === true) {
-    const filterConfig = fieldMeta[fieldKey];
-    // Same order as `resolveFieldValue` and `InputComponent`: a table-backed
-    // field's rows come from the bundle, never its (undeclared) `options`.
-    // A bundle that doesn't carry the table degrades to the bare header
-    // option rather than throwing.
-    let filterOptions: ResolvedOption[] = [];
-    if (filterConfig?.optionTable !== undefined) {
-      filterOptions = optionBundle?.[filterConfig.optionTable] ?? [];
-    } else if (filterConfig && isValidDataArray(filterConfig.options)) {
-      filterOptions = resolveOptions(filterConfig.options, t);
-    }
-
-    const filterProps = {
-      value: isActive ? queryValue : -1,
-      onChange: onFilter,
-      options: [defaultOption, ...filterOptions],
-      ariaLabel: label,
-    };
-
-    LabelComponent = <Select {...filterProps} />;
+    LabelComponent = (
+      <Select
+        value={isActive ? queryValue : -1}
+        onChange={onFilter}
+        options={[
+          { value: -1, label },
+          ...headerFilterOptions(fieldKey, optionBundle, t),
+        ]}
+        ariaLabel={label}
+      />
+    );
   }
 
   return (

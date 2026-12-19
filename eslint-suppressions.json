@@ -141,32 +141,6 @@
       "count": 1
     }
   },
-  "app/features/records/list/EntityLibrary.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/records/list/EntityList.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/records/list/LibraryRow.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/records/list/SortableHeader.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/features/search/CrossEntitySearchResults.tsx": {
     "max-lines": {
       "count": 1

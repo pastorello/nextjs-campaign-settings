@@ -17,8 +17,8 @@ import WorldHistoryEventInput from "@/app/lib/definitions/interfaces/calendar/Wo
 import MetaValue from "@/app/lib/definitions/types/MetaValue";
 import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import resolveFieldErrors from "@/app/lib/utils/i18n/resolveFieldErrors";
-import Select from "@/app/ui/forms/inputs/Select";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import Select from "@/app/features/records/forms/inputs/Select";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import { draftFromEvent, draftToInput } from "./calendarEventDraft";
 import CalendarEventFields from "./CalendarEventFields";
 

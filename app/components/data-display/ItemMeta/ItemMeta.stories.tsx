@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import ItemMeta from "./.";
+import ItemMeta from ".";
 
 /**
  * One label–value pair on a card; the value is a `PageMeta.getDatum` output.

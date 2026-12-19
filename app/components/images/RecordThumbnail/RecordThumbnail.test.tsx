@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import RecordThumbnail from "./.";
+import RecordThumbnail from ".";
 import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
 
 const image = {

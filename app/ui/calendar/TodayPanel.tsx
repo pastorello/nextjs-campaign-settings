@@ -30,8 +30,8 @@ import {
   EXTREME_ENVIRONMENTS,
   isWorldEnvironment,
 } from "@/app/lib/weather/WorldEnvironment";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
-import Select from "@/app/ui/forms/inputs/Select";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
+import Select from "@/app/features/records/forms/inputs/Select";
 import Ornament from "@/app/components/typography/Ornament";
 import { MOON_GLYPHS, ZODIAC_GLYPHS } from "./calendarGlyphs";
 import TodayWeather from "./TodayWeather";

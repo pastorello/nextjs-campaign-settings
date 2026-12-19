@@ -14,9 +14,9 @@ import ZoneGridMetaField from "@/app/lib/definitions/enums/geography/ZoneGridMet
 import { deriveGridRows } from "@/app/modules/maps/lib/utils/grid";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { Dialog } from "@/app/components/overlays/Dialog";
-import FormLabel from "@/app/ui/forms/inputs/FormLabel";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import FormLabel from "@/app/features/records/forms/inputs/FormLabel";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 
 interface MapGridConfigPanelProps {
   placeId: number;

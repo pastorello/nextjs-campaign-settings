@@ -15,8 +15,8 @@ import updateUniversalDateSystem from "@/app/lib/data/calendar/updateUniversalDa
 import DateSystemMetaField from "@/app/lib/definitions/enums/calendar/DateSystemMetaField";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import DateSystemInput from "@/app/lib/definitions/interfaces/calendar/DateSystemInput";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 
 interface DateSystemFormProps {
   /** The system being edited; absent to create a new one. */

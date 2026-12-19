@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import Ornament from "./.";
+import Ornament from ".";
 
 /**
  * The gilt rule under a page or card title (SPEC-035 §5.3). Use it once per

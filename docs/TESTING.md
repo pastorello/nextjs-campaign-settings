@@ -53,19 +53,19 @@ Reach for these before rediscovering them. All are in use in the suites named.
 
 **The load-bearing suites**, listed because they are the ones §2 says must be right — not as an inventory, which would rot. Counts are omitted for the same reason; run the suite:
 
-| Suite                                               | Notes                                                                      |
-| --------------------------------------------------- | -------------------------------------------------------------------------- |
-| `app/lib/data/getQuery.test.ts`                     | Query construction — the highest-value unit tests in the project, per §3   |
-| `__test__/api/deleteEndpoints.test.ts`              | TD-01/TD-02 — 401, malformed `:id` → 400, and the authed path              |
-| `__test__/data/mutationValidation.test.ts`          | TD-02 — valid writes, invalid rejected, field-keyed errors, partial update |
-| `app/lib/data/validation/buildEntitySchema.test.ts` | TD-02 — every declared default passes its domain's schema                  |
-| `__test__/data/mutationGuards.test.ts`              | TD-01 — each mutation throws and never writes without a session            |
-| `__test__/auth/session-guards.test.ts`              | TD-01 — the `requireDm` / `requireApiDm` helpers directly                  |
-| `__test__/utils/generatePwdHash.test.ts`            | Rewritten; the old version could never pass                                |
-| `app/lib/utils/data/sortByField/index.test.ts`      | Carried over                                                               |
-| `__test__/utils/parseSerializedArray.test.ts`       | Carried over                                                               |
-| `__test__/utils/createEmptyArray.test.ts`           | Carried over — was never collected before, the filename was malformed      |
-| `app/ui/forms/inputs/Select/Select.test.tsx`        | Carried over                                                               |
+| Suite                                                      | Notes                                                                      |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `app/lib/data/getQuery.test.ts`                            | Query construction — the highest-value unit tests in the project, per §3   |
+| `__test__/api/deleteEndpoints.test.ts`                     | TD-01/TD-02 — 401, malformed `:id` → 400, and the authed path              |
+| `__test__/data/mutationValidation.test.ts`                 | TD-02 — valid writes, invalid rejected, field-keyed errors, partial update |
+| `app/lib/data/validation/buildEntitySchema.test.ts`        | TD-02 — every declared default passes its domain's schema                  |
+| `__test__/data/mutationGuards.test.ts`                     | TD-01 — each mutation throws and never writes without a session            |
+| `__test__/auth/session-guards.test.ts`                     | TD-01 — the `requireDm` / `requireApiDm` helpers directly                  |
+| `__test__/utils/generatePwdHash.test.ts`                   | Rewritten; the old version could never pass                                |
+| `app/lib/utils/data/sortByField/index.test.ts`             | Carried over                                                               |
+| `__test__/utils/parseSerializedArray.test.ts`              | Carried over                                                               |
+| `__test__/utils/createEmptyArray.test.ts`                  | Carried over — was never collected before, the filename was malformed      |
+| `app/features/records/forms/inputs/Select/Select.test.tsx` | Carried over                                                               |
 
 The E2E specs are listed in §3.
 

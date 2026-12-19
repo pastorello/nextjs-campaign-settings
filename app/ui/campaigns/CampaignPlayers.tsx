@@ -12,7 +12,7 @@ import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors"
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link, useRouter } from "@/i18n/navigation";
-import Select from "@/app/ui/forms/inputs/Select";
+import Select from "@/app/features/records/forms/inputs/Select";
 import { Button } from "@/app/components/buttons/Button";
 
 /**

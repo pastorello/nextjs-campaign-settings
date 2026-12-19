@@ -15,7 +15,7 @@ vi.mock("@/app/lib/data/campaigns/updateCampaignNotes", () => ({
 }));
 vi.mock("@/app/lib/notifications/notify", () => ({ notifyError: vi.fn() }));
 // The editor is TipTap; a textarea stands in for it, same props.
-vi.mock("@/app/ui/forms/inputs/RichTextInput", () => ({
+vi.mock("@/app/features/records/forms/inputs/RichTextInput", () => ({
   default: ({
     label,
     value,

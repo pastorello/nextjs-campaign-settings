@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import Pagination from "./.";
+import Pagination from ".";
 import { dashboardPath } from "@/i18n/dashboardPath";
 
 /** A list page's pager; the current page comes from the `page` query param. */

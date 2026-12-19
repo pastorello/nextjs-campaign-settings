@@ -3,7 +3,7 @@ import { expect, screen, userEvent, waitFor } from "storybook/test";
 
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { Button } from "@/app/components/buttons/Button";
-import Toaster from "./.";
+import Toaster from ".";
 
 /**
  * The toast host, mounted once at the root (TD-10). Every story already has

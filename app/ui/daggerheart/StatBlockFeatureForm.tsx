@@ -14,11 +14,11 @@ import {
 } from "@/app/lib/config/daggerheart/dhStatBlockRowMetas";
 import dhFeatureKinds from "@/app/lib/config/daggerheart/dhFeatureKinds";
 import resolveOptions from "@/app/lib/utils/data/resolveOptions";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
-import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
-import CheckboxInput from "@/app/ui/forms/inputs/CheckboxInput";
-import Select from "@/app/ui/forms/inputs/Select";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
+import CheckboxInput from "@/app/features/records/forms/inputs/CheckboxInput";
+import Select from "@/app/features/records/forms/inputs/Select";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 
 import { FormActions } from "@/app/components/forms/FormActions";
 

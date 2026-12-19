@@ -5,7 +5,7 @@ vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
 }));
 
-import Spinner from "./.";
+import Spinner from ".";
 
 describe("Spinner", () => {
   // framer-motion's own `motion.div`s legitimately carry a DOM `style`

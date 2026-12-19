@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import Card from "./.";
+import Card from ".";
 import Ornament from "@/app/components/typography/Ornament";
 
 /**

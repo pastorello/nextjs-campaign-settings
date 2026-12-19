@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, fn } from "storybook/test";
 
-import FileDropZone from "./FileDropZone";
+import FileDropZone from ".";
 
 /**
  * The one upload control (SPEC-038 T2), shared by the image field, the world

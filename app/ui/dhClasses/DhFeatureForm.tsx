@@ -12,10 +12,10 @@ import DhSubclassFeatureTier from "@/app/lib/definitions/enums/daggerheart/DhSub
 import dhSubclassFeatureMeta from "@/app/lib/config/daggerheart/dhSubclassFeatureMeta";
 import dhSubclassFeatureTiers from "@/app/lib/config/daggerheart/dh-subclass-feature-tiers";
 import resolveOptions from "@/app/lib/utils/data/resolveOptions";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
-import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
-import Select from "@/app/ui/forms/inputs/Select";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
+import Select from "@/app/features/records/forms/inputs/Select";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 
 export interface DhFeatureValues {
   name: string;

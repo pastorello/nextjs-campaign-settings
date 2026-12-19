@@ -8,8 +8,8 @@ import useMutationSubmit from "@/app/lib/hooks/useMutationSubmit";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import DhStatBlockRowField from "@/app/lib/definitions/enums/daggerheart/DhStatBlockRowField";
 import { dhAdversaryExperienceMeta } from "@/app/lib/config/daggerheart/dhStatBlockRowMetas";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import { FormActions } from "@/app/components/forms/FormActions";
 
 export interface ExperienceValues {

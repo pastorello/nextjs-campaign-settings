@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import FormSection from "./.";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
+import FormSection from ".";
+import { Field } from "@/app/components/forms/Field";
+import { TextInput } from "@/app/components/forms/TextInput";
 
 /**
  * One titled card of a creation or edit form (SPEC-037 §5.5). Two columns
@@ -16,10 +17,16 @@ const meta = {
     columns: 2,
     children: (
       <>
-        <TextInput label="Nome" value="Ariosto" onChange={() => {}} />
-        <TextInput label="Titolo" value="Fabbro" onChange={() => {}} />
+        <Field label="Nome">
+          {(control) => <TextInput {...control} defaultValue="Ariosto" />}
+        </Field>
+        <Field label="Titolo">
+          {(control) => <TextInput {...control} defaultValue="Fabbro" />}
+        </Field>
         <div className="sm:col-span-2">
-          <TextInput label="Mansione" value="" onChange={() => {}} />
+          <Field label="Mansione">
+            {(control) => <TextInput {...control} defaultValue="" />}
+          </Field>
         </div>
       </>
     ),

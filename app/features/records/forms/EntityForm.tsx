@@ -8,9 +8,9 @@ import { useTranslations } from "next-intl";
 import { useRecordFormHandlers } from "@/app/features/records/forms/RecordFormHandlers";
 
 import PageHeader from "@/app/components/typography/PageHeader";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import resolveFieldErrors from "@/app/lib/utils/i18n/resolveFieldErrors";
-import InputComponent from "@/app/ui/forms/inputs/InputComponent";
+import InputComponent from "@/app/features/records/forms/inputs/InputComponent";
 import isValidDataArray from "@/app/lib/utils/validators/isValidDataArray";
 import isValidDataObject from "@/app/lib/utils/validators/isValidDataObject";
 import usePageManager from "@/app/lib/hooks/usePageManager";

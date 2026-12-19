@@ -11,9 +11,9 @@ import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
 import type ZoneOption from "@/app/lib/definitions/interfaces/maps/ZoneOption";
 import type { PickerPlace } from "@/app/lib/definitions/interfaces/maps/PickerPlace";
 import type { PickerPlaceInput } from "@/app/lib/data/validation/pickerPlaceSchema";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
-import Select from "@/app/ui/forms/inputs/Select";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
+import Select from "@/app/features/records/forms/inputs/Select";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
 
 type PickerPlaceKind = PickerPlaceInput["kind"];
 

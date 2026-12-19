@@ -11,7 +11,7 @@ import {
 
 import SortOrder from "@/app/lib/definitions/types/SortOrder";
 import SortButton from "../buttons/SortButton";
-import Select from "../forms/inputs/Select";
+import Select from "@/app/features/records/forms/inputs/Select";
 import { fieldMeta } from "@/app/lib/config/pageMetaFields";
 import isValidDataArray from "@/app/lib/utils/validators/isValidDataArray";
 import getSearchParam from "@/app/lib/utils/data/getSearchParam";

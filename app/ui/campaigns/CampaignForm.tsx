@@ -15,10 +15,10 @@ import GameSystem, { isGameSystem } from "@/app/lib/definitions/GameSystem";
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import resolveOptions from "@/app/lib/utils/data/resolveOptions";
 import { dashboardPath } from "@/i18n/dashboardPath";
-import Select from "@/app/ui/forms/inputs/Select";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
-import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import Select from "@/app/features/records/forms/inputs/Select";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 
 interface CampaignFormProps {
   campaign?: Campaign | undefined;

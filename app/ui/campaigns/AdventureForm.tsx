@@ -11,8 +11,8 @@ import adventureMeta from "@/app/lib/config/campaigns/adventureMeta";
 import AdventureMetaField from "@/app/lib/definitions/enums/campaign/AdventureMetaField";
 import AdventureStatus from "@/app/lib/definitions/enums/campaign/AdventureStatus";
 import Adventure from "@/app/lib/definitions/interfaces/campaign/Adventure";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 
 interface AdventureFormProps {
   campaignId: number;

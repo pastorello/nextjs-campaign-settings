@@ -15,7 +15,7 @@ vi.mock("@/app/lib/hooks/useGameSystem", () => ({ default: () => "dnd5e" }));
 
 // A native <select> stands in for the Headless UI listbox, which jsdom
 // cannot drive by label.
-vi.mock("@/app/ui/forms/inputs/Select", () => ({
+vi.mock("@/app/features/records/forms/inputs/Select", () => ({
   default: ({
     label,
     value,

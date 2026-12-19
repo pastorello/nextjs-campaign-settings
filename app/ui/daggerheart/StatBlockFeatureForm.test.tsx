@@ -9,7 +9,7 @@ vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ refresh }) }));
 vi.mock("@/app/lib/notifications/notify", () => ({ notifyError: vi.fn() }));
 // The formatted-text editor and the listbox select are their own suites';
 // here each is a plain control with the label it is given.
-vi.mock("@/app/ui/forms/inputs/RichTextInput", () => ({
+vi.mock("@/app/features/records/forms/inputs/RichTextInput", () => ({
   default: ({
     label,
     value,
@@ -25,7 +25,7 @@ vi.mock("@/app/ui/forms/inputs/RichTextInput", () => ({
     </label>
   ),
 }));
-vi.mock("@/app/ui/forms/inputs/Select", () => ({
+vi.mock("@/app/features/records/forms/inputs/Select", () => ({
   default: ({
     label,
     value,

@@ -6,8 +6,8 @@ import { toast } from "sonner";
 
 import { useRouter } from "@/i18n/navigation";
 import createRootPlace from "@/app/lib/data/maps/createRootPlace";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
-import FileDropZone from "@/app/ui/forms/inputs/FileDropZone";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import FileDropZone from "@/app/components/forms/FileDropZone";
 import { Button } from "@/app/components/buttons/Button";
 
 /**

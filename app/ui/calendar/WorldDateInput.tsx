@@ -13,7 +13,7 @@ import type WorldDateFields from "@/app/lib/calendar/WorldDateFields";
 import { worldDateFieldsFromDay } from "@/app/lib/calendar/worldDateFieldsFromDay";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
-import Select from "@/app/ui/forms/inputs/Select";
+import Select from "@/app/features/records/forms/inputs/Select";
 import WorldDate from "./WorldDate";
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);

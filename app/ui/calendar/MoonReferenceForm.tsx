@@ -10,7 +10,7 @@ import calendarSettingsMeta from "@/app/lib/config/calendar/calendarSettingsMeta
 import setMoonReferenceDay from "@/app/lib/data/calendar/setMoonReferenceDay";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import { Dialog } from "@/app/components/overlays/Dialog";
 import WorldDateInput from "./WorldDateInput";
 import { Button } from "@/app/components/buttons/Button";

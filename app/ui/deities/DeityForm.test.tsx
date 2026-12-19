@@ -10,7 +10,7 @@ vi.mock("next-intl", () => ({
 vi.mock("@/app/lib/data/deities/createDeity", () => ({ default: vi.fn() }));
 vi.mock("@/app/lib/data/deities/updateDeity", () => ({ default: vi.fn() }));
 
-vi.mock("@/app/ui/forms/EntityForm", () => ({
+vi.mock("@/app/features/records/forms/EntityForm", () => ({
   default: (props: {
     pageType: PageType;
     copy: { createTitle: string };

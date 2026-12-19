@@ -12,7 +12,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => searchParams,
 }));
 
-import Pagination from "./.";
+import Pagination from ".";
 
 describe("Pagination", () => {
   // SPEC-037 §5.6: a single page (or none) shows no pager.

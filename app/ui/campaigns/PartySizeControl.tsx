@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import useEncounterAdjustments from "@/app/lib/hooks/useEncounterAdjustments";
-import Select from "@/app/ui/forms/inputs/Select";
+import Select from "@/app/features/records/forms/inputs/Select";
 import { Button } from "@/app/components/buttons/Button";
 
 /** The largest party offered, unless the campaign's own is larger. */

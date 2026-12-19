@@ -51,13 +51,13 @@ stored as a restricted HTML fragment in the same text column as before,
 sanitised on every write and again on every render
 ([ADR-0016](./adr/0016-formatted-text-as-sanitised-html.md)); a stored plain-text
 value keeps rendering exactly as it always has. `ControlType.RichText` is a new
-metadata-layer control (`app/ui/forms/inputs/RichTextInput.tsx`), so the
+metadata-layer control (`app/features/records/forms/inputs/RichTextInput.tsx`), so the
 feature reached the ADR-0011 bespoke editors the same way every other field
 does. See the spec's §11 for the full outcome.
 
 **Images on records (SPEC-020) shipped 2026-09-19.** NPCs, deities, magic
 items, treasures, factions and places each carry one image, through
-`ControlType.Image` (`app/ui/forms/inputs/ImageInput.tsx`). Uploads are decoded,
+`ControlType.Image` (`app/features/records/forms/inputs/ImageInput.tsx`). Uploads are decoded,
 stripped of metadata and resized server-side with `sharp` (a 1600 px display
 version and a 256 px thumbnail; the original is not kept), stored under
 `UPLOAD_DIR/records` and served only to a logged-in session

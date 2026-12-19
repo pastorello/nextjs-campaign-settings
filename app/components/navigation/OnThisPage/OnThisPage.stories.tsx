@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import OnThisPage from "./.";
+import OnThisPage from ".";
 
 /** Links to a long record page's own sections (SPEC-037 §5.7). */
 const meta = {

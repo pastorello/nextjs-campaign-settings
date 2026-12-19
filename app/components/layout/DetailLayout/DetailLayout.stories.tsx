@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
 import DataCard from "@/app/components/cards/DataCard";
-import DetailLayout from "./.";
+import DetailLayout from ".";
 
 /**
  * A record page with its data in a side column (SPEC-037 §5.7); below `lg`

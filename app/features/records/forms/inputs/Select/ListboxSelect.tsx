@@ -11,7 +11,7 @@ import {
 import clsx from "clsx";
 import { useId } from "react";
 
-import FormLabel from "../FormLabel";
+import FormLabel from "@/app/features/records/forms/inputs/FormLabel";
 import isValidDataArray from "@/app/lib/utils/validators/isValidDataArray";
 import isValidString from "@/app/lib/utils/validators/isValidString";
 import sortSelectOptions from "@/app/lib/utils/data/sortSelectOptions";

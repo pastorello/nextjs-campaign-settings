@@ -13,7 +13,7 @@ import {
   MAX_IMAGE_BYTES,
 } from "@/app/lib/storage/imageUploadRules";
 import { recordImageByIdUrl } from "@/app/lib/utils/images/recordImageUrls";
-import FileDropZone from "./FileDropZone";
+import FileDropZone from "@/app/components/forms/FileDropZone";
 import { Button } from "@/app/components/buttons/Button";
 
 const UPLOAD_ROUTE = "/api/record-images";

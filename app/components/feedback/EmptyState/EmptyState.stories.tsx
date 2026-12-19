@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
 import { ButtonLink } from "@/app/components/buttons/ButtonLink";
-import EmptyState from "./.";
+import EmptyState from ".";
 
 /**
  * A list with nothing to show (SPEC-037 §5.6): a title, one line on what

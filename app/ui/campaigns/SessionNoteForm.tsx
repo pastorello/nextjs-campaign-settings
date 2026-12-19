@@ -14,11 +14,11 @@ import SessionNoteMetaField from "@/app/lib/definitions/enums/campaign/SessionNo
 import type SessionNote from "@/app/lib/definitions/interfaces/campaign/SessionNote";
 import type DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import type { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
-import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
-import Select from "@/app/ui/forms/inputs/Select";
-import CheckboxInput from "@/app/ui/forms/inputs/CheckboxInput";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
+import Select from "@/app/features/records/forms/inputs/Select";
+import CheckboxInput from "@/app/features/records/forms/inputs/CheckboxInput";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import WorldDateInput from "@/app/ui/calendar/WorldDateInput";
 
 const NONE = 0;

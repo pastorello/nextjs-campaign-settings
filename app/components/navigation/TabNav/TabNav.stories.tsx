@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import TabNav from "./.";
+import TabNav from ".";
 
 /** A page's tabs as links, the open one marked (SPEC-037 §5.7). */
 const meta = {

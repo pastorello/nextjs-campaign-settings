@@ -1,4 +1,4 @@
-import { PowerIcon } from "@heroicons/react/24/outline";
+import { PowerIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { signOut } from "@/auth";

@@ -1,12 +1,12 @@
 "use client";
 
-import { displayFont } from "@/app/ui/fonts";
 import {
-  AtSymbolIcon,
-  KeyIcon,
-  ExclamationCircleIcon,
-} from "@heroicons/react/24/outline";
-import { ArrowRightIcon } from "@heroicons/react/20/solid";
+  ArrowRightIcon,
+  AtSignIcon,
+  CircleAlertIcon,
+  KeyRoundIcon,
+} from "lucide-react";
+import { displayFont } from "@/app/ui/fonts";
 import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { authenticate } from "@/app/lib/actions/authenticate";
@@ -52,7 +52,7 @@ export default function LoginForm() {
                 placeholder={t("emailPlaceholder")}
                 required
               />
-              <AtSymbolIcon className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-ink-muted peer-focus:text-ink" />
+              <AtSignIcon className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-ink-muted peer-focus:text-ink" />
             </div>
           </div>
           <div className="mt-4">
@@ -72,7 +72,7 @@ export default function LoginForm() {
                 required
                 minLength={6}
               />
-              <KeyIcon className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-ink-muted peer-focus:text-ink" />
+              <KeyRoundIcon className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-ink-muted peer-focus:text-ink" />
             </div>
           </div>
         </div>
@@ -89,7 +89,7 @@ export default function LoginForm() {
         <div role="alert" className="flex h-8 items-end space-x-1">
           {errorMessage && (
             <>
-              <ExclamationCircleIcon
+              <CircleAlertIcon
                 aria-hidden="true"
                 className="size-5 text-danger"
               />

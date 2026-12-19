@@ -1,8 +1,8 @@
 "use client";
 
+import { ChevronDownIcon } from "lucide-react";
 import { useId } from "react";
 import { useTranslations } from "next-intl";
-import { ChevronDownIcon } from "@heroicons/react/24/outline";
 
 import MetaConfigKey from "@/app/lib/definitions/types/MetaConfigKey";
 import { fieldMeta } from "@/app/lib/config/pageMetaFields";

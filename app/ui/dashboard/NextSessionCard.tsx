@@ -1,4 +1,4 @@
-import { CalendarDaysIcon } from "@heroicons/react/24/outline";
+import { CalendarDaysIcon } from "lucide-react";
 import { Eyebrow } from "@/app/components/typography/Eyebrow";
 import { useTranslations } from "next-intl";
 

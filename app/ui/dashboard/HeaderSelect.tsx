@@ -1,5 +1,6 @@
 "use client";
 
+import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import {
   Field,
   Label,
@@ -8,7 +9,6 @@ import {
   ListboxOption,
   ListboxOptions,
 } from "@headlessui/react";
-import { CheckIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 
 import { SELECT_TONE_CLASSES, type SelectTone } from "./selectTone";

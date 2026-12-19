@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronUpIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -10,14 +11,12 @@ import {
 import { MapProvider } from "@/app/modules/maps/contexts/MapContext";
 import type { NavigableChild } from "@/app/modules/maps/hooks/useNavigableChildren";
 import type RootPlace from "@/app/lib/definitions/interfaces/maps/RootPlace";
-import IconType from "@/app/ui/buttons/BaseButton/IconType";
 import PageHeader from "@/app/ui/typography/PageHeader";
 import WorldMap from "@/app/ui/geography/WorldMap";
 import toStackEntry, {
   type PlaceStackEntry,
 } from "@/app/modules/maps/lib/utils/toStackEntry";
 import { Button } from "@/app/components/buttons/Button";
-import Icon from "@/app/ui/components/Icon";
 
 export type { PlaceStackEntry };
 
@@ -157,7 +156,7 @@ export default function GeographyExplorer({
           <div className="absolute top-4 left-4 z-1000">
             <Button onClick={handleAscend}>
               {t("up")}
-              <Icon iconType={IconType.chevronUp} />
+              <ChevronUpIcon className="size-7" />
             </Button>
           </div>
         )}

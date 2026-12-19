@@ -1,5 +1,5 @@
+import { FrownIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { FaceFrownIcon } from "@heroicons/react/24/outline";
 
 import { Link } from "@/i18n/navigation";
 import { dashboardPath } from "@/i18n/dashboardPath";
@@ -13,7 +13,7 @@ export default async function NotFound() {
 
   return (
     <main className="flex h-full flex-col items-center justify-center gap-2">
-      <FaceFrownIcon className="w-10 text-ink-muted" />
+      <FrownIcon className="w-10 text-ink-muted" />
       <h2 className="font-display text-xl font-semibold">{t("title")}</h2>
       <p>{t("description")}</p>
       <Link

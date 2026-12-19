@@ -1,6 +1,6 @@
+import { DownloadIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowDownTrayIcon } from "@heroicons/react/24/outline";
 
 import renderFieldValue from "@/app/lib/utils/data/renderFieldValue";
 import listConfig from "@/app/lib/config/listConfig";
@@ -201,7 +201,7 @@ export default async function EntityList<T extends object>(props: {
               href={exportHref(props.pageType, locale, listParams)}
               variant="secondary"
             >
-              <ArrowDownTrayIcon className="mr-1 size-4" aria-hidden="true" />
+              <DownloadIcon className="mr-1 size-4" aria-hidden="true" />
               {t("common.table.exportList")}
             </DownloadLink>
           </div>

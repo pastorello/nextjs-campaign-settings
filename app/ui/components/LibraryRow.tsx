@@ -1,3 +1,4 @@
+import { ChevronDownIcon } from "lucide-react";
 import {
   Disclosure,
   DisclosureButton,
@@ -7,8 +8,6 @@ import { useContext, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
-import Icon from "./Icon";
-import IconType from "../buttons/BaseButton/IconType";
 import RecordThumbnail from "./RecordThumbnail";
 import SessionMentions from "../sessionMentions/SessionMentions";
 import type RecordLinkDomain from "@/app/lib/definitions/types/RecordLinkDomain";
@@ -106,10 +105,7 @@ export default function LibraryRow({
     );
   const thumbnail = <RecordThumbnail image={image} name={name} size="row" />;
   const icon = (
-    <Icon
-      iconType={IconType.chevronDown}
-      className="transition-transform group-data-open:rotate-180"
-    />
+    <ChevronDownIcon className="size-7 transition-transform group-data-open:rotate-180" />
   );
   const chevron = (
     <span className="flex size-10 shrink-0 items-center justify-center">

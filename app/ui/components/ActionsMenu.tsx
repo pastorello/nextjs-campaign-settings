@@ -1,5 +1,6 @@
 "use client";
 
+import { EllipsisIcon } from "lucide-react";
 import {
   Menu,
   MenuButton,
@@ -7,7 +8,6 @@ import {
   MenuItems,
   MenuSeparator,
 } from "@headlessui/react";
-import { EllipsisHorizontalIcon } from "@heroicons/react/24/outline";
 
 /** One entry of an `ActionsMenu`: a button, or a link when it has `href`. */
 export interface ActionsMenuItem {
@@ -71,7 +71,7 @@ export default function ActionsMenu({
         aria-label={label}
         className="grid h-9 w-10 place-items-center rounded-md border border-rule-strong bg-surface-raised text-ink hover:bg-surface-alt focus-ring data-open:bg-surface-alt"
       >
-        <EllipsisHorizontalIcon aria-hidden="true" className="size-5" />
+        <EllipsisIcon aria-hidden="true" className="size-5" />
       </MenuButton>
       <MenuItems
         anchor="bottom end"

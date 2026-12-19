@@ -10,8 +10,6 @@ const mock = (file: string) =>
 /** The browser libraries `app/ui` and `app/modules` import. */
 const UI_DEPENDENCIES = [
   "@headlessui/react",
-  "@heroicons/react/20/solid",
-  "@heroicons/react/24/outline",
   "@radix-ui/react-dialog",
   "@radix-ui/react-dropdown-menu",
   "@tiptap/core",

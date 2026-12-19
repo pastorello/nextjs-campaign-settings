@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
@@ -8,9 +9,7 @@ import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
-import IconType from "@/app/ui/buttons/BaseButton/IconType";
 import { Button } from "@/app/components/buttons/Button";
-import Icon from "@/app/ui/components/Icon";
 
 export interface InlineOrderedListCopy {
   title: string;
@@ -138,7 +137,7 @@ export default function InlineOrderedList<
                   disabled={index === 0}
                   size="icon"
                 >
-                  <Icon iconType={IconType.chevronUp} />
+                  <ChevronUpIcon className="size-7" />
                 </Button>
                 <Button
                   onClick={() => void move(index, 1)}
@@ -147,7 +146,7 @@ export default function InlineOrderedList<
                   disabled={index === items.length - 1}
                   size="icon"
                 >
-                  <Icon iconType={IconType.chevronDown} />
+                  <ChevronDownIcon className="size-7" />
                 </Button>
                 <Button
                   onClick={() => setEditingId(item.id)}

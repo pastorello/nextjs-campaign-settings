@@ -1,3 +1,4 @@
+import { DownloadIcon, UploadIcon } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import CardWrapper from "@/app/ui/dashboard/cards";
@@ -16,10 +17,6 @@ import { resolveDisplayDateSystem } from "@/app/lib/calendar/resolveDisplayDateS
 import NextSessionCard from "@/app/ui/dashboard/NextSessionCard";
 import RecentlyUpdated from "@/app/ui/dashboard/RecentlyUpdated";
 import fetchRecentlyUpdated from "@/app/lib/data/search/fetchRecentlyUpdated";
-import {
-  ArrowDownTrayIcon,
-  ArrowUpTrayIcon,
-} from "@heroicons/react/24/outline";
 import { ButtonLink } from "@/app/components/buttons/ButtonLink";
 import { DownloadLink } from "@/app/components/buttons/DownloadLink";
 
@@ -81,14 +78,14 @@ export default async function Page(
                 })}
                 variant="secondary"
               >
-                <ArrowUpTrayIcon className="mr-1 size-4" aria-hidden="true" />
+                <UploadIcon className="mr-1 size-4" aria-hidden="true" />
                 {tImport("action")}
               </ButtonLink>
               <DownloadLink
                 href={`/api/export?locale=${locale}`}
                 variant="secondary"
               >
-                <ArrowDownTrayIcon className="mr-1 size-4" aria-hidden="true" />
+                <DownloadIcon className="mr-1 size-4" aria-hidden="true" />
                 {tExport("setting")}
               </DownloadLink>
             </>

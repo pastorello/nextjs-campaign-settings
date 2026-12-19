@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import clsx from "clsx";
 import Link from "next/link";
 import { useTranslations } from "next-intl";

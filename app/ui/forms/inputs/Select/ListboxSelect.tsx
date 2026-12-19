@@ -1,3 +1,4 @@
+import { ChevronDownIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   Listbox,
@@ -11,8 +12,6 @@ import clsx from "clsx";
 import { useId } from "react";
 
 import FormLabel from "../FormLabel";
-import Icon from "../../../components/Icon";
-import IconType from "../../../buttons/BaseButton/IconType";
 import isValidDataArray from "@/app/lib/utils/validators/isValidDataArray";
 import isValidString from "@/app/lib/utils/validators/isValidString";
 import sortSelectOptions from "@/app/lib/utils/data/sortSelectOptions";
@@ -37,7 +36,7 @@ function SelectButton({
     >
       <div className="flex h-11 flex-1 items-center truncate px-3">{label}</div>
       <div className="flex h-11 w-7 items-center px-1">
-        <Icon iconType={IconType.chevronDown} />
+        <ChevronDownIcon className="size-7" />
       </div>
     </ListboxButton>
   );

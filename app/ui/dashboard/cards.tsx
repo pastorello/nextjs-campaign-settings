@@ -1,11 +1,11 @@
 import {
-  UserGroupIcon,
-  BuildingLibraryIcon,
   BookOpenIcon,
-  TrophyIcon,
-  MapIcon,
   FlagIcon,
-} from "@heroicons/react/24/outline";
+  LandmarkIcon,
+  MapIcon,
+  TrophyIcon,
+  UsersIcon,
+} from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { displayFont } from "@/app/ui/fonts";
 import { Link } from "@/i18n/navigation";
@@ -20,9 +20,9 @@ type CardType =
 
 const iconMap: Record<CardType, typeof TrophyIcon> = {
   magicitems: TrophyIcon,
-  npc: UserGroupIcon,
+  npc: UsersIcon,
   spells: BookOpenIcon,
-  deities: BuildingLibraryIcon,
+  deities: LandmarkIcon,
   places: MapIcon,
   factions: FlagIcon,
 };

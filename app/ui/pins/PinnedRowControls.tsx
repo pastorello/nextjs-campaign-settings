@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { useContext } from "react";
 import { useTranslations } from "next-intl";
 
@@ -9,11 +10,9 @@ import type PinnableDomain from "@/app/lib/definitions/types/PinnableDomain";
 import recordHref from "@/app/lib/utils/search/recordHref";
 import { Link } from "@/i18n/navigation";
 
-import IconType from "../buttons/BaseButton/IconType";
 import PinToggle from "./PinToggle";
 import QuickReferenceClose from "./QuickReferenceClose";
 import { Button } from "@/app/components/buttons/Button";
-import Icon from "@/app/ui/components/Icon";
 
 /**
  * A pinned row's own controls in the quick-reference panel (SPEC-040
@@ -62,7 +61,7 @@ export default function PinnedRowControls({
           aria-label={t("quickReference.panel.moveUp", { name })}
           size="icon"
         >
-          <Icon iconType={IconType.chevronUp} />
+          <ChevronUpIcon className="size-7" />
         </Button>
       )}
       {!last && (
@@ -72,7 +71,7 @@ export default function PinnedRowControls({
           aria-label={t("quickReference.panel.moveDown", { name })}
           size="icon"
         >
-          <Icon iconType={IconType.chevronDown} />
+          <ChevronDownIcon className="size-7" />
         </Button>
       )}
       <Link

@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -12,12 +13,10 @@ import DhClassFeature from "@/app/lib/definitions/interfaces/daggerheart/DhClass
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
-import IconType from "@/app/ui/buttons/BaseButton/IconType";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 
 import DhFeatureForm from "./DhFeatureForm";
 import { Button } from "@/app/components/buttons/Button";
-import Icon from "@/app/ui/components/Icon";
 
 interface DhClassFeatureListProps {
   classId: number;
@@ -153,7 +152,7 @@ export default function DhClassFeatureList({
                   disabled={index === 0}
                   size="icon"
                 >
-                  <Icon iconType={IconType.chevronUp} />
+                  <ChevronUpIcon className="size-7" />
                 </Button>
                 <Button
                   onClick={() => void moveFeature(index, 1)}
@@ -164,7 +163,7 @@ export default function DhClassFeatureList({
                   disabled={index === features.length - 1}
                   size="icon"
                 >
-                  <Icon iconType={IconType.chevronDown} />
+                  <ChevronDownIcon className="size-7" />
                 </Button>
                 <Button
                   onClick={() => setEditingId(feature.id)}

@@ -19,7 +19,7 @@ vi.mock("@/i18n/navigation", () => ({
   ),
 }));
 
-import RecordLinkTargetsProvider from "@/app/ui/richText/RecordLinkTargetsProvider";
+import RecordLinkTargetsProvider from "@/app/features/richText/RecordLinkTargetsProvider";
 import type RecordLinkTargets from "@/app/lib/definitions/types/RecordLinkTargets";
 import renderRichText from "./renderRichText";
 

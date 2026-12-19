@@ -86,10 +86,10 @@ vi.mock("@/app/features/records/list/EntityLibrary", () => ({
 }));
 
 const { resolvedValues } = vi.hoisted(() => ({ resolvedValues: vi.fn() }));
-vi.mock("@/app/ui/sessionMentions/ResolvedSessionMentions", () => ({
+vi.mock("@/app/features/sessionMentions/ResolvedSessionMentions", () => ({
   default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
-vi.mock("@/app/ui/richText/ResolvedRecordLinks", () => ({
+vi.mock("@/app/features/richText/ResolvedRecordLinks", () => ({
   default: ({
     values,
     system,

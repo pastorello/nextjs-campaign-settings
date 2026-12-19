@@ -5,8 +5,8 @@ import { Metadata } from "next";
 import fetchDhClassPage from "@/app/lib/data/dhClasses/fetchDhClassPage";
 import { isGameSystem } from "@/app/lib/definitions/GameSystem";
 import DhClassPageView from "@/app/features/daggerheart/classes/DhClassPageView";
-import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
-import ResolvedSessionMentions from "@/app/ui/sessionMentions/ResolvedSessionMentions";
+import ResolvedRecordLinks from "@/app/features/richText/ResolvedRecordLinks";
+import ResolvedSessionMentions from "@/app/features/sessionMentions/ResolvedSessionMentions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("dhClasses.page");

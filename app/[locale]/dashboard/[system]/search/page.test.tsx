@@ -18,7 +18,7 @@ vi.mock("@/app/lib/data/search/searchAllDomains", () => ({
 
 const params = Promise.resolve({ system: "dnd5e" });
 
-vi.mock("@/app/ui/search/CrossEntitySearchResults", () => ({
+vi.mock("@/app/features/search/CrossEntitySearchResults", () => ({
   default: ({ term }: { term: string }) => (
     <div data-testid="results" data-term={term} />
   ),
@@ -26,7 +26,7 @@ vi.mock("@/app/ui/search/CrossEntitySearchResults", () => ({
 
 // SPEC-040 T5: the pins' server half reads the session; here it only says
 // which system it was mounted for, around the results.
-vi.mock("@/app/ui/pins/ResolvedPins", () => ({
+vi.mock("@/app/features/pins/ResolvedPins", () => ({
   default: ({
     domain,
     system,

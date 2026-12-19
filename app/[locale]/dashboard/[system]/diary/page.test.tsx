@@ -31,7 +31,7 @@ vi.mock("@/app/lib/data/calendar/fetchDateSystems", () => ({
 vi.mock("@/app/lib/data/calendar/readDisplayDateSystemId", () => ({
   default: () => Promise.resolve(null),
 }));
-vi.mock("@/app/ui/richText/ResolvedRecordLinks", () => ({
+vi.mock("@/app/features/richText/ResolvedRecordLinks", () => ({
   default: ({
     values,
     children,
@@ -43,7 +43,7 @@ vi.mock("@/app/ui/richText/ResolvedRecordLinks", () => ({
     return <>{children}</>;
   },
 }));
-vi.mock("@/app/ui/campaigns/PlayerDiary", () => ({
+vi.mock("@/app/features/campaigns/PlayerDiary", () => ({
   default: ({
     notes,
     focusId,

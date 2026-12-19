@@ -15,7 +15,7 @@ vi.mock("@/app/ui/dashboard/DashboardHeader", () => ({
   },
 }));
 
-vi.mock("@/app/ui/pins/QuickReferencePanel", () => ({
+vi.mock("@/app/features/pins/QuickReferencePanel", () => ({
   default: ({ system }: { system: string }) => (
     <div data-testid="quick-reference">{system}</div>
   ),

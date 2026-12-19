@@ -1,7 +1,7 @@
 import LoginForm from "@/app/ui/login-form";
 import { Suspense } from "react";
 import { Metadata } from "next";
-import AuthBrandPanel from "@/app/ui/accounts/AuthBrandPanel";
+import AuthBrandPanel from "@/app/features/accounts/AuthBrandPanel";
 
 export const metadata: Metadata = {
   title: "Login",

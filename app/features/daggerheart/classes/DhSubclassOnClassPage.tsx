@@ -10,7 +10,7 @@ import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import subclassAnchor from "@/app/lib/utils/daggerheart/subclassAnchor";
 import AlsoKnownAs from "@/app/features/records/list/AlsoKnownAs";
 import Card from "@/app/components/cards/Card";
-import SessionMentions from "@/app/ui/sessionMentions/SessionMentions";
+import SessionMentions from "@/app/features/sessionMentions/SessionMentions";
 
 /**
  * One subclass on its class's page (SPEC-021 §5.4, T6): its name, spellcast

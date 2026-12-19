@@ -24,7 +24,9 @@ vi.mock("@/i18n/navigation", () => ({
 }));
 
 import CrossEntitySearchResults from "./CrossEntitySearchResults";
-import PinsContext, { type RenderPinToggle } from "@/app/ui/pins/PinsContext";
+import PinsContext, {
+  type RenderPinToggle,
+} from "@/app/features/pins/PinsContext";
 import type { SearchAllDomainsResult } from "@/app/lib/data/search/searchAllDomains";
 
 const emptyGroup = { total: 0, items: [] };

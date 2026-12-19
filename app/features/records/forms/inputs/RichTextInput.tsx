@@ -15,7 +15,7 @@ import MetaValue from "@/app/lib/definitions/types/MetaValue";
 import isValidString from "@/app/lib/utils/validators/isValidString";
 import richTextToEditorContent from "@/app/lib/utils/richText/richTextToEditorContent";
 import editorHtmlToRichText from "@/app/lib/utils/richText/editorHtmlToRichText";
-import DeletedRecordLinksContext from "@/app/ui/richText/DeletedRecordLinksContext";
+import DeletedRecordLinksContext from "@/app/features/richText/DeletedRecordLinksContext";
 
 import RichTextToolbar from "./richText/RichTextToolbar";
 import type { RecordLinkAttributes } from "./richText/recordLinkMark";

@@ -20,15 +20,15 @@ import fetchWorldHistoryBetween from "@/app/lib/data/calendar/fetchWorldHistoryB
 import findEdgeEventDay from "@/app/lib/data/calendar/findEdgeEventDay";
 import readDisplayDateSystemId from "@/app/lib/data/calendar/readDisplayDateSystemId";
 import positiveIdParam from "@/app/lib/utils/positiveIdParam";
-import CalendarViewSwitch from "@/app/ui/calendar/CalendarViewSwitch";
-import CampaignCalendarFilters from "@/app/ui/calendar/CampaignCalendarFilters";
-import CampaignCalendarList from "@/app/ui/calendar/CampaignCalendarList";
-import CampaignMonthGrid from "@/app/ui/calendar/CampaignMonthGrid";
-import CurrentDayForm from "@/app/ui/calendar/CurrentDayForm";
-import DateSystemToggle from "@/app/ui/calendar/DateSystemToggle";
-import MonthGridNavigation from "@/app/ui/calendar/MonthGridNavigation";
+import CalendarViewSwitch from "@/app/features/calendar/CalendarViewSwitch";
+import CampaignCalendarFilters from "@/app/features/calendar/CampaignCalendarFilters";
+import CampaignCalendarList from "@/app/features/calendar/CampaignCalendarList";
+import CampaignMonthGrid from "@/app/features/calendar/CampaignMonthGrid";
+import CurrentDayForm from "@/app/features/calendar/CurrentDayForm";
+import DateSystemToggle from "@/app/features/calendar/DateSystemToggle";
+import MonthGridNavigation from "@/app/features/calendar/MonthGridNavigation";
 import PageHeader from "@/app/components/typography/PageHeader";
-import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
+import ResolvedRecordLinks from "@/app/features/richText/ResolvedRecordLinks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("calendar.campaign.page");

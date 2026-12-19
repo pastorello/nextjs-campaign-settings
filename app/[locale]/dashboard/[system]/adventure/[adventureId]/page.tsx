@@ -7,14 +7,14 @@ import getBudgetTotals from "@/app/lib/data/campaigns/getBudgetTotals";
 import fetchFieldOptions from "@/app/lib/data/options/fetchFieldOptions";
 import { CurrencyUnit } from "@/app/lib/utils/currency/convertCurrency";
 import tierOfLevel from "@/app/lib/utils/daggerheart/tierOfLevel";
-import AdventureHeader from "@/app/ui/campaigns/AdventureHeader";
-import BudgetPanel from "@/app/ui/campaigns/BudgetPanel";
-import SceneList from "@/app/ui/campaigns/SceneList";
-import EncounterAdjustmentsProvider from "@/app/ui/campaigns/EncounterAdjustmentsProvider";
-import PartySizeControl from "@/app/ui/campaigns/PartySizeControl";
+import AdventureHeader from "@/app/features/campaigns/AdventureHeader";
+import BudgetPanel from "@/app/features/campaigns/BudgetPanel";
+import SceneList from "@/app/features/campaigns/SceneList";
+import EncounterAdjustmentsProvider from "@/app/features/campaigns/EncounterAdjustmentsProvider";
+import PartySizeControl from "@/app/features/campaigns/PartySizeControl";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { redirect } from "@/i18n/navigation";
-import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
+import ResolvedRecordLinks from "@/app/features/richText/ResolvedRecordLinks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("adventure.page");
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * The adventure page (SPEC-013 §5.3/§5.4, T8): the adventure's own
  * information plus its scenes, each with its own creatures and loot, all
  * in position order. Outside the metadata layer (ADR-0011) — bespoke
- * components under `app/ui/campaigns/`, same shape as the campaign page
+ * components under `app/features/campaigns/`, same shape as the campaign page
  * (T7). The budget panel (`BudgetPanel`, T9) reads `getBudgetTotals` fresh
  * on every render — `CheckOffControl`'s `router.refresh()` re-runs this
  * server component, which is what makes the panel update without a full

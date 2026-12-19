@@ -5,9 +5,9 @@ import { Metadata } from "next";
 import fetchDhDomainWithCards from "@/app/lib/data/dhDomains/fetchDhDomainWithCards";
 import DhDomainHeader from "@/app/features/daggerheart/domains/DhDomainHeader";
 import DhDomainCardsByLevel from "@/app/features/daggerheart/domain-cards/DhDomainCardsByLevel";
-import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
-import ResolvedSessionMentions from "@/app/ui/sessionMentions/ResolvedSessionMentions";
-import SessionMentions from "@/app/ui/sessionMentions/SessionMentions";
+import ResolvedRecordLinks from "@/app/features/richText/ResolvedRecordLinks";
+import ResolvedSessionMentions from "@/app/features/sessionMentions/ResolvedSessionMentions";
+import SessionMentions from "@/app/features/sessionMentions/SessionMentions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("dhDomains.page");

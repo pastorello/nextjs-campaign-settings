@@ -10,11 +10,11 @@ import searchRecordLinks from "@/app/lib/data/search/searchRecordLinks";
 import type { SearchAllDomainsResult } from "@/app/lib/data/search/searchAllDomains";
 import { RECORD_LINK_DOMAINS } from "@/app/lib/definitions/types/RecordLinkDomain";
 import isValidString from "@/app/lib/utils/validators/isValidString";
-import MatchedAliasHint from "@/app/ui/search/MatchedAliasHint";
+import MatchedAliasHint from "@/app/features/search/MatchedAliasHint";
 
 import type { RecordLinkAttributes } from "./recordLinkMark";
 
-/** Same wait as the list pages' search box (`app/ui/search.tsx`). */
+/** Same wait as the list pages' search box (`app/features/records/filters/search.tsx`). */
 const SEARCH_DEBOUNCE_MS = 300;
 
 type SearchState =

@@ -14,17 +14,17 @@ const fetchArchivedCampaigns = vi.fn<(...args: unknown[]) => unknown>();
 vi.mock("@/app/lib/data/campaigns/fetchArchivedCampaigns", () => ({
   default: (...args: unknown[]) => fetchArchivedCampaigns(...args),
 }));
-vi.mock("@/app/ui/campaigns/ArchivedCampaigns", () => ({
+vi.mock("@/app/features/campaigns/ArchivedCampaigns", () => ({
   default: ({ campaigns }: { campaigns: { id: number }[] }) => (
     <div data-testid="archived-campaigns">{campaigns.length}</div>
   ),
 }));
 
-vi.mock("@/app/ui/campaigns/NewCampaignButton", () => ({
+vi.mock("@/app/features/campaigns/NewCampaignButton", () => ({
   default: () => <button data-testid="new-campaign" />,
 }));
 
-vi.mock("@/app/ui/campaigns/CampaignList", () => ({
+vi.mock("@/app/features/campaigns/CampaignList", () => ({
   default: ({ campaigns }: { campaigns: { id: number }[] }) => (
     <ul data-testid="campaign-list">
       {campaigns.map(({ id }) => (

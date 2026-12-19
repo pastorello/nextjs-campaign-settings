@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
 import DashboardHeader from "@/app/ui/dashboard/DashboardHeader";
-import QuickReferencePanel from "@/app/ui/pins/QuickReferencePanel";
+import QuickReferencePanel from "@/app/features/pins/QuickReferencePanel";
 import { ReadOnlyViewProvider } from "@/app/ui/dashboard/ReadOnlyView";
 import getViewer from "@/app/lib/auth/getViewer";
 import { isGameSystem } from "@/app/lib/definitions/GameSystem";

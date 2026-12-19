@@ -5,9 +5,9 @@ import { notFound } from "next/navigation";
 import { isGameSystem } from "@/app/lib/definitions/GameSystem";
 import fetchArchivedCampaigns from "@/app/lib/data/campaigns/fetchArchivedCampaigns";
 import fetchCampaigns from "@/app/lib/data/campaigns/fetchCampaigns";
-import ArchivedCampaigns from "@/app/ui/campaigns/ArchivedCampaigns";
-import CampaignList from "@/app/ui/campaigns/CampaignList";
-import NewCampaignButton from "@/app/ui/campaigns/NewCampaignButton";
+import ArchivedCampaigns from "@/app/features/campaigns/ArchivedCampaigns";
+import CampaignList from "@/app/features/campaigns/CampaignList";
+import NewCampaignButton from "@/app/features/campaigns/NewCampaignButton";
 import EmptyState from "@/app/components/feedback/EmptyState";
 import PageHeader from "@/app/components/typography/PageHeader";
 

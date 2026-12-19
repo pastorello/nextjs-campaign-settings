@@ -24,7 +24,7 @@ import { ResetButton } from "@/app/features/records/filters/ResetSearchButton";
 import EmptyState from "@/app/components/feedback/EmptyState";
 import RowActionsMenu from "./RowActionsMenu";
 import LocationFilterControl from "@/app/features/geography/LocationFilterControl";
-import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
+import ResolvedRecordLinks from "@/app/features/richText/ResolvedRecordLinks";
 import RecordThumbnail from "@/app/components/images/RecordThumbnail";
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
 import richTextValuesOf from "@/app/lib/utils/richText/richTextValuesOf";

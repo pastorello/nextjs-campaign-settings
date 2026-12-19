@@ -7,10 +7,10 @@ import fetchCalendarSettings from "@/app/lib/data/calendar/fetchCalendarSettings
 import fetchDateSystems from "@/app/lib/data/calendar/fetchDateSystems";
 import readDisplayDateSystemId from "@/app/lib/data/calendar/readDisplayDateSystemId";
 import { isGameSystem } from "@/app/lib/definitions/GameSystem";
-import DateSystemsPanel from "@/app/ui/calendar/DateSystemsPanel";
-import DateSystemToggle from "@/app/ui/calendar/DateSystemToggle";
-import MoonReferenceForm from "@/app/ui/calendar/MoonReferenceForm";
-import WorldDate from "@/app/ui/calendar/WorldDate";
+import DateSystemsPanel from "@/app/features/calendar/DateSystemsPanel";
+import DateSystemToggle from "@/app/features/calendar/DateSystemToggle";
+import MoonReferenceForm from "@/app/features/calendar/MoonReferenceForm";
+import WorldDate from "@/app/features/calendar/WorldDate";
 import PageHeader from "@/app/components/typography/PageHeader";
 import SectionTitle from "@/app/components/typography/SectionTitle";
 

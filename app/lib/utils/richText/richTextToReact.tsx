@@ -1,7 +1,7 @@
 import { createElement, ReactNode } from "react";
 import { ElementType } from "htmlparser2";
 
-import RecordLink from "@/app/ui/richText/RecordLink";
+import RecordLink from "@/app/features/richText/RecordLink";
 import parseRecordLink from "./parseRecordLink";
 import parseRichText, { RichTextNode } from "./parseRichText";
 import { RichTextTag } from "./richTextAllowlist";

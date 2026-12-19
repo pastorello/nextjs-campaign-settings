@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
 
 import { useLeafletMap } from "@/app/modules/maps/hooks/useLeafletMap";
-import PlaceSessionMentions from "@/app/ui/sessionMentions/PlaceSessionMentions";
+import PlaceSessionMentions from "@/app/features/sessionMentions/PlaceSessionMentions";
 import PlaceEntityList, {
   type EntityListTarget,
 } from "@/app/features/geography/PlaceEntityList";
@@ -23,7 +23,7 @@ import type { POI } from "@/app/modules/maps/types/poi";
 import type { FocusReturnTarget } from "@/app/modules/maps/lib/utils/keyboardActivation";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import { recordImageByIdUrl } from "@/app/lib/utils/images/recordImageUrls";
-import ClientResolvedRecordLinks from "@/app/ui/richText/ClientResolvedRecordLinks";
+import ClientResolvedRecordLinks from "@/app/features/richText/ClientResolvedRecordLinks";
 import Ornament from "@/app/components/typography/Ornament";
 import AlsoKnownAs from "@/app/features/records/list/AlsoKnownAs";
 

@@ -47,7 +47,7 @@ import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
 import ImageInput from "@/app/features/records/forms/inputs/ImageInput";
 import zoneMeta from "@/app/lib/config/geography/zoneMeta";
 import ZoneMetaField from "@/app/lib/definitions/enums/geography/ZoneMetaField";
-import ClientResolvedRecordLinks from "@/app/ui/richText/ClientResolvedRecordLinks";
+import ClientResolvedRecordLinks from "@/app/features/richText/ClientResolvedRecordLinks";
 import { Button } from "@/app/components/buttons/Button";
 
 /**

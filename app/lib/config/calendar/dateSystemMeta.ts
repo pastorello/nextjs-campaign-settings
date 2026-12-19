@@ -16,7 +16,7 @@ const requiredText = z.string().trim().min(1);
  * settings panel, not a domain — no list page, no header filters — so by
  * ADR-0011's test this is never spread into `pageMetaFields.ts` or
  * registered in `pagesConfig.ts`. Declared anyway because the bespoke
- * editor (`app/ui/calendar/DateSystemForm.tsx`) and the Server Actions in
+ * editor (`app/features/calendar/DateSystemForm.tsx`) and the Server Actions in
  * `app/lib/data/calendar/` consume each field's validator and label key
  * rather than restating them, the same "shared either way" half of the
  * ADR that `campaignMeta` uses.

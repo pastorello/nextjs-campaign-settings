@@ -6,7 +6,7 @@ import { universalCountFixture as universal } from "@/app/lib/calendar/dateSyste
 // An async Server Component that reads the database (SPEC-019 T5); a
 // pass-through here, recording what the page asked it to resolve.
 const { resolvedValues } = vi.hoisted(() => ({ resolvedValues: vi.fn() }));
-vi.mock("@/app/ui/richText/ResolvedRecordLinks", () => ({
+vi.mock("@/app/features/richText/ResolvedRecordLinks", () => ({
   default: ({
     values,
     children,
@@ -66,17 +66,17 @@ vi.mock("@/app/lib/data/calendar/readDisplayDateSystemId", () => ({
   default: () => Promise.resolve(null),
 }));
 
-vi.mock("@/app/ui/campaigns/CampaignHeader", () => ({
+vi.mock("@/app/features/campaigns/CampaignHeader", () => ({
   default: () => <div data-testid="campaign-header" />,
 }));
 
-vi.mock("@/app/ui/campaigns/CampaignActions", () => ({
+vi.mock("@/app/features/campaigns/CampaignActions", () => ({
   default: ({ archived }: { archived: boolean }) => (
     <div data-testid="campaign-actions">{String(archived)}</div>
   ),
 }));
 
-vi.mock("@/app/ui/campaigns/AdventureLadder", () => ({
+vi.mock("@/app/features/campaigns/AdventureLadder", () => ({
   default: () => <div data-testid="adventure-ladder" />,
 }));
 
@@ -89,7 +89,7 @@ vi.mock("@/app/lib/data/campaigns/fetchCampaigns", () => ({
 vi.mock("@/app/lib/data/campaigns/fetchCampaignPlayers", () => ({
   default: () => Promise.resolve({ members: [], candidates: [] }),
 }));
-vi.mock("@/app/ui/campaigns/CampaignNotes", () => ({
+vi.mock("@/app/features/campaigns/CampaignNotes", () => ({
   default: ({ notes }: { notes: string | null }) => (
     <div data-testid="campaign-notes">{notes ?? "none"}</div>
   ),
@@ -99,7 +99,7 @@ const fetchSessionNotes = vi.fn<(...args: unknown[]) => unknown>();
 vi.mock("@/app/lib/data/campaigns/fetchSessionNotes", () => ({
   default: (...args: unknown[]) => fetchSessionNotes(...args),
 }));
-vi.mock("@/app/ui/campaigns/SessionNoteList", () => ({
+vi.mock("@/app/features/campaigns/SessionNoteList", () => ({
   default: ({
     notes,
     adventureOptions,
@@ -113,7 +113,7 @@ vi.mock("@/app/ui/campaigns/SessionNoteList", () => ({
     </div>
   ),
 }));
-vi.mock("@/app/ui/campaigns/CampaignPlayers", () => ({
+vi.mock("@/app/features/campaigns/CampaignPlayers", () => ({
   default: ({ campaignId }: { campaignId: number }) => (
     <div data-testid="campaign-players">{campaignId}</div>
   ),
@@ -124,13 +124,13 @@ vi.mock("@/app/lib/data/calendar/fetchCalendarSettings", () => ({
 }));
 
 // SPEC-036: the current-day card; its own behaviour is TodayPanel's test.
-vi.mock("@/app/ui/calendar/TodayWidget", () => ({
+vi.mock("@/app/features/calendar/TodayWidget", () => ({
   default: ({ today }: { today: { currentDay: number | null } }) => (
     <div data-testid="today-widget">{String(today.currentDay)}</div>
   ),
 }));
 
-vi.mock("@/app/ui/calendar/UpcomingEvents", () => ({
+vi.mock("@/app/features/calendar/UpcomingEvents", () => ({
   default: ({
     upcoming,
   }: {

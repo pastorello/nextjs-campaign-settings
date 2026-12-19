@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import Pagination from "@/app/ui/components/pagination";
+import Pagination from "@/app/components/navigation/Pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getSpellsCount } from "@/app/lib/data/spells/getSpellsCount";
@@ -10,7 +10,7 @@ import EntityList from "@/app/ui/components/EntityList";
 import SpellForm from "@/app/ui/spells/SpellForm";
 import type Spell from "@/app/lib/definitions/interfaces/spells/Spell";
 import PageType from "@/app/lib/definitions/types/PageType";
-import PageHeader from "@/app/ui/typography/PageHeader";
+import PageHeader from "@/app/components/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("spells.page");

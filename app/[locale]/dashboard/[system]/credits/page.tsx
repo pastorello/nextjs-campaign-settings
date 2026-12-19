@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import PageHeader from "@/app/ui/typography/PageHeader";
+import PageHeader from "@/app/components/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("credits");

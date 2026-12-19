@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import PageType from "@/app/lib/definitions/types/PageType";
 import LibraryRow from "../components/LibraryRow";
 
-import RecordDisplayImage from "../components/RecordDisplayImage";
+import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
 import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import MagicItemMetaField from "@/app/lib/definitions/enums/magicitem/MagicItemMetaField";
 import MagicItem from "@/app/lib/definitions/interfaces/magicitem/MagicItem";

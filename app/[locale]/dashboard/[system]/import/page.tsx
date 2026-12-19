@@ -11,7 +11,7 @@ import {
   type ExportDomain,
 } from "@/app/lib/utils/export/exportManifest";
 import ImportSettingForm from "@/app/ui/import/ImportSettingForm";
-import PageHeader from "@/app/ui/typography/PageHeader";
+import PageHeader from "@/app/components/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("common.import");

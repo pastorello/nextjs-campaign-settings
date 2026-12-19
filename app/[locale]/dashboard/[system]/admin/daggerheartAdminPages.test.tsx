@@ -83,7 +83,7 @@ vi.mock("@/app/lib/data/options/fetchFieldOptions", () => ({
   default: fetchFieldOptions,
 }));
 
-vi.mock("@/app/ui/typography/PageHeader", () => ({
+vi.mock("@/app/components/typography/PageHeader", () => ({
   default: ({ children }: { children: React.ReactNode }) => <h1>{children}</h1>,
 }));
 vi.mock("@/app/ui/containers/AdminListHeader", () => ({
@@ -104,7 +104,7 @@ vi.mock("@/app/ui/components/EntityList", () => ({
     <div data-testid="entity-list">{pageType}</div>
   ),
 }));
-vi.mock("@/app/ui/components/pagination", () => ({
+vi.mock("@/app/components/navigation/Pagination", () => ({
   default: ({ totalPages }: { totalPages: number }) => (
     <div data-testid="pagination">{totalPages}</div>
   ),

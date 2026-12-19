@@ -4,7 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
-import FormSection from "@/app/ui/forms/FormSection";
+import FormSection from "@/app/components/forms/FormSection";
 import createMagicItem from "@/app/lib/data/magicitems/createMagicItem";
 import updateMagicItem from "@/app/lib/data/magicitems/updateMagicItem";
 import MagicItem from "@/app/lib/definitions/interfaces/magicitem/MagicItem";

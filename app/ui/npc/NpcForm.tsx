@@ -4,7 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
-import FormSection from "@/app/ui/forms/FormSection";
+import FormSection from "@/app/components/forms/FormSection";
 import createNpc from "@/app/lib/data/npc/createNpc";
 import updateNpc from "@/app/lib/data/npc/updateNpc";
 import PageType from "@/app/lib/definitions/types/PageType";

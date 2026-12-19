@@ -2,7 +2,7 @@ import type { Preview } from "@storybook/nextjs-vite";
 import { MotionGlobalConfig } from "framer-motion";
 import { NextIntlClientProvider } from "next-intl";
 
-import Toaster from "../app/ui/components/Toaster";
+import Toaster from "@/app/components/feedback/Toaster";
 import { ReadOnlyViewProvider } from "../app/ui/dashboard/ReadOnlyView";
 import { displayFont, textFont } from "../app/ui/fonts";
 import {

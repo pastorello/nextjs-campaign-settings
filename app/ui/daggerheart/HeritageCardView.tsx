@@ -2,7 +2,7 @@ import { useId, type ReactNode } from "react";
 
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
 import AlsoKnownAs from "../components/AlsoKnownAs";
-import RecordThumbnail from "../components/RecordThumbnail";
+import RecordThumbnail from "@/app/components/images/RecordThumbnail";
 
 export interface HeritageFeature {
   name: string;

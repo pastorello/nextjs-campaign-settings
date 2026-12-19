@@ -18,7 +18,7 @@ import resolveOptions from "@/app/lib/utils/data/resolveOptions";
 import Select from "@/app/ui/forms/inputs/Select";
 import Modal from "@/app/ui/components/Modal";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
-import SectionTitle from "@/app/ui/typography/SectionTitle";
+import SectionTitle from "@/app/components/typography/SectionTitle";
 import type { AdventureSceneProgress } from "@/app/lib/data/campaigns/fetchAdventureSceneProgress";
 
 import AdventureForm from "./AdventureForm";

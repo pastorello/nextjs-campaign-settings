@@ -4,7 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
-import FormSection from "@/app/ui/forms/FormSection";
+import FormSection from "@/app/components/forms/FormSection";
 import createDhWeapon from "@/app/lib/data/dhWeapons/createDhWeapon";
 import updateDhWeapon from "@/app/lib/data/dhWeapons/updateDhWeapon";
 import DhWeapon from "@/app/lib/definitions/interfaces/daggerheart/DhWeapon";

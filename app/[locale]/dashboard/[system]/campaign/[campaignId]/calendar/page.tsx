@@ -27,7 +27,7 @@ import CampaignMonthGrid from "@/app/ui/calendar/CampaignMonthGrid";
 import CurrentDayForm from "@/app/ui/calendar/CurrentDayForm";
 import DateSystemToggle from "@/app/ui/calendar/DateSystemToggle";
 import MonthGridNavigation from "@/app/ui/calendar/MonthGridNavigation";
-import PageHeader from "@/app/ui/typography/PageHeader";
+import PageHeader from "@/app/components/typography/PageHeader";
 import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -13,7 +13,7 @@ import type EntityAtPlace from "@/app/lib/definitions/interfaces/maps/EntityAtPl
 import type AssignLocationInput from "@/app/lib/definitions/interfaces/maps/AssignLocationInput";
 import type MutationResult from "@/app/lib/definitions/types/MutationResult";
 import type { LinkableEntityType } from "@/app/modules/maps/types/poi";
-import RecordThumbnail from "@/app/ui/components/RecordThumbnail";
+import RecordThumbnail from "@/app/components/images/RecordThumbnail";
 
 /**
  * Which place's attachments to list — a zone's direct ones, or a

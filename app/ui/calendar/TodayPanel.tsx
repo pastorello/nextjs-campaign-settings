@@ -32,7 +32,7 @@ import {
 } from "@/app/lib/weather/WorldEnvironment";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import Select from "@/app/ui/forms/inputs/Select";
-import Ornament from "@/app/ui/typography/Ornament";
+import Ornament from "@/app/components/typography/Ornament";
 import { MOON_GLYPHS, ZODIAC_GLYPHS } from "./calendarGlyphs";
 import TodayWeather from "./TodayWeather";
 import WorldDateInput from "./WorldDateInput";

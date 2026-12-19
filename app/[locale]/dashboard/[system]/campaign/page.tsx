@@ -8,8 +8,8 @@ import fetchCampaigns from "@/app/lib/data/campaigns/fetchCampaigns";
 import ArchivedCampaigns from "@/app/ui/campaigns/ArchivedCampaigns";
 import CampaignList from "@/app/ui/campaigns/CampaignList";
 import NewCampaignButton from "@/app/ui/campaigns/NewCampaignButton";
-import EmptyState from "@/app/ui/components/EmptyState";
-import PageHeader from "@/app/ui/typography/PageHeader";
+import EmptyState from "@/app/components/feedback/EmptyState";
+import PageHeader from "@/app/components/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("campaign.page");

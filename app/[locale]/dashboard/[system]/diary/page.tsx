@@ -11,9 +11,9 @@ import readDisplayDateSystemId from "@/app/lib/data/calendar/readDisplayDateSyst
 import fetchPlayerDiary from "@/app/lib/data/campaigns/fetchPlayerDiary";
 import { isGameSystem } from "@/app/lib/definitions/GameSystem";
 import PlayerDiary from "@/app/ui/campaigns/PlayerDiary";
-import EmptyState from "@/app/ui/components/EmptyState";
+import EmptyState from "@/app/components/feedback/EmptyState";
 import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
-import PageHeader from "@/app/ui/typography/PageHeader";
+import PageHeader from "@/app/components/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("sessionNote.diary");

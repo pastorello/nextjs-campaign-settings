@@ -4,7 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
-import FormSection from "@/app/ui/forms/FormSection";
+import FormSection from "@/app/components/forms/FormSection";
 import createDhAncestry from "@/app/lib/data/dhAncestries/createDhAncestry";
 import updateDhAncestry from "@/app/lib/data/dhAncestries/updateDhAncestry";
 import DhAncestry from "@/app/lib/definitions/interfaces/daggerheart/DhAncestry";

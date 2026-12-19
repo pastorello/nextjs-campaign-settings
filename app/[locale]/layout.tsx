@@ -5,7 +5,7 @@ import { Metadata } from "next";
 
 import { routing } from "@/i18n/routing";
 import { displayFont, textFont } from "../ui/fonts";
-import Toaster from "../ui/components/Toaster";
+import Toaster from "@/app/components/feedback/Toaster";
 
 import "@/app/ui/global.css";
 

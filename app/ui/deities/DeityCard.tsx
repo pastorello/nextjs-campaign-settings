@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
 
 import LibraryRow from "../components/LibraryRow";
-import RecordDisplayImage from "../components/RecordDisplayImage";
-import ItemMeta from "../components/ItemMeta";
+import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
+import ItemMeta from "@/app/components/data-display/ItemMeta";
 import AssignLocationButton from "../buttons/AssignLocationButton";
 import PlaceMapLink from "@/app/ui/geography/PlaceMapLink";
 import Deity from "@/app/lib/definitions/interfaces/deities/Deity";

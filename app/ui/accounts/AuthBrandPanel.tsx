@@ -1,4 +1,4 @@
-import CampaignSettingsLogo from "@/app/ui/icons/CampaignSettingsLogo";
+import CampaignSettingsLogo from "@/app/components/icons/CampaignSettingsLogo";
 
 /**
  * The rubric tile with the app's name above the login and sign-up forms

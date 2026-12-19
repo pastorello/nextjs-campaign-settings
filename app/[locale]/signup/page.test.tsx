@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("@/app/ui/accounts/SignUpForm", () => ({
   default: () => <form aria-label="sign up" />,
 }));
-vi.mock("@/app/ui/icons/CampaignSettingsLogo", () => ({
+vi.mock("@/app/components/icons/CampaignSettingsLogo", () => ({
   default: () => <span>logo</span>,
 }));
 

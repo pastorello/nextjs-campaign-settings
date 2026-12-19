@@ -2,7 +2,7 @@ import { DownloadIcon, UploadIcon } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import CardWrapper from "@/app/ui/dashboard/cards";
-import PageHeader from "@/app/ui/typography/PageHeader";
+import PageHeader from "@/app/components/typography/PageHeader";
 import { Suspense } from "react";
 import { CardsSkeleton } from "@/app/ui/skeletons";
 import { isGameSystem } from "@/app/lib/definitions/GameSystem";

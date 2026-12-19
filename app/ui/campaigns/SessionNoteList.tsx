@@ -12,11 +12,11 @@ import type { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import richTextFirstLine from "@/app/lib/utils/richText/richTextFirstLine";
-import EmptyState from "@/app/ui/components/EmptyState";
+import EmptyState from "@/app/components/feedback/EmptyState";
 import Modal from "@/app/ui/components/Modal";
-import Pagination from "@/app/ui/components/pagination";
+import Pagination from "@/app/components/navigation/Pagination";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
-import SectionTitle from "@/app/ui/typography/SectionTitle";
+import SectionTitle from "@/app/components/typography/SectionTitle";
 import WorldDate from "@/app/ui/calendar/WorldDate";
 
 import SessionNoteForm from "./SessionNoteForm";

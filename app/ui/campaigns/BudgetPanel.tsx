@@ -5,7 +5,7 @@ import {
   CurrencyUnit,
   toDisplayAmount,
 } from "@/app/lib/utils/currency/convertCurrency";
-import SectionTitle from "@/app/ui/typography/SectionTitle";
+import SectionTitle from "@/app/components/typography/SectionTitle";
 import { formatGold } from "@/app/lib/utils/daggerheart/gold";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
 

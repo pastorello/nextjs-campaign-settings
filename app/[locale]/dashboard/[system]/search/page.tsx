@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 
 import Search from "@/app/ui/search";
-import PageHeader from "@/app/ui/typography/PageHeader";
+import PageHeader from "@/app/components/typography/PageHeader";
 import ResolvedPins from "@/app/ui/pins/ResolvedPins";
 import CrossEntitySearchResults from "@/app/ui/search/CrossEntitySearchResults";
 import searchAllDomains from "@/app/lib/data/search/searchAllDomains";

@@ -4,7 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
-import FormSection from "@/app/ui/forms/FormSection";
+import FormSection from "@/app/components/forms/FormSection";
 import createFaction from "@/app/lib/data/faction/createFaction";
 import updateFaction from "@/app/lib/data/faction/updateFaction";
 import Faction from "@/app/lib/definitions/interfaces/faction/Faction";

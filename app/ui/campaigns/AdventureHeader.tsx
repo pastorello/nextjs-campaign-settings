@@ -10,7 +10,7 @@ import adventureMeta from "@/app/lib/config/campaigns/adventureMeta";
 import AdventureMetaField from "@/app/lib/definitions/enums/campaign/AdventureMetaField";
 import Adventure from "@/app/lib/definitions/interfaces/campaign/Adventure";
 import { CurrencyUnit } from "@/app/lib/utils/currency/convertCurrency";
-import PageHeader from "@/app/ui/typography/PageHeader";
+import PageHeader from "@/app/components/typography/PageHeader";
 
 import AdventureInfoForm from "./AdventureInfoForm";
 import renderRichText from "@/app/lib/utils/data/renderRichText";

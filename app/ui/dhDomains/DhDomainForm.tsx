@@ -4,7 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
-import FormSection from "@/app/ui/forms/FormSection";
+import FormSection from "@/app/components/forms/FormSection";
 import createDhDomain from "@/app/lib/data/dhDomains/createDhDomain";
 import updateDhDomain from "@/app/lib/data/dhDomains/updateDhDomain";
 import DhDomain from "@/app/lib/definitions/interfaces/daggerheart/DhDomain";

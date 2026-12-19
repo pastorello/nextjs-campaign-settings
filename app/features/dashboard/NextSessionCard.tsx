@@ -1,4 +1,3 @@
-import { CalendarDaysIcon } from "lucide-react";
 import { Eyebrow } from "@/app/components/typography/Eyebrow";
 import { useTranslations } from "next-intl";
 
@@ -6,7 +5,8 @@ import type GameSystem from "@/app/lib/definitions/GameSystem";
 import type DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import type { NextSession } from "@/app/lib/data/campaigns/fetchNextSession";
 import { dashboardPath } from "@/i18n/dashboardPath";
-import WorldDate from "@/app/features/calendar/WorldDate";
+import NextSessionFacts from "./NextSessionFacts";
+import NextSessionLinks from "./NextSessionLinks";
 import EmptyState from "@/app/components/feedback/EmptyState";
 import Card from "@/app/components/cards/Card";
 import { displayFont } from "@/app/styles/fonts";
@@ -47,7 +47,6 @@ export default function NextSessionCard({
   }
 
   const { adventure } = session;
-  const campaignPath = dashboardPath(system, `/campaign/${session.campaignId}`);
 
   return (
     <Card
@@ -81,57 +80,8 @@ export default function NextSessionCard({
           </span>
         )}
       </div>
-      <dl className="grid grid-cols-1 gap-4 border-y border-rule py-4 sm:grid-cols-3">
-        <div>
-          <Eyebrow as="dt">{t("worldDate")}</Eyebrow>
-          <dd className="mt-1 font-semibold">
-            {session.currentDay !== null && dateSystem ? (
-              <WorldDate
-                universalDay={session.currentDay}
-                hour={session.currentHour}
-                system={dateSystem}
-              />
-            ) : (
-              <span className="font-normal text-ink-muted">{t("noDate")}</span>
-            )}
-          </dd>
-        </div>
-        <div>
-          <Eyebrow as="dt">{t("scenes")}</Eyebrow>
-          <dd className="mt-1 font-semibold">
-            {adventure ? t("sceneCount", { count: adventure.sceneCount }) : "—"}
-          </dd>
-        </div>
-        <div>
-          <Eyebrow as="dt">{t("players")}</Eyebrow>
-          <dd className="mt-1 font-semibold">
-            {t("party", { partySize: session.partySize })}
-          </dd>
-          <dd className="text-sm text-ink-muted">
-            {t("accounts", { count: session.playerCount })}
-          </dd>
-        </div>
-      </dl>
-      <div className="flex flex-wrap gap-3">
-        {adventure ? (
-          <ButtonLink
-            href={dashboardPath(system, `/adventure/${adventure.id}`)}
-          >
-            {t("openAdventure")}
-          </ButtonLink>
-        ) : (
-          <ButtonLink href={campaignPath}>{t("openCampaign")}</ButtonLink>
-        )}
-        <ButtonLink href={`${campaignPath}/calendar`} variant="secondary">
-          <CalendarDaysIcon aria-hidden="true" className="mr-2 size-5" />
-          {t("calendar")}
-        </ButtonLink>
-        {adventure && (
-          <ButtonLink href={campaignPath} variant="ghost">
-            {t("openCampaign")}
-          </ButtonLink>
-        )}
-      </div>
+      <NextSessionFacts session={session} dateSystem={dateSystem} />
+      <NextSessionLinks session={session} system={system} />
     </Card>
   );
 }

@@ -9,7 +9,9 @@ import { notifyError } from "@/app/lib/notifications/notify";
 import { Link } from "@/i18n/navigation";
 import { displayFont } from "@/app/styles/fonts";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
-import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import AccountCredentialsFields, {
+  EMPTY_CREDENTIALS,
+} from "./AccountCredentialsFields";
 import { Button } from "@/app/components/buttons/Button";
 
 /**
@@ -21,17 +23,20 @@ import { Button } from "@/app/components/buttons/Button";
 export default function SignUpForm() {
   const t = useTranslations("accounts.signUp");
   const tAccounts = useTranslations("accounts");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [credentials, setCredentials] = useState(EMPTY_CREDENTIALS);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
+  const labels = {
+    name: t("name"),
+    email: t("email"),
+    password: t("password"),
+  };
 
   const submit = async () => {
     setSaving(true);
     try {
-      const result = await requestDmAccount({ name, email, password });
+      const result = await requestDmAccount(credentials);
       if (!result.ok) {
         setErrors(result.errors);
         return;
@@ -76,33 +81,13 @@ export default function SignUpForm() {
         {t("title")}
       </h1>
       <p className="text-sm text-ink-muted">{t("intro")}</p>
-      <FormErrorSummary
-        errors={errors}
-        labels={{
-          name: t("name"),
-          email: t("email"),
-          password: t("password"),
-        }}
-      />
-      <TextInput
-        label={t("name")}
-        value={name}
-        autoComplete="name"
-        onChange={(value) => setName(String(value ?? ""))}
-      />
-      <TextInput
-        label={t("email")}
-        inputType="email"
-        autoComplete="email"
-        value={email}
-        onChange={(value) => setEmail(String(value ?? ""))}
-      />
-      <TextInput
-        label={t("password")}
-        inputType="password"
-        autoComplete="new-password"
-        value={password}
-        onChange={(value) => setPassword(String(value ?? ""))}
+      <FormErrorSummary errors={errors} labels={labels} />
+      <AccountCredentialsFields
+        value={credentials}
+        onChange={setCredentials}
+        labels={labels}
+        emailAutoComplete="email"
+        nameAutoComplete="name"
       />
       <p className="text-sm text-ink-muted">{t("passwordHint")}</p>
       <Button type="submit" className="w-full" isPending={saving}>

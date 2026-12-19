@@ -2,15 +2,15 @@
 
 import { MenuIcon, XIcon } from "lucide-react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
-import clsx from "clsx";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 
 import { dashboardPath } from "@/i18n/dashboardPath";
-import { Link } from "@/i18n/navigation";
 
 import { ACCOUNT_MENU_ITEMS, isNavItemShown } from "./navSections";
 import useNavLocation from "./useNavLocation";
+import MobileNavLink from "./MobileNavLink";
+import MobileNavSections from "./MobileNavSections";
 
 /**
  * The header below `md` (SPEC-037 §5.3): a menu button that opens a drawer
@@ -36,22 +36,6 @@ export default function MobileNav({
 
   // Following one of its links closes it.
   if (open && openedAt !== pathname) setOpen(false);
-
-  const itemLink = (key: string, href: string, current: boolean) => (
-    <Link
-      key={key}
-      href={href}
-      aria-current={current ? "page" : undefined}
-      className={clsx(
-        "flex min-h-11 items-center rounded-md px-3 text-lg focus-visible:outline-2 focus-visible:outline-focus",
-        current
-          ? "bg-surface-raised font-semibold text-accent"
-          : "text-ink hover:text-accent"
-      )}
-    >
-      {t(key)}
-    </Link>
-  );
 
   return (
     <>
@@ -88,39 +72,22 @@ export default function MobileNav({
               </button>
             </div>
             {switcher}
-            <nav aria-label={t("mainLabel")} className="flex flex-col">
-              {sections.map((section) => (
-                <div
-                  key={section.key}
-                  role="group"
-                  aria-labelledby={`menu-${section.key}`}
-                >
-                  <p
-                    id={`menu-${section.key}`}
-                    className="px-3 pt-3 pb-1 font-display text-sm font-semibold tracking-widest text-ink-muted uppercase"
-                  >
-                    {t(`sections.${section.key}`)}
-                  </p>
-                  {section.items.map((item) =>
-                    itemLink(
-                      item.key,
-                      dashboardPath(system, item.href),
-                      location?.item.key === item.key
-                    )
-                  )}
-                </div>
-              ))}
-            </nav>
+            <MobileNavSections
+              sections={sections}
+              system={system}
+              currentItemKey={location?.item.key}
+            />
             <div className="mt-auto flex flex-col gap-2 border-t border-rule pt-3">
               {ACCOUNT_MENU_ITEMS.filter((item) =>
                 isNavItemShown(item, system, isPlayer)
-              ).map((item) =>
-                itemLink(
-                  item.key,
-                  dashboardPath(system, item.href),
-                  pathname === dashboardPath(system, item.href)
-                )
-              )}
+              ).map((item) => (
+                <MobileNavLink
+                  key={item.key}
+                  navKey={item.key}
+                  href={dashboardPath(system, item.href)}
+                  isCurrent={pathname === dashboardPath(system, item.href)}
+                />
+              ))}
               {footer}
             </div>
           </DialogPanel>

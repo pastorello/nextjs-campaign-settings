@@ -6,6 +6,7 @@ import setAccountActive from "@/app/lib/data/accounts/setAccountActive";
 import setAccountPassword from "@/app/lib/data/accounts/setAccountPassword";
 import updateAccount from "@/app/lib/data/accounts/updateAccount";
 import AccountRowActions from "./AccountRowActions";
+import { player } from "./accountStoryFixtures";
 
 /**
  * One account's actions: edit, set a password, disable or activate, delete
@@ -14,15 +15,7 @@ import AccountRowActions from "./AccountRowActions";
  */
 const meta = {
   component: AccountRowActions,
-  args: {
-    account: {
-      id: "player-1",
-      name: "Tobia Ferri",
-      email: "tobia@example.test",
-      role: "player",
-      active: true,
-    },
-  },
+  args: { account: player },
 } satisfies Meta<typeof AccountRowActions>;
 
 export default meta;

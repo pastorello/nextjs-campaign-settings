@@ -15,6 +15,7 @@ import { DEFAULT_GAME_SYSTEM } from "@/app/lib/definitions/GameSystem";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/app/components/buttons/Button";
+import LoginField from "./LoginField";
 
 export default function LoginForm() {
   const t = useTranslations("common.auth");
@@ -35,46 +36,22 @@ export default function LoginForm() {
         <h1 className={`${displayFont.className} mb-3 text-2xl`}>
           {t("loginPrompt")}
         </h1>
-        <div className="w-full">
-          <div>
-            <label
-              className="mb-3 mt-5 block text-sm font-medium text-ink"
-              htmlFor="email"
-            >
-              {t("email")}
-            </label>
-            <div className="relative">
-              <input
-                className="peer block w-full rounded-md border border-rule-strong bg-surface-raised py-[9px] pl-10 text-sm text-ink placeholder:text-ink-muted focus:outline-2 focus:outline-offset-1 focus:outline-focus"
-                id="email"
-                type="email"
-                name="email"
-                placeholder={t("emailPlaceholder")}
-                required
-              />
-              <AtSignIcon className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-ink-muted peer-focus:text-ink" />
-            </div>
-          </div>
-          <div className="mt-4">
-            <label
-              className="mb-3 mt-5 block text-sm font-medium text-ink"
-              htmlFor="password"
-            >
-              {t("password")}
-            </label>
-            <div className="relative">
-              <input
-                className="peer block w-full rounded-md border border-rule-strong bg-surface-raised py-[9px] pl-10 text-sm text-ink placeholder:text-ink-muted focus:outline-2 focus:outline-offset-1 focus:outline-focus"
-                id="password"
-                type="password"
-                name="password"
-                placeholder={t("passwordPlaceholder")}
-                required
-                minLength={6}
-              />
-              <KeyRoundIcon className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-ink-muted peer-focus:text-ink" />
-            </div>
-          </div>
+        <div className="w-full space-y-4">
+          <LoginField
+            id="email"
+            type="email"
+            label={t("email")}
+            placeholder={t("emailPlaceholder")}
+            Icon={AtSignIcon}
+          />
+          <LoginField
+            id="password"
+            type="password"
+            label={t("password")}
+            placeholder={t("passwordPlaceholder")}
+            minLength={6}
+            Icon={KeyRoundIcon}
+          />
         </div>
         <input type="hidden" name="redirectTo" value={callbackUrl} />
         {/* TD-117: was the tutorial's own blue-500 `Button` — the app's only

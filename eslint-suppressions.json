@@ -365,14 +365,6 @@
       "count": 1
     }
   },
-  "app/features/geography/WorldMap.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/features/geography/ZoneEditPanel.tsx": {
     "max-lines": {
       "count": 1

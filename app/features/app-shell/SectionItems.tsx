@@ -13,9 +13,9 @@ import useNavLocation from "./useNavLocation";
  * section, the current one underlined and heavier. Empty on a page no
  * section holds (search, credits, the own account).
  */
-export default function SectionItems({ player }: { player: boolean }) {
+export default function SectionItems({ isPlayer }: { isPlayer: boolean }) {
   const t = useTranslations("common.nav");
-  const { system, sections, location } = useNavLocation(player);
+  const { system, sections, location } = useNavLocation(isPlayer);
   const section = sections.find((s) => s.key === location?.section);
   if (!section) return null;
 

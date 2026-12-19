@@ -12,8 +12,8 @@ const meta = {
   args: {
     title: "Scheda della classe",
     entries: [
-      { label: "Evasione", value: 9, figure: true },
-      { label: "Punti ferita", value: 6, figure: true },
+      { label: "Evasione", value: 9, isFigure: true },
+      { label: "Punti ferita", value: 6, isFigure: true },
       { label: "Domini", value: "Arcano, Selva" },
       { label: "Origine", value: "Homebrew" },
       { label: "Oggetti di classe", value: null },

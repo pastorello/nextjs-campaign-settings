@@ -144,14 +144,14 @@ export default function SessionNoteForm({
               value={{ universalDay: worldDay, hour: null }}
               onChange={(value) => setWorldDay(value.universalDay)}
               initialSystemId={displaySystemId}
-              withHour={false}
+              hasHour={false}
             />
           )}
         </>
       )}
       <Select
         label={label(SessionNoteMetaField.adventureId)}
-        keepOrder
+        shouldKeepOrder
         value={adventureId}
         options={[
           {

@@ -219,9 +219,12 @@ export default tseslint.config(
           types: ["boolean"],
           format: null,
           prefix: ["is", "has", "can", "should"],
+          // Native attribute names, plus two names the UI does not choose:
+          // `fear` is a Prisma column the Daggerheart feature forms mirror, and
+          // `success` is the key the DELETE route handlers answer with.
           filter: {
             regex:
-              "^(disabled|checked|required|open|multiple|readOnly|hidden|autoFocus|defaultChecked|defaultOpen|inert|draggable|ok)$",
+              "^(disabled|checked|required|open|multiple|readOnly|hidden|autoFocus|defaultChecked|defaultOpen|inert|draggable|ok|fear|success)$",
             match: false,
           },
         },

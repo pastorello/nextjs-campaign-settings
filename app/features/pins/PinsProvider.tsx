@@ -16,14 +16,14 @@ import PinToggle from "./PinToggle";
 export default function PinsProvider({
   system,
   keys,
-  full,
+  isFull,
   children,
 }: {
   system: GameSystem;
   /** `pinKey(domain, id)` of every record pinned in this system's list. */
   keys: readonly string[];
   /** The list is at the cap: unpinned rows cannot be pinned (§5.4). */
-  full: boolean;
+  isFull: boolean;
   children: ReactNode;
 }) {
   const pinned = useMemo(() => new Set(keys), [keys]);
@@ -33,11 +33,11 @@ export default function PinsProvider({
         system={system}
         domain={domain}
         recordId={id}
-        pinned={pinned.has(pinKey(domain, id))}
-        full={full}
+        isPinned={pinned.has(pinKey(domain, id))}
+        isFull={isFull}
       />
     ),
-    [system, pinned, full]
+    [system, pinned, isFull]
   );
   return <PinsContext.Provider value={render}>{children}</PinsContext.Provider>;
 }

@@ -52,7 +52,7 @@ export default function NextSessionCard({
   return (
     <Card
       as="section"
-      featured
+      isFeatured
       aria-labelledby="next-session-title"
       className="flex flex-col gap-5"
       data-testid="next-session"

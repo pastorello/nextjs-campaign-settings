@@ -38,7 +38,7 @@ export default function DhClassLibrary(props: {
       {props.items.map((dhClass) => (
         <Card
           as="article"
-          compact
+          isCompact
           key={dhClass.id}
           aria-labelledby={`dh-class-${dhClass.id}`}
         >

@@ -13,9 +13,9 @@ import useNavLocation from "./useNavLocation";
  * opening the section's first page. The current section is filled
  * parchment, so it does not rely on a shade of red alone.
  */
-export default function HeaderSections({ player }: { player: boolean }) {
+export default function HeaderSections({ isPlayer }: { isPlayer: boolean }) {
   const t = useTranslations("common.nav");
-  const { system, sections, location } = useNavLocation(player);
+  const { system, sections, location } = useNavLocation(isPlayer);
 
   return (
     <nav aria-label={t("mainLabel")} className="flex flex-wrap gap-1">

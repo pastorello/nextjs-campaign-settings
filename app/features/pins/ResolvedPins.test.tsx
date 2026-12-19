@@ -19,7 +19,7 @@ vi.mock("@/app/lib/data/pins/fetchPinnedKeys", () => ({
 // The toggle itself has its own suite: here it only reports its props.
 vi.mock("./PinToggle", () => ({
   default: (props: Parameters<typeof PinToggle>[0]) => (
-    <p>{`${props.system} ${props.domain}:${props.recordId} ${String(props.pinned)} ${String(props.full)}`}</p>
+    <p>{`${props.system} ${props.domain}:${props.recordId} ${String(props.isPinned)} ${String(props.isFull)}`}</p>
   ),
 }));
 

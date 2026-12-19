@@ -10,7 +10,7 @@ export default function SpellLibrary(props: { items: Spell[] }) {
   return (
     <div className="w-full pt-5">
       <FilterBar>
-        <SelectButtonery fieldKey={SpellMetaField.classes} omitAllButton />
+        <SelectButtonery fieldKey={SpellMetaField.classes} isAllButtonOmitted />
         <SelectButtonery fieldKey={SpellMetaField.level} />
       </FilterBar>
       {props.items.map((item) => (

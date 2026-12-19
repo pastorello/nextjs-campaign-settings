@@ -25,7 +25,7 @@ const meta = {
     ],
     onChange: fn(),
     tone: "band",
-    native: false,
+    isNative: false,
   },
 } satisfies Meta<typeof HeaderSelect>;
 
@@ -45,7 +45,7 @@ export const Desktop: Story = {
 };
 
 export const Phone: Story = {
-  args: { native: true, tone: "panel" },
+  args: { isNative: true, tone: "panel" },
   decorators: [
     (Story) => (
       <div className="w-72 bg-surface p-2">

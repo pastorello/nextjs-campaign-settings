@@ -14,7 +14,7 @@ const meta = {
   args: {
     system: "dnd5e",
     keys: ["spells:7"],
-    full: false,
+    isFull: false,
     children: (
       <div className="w-[720px]">
         <LibraryRow
@@ -47,7 +47,7 @@ export const OneOfTwoPinned: Story = {
 
 /** At the cap: the unpinned row cannot be pinned, the pinned one unpinned. */
 export const Full: Story = {
-  args: { full: true },
+  args: { isFull: true },
   play: async ({ canvas }) => {
     await expect(
       canvas.getByRole("button", { name: "Fissa nel riferimento rapido" })

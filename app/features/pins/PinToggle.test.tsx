@@ -24,8 +24,8 @@ function renderToggle({ pinned = false, full = false } = {}) {
       system="dnd5e"
       domain={PageType.Spell}
       recordId={7}
-      pinned={pinned}
-      full={full}
+      isPinned={pinned}
+      isFull={full}
     />
   );
 }

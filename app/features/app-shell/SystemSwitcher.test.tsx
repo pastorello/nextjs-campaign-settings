@@ -38,7 +38,7 @@ describe("SystemSwitcher", () => {
   // SPEC-021 T1: Daggerheart joined `GAME_SYSTEMS`, so the switch that was
   // shown disabled while dnd5e stood alone (2026-09-18) is live.
   it("is enabled and lists both systems", () => {
-    render(<SystemSwitcher native />);
+    render(<SystemSwitcher isNative />);
 
     const select = screen.getByRole("combobox", {
       name: "common.nav.gameSystem",
@@ -51,7 +51,7 @@ describe("SystemSwitcher", () => {
   });
 
   it("navigates to the same shared page under the chosen system", () => {
-    render(<SystemSwitcher native />);
+    render(<SystemSwitcher isNative />);
 
     fireEvent.change(screen.getByRole("combobox"), {
       target: { value: "daggerheart" },
@@ -64,7 +64,7 @@ describe("SystemSwitcher", () => {
 
   it("sends a 5e catalogue page to Daggerheart's dashboard home", () => {
     current.pathname = "/dashboard/dnd5e/spells";
-    render(<SystemSwitcher native />);
+    render(<SystemSwitcher isNative />);
 
     fireEvent.change(screen.getByRole("combobox"), {
       target: { value: "daggerheart" },
@@ -77,7 +77,7 @@ describe("SystemSwitcher", () => {
   it("shows the compatibility line under Daggerheart, as the select's description", () => {
     current.system = "daggerheart";
     current.pathname = "/dashboard/daggerheart";
-    render(<SystemSwitcher native />);
+    render(<SystemSwitcher isNative />);
 
     expect(screen.getByRole("combobox")).toHaveAccessibleDescription(
       "gameSystemCompatibility.daggerheart"
@@ -85,7 +85,7 @@ describe("SystemSwitcher", () => {
   });
 
   it("shows no compatibility line under 5e", () => {
-    render(<SystemSwitcher native />);
+    render(<SystemSwitcher isNative />);
 
     expect(screen.getByRole("combobox")).not.toHaveAttribute(
       "aria-describedby"

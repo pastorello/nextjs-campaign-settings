@@ -257,7 +257,7 @@ export default function AdventureLadder({
         <CopyAdventureDialog
           adventure={pendingCopy}
           destinations={copyDestinations}
-          allowStandalone={system === "dnd5e"}
+          isStandaloneAllowed={system === "dnd5e"}
           system={system}
           onClose={() => setPendingCopy(null)}
         />

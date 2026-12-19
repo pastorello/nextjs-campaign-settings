@@ -47,7 +47,7 @@ interface WorldDateInputProps {
    * day — a session note's in-world day (SPEC-039) — turns it off, and the
    * input then always reports `hour: null`.
    */
-  withHour?: boolean;
+  hasHour?: boolean;
 }
 
 /**
@@ -72,7 +72,7 @@ export default function WorldDateInput({
   onChange,
   initialSystemId,
   error,
-  withHour = true,
+  hasHour = true,
 }: WorldDateInputProps) {
   const t = useTranslations();
   const id = useId();
@@ -81,10 +81,10 @@ export default function WorldDateInput({
   );
   const [fields, setFields] = useState<WorldDateFields>(() =>
     system === undefined
-      ? { year: "", monthIndex: 0, day: "", hour: withHour ? value.hour : null }
+      ? { year: "", monthIndex: 0, day: "", hour: hasHour ? value.hour : null }
       : worldDateFieldsFromDay(
           value.universalDay,
-          withHour ? value.hour : null,
+          hasHour ? value.hour : null,
           system
         )
   );
@@ -140,20 +140,20 @@ export default function WorldDateInput({
           off in the today dialog (browser QA sweep, 2026-12-17). */}
       <div
         className={
-          withHour
+          hasHour
             ? "grid grid-cols-2 gap-3 sm:grid-cols-6"
             : "grid grid-cols-2 gap-3 sm:grid-cols-4"
         }
       >
         <div
           className={
-            withHour ? "col-span-2 sm:col-span-6" : "col-span-2 sm:col-span-4"
+            hasHour ? "col-span-2 sm:col-span-6" : "col-span-2 sm:col-span-4"
           }
         >
           <Select
             label={t("calendar.input.system")}
             buttonClassName="text-sm"
-            keepOrder
+            shouldKeepOrder
             value={system.id}
             options={systems.map((candidate) => ({
               value: candidate.id,
@@ -186,7 +186,7 @@ export default function WorldDateInput({
           <Select
             label={t("calendar.input.month")}
             buttonClassName="text-sm"
-            keepOrder
+            shouldKeepOrder
             value={fields.monthIndex}
             options={system.monthNames.map((name, index) => ({
               value: index,
@@ -219,12 +219,12 @@ export default function WorldDateInput({
           />
           {errorText("day")}
         </div>
-        {withHour && (
+        {hasHour && (
           <div className="sm:col-span-2">
             <Select
               label={t("calendar.input.hour")}
               buttonClassName="text-sm"
-              keepOrder
+              shouldKeepOrder
               value={fields.hour ?? NO_HOUR}
               options={[
                 { value: NO_HOUR, label: t("calendar.input.noHour") },

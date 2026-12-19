@@ -7,7 +7,10 @@ import { placeholderOf } from "./resolveTextProps";
 export function resolveRichTextProps(
   input: ControlResolverInput
 ): Partial<FormField> {
-  return { placeholder: placeholderOf(input), tall: input.meta?.tall ?? false };
+  return {
+    placeholder: placeholderOf(input),
+    isTall: input.meta?.tall ?? false,
+  };
 }
 
 /** A plain long-text box: as rich text, plus its help line (SPEC-041). */

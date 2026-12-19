@@ -22,13 +22,13 @@ export default function CampaignSelector({
   campaigns,
   currentId,
   tone = "panel",
-  native = false,
+  isNative = false,
 }: {
   campaigns: ViewerCampaign[];
   currentId: number | null;
   tone?: SelectTone;
   /** The phone drawer's native control (`HeaderSelect`). */
-  native?: boolean;
+  isNative?: boolean;
 }) {
   const t = useTranslations("common.nav");
   const router = useRouter();
@@ -41,7 +41,7 @@ export default function CampaignSelector({
         value={currentId === null ? "" : String(currentId)}
         disabled={isPending}
         tone={tone}
-        native={native}
+        isNative={isNative}
         options={campaigns.map((campaign) => ({
           value: String(campaign.id),
           label: campaign.title,

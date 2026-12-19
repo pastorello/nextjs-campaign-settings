@@ -100,7 +100,7 @@ describe("DhFeatureForm (SPEC-021 T4, T5)", () => {
 
   it("starts from the initial values and saves the chosen tier", async () => {
     const { save } = setup({
-      withTier: true,
+      hasTier: true,
       initial: {
         name: "Pane",
         text: "<p>p</p>",

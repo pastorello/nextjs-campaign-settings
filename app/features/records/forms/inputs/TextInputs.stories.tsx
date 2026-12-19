@@ -88,7 +88,7 @@ export const Textarea: Story = {
 
 export const TallTextarea: Story = {
   render: (args) => (
-    <TextareaInput label="Note" value="" tall onChange={args.onChange} />
+    <TextareaInput label="Note" value="" isTall onChange={args.onChange} />
   ),
 };
 

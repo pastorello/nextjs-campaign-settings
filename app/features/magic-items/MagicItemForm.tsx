@@ -46,7 +46,7 @@ export default function MagicItemForm({
       // Alone among the four forms, this one has always allowed submitting an
       // untouched form. Preserved rather than quietly aligned — see
       // EntityForm's prop.
-      disableUntilEdited={false}
+      isDisabledUntilEdited={false}
     >
       {(field) => (
         <Fieldset className="flex flex-col gap-5">

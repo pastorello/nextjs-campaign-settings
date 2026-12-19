@@ -42,7 +42,7 @@ export const Empty: Story = {
   args: { value: "", placeholder: "Inserisci testo..." },
 };
 
-export const Tall: Story = { args: { tall: true } };
+export const Tall: Story = { args: { isTall: true } };
 
 /** Typing reports the new HTML to the form. */
 export const Typing: Story = {

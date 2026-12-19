@@ -82,7 +82,7 @@ export const ChooseMonth: Story = {
 
 /** A field that stores a day only (SPEC-039's in-world day): no hour. */
 export const DayOnly: Story = {
-  args: { withHour: false },
+  args: { hasHour: false },
   play: async ({ canvas }) => {
     await expect(canvas.getByLabelText("Giorno")).toHaveValue(3);
     await expect(canvas.queryByLabelText("Ora")).not.toBeInTheDocument();

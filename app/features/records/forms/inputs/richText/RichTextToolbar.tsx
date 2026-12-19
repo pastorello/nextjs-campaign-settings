@@ -27,8 +27,8 @@ interface ToolbarAction {
   key: string;
   Icon: ComponentType<SVGProps<SVGSVGElement>>;
   /** Present on toggles only: drives `aria-pressed`. */
-  active?: boolean;
-  enabled: boolean;
+  isActive?: boolean;
+  isEnabled: boolean;
   run: () => void;
 }
 
@@ -80,43 +80,43 @@ export default function RichTextToolbar({
     {
       key: "bold",
       Icon: BoldIcon,
-      active: state.bold,
-      enabled: true,
+      isActive: state.bold,
+      isEnabled: true,
       run: () => chain().toggleBold().run(),
     },
     {
       key: "italic",
       Icon: ItalicIcon,
-      active: state.italic,
-      enabled: true,
+      isActive: state.italic,
+      isEnabled: true,
       run: () => chain().toggleItalic().run(),
     },
     {
       key: "bulletList",
       Icon: ListIcon,
-      active: state.bulletList,
-      enabled: true,
+      isActive: state.bulletList,
+      isEnabled: true,
       run: () => chain().toggleBulletList().run(),
     },
     {
       key: "orderedList",
       Icon: ListOrderedIcon,
-      active: state.orderedList,
-      enabled: true,
+      isActive: state.orderedList,
+      isEnabled: true,
       run: () => chain().toggleOrderedList().run(),
     },
     {
       key: "heading",
       Icon: Heading1Icon,
-      active: state.heading3,
-      enabled: true,
+      isActive: state.heading3,
+      isEnabled: true,
       run: () => chain().toggleHeading({ level: 3 }).run(),
     },
     {
       key: "subheading",
       Icon: Heading2Icon,
-      active: state.heading4,
-      enabled: true,
+      isActive: state.heading4,
+      isEnabled: true,
       run: () => chain().toggleHeading({ level: 4 }).run(),
     },
     ...(onRequestLink === undefined
@@ -125,27 +125,27 @@ export default function RichTextToolbar({
           {
             key: "link",
             Icon: LinkIcon,
-            active: state.recordLink,
-            enabled: state.hasSelection,
+            isActive: state.recordLink,
+            isEnabled: state.hasSelection,
             run: onRequestLink,
           },
         ]),
     {
       key: "unlink",
       Icon: UnlinkIcon,
-      enabled: state.recordLink,
+      isEnabled: state.recordLink,
       run: () => chain().unsetRecordLink().run(),
     },
     {
       key: "undo",
       Icon: Undo2Icon,
-      enabled: state.canUndo,
+      isEnabled: state.canUndo,
       run: () => chain().undo().run(),
     },
     {
       key: "redo",
       Icon: Redo2Icon,
-      enabled: state.canRedo,
+      isEnabled: state.canRedo,
       run: () => chain().redo().run(),
     },
   ];
@@ -186,20 +186,20 @@ export default function RichTextToolbar({
           tabIndex={index === focusIndex ? 0 : -1}
           aria-label={t(action.key)}
           title={t(action.key)}
-          aria-pressed={action.active}
-          aria-disabled={!action.enabled}
+          aria-pressed={action.isActive}
+          aria-disabled={!action.isEnabled}
           // Keeps the editor's selection: the click must not blur it first.
           onMouseDown={(event) => event.preventDefault()}
           onFocus={() => setFocusIndex(index)}
           onClick={() => {
-            if (action.enabled) action.run();
+            if (action.isEnabled) action.run();
           }}
           className={clsx(
             "rounded p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus",
-            action.active === true
+            action.isActive === true
               ? "bg-accent text-on-accent"
               : "text-ink hover:bg-surface-alt",
-            !action.enabled && "cursor-not-allowed opacity-40"
+            !action.isEnabled && "cursor-not-allowed opacity-40"
           )}
         >
           <action.Icon aria-hidden="true" className="size-4" />

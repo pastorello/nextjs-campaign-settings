@@ -16,10 +16,10 @@ export interface ActionsMenuItem {
   onSelect?: () => void;
   /** A plain `<a>`, for a download: `next/link` would prefetch the file. */
   href?: string;
-  download?: boolean;
+  isDownload?: boolean;
   disabled?: boolean;
   /** Destructive: drawn last, after a rule, in `danger`. */
-  danger?: boolean;
+  isDanger?: boolean;
 }
 
 const ITEM =
@@ -40,23 +40,23 @@ export default function ActionsMenu({
   label: string;
   items: ActionsMenuItem[];
 }) {
-  const safe = items.filter((item) => !item.danger);
-  const danger = items.filter((item) => item.danger);
+  const safe = items.filter((item) => !item.isDanger);
+  const danger = items.filter((item) => item.isDanger);
 
   const entry = (item: ActionsMenuItem) => (
     <MenuItem key={item.key} disabled={item.disabled ?? false}>
       {item.href !== undefined ? (
         <a
           href={item.href}
-          download={item.download}
-          className={`${ITEM}${item.danger ? " font-semibold text-danger" : ""}`}
+          download={item.isDownload}
+          className={`${ITEM}${item.isDanger ? " font-semibold text-danger" : ""}`}
         >
           {item.label}
         </a>
       ) : (
         <button
           type="button"
-          className={`${ITEM}${item.danger ? " font-semibold text-danger" : ""}`}
+          className={`${ITEM}${item.isDanger ? " font-semibold text-danger" : ""}`}
           onClick={item.onSelect}
         >
           {item.label}

@@ -46,7 +46,9 @@ describe("CampaignActions (SPEC-032 T4)", () => {
 
   it("archives an active campaign and refreshes the page", async () => {
     archiveCampaign.mockResolvedValue({ ok: true });
-    render(<CampaignActions campaignId={3} archived={false} system="dnd5e" />);
+    render(
+      <CampaignActions campaignId={3} isArchived={false} system="dnd5e" />
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "archive" }));
 
@@ -58,7 +60,7 @@ describe("CampaignActions (SPEC-032 T4)", () => {
 
   it("restores an archived campaign", async () => {
     restoreCampaign.mockResolvedValue({ ok: true });
-    render(<CampaignActions campaignId={3} archived system="dnd5e" />);
+    render(<CampaignActions campaignId={3} isArchived system="dnd5e" />);
 
     fireEvent.click(screen.getByRole("button", { name: "restore" }));
 
@@ -72,7 +74,9 @@ describe("CampaignActions (SPEC-032 T4)", () => {
       ok: false,
       errors: { campaignId: [{ key: "campaignNotFound" }] },
     });
-    render(<CampaignActions campaignId={3} archived={false} system="dnd5e" />);
+    render(
+      <CampaignActions campaignId={3} isArchived={false} system="dnd5e" />
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "archive" }));
 
@@ -82,7 +86,9 @@ describe("CampaignActions (SPEC-032 T4)", () => {
 
   it("copies the campaign and lands on the copy's page", async () => {
     copyCampaign.mockResolvedValue({ ok: true, id: 12 });
-    render(<CampaignActions campaignId={3} archived={false} system="dnd5e" />);
+    render(
+      <CampaignActions campaignId={3} isArchived={false} system="dnd5e" />
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "campaignButton" }));
 
@@ -96,7 +102,9 @@ describe("CampaignActions (SPEC-032 T4)", () => {
   it("reports a failed copy and stays on the page", async () => {
     copyCampaign.mockRejectedValue(new Error("boom"));
     vi.spyOn(console, "error").mockImplementation(() => undefined);
-    render(<CampaignActions campaignId={3} archived={false} system="dnd5e" />);
+    render(
+      <CampaignActions campaignId={3} isArchived={false} system="dnd5e" />
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "campaignButton" }));
 

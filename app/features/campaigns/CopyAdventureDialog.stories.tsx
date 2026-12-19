@@ -11,7 +11,7 @@ const meta = {
   args: {
     adventure: { id: adventure.id, title: adventure.title },
     destinations: copyDestinations,
-    allowStandalone: true,
+    isStandaloneAllowed: true,
     system: "dnd5e",
     onClose: fn(),
   },
@@ -39,7 +39,7 @@ export const Default: Story = {
 };
 
 export const NoDestination: Story = {
-  args: { destinations: [], allowStandalone: false },
+  args: { destinations: [], isStandaloneAllowed: false },
   play: async () => {
     await expect(
       await screen.findByText(/Nessun'altra campagna/)

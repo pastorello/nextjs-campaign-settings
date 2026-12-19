@@ -72,7 +72,7 @@ const ListboxSelect = ({
   onChange,
   options = [],
   multiple,
-  keepOrder = false,
+  shouldKeepOrder = false,
   groups = [],
   ariaLabel,
   disabled = false,
@@ -112,20 +112,24 @@ const ListboxSelect = ({
         <div className="relative">
           <SelectButton label={buttonLabel} className={buttonClassName} />
           <ListboxOptions className="absolute z-10 m-1 mt-1 max-h-60 w-full min-w-38 overflow-auto rounded-md border border-rule-strong bg-surface-raised p-[3px] text-ink">
-            {(keepOrder ? options : sortSelectOptions(options)).map((item) => (
-              <ListboxOption
-                key={item.value}
-                value={item.value}
-                className={clsx(OPTION_CLASS, {
-                  "bg-accent text-on-accent":
-                    multiple === true &&
-                    isValidDataArray(value) &&
-                    value.some((item2) => String(item2) === String(item.value)),
-                })}
-              >
-                {item.label}
-              </ListboxOption>
-            ))}
+            {(shouldKeepOrder ? options : sortSelectOptions(options)).map(
+              (item) => (
+                <ListboxOption
+                  key={item.value}
+                  value={item.value}
+                  className={clsx(OPTION_CLASS, {
+                    "bg-accent text-on-accent":
+                      multiple === true &&
+                      isValidDataArray(value) &&
+                      value.some(
+                        (item2) => String(item2) === String(item.value)
+                      ),
+                  })}
+                >
+                  {item.label}
+                </ListboxOption>
+              )
+            )}
             {groups.map((group, index) => (
               <ListboxGroup
                 key={group.label}

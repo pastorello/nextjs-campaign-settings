@@ -47,7 +47,7 @@ describe("Select — single choice (native)", () => {
     expect(screen.getByRole("combobox")).toHaveValue("abjuration");
   });
 
-  it("sorts options by label unless keepOrder is set", () => {
+  it("sorts options by label unless shouldKeepOrder is set", () => {
     const { unmount } = render(
       <Select value="" onChange={vi.fn()} options={SPELL_SCHOOLS} />
     );
@@ -55,7 +55,12 @@ describe("Select — single choice (native)", () => {
     unmount();
 
     render(
-      <Select value="" keepOrder onChange={vi.fn()} options={SPELL_SCHOOLS} />
+      <Select
+        value=""
+        shouldKeepOrder
+        onChange={vi.fn()}
+        options={SPELL_SCHOOLS}
+      />
     );
     expect(optionLabels()).toEqual(["Evocation", "Abjuration"]);
   });

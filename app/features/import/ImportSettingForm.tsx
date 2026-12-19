@@ -104,7 +104,7 @@ export default function ImportSettingForm({
           accept=".zip,application/zip"
           buttonLabel={t("choose")}
           hint={t("dropHint")}
-          busy={pending}
+          isBusy={pending}
           fileName={file?.name}
           error={step.kind === "failed" ? t("failed") : null}
           onFile={read}

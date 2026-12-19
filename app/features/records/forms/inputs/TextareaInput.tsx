@@ -9,7 +9,7 @@ interface TextareaInputProps {
   onChange: (value: MetaValue) => void;
   placeholder?: string;
   /** See `PageMeta.tall` (TD-120) — a taller box for long-form content. */
-  tall?: boolean;
+  isTall?: boolean;
   /** A line of help under the box (`PageMeta.helpKey`, SPEC-041). */
   help?: string;
   /** The submitted name; the registry passes the field's key. */
@@ -26,7 +26,7 @@ const TextareaInput = ({
   label,
   onChange,
   placeholder,
-  tall,
+  isTall,
   help,
   name,
   id,
@@ -38,7 +38,7 @@ const TextareaInput = ({
         {...control}
         name={name}
         placeholder={placeholder}
-        isTall={tall}
+        isTall={isTall}
         onChange={onChange}
         value={String(value ?? "")}
       />

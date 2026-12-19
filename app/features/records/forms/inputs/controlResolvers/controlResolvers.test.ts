@@ -29,7 +29,7 @@ describe("controlResolvers (SPEC-044 T12d)", () => {
   it("gives a long-text box its placeholder and help line", () => {
     expect(resolve("searchAliases", "")).toEqual({
       placeholder: "t:common.fields.searchAliases.placeholder",
-      tall: false,
+      isTall: false,
       help: "t:common.fields.searchAliases.help",
     });
   });

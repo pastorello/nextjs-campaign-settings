@@ -14,7 +14,7 @@ interface FileDropZoneProps {
   /** The file input's id; the visible label points at it. */
   id?: string | undefined;
   /** A file is on its way somewhere: the button spins, drops are ignored. */
-  busy?: boolean | undefined;
+  isBusy?: boolean | undefined;
   /** The pick button's text; "Scegli un'immagine" when absent. */
   buttonLabel?: string | undefined;
   /** Buttons drawn after the pick button — an image field's "Rimuovi". */
@@ -47,7 +47,7 @@ export default function FileDropZone({
   onFile,
   label,
   id,
-  busy = false,
+  isBusy = false,
   buttonLabel,
   actions,
   preview,
@@ -70,7 +70,7 @@ export default function FileDropZone({
     event.preventDefault();
     setIsDragOver(false);
     const file = event.dataTransfer.files[0];
-    if (file && !busy) onFile(file);
+    if (file && !isBusy) onFile(file);
   }
 
   return (
@@ -116,7 +116,7 @@ export default function FileDropZone({
             <Button
               onClick={() => fileInput.current?.click()}
               variant="secondary"
-              isPending={busy}
+              isPending={isBusy}
             >
               {buttonLabel ?? t("upload")}
             </Button>

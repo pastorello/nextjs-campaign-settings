@@ -59,13 +59,13 @@ export default function AccountRowActions({ account }: { account: Account }) {
   const run = async (
     mutation: () => Promise<MutationResult>,
     success: string,
-    { inDialog }: { inDialog: boolean }
+    { isInDialog }: { isInDialog: boolean }
   ) => {
     setBusy(true);
     try {
       const result = await mutation();
       if (!result.ok) {
-        if (inDialog) setErrors(result.errors);
+        if (isInDialog) setErrors(result.errors);
         else
           notifyError(
             resolveFirstFieldError(result.errors, tRoot) ?? t("failed")
@@ -113,14 +113,14 @@ export default function AccountRowActions({ account }: { account: Account }) {
                 () =>
                   setAccountActive({ id: account.id, active: !account.active }),
                 account.active ? t("page.disabled") : t("page.activated"),
-                { inDialog: false }
+                { isInDialog: false }
               ),
           },
           {
             key: "delete",
             label: t("page.menu.delete"),
             onSelect: () => open("delete"),
-            danger: true,
+            isDanger: true,
           },
         ]}
       />
@@ -138,7 +138,7 @@ export default function AccountRowActions({ account }: { account: Account }) {
               void run(
                 () => updateAccount({ id: account.id, name, role }),
                 t("page.saved"),
-                { inDialog: true }
+                { isInDialog: true }
               );
             }}
           >
@@ -180,7 +180,7 @@ export default function AccountRowActions({ account }: { account: Account }) {
               void run(
                 () => setAccountPassword({ id: account.id, password }),
                 t("page.passwordSet", { name: account.name }),
-                { inDialog: true }
+                { isInDialog: true }
               );
             }}
           >
@@ -221,7 +221,7 @@ export default function AccountRowActions({ account }: { account: Account }) {
               void run(
                 () => deleteAccount({ id: account.id }),
                 t("page.deleted"),
-                { inDialog: true }
+                { isInDialog: true }
               )
             }
             isSubmitDisabled={busy}

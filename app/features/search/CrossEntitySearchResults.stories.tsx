@@ -101,7 +101,7 @@ export const PinnableForADm: Story = {
   },
   decorators: [
     (Story) => (
-      <PinsProvider system="dnd5e" keys={["npc:4"]} full={false}>
+      <PinsProvider system="dnd5e" keys={["npc:4"]} isFull={false}>
         <Story />
       </PinsProvider>
     ),

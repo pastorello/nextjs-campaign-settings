@@ -17,11 +17,11 @@ const localeNames: Record<(typeof routing.locales)[number], string> = {
 
 export default function LocaleSwitcher({
   tone = "panel",
-  native = false,
+  isNative = false,
 }: {
   tone?: SelectTone;
   /** The phone drawer's native control (`HeaderSelect`). */
-  native?: boolean;
+  isNative?: boolean;
 }) {
   const t = useTranslations("common.nav");
   const locale = useLocale();
@@ -34,7 +34,7 @@ export default function LocaleSwitcher({
       label={t("language")}
       value={locale}
       tone={tone}
-      native={native}
+      isNative={isNative}
       options={routing.locales.map((availableLocale) => ({
         value: availableLocale,
         label: localeNames[availableLocale],

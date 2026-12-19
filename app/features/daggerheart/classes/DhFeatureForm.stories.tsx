@@ -41,7 +41,7 @@ export const ClassFeature: Story = {
 
 /** A subclass's feature also picks its tier. */
 export const SubclassFeature: Story = {
-  args: { withTier: true, initial: { name: "Sentinella" } },
+  args: { hasTier: true, initial: { name: "Sentinella" } },
   play: async ({ canvas }) => {
     await expect(canvas.getByDisplayValue("Sentinella")).toBeVisible();
     await expect(

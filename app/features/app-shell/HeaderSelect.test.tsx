@@ -26,7 +26,7 @@ describe("HeaderSelect", () => {
         options={options}
         onChange={onChange}
         tone="panel"
-        native
+        isNative
       />
     );
 
@@ -45,7 +45,7 @@ describe("HeaderSelect", () => {
         options={options}
         onChange={onChange}
         tone="band"
-        native={false}
+        isNative={false}
       />
     );
 

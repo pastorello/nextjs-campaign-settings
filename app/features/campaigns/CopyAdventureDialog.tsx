@@ -25,7 +25,7 @@ interface CopyAdventureDialogProps {
   /** The non-archived campaigns of the adventure's rules system. */
   destinations: CopyDestination[];
   /** Standalone adventures are 5e's, so only a 5e adventure may go there. */
-  allowStandalone: boolean;
+  isStandaloneAllowed: boolean;
   system: GameSystem;
   onClose: () => void;
 }
@@ -39,7 +39,7 @@ interface CopyAdventureDialogProps {
 export default function CopyAdventureDialog({
   adventure,
   destinations,
-  allowStandalone,
+  isStandaloneAllowed,
   system,
   onClose,
 }: CopyAdventureDialogProps) {
@@ -49,7 +49,9 @@ export default function CopyAdventureDialog({
 
   const options = [
     ...destinations.map((d) => ({ value: String(d.id), label: d.title })),
-    ...(allowStandalone ? [{ value: STANDALONE, label: t("standalone") }] : []),
+    ...(isStandaloneAllowed
+      ? [{ value: STANDALONE, label: t("standalone") }]
+      : []),
   ];
   const [choice, setChoice] = useState(options[0]?.value ?? "");
   const [busy, setBusy] = useState(false);

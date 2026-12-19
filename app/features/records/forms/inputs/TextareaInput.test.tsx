@@ -54,7 +54,7 @@ describe("TextareaInput", () => {
 
   it("grows to a taller box when tall (TD-120, long-form fields)", () => {
     render(
-      <TextareaInput value="" onChange={vi.fn()} label="Descrizione" tall />
+      <TextareaInput value="" onChange={vi.fn()} label="Descrizione" isTall />
     );
 
     expect(screen.getByRole("textbox")).toHaveClass("h-70");

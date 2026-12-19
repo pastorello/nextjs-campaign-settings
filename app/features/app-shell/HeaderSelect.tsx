@@ -31,7 +31,7 @@ export default function HeaderSelect({
   options,
   onChange,
   tone,
-  native,
+  isNative,
   disabled = false,
   describedBy,
 }: {
@@ -41,11 +41,11 @@ export default function HeaderSelect({
   options: readonly HeaderSelectOption[];
   onChange: (value: string) => void;
   tone: SelectTone;
-  native: boolean;
+  isNative: boolean;
   disabled?: boolean;
   describedBy?: string | undefined;
 }) {
-  if (native) {
+  if (isNative) {
     return (
       <select
         aria-label={label}

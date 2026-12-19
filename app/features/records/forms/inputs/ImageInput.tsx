@@ -117,7 +117,7 @@ export default function ImageInput({
       id={inputId}
       label={label}
       testId="image-drop-zone"
-      busy={isUploading}
+      isBusy={isUploading}
       onFile={(file) => void upload(file)}
       buttonLabel={
         imageId === null

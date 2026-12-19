@@ -35,7 +35,7 @@ export default function DateSystemToggle({
       <Select
         ariaLabel={t("label")}
         value={value}
-        keepOrder
+        shouldKeepOrder
         options={systems.map((system) => ({
           value: system.id,
           label: system.name,

@@ -160,7 +160,7 @@ describe("WorldDateInput (SPEC-014 §5.8, T4)", () => {
     ).toHaveAccessibleDescription("Must not be before the start.");
   });
 
-  it("asks for no hour, and reports none, with withHour off (SPEC-039)", () => {
+  it("asks for no hour, and reports none, with hasHour off (SPEC-039)", () => {
     const onChange = vi.fn<(value: WorldDateValue) => void>();
     render(
       <NextIntlClientProvider locale="en" messages={en}>
@@ -169,7 +169,7 @@ describe("WorldDateInput (SPEC-014 §5.8, T4)", () => {
           systems={systems}
           value={{ universalDay: ANCHOR * 365, hour: 14 }}
           onChange={onChange}
-          withHour={false}
+          hasHour={false}
         />
       </NextIntlClientProvider>
     );

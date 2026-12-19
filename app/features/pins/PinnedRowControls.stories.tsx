@@ -17,8 +17,8 @@ const meta = {
     domain: PageType.Spell,
     recordId: 1,
     name: "Lama di brina",
-    first: false,
-    last: false,
+    isFirst: false,
+    isLast: false,
     onMove: fn(),
   },
   beforeEach: () => {
@@ -55,7 +55,7 @@ export const Middle: Story = {
 
 /** The first row cannot go up, the last cannot go down. */
 export const First: Story = {
-  args: { first: true },
+  args: { isFirst: true },
   play: async ({ canvas }) => {
     await expect(
       canvas.queryByRole("button", { name: /in alto/ })
@@ -67,7 +67,7 @@ export const First: Story = {
 };
 
 export const Last: Story = {
-  args: { last: true },
+  args: { isLast: true },
   play: async ({ canvas }) => {
     await expect(
       canvas.queryByRole("button", { name: /in basso/ })

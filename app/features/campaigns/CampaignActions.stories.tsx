@@ -9,7 +9,7 @@ import CampaignActions from "./CampaignActions";
 /** The campaign page's copy and archive actions (SPEC-032 §5.5, §5.6). */
 const meta = {
   component: CampaignActions,
-  args: { campaignId: 1, archived: false, system: "dnd5e" },
+  args: { campaignId: 1, isArchived: false, system: "dnd5e" },
 } satisfies Meta<typeof CampaignActions>;
 
 export default meta;
@@ -30,7 +30,7 @@ export const Active: Story = {
 };
 
 export const Archived: Story = {
-  args: { archived: true },
+  args: { isArchived: true },
   beforeEach: () => {
     mocked(restoreCampaign).mockResolvedValue({ ok: true });
   },

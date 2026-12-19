@@ -15,7 +15,7 @@ const meta = {
     aside: (
       <DataCard
         title="Scheda della classe"
-        entries={[{ label: "Evasione", value: 9, figure: true }]}
+        entries={[{ label: "Evasione", value: 9, isFigure: true }]}
       />
     ),
     children: (

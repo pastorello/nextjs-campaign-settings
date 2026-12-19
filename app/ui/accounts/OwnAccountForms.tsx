@@ -7,8 +7,8 @@ import changeOwnPassword from "@/app/lib/data/accounts/changeOwnPassword";
 import updateOwnName from "@/app/lib/data/accounts/updateOwnName";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
 import { Button } from "@/app/components/buttons/Button";
 
 /**

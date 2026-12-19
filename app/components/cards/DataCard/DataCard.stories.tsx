@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import DataCard from "./.";
+import DataCard from ".";
 
 /**
  * A record's key data in the side column (SPEC-037 §5.7): figures side by

@@ -9,7 +9,7 @@ import campaignCalendarMeta from "@/app/lib/config/calendar/campaignCalendarMeta
 import setCampaignCurrentDay from "@/app/lib/data/calendar/setCampaignCurrentDay";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import { Dialog } from "@/app/components/overlays/Dialog";
 import WorldDate from "./WorldDate";
 import WorldDateInput from "./WorldDateInput";

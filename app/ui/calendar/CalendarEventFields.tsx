@@ -5,9 +5,9 @@ import { useTranslations } from "next-intl";
 import calendarEventMeta from "@/app/lib/config/calendarEvent/calendarEventMeta";
 import CalendarEventMetaField from "@/app/lib/definitions/enums/calendar/CalendarEventMetaField";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
-import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
-import CheckboxInput from "@/app/ui/forms/inputs/CheckboxInput";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
+import CheckboxInput from "@/app/features/records/forms/inputs/CheckboxInput";
 import { CalendarEventDraft } from "./calendarEventDraft";
 import WorldDateInput from "./WorldDateInput";
 

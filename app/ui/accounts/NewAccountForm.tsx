@@ -8,9 +8,9 @@ import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
 import UserRole, { USER_ROLES } from "@/app/lib/definitions/UserRole";
 import { useRouter } from "@/i18n/navigation";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
-import Select from "@/app/ui/forms/inputs/Select";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
+import Select from "@/app/features/records/forms/inputs/Select";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
 import { Button } from "@/app/components/buttons/Button";
 
 /**

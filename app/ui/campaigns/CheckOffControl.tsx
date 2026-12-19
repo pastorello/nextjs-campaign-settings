@@ -3,7 +3,7 @@
 import { useRouter } from "@/i18n/navigation";
 import { notifyError } from "@/app/lib/notifications/notify";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
-import CheckboxInput from "@/app/ui/forms/inputs/CheckboxInput";
+import CheckboxInput from "@/app/features/records/forms/inputs/CheckboxInput";
 
 interface CheckOffControlProps {
   label: string;

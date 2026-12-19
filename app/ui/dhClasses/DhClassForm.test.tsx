@@ -19,7 +19,7 @@ vi.mock("@/app/lib/data/dhClasses/updateDhClass", () => ({
 // EntityForm has its own suite; the stub renders the layout and hands the
 // test the create mutation DhClassForm gives it.
 let capturedCreate: ((page: DhClass) => Promise<MutationResult>) | undefined;
-vi.mock("@/app/ui/forms/EntityForm", () => ({
+vi.mock("@/app/features/records/forms/EntityForm", () => ({
   default: ({
     children,
     mutations,
@@ -37,7 +37,7 @@ vi.mock("@/app/ui/forms/EntityForm", () => ({
     );
   },
 }));
-vi.mock("@/app/ui/forms/inputs/TextInput", () => ({
+vi.mock("@/app/features/records/forms/inputs/TextInput", () => ({
   default: ({
     label,
     onChange,
@@ -46,7 +46,7 @@ vi.mock("@/app/ui/forms/inputs/TextInput", () => ({
     onChange: (value: string) => void;
   }) => <input aria-label={label} onChange={(e) => onChange(e.target.value)} />,
 }));
-vi.mock("@/app/ui/forms/inputs/RichTextInput", () => ({
+vi.mock("@/app/features/records/forms/inputs/RichTextInput", () => ({
   default: ({
     label,
     onChange,

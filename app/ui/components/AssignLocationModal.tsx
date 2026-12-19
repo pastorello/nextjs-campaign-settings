@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { Dialog } from "@/app/components/overlays/Dialog";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
-import Select from "@/app/ui/forms/inputs/Select";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
+import Select from "@/app/features/records/forms/inputs/Select";
 import fetchZones from "@/app/lib/data/maps/fetchZones";
 import fetchZoneLandmarks from "@/app/lib/data/maps/fetchZoneLandmarks";
 import type AssignLocationInput from "@/app/lib/definitions/interfaces/maps/AssignLocationInput";

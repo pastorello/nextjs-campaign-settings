@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { serializeDisplayDateSystemCookie } from "@/app/lib/calendar/displayDateSystemCookie";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import { useRouter } from "@/i18n/navigation";
-import Select from "@/app/ui/forms/inputs/Select";
+import Select from "@/app/features/records/forms/inputs/Select";
 
 interface DateSystemToggleProps {
   /** Every date system, as `fetchDateSystems` returns them. */

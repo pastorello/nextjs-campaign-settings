@@ -3,7 +3,7 @@
 import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
-import EntityForm from "@/app/ui/forms/EntityForm";
+import EntityForm from "@/app/features/records/forms/EntityForm";
 import FormSection from "@/app/components/forms/FormSection";
 import createDhCommunity from "@/app/lib/data/dhCommunities/createDhCommunity";
 import updateDhCommunity from "@/app/lib/data/dhCommunities/updateDhCommunity";

@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import updateZoneMap from "@/app/lib/data/maps/updateZoneMap";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { Dialog } from "@/app/components/overlays/Dialog";
-import FileDropZone from "@/app/ui/forms/inputs/FileDropZone";
+import FileDropZone from "@/app/components/forms/FileDropZone";
 import { Button } from "@/app/components/buttons/Button";
 
 interface MapUploadControlProps {

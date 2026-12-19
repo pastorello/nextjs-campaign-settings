@@ -16,7 +16,7 @@ vi.mock("@/app/lib/data/spells/updateSpell", () => ({ default: vi.fn() }));
 // pageType/mutations/copy into it and laying out its fields — the stub below
 // surfaces those props and renders the field layout with a stub field
 // renderer, so this suite exercises exactly that wiring, not EntityForm's.
-vi.mock("@/app/ui/forms/EntityForm", () => ({
+vi.mock("@/app/features/records/forms/EntityForm", () => ({
   default: (props: {
     pageType: PageType;
     mutations: { create: unknown; update: unknown };

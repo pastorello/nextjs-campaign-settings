@@ -26,7 +26,7 @@ vi.mock("@/app/lib/data/calendar/updateCampaignEvent", () => ({
 vi.mock("@/app/lib/notifications/notify", () => ({ notifyError: vi.fn() }));
 
 // The listbox is Headless UI's; a native select tests this form's logic.
-vi.mock("@/app/ui/forms/inputs/Select", () => ({
+vi.mock("@/app/features/records/forms/inputs/Select", () => ({
   default: ({
     label,
     value,

@@ -10,7 +10,7 @@ import { dashboardPath } from "@/i18n/dashboardPath";
 import { useRouter } from "@/i18n/navigation";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
 import { Dialog } from "@/app/components/overlays/Dialog";
-import Select from "@/app/ui/forms/inputs/Select";
+import Select from "@/app/features/records/forms/inputs/Select";
 import { Button } from "@/app/components/buttons/Button";
 
 const STANDALONE = "standalone";

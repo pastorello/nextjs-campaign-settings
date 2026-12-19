@@ -11,7 +11,7 @@ vi.mock("next-intl", () => ({
 
 // A native <select> stands in for the Headless UI listbox, as in
 // SceneCreatureForm.test.tsx.
-vi.mock("@/app/ui/forms/inputs/Select", () => ({
+vi.mock("@/app/features/records/forms/inputs/Select", () => ({
   default: ({
     label,
     value,

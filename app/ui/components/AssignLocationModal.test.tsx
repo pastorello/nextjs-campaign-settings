@@ -11,7 +11,7 @@ vi.mock("@/app/components/overlays/Dialog", () => ({
 
 // A plain <select> stand-in — Select's own Listbox rendering has its own
 // suite; this one only needs to drive onChange with a numeric value.
-vi.mock("@/app/ui/forms/inputs/Select", () => ({
+vi.mock("@/app/features/records/forms/inputs/Select", () => ({
   default: ({
     label,
     value,

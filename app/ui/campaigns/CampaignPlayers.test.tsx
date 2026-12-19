@@ -25,7 +25,7 @@ vi.mock("@/i18n/navigation", () => ({
     <a href={href} {...props} />
   ),
 }));
-vi.mock("@/app/ui/forms/inputs/Select", async () => ({
+vi.mock("@/app/features/records/forms/inputs/Select", async () => ({
   default: (await import("@/app/ui/accounts/SelectStub.testkit")).default,
 }));
 

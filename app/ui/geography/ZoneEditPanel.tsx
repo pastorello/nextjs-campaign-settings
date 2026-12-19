@@ -10,12 +10,12 @@ import zoneMeta from "@/app/lib/config/geography/zoneMeta";
 import ZoneMetaField from "@/app/lib/definitions/enums/geography/ZoneMetaField";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { Dialog } from "@/app/components/overlays/Dialog";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
-import TextareaInput from "@/app/ui/forms/inputs/TextareaInput";
-import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
-import ImageInput from "@/app/ui/forms/inputs/ImageInput";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import TextareaInput from "@/app/features/records/forms/inputs/TextareaInput";
+import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
+import ImageInput from "@/app/features/records/forms/inputs/ImageInput";
 import ClientResolvedRecordLinks from "@/app/ui/richText/ClientResolvedRecordLinks";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import { Button } from "@/app/components/buttons/Button";
 
 interface ZoneEditPanelProps {

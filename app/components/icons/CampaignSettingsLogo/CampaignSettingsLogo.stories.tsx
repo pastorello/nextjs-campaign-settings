@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import CampaignSettingsLogo from "./.";
+import CampaignSettingsLogo from ".";
 
 /**
  * An async Server Component: its name comes from `getTranslations`, which

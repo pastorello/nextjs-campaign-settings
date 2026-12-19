@@ -4,11 +4,11 @@ import { useState } from "react";
 import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
-import EntityForm from "@/app/ui/forms/EntityForm";
+import EntityForm from "@/app/features/records/forms/EntityForm";
 import FormSection from "@/app/components/forms/FormSection";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
-import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
 import createDhClass from "@/app/lib/data/dhClasses/createDhClass";
 import updateDhClass from "@/app/lib/data/dhClasses/updateDhClass";
 import DhClass from "@/app/lib/definitions/interfaces/daggerheart/DhClass";

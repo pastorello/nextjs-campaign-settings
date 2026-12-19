@@ -12,8 +12,8 @@ import useMutationSubmit from "@/app/lib/hooks/useMutationSubmit";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import EmptyState from "@/app/components/feedback/EmptyState";
 import Card from "@/app/components/cards/Card";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
-import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
+import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
 import { Button } from "@/app/components/buttons/Button";
 
 interface CampaignNotesProps {

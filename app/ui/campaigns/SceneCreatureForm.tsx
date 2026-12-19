@@ -12,9 +12,9 @@ import sceneCreatureMeta from "@/app/lib/config/campaigns/sceneCreatureMeta";
 import SceneCreatureMetaField from "@/app/lib/definitions/enums/campaign/SceneCreatureMetaField";
 import SceneCreature from "@/app/lib/definitions/interfaces/campaign/SceneCreature";
 import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
-import Select from "@/app/ui/forms/inputs/Select";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import Select from "@/app/features/records/forms/inputs/Select";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
 import {
   type ChallengeRating,

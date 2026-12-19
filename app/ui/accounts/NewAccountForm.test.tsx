@@ -14,7 +14,7 @@ vi.mock("@/app/lib/notifications/notify", () => ({
   notifyError: vi.fn(),
 }));
 vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ refresh }) }));
-vi.mock("@/app/ui/forms/inputs/Select", async () => ({
+vi.mock("@/app/features/records/forms/inputs/Select", async () => ({
   default: (await import("./SelectStub.testkit")).default,
 }));
 

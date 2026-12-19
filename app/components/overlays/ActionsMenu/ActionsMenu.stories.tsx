@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, screen, userEvent, within } from "storybook/test";
 
-import ActionsMenu from "./.";
+import ActionsMenu from ".";
 
 /**
  * A row's "⋯" menu (SPEC-037 §5.6, SPEC-038 T5): the destructive entry

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import FileDropZone from "./FileDropZone";
+import FileDropZone from ".";
 
 // vitest.setup.ts's next-intl mock returns each key as its own text.
 

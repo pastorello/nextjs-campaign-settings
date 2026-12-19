@@ -16,10 +16,10 @@ import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors";
 import { useRouter } from "@/i18n/navigation";
 import ActionsMenu from "@/app/components/overlays/ActionsMenu";
-import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import { Dialog } from "@/app/components/overlays/Dialog";
-import Select from "@/app/ui/forms/inputs/Select";
-import TextInput from "@/app/ui/forms/inputs/TextInput";
+import Select from "@/app/features/records/forms/inputs/Select";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
 import { Button } from "@/app/components/buttons/Button";
 
 type Dialog = "edit" | "password" | "delete" | null;

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // A plain <select> stand-in, as `AssignLocationModal.test.tsx` uses — Select's
 // Listbox has its own suite. Values stay strings; the form converts them.
-vi.mock("@/app/ui/forms/inputs/Select", () => ({
+vi.mock("@/app/features/records/forms/inputs/Select", () => ({
   default: ({
     label,
     value,

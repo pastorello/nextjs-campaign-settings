@@ -15,7 +15,7 @@ import Adventure from "@/app/lib/definitions/interfaces/campaign/Adventure";
 import AdventureStatus from "@/app/lib/definitions/enums/campaign/AdventureStatus";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import resolveOptions from "@/app/lib/utils/data/resolveOptions";
-import Select from "@/app/ui/forms/inputs/Select";
+import Select from "@/app/features/records/forms/inputs/Select";
 import { Dialog } from "@/app/components/overlays/Dialog";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 import SectionTitle from "@/app/components/typography/SectionTitle";

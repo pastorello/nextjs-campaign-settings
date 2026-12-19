@@ -90,7 +90,7 @@ docker-compose up       # Postgres on :5432
 1. **Every mutation checks auth.** Every Server Action and every route handler that writes must verify a session first, and since SPEC-022 T1 its role: `requireDm()` / `requireApiDm()` ([ADR-0020](./docs/adr/0020-roles-in-the-session-and-four-guards.md)). (See TD-01.) **The one exception is `requestDmAccount`** (SPEC-022 T4), the logged-out DM sign-up: whoever signs up has no session by definition. It creates only an _inactive_ `dm` that can do nothing until an active DM activates it, it takes neither role nor `active` from the client, and it answers a taken email like a free one. Do not model another unauthenticated write on it.
 2. **Every mutation validates input.** Use the Zod `validator` already declared in the field's `PageMeta`. Never pass client data into `prisma.x.create({ data })` unvalidated. (See TD-02.)
 3. **No new `any`.** The count is **zero**, and `no-explicit-any` is an `error` as of TD-08 step 4 (2026-07-27) — the linter enforces this rule now rather than trusting you to. If you genuinely cannot type something, use `unknown` and narrow at the point of use; a single documented assertion beats an `any` that silently disables checking on everything it touches.
-4. **`app/ui/forms/` holds only generic form machinery** — today `EntityForm.tsx`, `FormSection.tsx` (SPEC-037) and `inputs/`. Domain forms live in `app/ui/<domain>/`. Do not add a domain form to `app/ui/forms/` — that is how the duplicate `PngForm` / `SpellForm` pair got there in the first place. (`EntityForm` is the generic shell TD-09 extracted; the per-domain field _layout_ stays in `app/ui/<domain>/`, deliberately, because encoding a field arrangement as configuration would move CSS into data.)
+4. **`app/features/records/forms/` holds only generic form machinery** — `EntityForm.tsx`, `FormErrorSummary.tsx`, `inputs/` and `RecordFormHandlers` (it was `app/ui/forms/` until SPEC-044 T20). Domain forms live in their domain's folder. Do not add a domain form to `app/features/records/forms/` — that is how the duplicate `PngForm` / `SpellForm` pair got there in the first place. (`EntityForm` is the generic shell TD-09 extracted; the per-domain field _layout_ stays in the domain's folder, deliberately, because encoding a field arrangement as configuration would move CSS into data.)
    **Moving, 2026-12-18 ([ADR-0030](./docs/adr/0030-components-by-family-features-by-domain.md), [SPEC-044](./docs/specs/044-ui-kit-and-features.md)):** `app/ui/` is being split into `app/components/<family>/` — UI that knows no domain, which may not import `app/features/`, server modules or Server Actions — and `app/features/<domain>/`. The rule above carries over: controls go in `app/components/forms/`, the metadata-driven form machinery in `app/features/records/forms/`, a domain's field layout in `app/features/<domain>/`. New components go straight into the new folders.
 5. **Never commit `.env`,** and never print secrets in output.
 6. **Do not run destructive database commands** (`prisma migrate reset`, `db push --force-reset`, `DROP`) without explicit confirmation in the conversation.
@@ -201,7 +201,7 @@ Five skills from [addyosmani/agent-skills](https://github.com/addyosmani/agent-s
 
 **Precedence.** The pack supplies _method_ — how to do TDD, how to run a security review, how to slice a refactor. This file and `docs/` supply _constraints_ — what is true about this codebase specifically.
 
-**Where they conflict, this file wins.** The pack cannot know that the metadata layer is string-keyed, that a partial rename silently breaks filters, or that `app/ui/forms/` holds dead duplicates. Do not let a generic workflow override a project rule in the _Non-negotiable rules_ section above.
+**Where they conflict, this file wins.** The pack cannot know that the metadata layer is string-keyed, that a partial rename silently breaks filters, or that a generic forms folder once held dead duplicates. Do not let a generic workflow override a project rule in the _Non-negotiable rules_ section above.
 
 **Not installed, deliberately:**
 
@@ -248,7 +248,7 @@ app/modules/maps/**           self-contained Leaflet module
 app/**/*.stories.tsx          a component's stories, beside it (ADR-0021)
 .storybook/**                 Storybook config, server-module stubs, mocks, fixtures
 app/ui/<domain>/**            ← live domain components (moving to app/features/, SPEC-044)
-app/ui/forms/inputs/**        metadata-driven form controls (moving to app/components/forms/)
+app/features/records/forms/** metadata-driven form machinery (EntityForm, inputs/, resolvers)
 app/components/<family>/**    domain-free UI kit, one folder per component (ADR-0030)
 app/features/<domain>/**      domain components, app shell, record list/form machinery (ADR-0030)
 prisma/schema.prisma          data model

@@ -4,7 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import LinkedRow from "@/app/lib/definitions/interfaces/calendar/LinkedRow";
-import Select from "@/app/ui/forms/inputs/Select";
+import Select from "@/app/features/records/forms/inputs/Select";
 
 /**
  * The "any" choice: never a row id, which is always positive, and the value

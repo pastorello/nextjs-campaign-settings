@@ -3,7 +3,7 @@
 import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
-import EntityForm from "@/app/ui/forms/EntityForm";
+import EntityForm from "@/app/features/records/forms/EntityForm";
 import FormSection from "@/app/components/forms/FormSection";
 import createSpell from "@/app/lib/data/spells/createSpell";
 import updateSpell from "@/app/lib/data/spells/updateSpell";

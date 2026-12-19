@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import SectionTitle from "./.";
+import SectionTitle from ".";
 
 describe("SectionTitle", () => {
   it("renders its children as an h2", () => {

@@ -100,14 +100,6 @@
       "count": 1
     }
   },
-  "app/features/import/ImportSettingForm.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/features/npc/NpcCard.tsx": {
     "max-lines-per-function": {
       "count": 1
@@ -115,34 +107,6 @@
   },
   "app/features/pins/QuickReferenceDrawer.tsx": {
     "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/records/forms/inputs/ImageInput.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/records/forms/inputs/RichTextInput.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/records/forms/inputs/richText/RecordLinkPicker.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/records/forms/inputs/richText/RichTextToolbar.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/search/CrossEntitySearchResults.tsx": {
-    "max-lines": {
       "count": 1
     }
   },

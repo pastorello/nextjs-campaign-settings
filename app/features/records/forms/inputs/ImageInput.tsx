@@ -5,33 +5,11 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import MetaValue from "@/app/lib/definitions/types/MetaValue";
-import FieldErrorKey, {
-  FIELD_ERROR_KEYS,
-} from "@/app/lib/definitions/types/FieldErrorKey";
-import {
-  ALLOWED_IMAGE_CONTENT_TYPES,
-  MAX_IMAGE_BYTES,
-} from "@/app/lib/storage/imageUploadRules";
+import type FieldErrorKey from "@/app/lib/definitions/types/FieldErrorKey";
 import { recordImageByIdUrl } from "@/app/lib/utils/images/recordImageUrls";
 import FileDropZone from "@/app/components/forms/FileDropZone";
 import { Button } from "@/app/components/buttons/Button";
-
-const UPLOAD_ROUTE = "/api/record-images";
-
-const knownErrorKeys: ReadonlySet<string> = new Set(FIELD_ERROR_KEYS);
-
-/** The upload route's refusal, or `imageStoreFailed` for anything unreadable. */
-async function refusalOf(response: Response): Promise<FieldErrorKey> {
-  try {
-    const body = (await response.json()) as { error?: unknown };
-    if (typeof body.error === "string" && knownErrorKeys.has(body.error)) {
-      return body.error as FieldErrorKey;
-    }
-  } catch {
-    // Not JSON — a proxy error page, say. Reported as a failed store.
-  }
-  return "imageStoreFailed";
-}
+import { localImageRefusal, uploadRecordImage } from "./uploadRecordImage";
 
 interface ImageInputProps {
   /**
@@ -48,24 +26,11 @@ interface ImageInputProps {
 }
 
 /**
- * The image field (SPEC-020 T3, `ControlType.Image`): pick a file or drop
- * one, see its thumbnail, replace it, remove it.
- *
- * Uploading happens as soon as a file is chosen, through the authenticated
- * `POST /api/record-images` route — not the form's Server Action, whose body
- * is capped at 1 MB (ADR-0017). The route decodes, strips and resizes the
- * file, records a `recordImage` row and answers its id; this control then
- * sets that id as the field's value, and the form submits it with the rest
- * of the record. A refusal is shown under the control as a field error and
- * leaves the value untouched, so a failed replace keeps the previous image
- * (SPEC-020 §5).
- *
- * The type and size are checked here first only to spare a pointless 10 MB
- * upload; the server check is the rule.
- *
- * "Remove" sets the value to `null`; the save then detaches the image and
- * deletes it. Nothing is deleted until the record is saved, so cancelling
- * the form keeps the stored image as it was.
+ * The image field (SPEC-020 T3, `ControlType.Image`): pick or drop a file,
+ * see its thumbnail, replace it, remove it. A file uploads as soon as it is
+ * chosen and its id becomes the field's value; a refusal shows under the
+ * control and keeps the previous image (SPEC-020 §5). "Remove" sets `null`,
+ * and nothing is deleted until the record is saved.
  */
 export default function ImageInput({
   value,
@@ -83,27 +48,14 @@ export default function ImageInput({
   const imageId = typeof value === "number" && value > 0 ? value : null;
 
   async function upload(file: File) {
-    if (!ALLOWED_IMAGE_CONTENT_TYPES.includes(file.type)) {
-      setError("imageUnsupportedType");
-      return;
-    }
-    if (file.size > MAX_IMAGE_BYTES) {
-      setError("imageTooLarge");
-      return;
-    }
-
-    setError(null);
+    const refusal = localImageRefusal(file);
+    setError(refusal);
+    if (refusal !== null) return;
     setIsUploading(true);
     try {
-      const body = new FormData();
-      body.set("file", file);
-      const response = await fetch(UPLOAD_ROUTE, { method: "POST", body });
-      if (!response.ok) {
-        setError(await refusalOf(response));
-        return;
-      }
-      const { id: uploadedId } = (await response.json()) as { id: number };
-      onChange(uploadedId);
+      const result = await uploadRecordImage(file);
+      if (result.ok) onChange(result.id);
+      else setError(result.error);
     } catch (uploadError) {
       console.error("Failed to upload an image:", uploadError);
       setError("imageStoreFailed");

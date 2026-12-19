@@ -1,31 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn } from "storybook/test";
 
-import type { ExportDomain } from "@/app/lib/utils/export/exportManifest";
-import type { ImportSummary } from "@/app/lib/import/summarizeArchive";
 import ImportSettingForm, {
   type ImportActionResult,
 } from "./ImportSettingForm";
-
-const domainLabels = {
-  places: "Luoghi",
-  landmarks: "Luoghi di interesse",
-  factions: "Fazioni",
-  npc: "PNG",
-  spells: "Incantesimi",
-} as Record<ExportDomain, string>;
-
-const summary: ImportSummary = {
-  counts: {
-    places: 12,
-    landmarks: 30,
-    factions: 4,
-    npc: 25,
-    spells: 0,
-  } as Record<ExportDomain, number>,
-  collisions: { npc: ["Aldo il Mercante"] },
-  missingImages: ["images/records/ritratto.webp"],
-};
+import { domainLabels, problems, summary } from "./importStoryFixtures";
 
 const ok = (): Promise<ImportActionResult> =>
   Promise.resolve({ ok: true, summary });
@@ -78,14 +57,7 @@ export const Problems: Story = {
     preview: fn(() =>
       Promise.resolve({
         ok: false as const,
-        problems: [
-          {
-            entry: "data/npc.json › #3 (id 9) › name",
-            code: "invalidRecord" as const,
-            detail: "Campo obbligatorio",
-          },
-          { entry: "manifest.json", code: "newerFormat" as const, detail: "2" },
-        ],
+        problems,
       })
     ),
   },

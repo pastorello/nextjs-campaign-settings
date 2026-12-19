@@ -7,19 +7,33 @@ import ItemMeta from "@/app/components/data-display/ItemMeta";
 import SpellMetaField from "@/app/lib/definitions/enums/spells/SpellMetaField";
 import isValidString from "@/app/lib/utils/validators/isValidString";
 import pageMetaFields from "@/app/lib/config/pageMetaFields";
-import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
+import useFieldDisplay from "@/app/lib/hooks/useFieldDisplay";
 
-const SpellCard = (props: { cardItem: Spell }) => {
+/** The card's two columns: label key, then the field it shows. */
+const DETAIL_COLUMNS = [
+  [
+    ["spells.card.castingTime", SpellMetaField.castingTime],
+    ["spells.card.range", SpellMetaField.range],
+    ["spells.card.duration", SpellMetaField.duration],
+  ],
+  [
+    ["spells.card.subclasses", SpellMetaField.circle],
+    ["spells.card.components", SpellMetaField.components],
+  ],
+] as const;
+
+const SpellCard = ({ cardItem: spell }: { cardItem: Spell }) => {
   const t = useTranslations();
+  const show = useFieldDisplay(spell);
 
   return (
     <LibraryRow
-      record={{ domain: "spells", id: props.cardItem.id }}
-      pin={{ domain: PageType.Spell, id: props.cardItem.id }}
-      aliases={props.cardItem.searchAliases}
-      name={String(props.cardItem[SpellMetaField.name])}
+      record={{ domain: "spells", id: spell.id }}
+      pin={{ domain: PageType.Spell, id: spell.id }}
+      aliases={spell.searchAliases}
+      name={String(spell[SpellMetaField.name])}
       nameSuffix={
-        props.cardItem[SpellMetaField.ritual] == true && (
+        spell[SpellMetaField.ritual] == true && (
           <span className="ml-2 font-text text-sm font-normal text-ink-muted">
             {t("spells.card.ritual")}
           </span>
@@ -31,96 +45,38 @@ const SpellCard = (props: { cardItem: Spell }) => {
           aria-hidden="true"
           className="font-display text-3xl text-ornament"
         >
-          {resolveFieldValue(
-            pageMetaFields[SpellMetaField.level],
-            props.cardItem[SpellMetaField.level],
-            t,
-            true
-          )}
+          {show(SpellMetaField.level, true)}
         </span>
       )}
-      subtitle={resolveFieldValue(
-        pageMetaFields[SpellMetaField.level],
-        props.cardItem[SpellMetaField.level],
-        t
-      )}
+      subtitle={show(SpellMetaField.level)}
       meta={
         <>
-          <span className="block">
-            {resolveFieldValue(
-              pageMetaFields[SpellMetaField.castingTime],
-              props.cardItem[SpellMetaField.castingTime],
-              t
-            )}
-          </span>
+          <span className="block">{show(SpellMetaField.castingTime)}</span>
           <span className="block text-ink-muted">
-            {resolveFieldValue(
-              pageMetaFields[SpellMetaField.range],
-              props.cardItem[SpellMetaField.range],
-              t
-            )}
+            {show(SpellMetaField.range)}
           </span>
         </>
       }
     >
       <div className="flex w-full p-2">
-        <div className="w-[50%] p-1">
-          <ItemMeta
-            label={t("spells.card.castingTime")}
-            value={resolveFieldValue(
-              pageMetaFields[SpellMetaField.castingTime],
-              props.cardItem[SpellMetaField.castingTime],
-              t
-            )}
-          />
-          <ItemMeta
-            label={t("spells.card.range")}
-            value={resolveFieldValue(
-              pageMetaFields[SpellMetaField.range],
-              props.cardItem[SpellMetaField.range],
-              t
-            )}
-          />
-          <ItemMeta
-            label={t("spells.card.duration")}
-            value={resolveFieldValue(
-              pageMetaFields[SpellMetaField.duration],
-              props.cardItem[SpellMetaField.duration],
-              t
-            )}
-          />
-        </div>
-        <div className="w-[50%] p-1">
-          <ItemMeta
-            label={t("spells.card.subclasses")}
-            value={resolveFieldValue(
-              pageMetaFields[SpellMetaField.circle],
-              props.cardItem[SpellMetaField.circle],
-              t
-            )}
-          />
-          <ItemMeta
-            label={t("spells.card.components")}
-            value={pageMetaFields[SpellMetaField.components].getDatum?.(
-              props.cardItem[SpellMetaField.components]
-            )}
-          />
-        </div>
+        {DETAIL_COLUMNS.map((column, index) => (
+          <div key={index} className="w-[50%] p-1">
+            {column.map(([labelKey, field]) => (
+              <ItemMeta key={field} label={t(labelKey)} value={show(field)} />
+            ))}
+          </div>
+        ))}
       </div>
       <hr className="my-2 border-rule" />
       <div className="mb-1 p-3 text-base first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-5xl first-letter:font-bold first-letter:text-accent">
-        {pageMetaFields.description.getDatum(
-          props.cardItem[SpellMetaField.description]
-        )}
+        {pageMetaFields.description.getDatum(spell[SpellMetaField.description])}
       </div>
-      {isValidString(props.cardItem[SpellMetaField.upcast]) && (
+      {isValidString(spell[SpellMetaField.upcast]) && (
         <div className="w-full px-3 pb-2 text-base">
           <hr className="my-2 border-rule" />
           <ItemMeta
             label={t("spells.card.upcast")}
-            value={pageMetaFields[SpellMetaField.upcast].getDatum?.(
-              props.cardItem[SpellMetaField.upcast]
-            )}
+            value={show(SpellMetaField.upcast)}
           />
         </div>
       )}

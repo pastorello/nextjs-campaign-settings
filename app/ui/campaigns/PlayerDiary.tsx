@@ -7,8 +7,8 @@ import type SessionNote from "@/app/lib/definitions/interfaces/campaign/SessionN
 import type DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import richTextFirstLine from "@/app/lib/utils/richText/richTextFirstLine";
-import EmptyState from "@/app/ui/components/EmptyState";
-import Pagination from "@/app/ui/components/pagination";
+import EmptyState from "@/app/components/feedback/EmptyState";
+import Pagination from "@/app/components/navigation/Pagination";
 import WorldDate from "@/app/ui/calendar/WorldDate";
 import { Button } from "@/app/components/buttons/Button";
 

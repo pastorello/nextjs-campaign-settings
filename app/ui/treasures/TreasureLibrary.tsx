@@ -1,6 +1,6 @@
 "use client";
 import SelectButtonery from "../buttons/SelectButtonery";
-import FilterBar from "../containers/FilterBar";
+import FilterBar from "@/app/components/layout/FilterBar";
 import TreasureCard from "./TreasureCard";
 import Treasure from "@/app/lib/definitions/interfaces/treasure/Treasure";
 import TreasureMetaField from "@/app/lib/definitions/enums/treasure/TreasureMetaField";

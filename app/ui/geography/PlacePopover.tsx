@@ -24,7 +24,7 @@ import type { FocusReturnTarget } from "@/app/modules/maps/lib/utils/keyboardAct
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import { recordImageByIdUrl } from "@/app/lib/utils/images/recordImageUrls";
 import ClientResolvedRecordLinks from "@/app/ui/richText/ClientResolvedRecordLinks";
-import Ornament from "@/app/ui/typography/Ornament";
+import Ornament from "@/app/components/typography/Ornament";
 import AlsoKnownAs from "@/app/ui/components/AlsoKnownAs";
 
 /**

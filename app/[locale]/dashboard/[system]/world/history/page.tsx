@@ -22,8 +22,8 @@ import MonthGridNavigation from "@/app/ui/calendar/MonthGridNavigation";
 import WorldHistoryMonthGrid from "@/app/ui/calendar/WorldHistoryMonthGrid";
 import WorldHistoryFilters from "@/app/ui/calendar/WorldHistoryFilters";
 import WorldHistoryList from "@/app/ui/calendar/WorldHistoryList";
-import Pagination from "@/app/ui/components/pagination";
-import PageHeader from "@/app/ui/typography/PageHeader";
+import Pagination from "@/app/components/navigation/Pagination";
+import PageHeader from "@/app/components/typography/PageHeader";
 import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
 
 export async function generateMetadata(): Promise<Metadata> {

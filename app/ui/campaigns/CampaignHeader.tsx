@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import campaignMeta from "@/app/lib/config/campaigns/campaignMeta";
 import CampaignMetaField from "@/app/lib/definitions/enums/campaign/CampaignMetaField";
 import Campaign from "@/app/lib/definitions/interfaces/campaign/Campaign";
-import PageHeader from "@/app/ui/typography/PageHeader";
+import PageHeader from "@/app/components/typography/PageHeader";
 
 import CampaignForm from "./CampaignForm";
 import renderRichText from "@/app/lib/utils/data/renderRichText";

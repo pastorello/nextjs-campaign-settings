@@ -10,7 +10,7 @@ import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link } from "@/i18n/navigation";
-import Card from "../containers/Card";
+import Card from "@/app/components/cards/Card";
 
 /**
  * The public class list (SPEC-021 T6): each class with its two domains and

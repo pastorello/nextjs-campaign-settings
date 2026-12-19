@@ -9,7 +9,7 @@ import renderRichText from "@/app/lib/utils/data/renderRichText";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import subclassAnchor from "@/app/lib/utils/daggerheart/subclassAnchor";
 import AlsoKnownAs from "../components/AlsoKnownAs";
-import Card from "../containers/Card";
+import Card from "@/app/components/cards/Card";
 import SessionMentions from "../sessionMentions/SessionMentions";
 
 /**

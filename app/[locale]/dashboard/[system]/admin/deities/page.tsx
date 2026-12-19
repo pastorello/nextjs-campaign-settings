@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { TableSkeleton } from "@/app/ui/skeletons";
-import Pagination from "@/app/ui/components/pagination";
+import Pagination from "@/app/components/navigation/Pagination";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 
 import EntityList from "@/app/ui/components/EntityList";
@@ -11,7 +11,7 @@ import DeityForm from "@/app/ui/deities/DeityForm";
 import type Deity from "@/app/lib/definitions/interfaces/deities/Deity";
 import PageType from "@/app/lib/definitions/types/PageType";
 import { getDeitiesCount } from "@/app/lib/data/deities/getDeitiesCount";
-import PageHeader from "@/app/ui/typography/PageHeader";
+import PageHeader from "@/app/components/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("deities.page");

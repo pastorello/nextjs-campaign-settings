@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import Ornament from "../typography/Ornament";
+import Ornament from "@/app/components/typography/Ornament";
 
 /**
  * SPEC-035's foundations: the semantic colour tokens (ADR-0022), the two type

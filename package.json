@@ -13,7 +13,7 @@
     "lint": "eslint .",
     "lint:prune": "eslint . --prune-suppressions",
     "check:dupes": "jscpd",
-    "check:unused": "knip --max-issues 10",
+    "check:unused": "knip --max-issues 2",
     "test": "vitest run --project unit",
     "test:watch": "vitest --project unit",
     "db:seed": "prisma db seed",

@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 
 import { useRecordFormHandlers } from "@/app/features/records/forms/RecordFormHandlers";
 
-import PageHeader from "@/app/ui/typography/PageHeader";
+import PageHeader from "@/app/components/typography/PageHeader";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import resolveFieldErrors from "@/app/lib/utils/i18n/resolveFieldErrors";
 import InputComponent from "@/app/ui/forms/inputs/InputComponent";

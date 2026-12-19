@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import type ArchiveProblem from "@/app/lib/import/ArchiveProblem";
 import type { ImportSummary } from "@/app/lib/import/summarizeArchive";
 import type { ExportDomain } from "@/app/lib/utils/export/exportManifest";
-import Card from "@/app/ui/containers/Card";
+import Card from "@/app/components/cards/Card";
 import FileDropZone from "@/app/ui/forms/inputs/FileDropZone";
 import { Button } from "@/app/components/buttons/Button";
 

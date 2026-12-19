@@ -359,12 +359,12 @@
       "count": 1
     }
   },
-  "app/ui/containers/Card.tsx": {
+  "app/components/cards/Card/index.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 2
     }
   },
-  "app/ui/containers/DataCard.tsx": {
+  "app/components/cards/DataCard/index.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     }

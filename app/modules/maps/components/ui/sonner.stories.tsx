@@ -6,7 +6,7 @@ import { Toaster } from "./sonner";
 
 /**
  * Vendored (CLAUDE.md, "unused is not dead"): the starter's themed Sonner
- * host. The app's own host is `app/ui/components/Toaster`. As there, the
+ * host. The app's own host is `app/components/feedback/Toaster`. As there, the
  * toast region is outside the axe check (`preview.tsx`) while it slides in.
  */
 const meta = {

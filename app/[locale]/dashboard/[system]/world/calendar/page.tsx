@@ -11,8 +11,8 @@ import DateSystemsPanel from "@/app/ui/calendar/DateSystemsPanel";
 import DateSystemToggle from "@/app/ui/calendar/DateSystemToggle";
 import MoonReferenceForm from "@/app/ui/calendar/MoonReferenceForm";
 import WorldDate from "@/app/ui/calendar/WorldDate";
-import PageHeader from "@/app/ui/typography/PageHeader";
-import SectionTitle from "@/app/ui/typography/SectionTitle";
+import PageHeader from "@/app/components/typography/PageHeader";
+import SectionTitle from "@/app/components/typography/SectionTitle";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("calendar.systems");

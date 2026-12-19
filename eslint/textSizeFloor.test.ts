@@ -112,11 +112,9 @@ describe("the repo's ESLint config", () => {
   const summary = selectorsOf(summaryPopupRule);
 
   it("applies both rules to an ordinary app file", async () => {
-    expect(await selectorsFor("app/ui/containers/DataCard.tsx")).toEqual([
-      ...palette,
-      ...textSize,
-      ...summary,
-    ]);
+    expect(
+      await selectorsFor("app/components/cards/DataCard/index.tsx")
+    ).toEqual([...palette, ...textSize, ...summary]);
   });
 
   it("applies only the text floor to a raw-palette allow-listed file", async () => {

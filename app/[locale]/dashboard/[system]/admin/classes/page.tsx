@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import Pagination from "@/app/ui/components/pagination";
+import Pagination from "@/app/components/navigation/Pagination";
 import { TableSkeleton } from "@/app/ui/skeletons";
 import EntityList from "@/app/ui/components/EntityList";
 import DhClassForm from "@/app/ui/dhClasses/DhClassForm";
@@ -10,7 +10,7 @@ import type DhClass from "@/app/lib/definitions/interfaces/daggerheart/DhClass";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/ui/containers/AdminListHeader";
 import { getDhClassesCount } from "@/app/lib/data/dhClasses/getDhClassesCount";
-import PageHeader from "@/app/ui/typography/PageHeader";
+import PageHeader from "@/app/components/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("dhClasses.page");

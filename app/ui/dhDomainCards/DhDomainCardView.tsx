@@ -9,7 +9,7 @@ import DhDomainCard from "@/app/lib/definitions/interfaces/daggerheart/DhDomainC
 import DhDomainCardDomain from "@/app/lib/definitions/interfaces/daggerheart/DhDomainCardDomain";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import AlsoKnownAs from "../components/AlsoKnownAs";
-import RecordThumbnail from "../components/RecordThumbnail";
+import RecordThumbnail from "@/app/components/images/RecordThumbnail";
 
 interface DhDomainCardViewProps {
   card: DhDomainCard;

@@ -17,7 +17,7 @@ import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
-import SectionTitle from "@/app/ui/typography/SectionTitle";
+import SectionTitle from "@/app/components/typography/SectionTitle";
 
 import SceneForm from "./SceneForm";
 import SceneCreatureList from "./SceneCreatureList";

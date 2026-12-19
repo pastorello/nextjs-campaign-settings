@@ -4,7 +4,7 @@ import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/ui/forms/EntityForm";
-import FormSection from "@/app/ui/forms/FormSection";
+import FormSection from "@/app/components/forms/FormSection";
 import createTreasure from "@/app/lib/data/treasure/createTreasure";
 import updateTreasure from "@/app/lib/data/treasure/updateTreasure";
 import Treasure from "@/app/lib/definitions/interfaces/treasure/Treasure";

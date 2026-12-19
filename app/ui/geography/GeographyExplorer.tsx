@@ -11,7 +11,7 @@ import {
 import { MapProvider } from "@/app/modules/maps/contexts/MapContext";
 import type { NavigableChild } from "@/app/modules/maps/hooks/useNavigableChildren";
 import type RootPlace from "@/app/lib/definitions/interfaces/maps/RootPlace";
-import PageHeader from "@/app/ui/typography/PageHeader";
+import PageHeader from "@/app/components/typography/PageHeader";
 import WorldMap from "@/app/ui/geography/WorldMap";
 import toStackEntry, {
   type PlaceStackEntry,

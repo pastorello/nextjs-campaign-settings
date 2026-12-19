@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import pageMetaFields from "@/app/lib/config/pageMetaFields";
-import RecordDisplayImage from "../components/RecordDisplayImage";
+import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
 import Faction from "@/app/lib/definitions/interfaces/faction/Faction";
 import { RosterMember } from "@/app/lib/data/faction/fetchFactionRosters";
 import type DhCommunityLink from "@/app/lib/definitions/interfaces/daggerheart/DhCommunityLink";

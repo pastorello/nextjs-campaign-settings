@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import LibraryRow from "../components/LibraryRow";
-import RecordDisplayImage from "../components/RecordDisplayImage";
+import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
 import AssignLocationButton from "../buttons/AssignLocationButton";
 import PlaceMapLink from "@/app/ui/geography/PlaceMapLink";
 import pageMetaFields from "@/app/lib/config/pageMetaFields";

@@ -7,9 +7,9 @@ import DhDomainMetaField from "@/app/lib/definitions/enums/daggerheart/DhDomainM
 import DhDomain from "@/app/lib/definitions/interfaces/daggerheart/DhDomain";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import { displayFont } from "@/app/ui/fonts";
-import RecordDisplayImage from "../components/RecordDisplayImage";
+import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
 import AlsoKnownAs from "../components/AlsoKnownAs";
-import Ornament from "../typography/Ornament";
+import Ornament from "@/app/components/typography/Ornament";
 
 /**
  * The top of a domain's page (SPEC-021 §5.2; SPEC-037 §5.7): a raised card

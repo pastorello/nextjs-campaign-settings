@@ -26,9 +26,9 @@ import fetchSessionNotes from "@/app/lib/data/campaigns/fetchSessionNotes";
 import UpcomingEvents from "@/app/ui/calendar/UpcomingEvents";
 import TodayWidget from "@/app/ui/calendar/TodayWidget";
 import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
-import Card from "@/app/ui/containers/Card";
-import DetailLayout from "@/app/ui/containers/DetailLayout";
-import TabNav from "@/app/ui/containers/TabNav";
+import Card from "@/app/components/cards/Card";
+import DetailLayout from "@/app/components/layout/DetailLayout";
+import TabNav from "@/app/components/navigation/TabNav";
 
 /** How many upcoming events the campaign page shows (SPEC-014 §9, 5). */
 const UPCOMING_COUNT = 3;

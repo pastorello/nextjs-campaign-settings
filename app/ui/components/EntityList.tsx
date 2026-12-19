@@ -21,11 +21,11 @@ import type DerivedPlacement from "@/app/lib/definitions/interfaces/maps/Derived
 
 import SortableHeader from "../buttons/SortableHeader";
 import { ResetButton } from "../buttons/ResetSearchButton";
-import EmptyState from "./EmptyState";
+import EmptyState from "@/app/components/feedback/EmptyState";
 import RowActionsMenu from "./RowActionsMenu";
 import LocationFilterControl from "./LocationFilterControl";
 import ResolvedRecordLinks from "../richText/ResolvedRecordLinks";
-import RecordThumbnail from "./RecordThumbnail";
+import RecordThumbnail from "@/app/components/images/RecordThumbnail";
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
 import richTextValuesOf from "@/app/lib/utils/richText/richTextValuesOf";
 import { ButtonLink } from "@/app/components/buttons/ButtonLink";

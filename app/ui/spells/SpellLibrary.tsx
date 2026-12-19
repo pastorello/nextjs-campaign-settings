@@ -3,7 +3,7 @@
 import SpellMetaField from "@/app/lib/definitions/enums/spells/SpellMetaField";
 import Spell from "@/app/lib/definitions/interfaces/spells/Spell";
 import SelectButtonery from "../buttons/SelectButtonery";
-import FilterBar from "../containers/FilterBar";
+import FilterBar from "@/app/components/layout/FilterBar";
 import SpellCard from "./SpellCard";
 
 export default function SpellLibrary(props: { items: Spell[] }) {

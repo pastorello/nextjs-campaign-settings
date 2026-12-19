@@ -8,7 +8,7 @@ import { useContext, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
-import RecordThumbnail from "./RecordThumbnail";
+import RecordThumbnail from "@/app/components/images/RecordThumbnail";
 import SessionMentions from "../sessionMentions/SessionMentions";
 import type RecordLinkDomain from "@/app/lib/definitions/types/RecordLinkDomain";
 import type PinnableDomain from "@/app/lib/definitions/types/PinnableDomain";

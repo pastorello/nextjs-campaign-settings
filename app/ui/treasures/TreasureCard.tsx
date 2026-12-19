@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 
 import LibraryRow from "../components/LibraryRow";
 
-import RecordDisplayImage from "../components/RecordDisplayImage";
+import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
 import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import TreasureMetaField from "@/app/lib/definitions/enums/treasure/TreasureMetaField";
 import Treasure from "@/app/lib/definitions/interfaces/treasure/Treasure";

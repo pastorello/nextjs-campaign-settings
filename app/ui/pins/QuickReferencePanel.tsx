@@ -7,7 +7,7 @@ import PageType from "@/app/lib/definitions/types/PageType";
 import type PinnedEntry from "@/app/lib/definitions/types/PinnedEntry";
 import richTextValuesOf from "@/app/lib/utils/richText/richTextValuesOf";
 
-import EmptyState from "../components/EmptyState";
+import EmptyState from "@/app/components/feedback/EmptyState";
 import ResolvedRecordLinks from "../richText/ResolvedRecordLinks";
 import ResolvedSessionMentions from "../sessionMentions/ResolvedSessionMentions";
 import QuickReferenceDrawer from "./QuickReferenceDrawer";

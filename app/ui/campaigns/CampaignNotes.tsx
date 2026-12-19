@@ -10,8 +10,8 @@ import CampaignMetaField from "@/app/lib/definitions/enums/campaign/CampaignMeta
 import updateCampaignNotes from "@/app/lib/data/campaigns/updateCampaignNotes";
 import useMutationSubmit from "@/app/lib/hooks/useMutationSubmit";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
-import EmptyState from "@/app/ui/components/EmptyState";
-import Card from "@/app/ui/containers/Card";
+import EmptyState from "@/app/components/feedback/EmptyState";
+import Card from "@/app/components/cards/Card";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
 import { Button } from "@/app/components/buttons/Button";

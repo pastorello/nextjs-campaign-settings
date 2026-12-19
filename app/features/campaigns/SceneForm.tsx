@@ -1,6 +1,5 @@
 "use client";
 
-import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -14,18 +13,16 @@ import SceneMetaField from "@/app/lib/definitions/enums/campaign/SceneMetaField"
 import SceneKind from "@/app/lib/definitions/enums/campaign/SceneKind";
 import Scene from "@/app/lib/definitions/interfaces/campaign/Scene";
 import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
+import type GameSystem from "@/app/lib/definitions/GameSystem";
 import resolveOptions from "@/app/lib/utils/data/resolveOptions";
+import { FormActions } from "@/app/components/forms/FormActions";
 import TextInput from "@/app/features/records/forms/inputs/TextInput";
 import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
 import Select from "@/app/features/records/forms/inputs/Select";
-import CheckboxInput from "@/app/features/records/forms/inputs/CheckboxInput";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
-import type GameSystem from "@/app/lib/definitions/GameSystem";
-import { dhBattleAdjustments } from "@/app/lib/config/daggerheart/dhBattlePoints";
-import { knownAdjustments } from "@/app/lib/utils/daggerheart/battlePoints";
-import type DhBattleAdjustment from "@/app/lib/definitions/enums/daggerheart/DhBattleAdjustment";
 
-const NONE = 0;
+import { NONE, sceneFields, toSceneDraft } from "./sceneDraft";
+import SceneRulesFields from "./SceneRulesFields";
 
 interface SceneFormProps {
   /** SPEC-030: Daggerheart marks milestones instead of XP and hero points. */
@@ -57,65 +54,23 @@ export default function SceneForm({
 }: SceneFormProps) {
   const t = useTranslations();
   const router = useRouter();
-  const isEditMode = scene !== undefined;
-
-  const kindOptions = resolveOptions(sceneKinds, t);
-
-  const [kind, setKind] = useState<SceneKind>(
-    scene?.kind ?? sceneMeta[SceneMetaField.kind].defaultValue
-  );
-  const [title, setTitle] = useState(scene?.title ?? "");
-  const [description, setDescription] = useState(scene?.description ?? "");
-  const [xpAward, setXpAward] = useState(
-    scene?.xpAward === null || scene?.xpAward === undefined
-      ? ""
-      : String(scene.xpAward)
-  );
-  const [grantsHeroPoint, setGrantsHeroPoint] = useState(
-    scene?.grantsHeroPoint ?? false
-  );
-  const [zoneId, setZoneId] = useState<number>(scene?.zoneId ?? NONE);
-  const [milestone, setMilestone] = useState(scene?.milestone ?? false);
-  const [adjustments, setAdjustments] = useState<DhBattleAdjustment[]>(
-    knownAdjustments(scene?.battleAdjustments ?? [])
-  );
+  const [draft, setDraft] = useState(() => toSceneDraft(scene));
   const isDaggerheart = rulesSystem === "daggerheart";
   const { errors, isSaving, submit } = useMutationSubmit();
-
-  const zoneSelectOptions = [
-    { value: NONE, label: t("scene.fields.zoneId.noneOption") },
-    ...zoneOptions,
-  ];
+  const label = (field: SceneMetaField) => t(sceneMeta[field].labelKey);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const payload = {
-      ...(isEditMode ? { id: scene.id } : { adventureId }),
-      position: isEditMode ? scene.position : nextPosition,
-      kind,
-      title,
-      description: description.trim() === "" ? null : description,
-      // Each system writes its own fields (SPEC-030 §9 decision 2).
-      ...(isDaggerheart
-        ? {
-            milestone,
-            // Only a fight is budgeted (SPEC-030 T3): another kind keeps
-            // no adjustments, so a scene changed away from a fight sheds
-            // its ticks rather than hiding them.
-            battleAdjustments: kind === SceneKind.Fight ? adjustments : [],
-          }
-        : {
-            xpAward: xpAward.trim() === "" ? null : Number(xpAward),
-            grantsHeroPoint,
-          }),
-      zoneId: zoneId === NONE ? null : zoneId,
+      ...(scene ? { id: scene.id } : { adventureId }),
+      position: scene?.position ?? nextPosition,
+      ...sceneFields(draft, isDaggerheart),
     } as Scene;
 
     const saved = await submit(() =>
-      isEditMode ? updateScene(payload) : createScene(payload)
+      scene ? updateScene(payload) : createScene(payload)
     );
     if (!saved) return;
-
     router.refresh();
     onSaved();
   }
@@ -124,76 +79,39 @@ export default function SceneForm({
     <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
       <FormErrorSummary errors={errors} meta={sceneMeta} />
       <Select
-        label={t(sceneMeta[SceneMetaField.kind].labelKey ?? "")}
-        value={kind}
-        options={kindOptions}
-        onChange={(value) => setKind(value as SceneKind)}
+        label={label(SceneMetaField.kind)}
+        value={draft.kind}
+        options={resolveOptions(sceneKinds, t)}
+        onChange={(value) => setDraft({ ...draft, kind: value as SceneKind })}
       />
       <TextInput
-        label={t(sceneMeta[SceneMetaField.title].labelKey ?? "")}
-        value={title}
-        onChange={(value) => setTitle(String(value))}
+        label={label(SceneMetaField.title)}
+        value={draft.title}
+        onChange={(value) => setDraft({ ...draft, title: String(value) })}
       />
       <RichTextInput
-        label={t(sceneMeta[SceneMetaField.description].labelKey ?? "")}
-        value={description}
-        onChange={(value) => setDescription(String(value))}
+        label={label(SceneMetaField.description)}
+        value={draft.description}
+        onChange={(value) => setDraft({ ...draft, description: String(value) })}
       />
-      {isDaggerheart ? (
-        <>
-          <CheckboxInput
-            label={t(sceneMeta[SceneMetaField.milestone].labelKey)}
-            value={milestone}
-            onChange={(value) => setMilestone(value === true)}
-          />
-          {kind === SceneKind.Fight && (
-            <fieldset className="space-y-1">
-              <legend className="mb-1 text-sm font-medium">
-                {t(sceneMeta[SceneMetaField.battleAdjustments].labelKey)}
-              </legend>
-              {dhBattleAdjustments.map((option) => (
-                <CheckboxInput
-                  key={option.value}
-                  label={t(option.labelKey)}
-                  value={adjustments.includes(option.value)}
-                  onChange={(value) =>
-                    setAdjustments((current) =>
-                      knownAdjustments(
-                        value === true
-                          ? [...current, option.value]
-                          : current.filter((key) => key !== option.value)
-                      )
-                    )
-                  }
-                />
-              ))}
-            </fieldset>
-          )}
-        </>
-      ) : (
-        <>
-          <TextInput
-            label={t(sceneMeta[SceneMetaField.xpAward].labelKey ?? "")}
-            value={xpAward}
-            onChange={(value) => setXpAward(String(value))}
-          />
-          <CheckboxInput
-            label={t(sceneMeta[SceneMetaField.grantsHeroPoint].labelKey ?? "")}
-            value={grantsHeroPoint}
-            onChange={(value) => setGrantsHeroPoint(value === true)}
-          />
-        </>
-      )}
+      <SceneRulesFields
+        draft={draft}
+        onChange={setDraft}
+        isDaggerheart={isDaggerheart}
+      />
       <Select
-        label={t(sceneMeta[SceneMetaField.zoneId].labelKey ?? "")}
-        value={zoneId}
-        options={zoneSelectOptions}
-        onChange={(value) => setZoneId(Number(value))}
+        label={label(SceneMetaField.zoneId)}
+        value={draft.zoneId}
+        options={[
+          { value: NONE, label: t("scene.fields.zoneId.noneOption") },
+          ...zoneOptions,
+        ]}
+        onChange={(value) => setDraft({ ...draft, zoneId: Number(value) })}
       />
       <FormActions
-        submitLabel={
-          isEditMode ? t("scene.form.editButton") : t("scene.form.createButton")
-        }
+        submitLabel={t(
+          scene ? "scene.form.editButton" : "scene.form.createButton"
+        )}
         cancelLabel={t("common.form.cancel")}
         onCancel={onCancel}
         isPending={isSaving}

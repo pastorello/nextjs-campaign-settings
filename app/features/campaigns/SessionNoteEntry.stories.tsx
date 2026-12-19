@@ -60,3 +60,16 @@ export const HiddenFromPlayers: Story = {
     ).not.toBeInTheDocument();
   },
 };
+
+export const ReadOnly: Story = {
+  args: { headingLevel: 2 },
+  render: (args) => (
+    <SessionNoteEntry {...args} onEdit={undefined} onDelete={undefined} />
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("heading", { level: 2 })).toBeVisible();
+    await expect(
+      canvas.queryByRole("button", { name: "Modifica" })
+    ).not.toBeInTheDocument();
+  },
+};

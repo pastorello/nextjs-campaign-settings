@@ -1,6 +1,5 @@
 "use client";
 
-import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -12,17 +11,25 @@ import sceneCreatureMeta from "@/app/lib/config/campaigns/sceneCreatureMeta";
 import SceneCreatureMetaField from "@/app/lib/definitions/enums/campaign/SceneCreatureMetaField";
 import SceneCreature from "@/app/lib/definitions/interfaces/campaign/SceneCreature";
 import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
+import type GameSystem from "@/app/lib/definitions/GameSystem";
+import { FormActions } from "@/app/components/forms/FormActions";
 import TextInput from "@/app/features/records/forms/inputs/TextInput";
 import Select from "@/app/features/records/forms/inputs/Select";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
-import type GameSystem from "@/app/lib/definitions/GameSystem";
-import {
-  type ChallengeRating,
-  isChallengeRating,
-} from "@/app/lib/config/dnd5e/challengeRatings";
-import followChallengeRating from "@/app/lib/utils/dnd5e/followChallengeRating";
 
-const NONE = 0;
+import {
+  NONE,
+  sceneCreatureFields,
+  toSceneCreatureDraft,
+  type SceneCreatureDraft,
+} from "./sceneCreatureDraft";
+import SceneCreatureRulesFields from "./SceneCreatureRulesFields";
+
+type TextField = keyof Pick<
+  SceneCreatureDraft,
+  "quantity" | "statsUrl" | "note"
+>;
+const TEXT_FIELDS: TextField[] = ["quantity", "statsUrl", "note"];
 
 interface SceneCreatureFormProps {
   /** SPEC-030 T3: Daggerheart links an adversary instead of level and XP. */
@@ -61,93 +68,24 @@ export default function SceneCreatureForm({
 }: SceneCreatureFormProps) {
   const t = useTranslations();
   const router = useRouter();
-  const isEditMode = creature !== undefined;
-
-  const [name, setName] = useState(creature?.name ?? "");
-  const [level, setLevel] = useState(
-    creature?.level === null || creature?.level === undefined
-      ? ""
-      : String(creature.level)
-  );
-  const [xpEach, setXpEach] = useState(
-    creature?.xpEach === null || creature?.xpEach === undefined
-      ? ""
-      : String(creature.xpEach)
-  );
-  const [challengeRating, setChallengeRating] = useState<ChallengeRating | "">(
-    creature?.challengeRating ?? ""
-  );
-  const [statsUrl, setStatsUrl] = useState(creature?.statsUrl ?? "");
-  const [quantity, setQuantity] = useState(String(creature?.quantity ?? 1));
-  const [note, setNote] = useState(creature?.note ?? "");
-  const [npcId, setNpcId] = useState<number>(creature?.npcId ?? NONE);
-  const [dhAdversaryId, setDhAdversaryId] = useState<number>(
-    creature?.dhAdversaryId ?? NONE
-  );
+  const [draft, setDraft] = useState(() => toSceneCreatureDraft(creature));
   const isDaggerheart = rulesSystem === "daggerheart";
   const { errors, isSaving, submit } = useMutationSubmit();
-
-  const npcSelectOptions = [
-    { value: NONE, label: t("sceneCreature.fields.npcId.noneOption") },
-    ...npcOptions,
-  ];
-  const adversarySelectOptions = [
-    { value: NONE, label: t("sceneCreature.fields.dhAdversaryId.noneOption") },
-    ...adversaryOptions,
-  ];
-
-  const challengeRatingMeta =
-    sceneCreatureMeta[SceneCreatureMetaField.challengeRating];
-  const challengeRatingOptions = [
-    {
-      value: "",
-      label: t("sceneCreature.fields.challengeRating.noneOption"),
-    },
-    ...challengeRatingMeta.options.map((option) => ({
-      value: option.value,
-      label: t(option.labelKey),
-    })),
-  ];
-
-  function chooseChallengeRating(value: string) {
-    const next = isChallengeRating(value) ? value : "";
-    setXpEach((current) =>
-      followChallengeRating(current, challengeRating, next)
-    );
-    setChallengeRating(next);
-  }
-
-  function chooseAdversary(id: number) {
-    setDhAdversaryId(id);
-    const picked = adversaryOptions.find((option) => option.value === id);
-    if (picked && name.trim() === "") setName(picked.label);
-  }
+  const label = (field: SceneCreatureMetaField) =>
+    t(sceneCreatureMeta[field].labelKey);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const payload = {
-      ...(isEditMode ? { id: creature.id } : { sceneId }),
-      position: isEditMode ? creature.position : nextPosition,
-      name,
-      // Each system writes its own fields (SPEC-030 §9 decision 2).
-      ...(isDaggerheart
-        ? { dhAdversaryId: dhAdversaryId === NONE ? null : dhAdversaryId }
-        : {
-            level: level.trim() === "" ? null : Number(level),
-            xpEach: xpEach.trim() === "" ? null : Number(xpEach),
-            challengeRating: challengeRating === "" ? null : challengeRating,
-          }),
-      statsUrl,
-      quantity: Number(quantity),
-      note: note.trim() === "" ? null : note,
-      npcId: npcId === NONE ? null : npcId,
+      ...(creature ? { id: creature.id } : { sceneId }),
+      position: creature?.position ?? nextPosition,
+      ...sceneCreatureFields(draft, isDaggerheart),
     } as SceneCreature;
 
     const saved = await submit(() =>
-      isEditMode ? updateSceneCreature(payload) : createSceneCreature(payload)
+      creature ? updateSceneCreature(payload) : createSceneCreature(payload)
     );
     if (!saved) return;
-
     router.refresh();
     onSaved();
   }
@@ -156,76 +94,39 @@ export default function SceneCreatureForm({
     <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
       <FormErrorSummary errors={errors} meta={sceneCreatureMeta} />
       <TextInput
-        label={t(sceneCreatureMeta[SceneCreatureMetaField.name].labelKey ?? "")}
-        value={name}
-        onChange={(value) => setName(String(value))}
+        label={label(SceneCreatureMetaField.name)}
+        value={draft.name}
+        onChange={(value) => setDraft({ ...draft, name: String(value) })}
       />
-      {isDaggerheart ? (
-        <Select
-          label={t(
-            sceneCreatureMeta[SceneCreatureMetaField.dhAdversaryId].labelKey
-          )}
-          value={dhAdversaryId}
-          options={adversarySelectOptions}
-          onChange={(value) => chooseAdversary(Number(value))}
+      <SceneCreatureRulesFields
+        draft={draft}
+        onChange={setDraft}
+        isDaggerheart={isDaggerheart}
+        adversaryOptions={adversaryOptions}
+      />
+      {TEXT_FIELDS.map((field) => (
+        <TextInput
+          key={field}
+          label={label(SceneCreatureMetaField[field])}
+          value={draft[field]}
+          onChange={(value) => setDraft({ ...draft, [field]: String(value) })}
         />
-      ) : (
-        <>
-          <Select
-            label={t(challengeRatingMeta.labelKey)}
-            value={challengeRating}
-            options={challengeRatingOptions}
-            onChange={(value) => chooseChallengeRating(String(value))}
-          />
-          <TextInput
-            label={t(
-              sceneCreatureMeta[SceneCreatureMetaField.level].labelKey ?? ""
-            )}
-            value={level}
-            onChange={(value) => setLevel(String(value))}
-          />
-          <TextInput
-            label={t(
-              sceneCreatureMeta[SceneCreatureMetaField.xpEach].labelKey ?? ""
-            )}
-            value={xpEach}
-            onChange={(value) => setXpEach(String(value))}
-          />
-        </>
-      )}
-      <TextInput
-        label={t(
-          sceneCreatureMeta[SceneCreatureMetaField.quantity].labelKey ?? ""
-        )}
-        value={quantity}
-        onChange={(value) => setQuantity(String(value))}
-      />
-      <TextInput
-        label={t(
-          sceneCreatureMeta[SceneCreatureMetaField.statsUrl].labelKey ?? ""
-        )}
-        value={statsUrl}
-        onChange={(value) => setStatsUrl(String(value))}
-      />
-      <TextInput
-        label={t(sceneCreatureMeta[SceneCreatureMetaField.note].labelKey ?? "")}
-        value={note}
-        onChange={(value) => setNote(String(value))}
-      />
+      ))}
       <Select
-        label={t(
-          sceneCreatureMeta[SceneCreatureMetaField.npcId].labelKey ?? ""
-        )}
-        value={npcId}
-        options={npcSelectOptions}
-        onChange={(value) => setNpcId(Number(value))}
+        label={label(SceneCreatureMetaField.npcId)}
+        value={draft.npcId}
+        options={[
+          { value: NONE, label: t("sceneCreature.fields.npcId.noneOption") },
+          ...npcOptions,
+        ]}
+        onChange={(value) => setDraft({ ...draft, npcId: Number(value) })}
       />
       <FormActions
-        submitLabel={
-          isEditMode
-            ? t("sceneCreature.form.editButton")
-            : t("sceneCreature.form.createButton")
-        }
+        submitLabel={t(
+          creature
+            ? "sceneCreature.form.editButton"
+            : "sceneCreature.form.createButton"
+        )}
         cancelLabel={t("common.form.cancel")}
         onCancel={onCancel}
         isPending={isSaving}

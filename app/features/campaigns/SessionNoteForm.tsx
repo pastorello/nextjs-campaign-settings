@@ -8,27 +8,14 @@ import { useRouter } from "@/i18n/navigation";
 import useMutationSubmit from "@/app/lib/hooks/useMutationSubmit";
 import createSessionNote from "@/app/lib/data/campaigns/createSessionNote";
 import updateSessionNote from "@/app/lib/data/campaigns/updateSessionNote";
-import type { SessionNoteFields } from "@/app/lib/data/campaigns/sessionNoteSchema";
 import sessionNoteMeta from "@/app/lib/config/campaigns/sessionNoteMeta";
-import SessionNoteMetaField from "@/app/lib/definitions/enums/campaign/SessionNoteMetaField";
 import type SessionNote from "@/app/lib/definitions/interfaces/campaign/SessionNote";
 import type DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import type { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
-import TextInput from "@/app/features/records/forms/inputs/TextInput";
-import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
-import Select from "@/app/features/records/forms/inputs/Select";
-import CheckboxInput from "@/app/features/records/forms/inputs/CheckboxInput";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
-import WorldDateInput from "@/app/features/calendar/WorldDateInput";
 
-const NONE = 0;
-
-/** Today as `<input type="date">` writes it, in the browser's own zone. */
-function todayIso(): string {
-  const now = new Date();
-  const pad = (value: number) => String(value).padStart(2, "0");
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-}
+import SessionNoteInputs from "./SessionNoteInputs";
+import { sessionNoteFields, toSessionNoteDraft } from "./sessionNoteDraft";
 
 export interface SessionNoteFormProps {
   campaignId: number;
@@ -69,37 +56,19 @@ export default function SessionNoteForm({
 }: SessionNoteFormProps) {
   const t = useTranslations();
   const router = useRouter();
-  const label = (field: SessionNoteMetaField) =>
-    t(sessionNoteMeta[field].labelKey);
 
-  const [playedOn, setPlayedOn] = useState(note?.playedOn ?? todayIso);
-  const [title, setTitle] = useState(
-    note?.title ?? t("sessionNote.form.defaultTitle", { number: noteCount + 1 })
-  );
-  const initialWorldDay = note ? note.worldDay : currentDay;
-  const [hasWorldDay, setHasWorldDay] = useState(initialWorldDay !== null);
-  const [worldDay, setWorldDay] = useState<number | null>(initialWorldDay);
-  const [adventureId, setAdventureId] = useState<number>(
-    note?.adventureId ?? NONE
-  );
-  const [body, setBody] = useState(note?.body ?? "");
-  const [visibleToPlayers, setVisibleToPlayers] = useState(
-    note?.visibleToPlayers ??
-      sessionNoteMeta[SessionNoteMetaField.visibleToPlayers].defaultValue
+  const [draft, setDraft] = useState(() =>
+    toSessionNoteDraft(
+      note,
+      t("sessionNote.form.defaultTitle", { number: noteCount + 1 }),
+      currentDay
+    )
   );
   const { errors, isSaving, submit } = useMutationSubmit();
-  const canDate = systems.length > 0;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const fields: SessionNoteFields = {
-      playedOn,
-      title,
-      worldDay: canDate && hasWorldDay ? worldDay : null,
-      adventureId: adventureId === NONE ? null : adventureId,
-      body: body.trim() === "" ? null : body,
-      visibleToPlayers,
-    };
+    const fields = sessionNoteFields(draft, systems.length > 0);
     const saved = await submit(() =>
       note
         ? updateSessionNote({ id: note.id, ...fields })
@@ -117,67 +86,17 @@ export default function SessionNoteForm({
       data-testid="session-note-form"
     >
       <FormErrorSummary errors={errors} meta={sessionNoteMeta} />
-      <div className="grid gap-4 sm:grid-cols-[12rem_1fr]">
-        <TextInput
-          label={label(SessionNoteMetaField.playedOn)}
-          inputType="date"
-          value={playedOn}
-          onChange={(value) => setPlayedOn(String(value))}
-        />
-        <TextInput
-          label={label(SessionNoteMetaField.title)}
-          value={title}
-          onChange={(value) => setTitle(String(value))}
-        />
-      </div>
-      {canDate && (
-        <>
-          <CheckboxInput
-            label={t("sessionNote.form.hasWorldDay")}
-            value={hasWorldDay}
-            onChange={(value) => setHasWorldDay(value === true)}
-          />
-          {hasWorldDay && (
-            <WorldDateInput
-              legend={label(SessionNoteMetaField.worldDay)}
-              systems={systems}
-              value={{ universalDay: worldDay, hour: null }}
-              onChange={(value) => setWorldDay(value.universalDay)}
-              initialSystemId={displaySystemId}
-              hasHour={false}
-            />
-          )}
-        </>
-      )}
-      <Select
-        label={label(SessionNoteMetaField.adventureId)}
-        shouldKeepOrder
-        value={adventureId}
-        options={[
-          {
-            value: NONE,
-            label: t("sessionNote.fields.adventureId.noneOption"),
-          },
-          ...adventureOptions,
-        ]}
-        onChange={(value) => setAdventureId(Number(value))}
-      />
-      <RichTextInput
-        label={label(SessionNoteMetaField.body)}
-        value={body}
-        onChange={(value) => setBody(String(value))}
-      />
-      <CheckboxInput
-        label={label(SessionNoteMetaField.visibleToPlayers)}
-        value={visibleToPlayers}
-        onChange={(value) => setVisibleToPlayers(value === true)}
+      <SessionNoteInputs
+        draft={draft}
+        onChange={setDraft}
+        adventureOptions={adventureOptions}
+        systems={systems}
+        displaySystemId={displaySystemId}
       />
       <FormActions
-        submitLabel={
-          note
-            ? t("sessionNote.form.editButton")
-            : t("sessionNote.form.createButton")
-        }
+        submitLabel={t(
+          note ? "sessionNote.form.editButton" : "sessionNote.form.createButton"
+        )}
         cancelLabel={t("common.form.cancel")}
         onCancel={onCancel}
         isPending={isSaving}

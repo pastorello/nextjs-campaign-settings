@@ -1,16 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
 import type SessionNote from "@/app/lib/definitions/interfaces/campaign/SessionNote";
 import type DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
-import renderRichText from "@/app/lib/utils/data/renderRichText";
-import richTextFirstLine from "@/app/lib/utils/richText/richTextFirstLine";
 import EmptyState from "@/app/components/feedback/EmptyState";
 import Pagination from "@/app/components/navigation/Pagination";
-import WorldDate from "@/app/features/calendar/WorldDate";
-import { Button } from "@/app/components/buttons/Button";
+
+import SessionNoteEntry from "./SessionNoteEntry";
 
 interface PlayerDiaryProps {
   /** One page of the shared entries, newest first (`fetchPlayerDiary`). */
@@ -39,98 +36,38 @@ export default function PlayerDiary({
   focusId = null,
   displaySystem,
 }: PlayerDiaryProps) {
-  const t = useTranslations();
-  const format = useFormatter();
-  const [openIds, setOpenIds] = useState<ReadonlySet<number>>(
-    () => new Set(focusId === null ? [] : [focusId])
-  );
-
-  const playedOnText = (playedOn: string) =>
-    format.dateTime(new Date(`${playedOn}T00:00:00.000Z`), {
-      dateStyle: "long",
-      timeZone: "UTC",
-    });
-
-  function toggleOpen(id: number) {
-    setOpenIds((current) => {
-      const next = new Set(current);
-      if (!next.delete(id)) next.add(id);
-      return next;
-    });
-  }
+  const t = useTranslations("sessionNote.diary");
 
   if (notes.length === 0) {
     return (
-      <EmptyState
-        title={t("sessionNote.diary.emptyTitle")}
-        description={t("sessionNote.diary.emptyDescription")}
-      />
+      <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
     );
   }
 
   return (
     <section
       className="flex flex-col gap-4"
-      aria-label={t("sessionNote.diary.title")}
+      aria-label={t("title")}
       data-testid="player-diary"
     >
       <ul className="flex flex-col gap-3">
-        {notes.map((note) => {
-          const isOpen = openIds.has(note.id);
-          const preview = richTextFirstLine(note.body);
-          return (
-            <li
-              key={note.id}
-              // The anchor "Citato nelle sessioni" links to (T4).
-              id={`session-note-${note.id}`}
-              className="scroll-mt-4 rounded-lg border border-rule bg-surface-raised p-4"
-              data-testid="session-note"
-            >
-              <article className="flex flex-col gap-2">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="grow basis-64">
-                    <p className="text-sm text-ink-muted">
-                      <time dateTime={note.playedOn}>
-                        {playedOnText(note.playedOn)}
-                      </time>
-                      {note.worldDay !== null && displaySystem && (
-                        <>
-                          {" · "}
-                          <WorldDate
-                            universalDay={note.worldDay}
-                            system={displaySystem}
-                          />
-                        </>
-                      )}
-                    </p>
-                    <h2 className="font-display text-lg font-semibold text-ink">
-                      {note.title}
-                    </h2>
-                  </div>
-                  {note.body !== null && (
-                    <Button
-                      onClick={() => toggleOpen(note.id)}
-                      variant="secondary"
-                    >
-                      {isOpen
-                        ? t("sessionNote.list.close")
-                        : t("sessionNote.list.open")}
-                    </Button>
-                  )}
-                </div>
-                {isOpen && note.body !== null ? (
-                  <div className="border-t border-rule pt-2 text-ink">
-                    {renderRichText(note.body)}
-                  </div>
-                ) : (
-                  preview && (
-                    <p className="truncate text-ink-muted">{preview}</p>
-                  )
-                )}
-              </article>
-            </li>
-          );
-        })}
+        {notes.map((note) => (
+          <li
+            key={note.id}
+            // The anchor "Citato nelle sessioni" links to (T4).
+            id={`session-note-${note.id}`}
+            className="scroll-mt-4 rounded-lg border border-rule bg-surface-raised p-4"
+            data-testid="session-note"
+          >
+            <SessionNoteEntry
+              note={note}
+              adventure={null}
+              displaySystem={displaySystem}
+              isInitiallyOpen={note.id === focusId}
+              headingLevel={2}
+            />
+          </li>
+        ))}
       </ul>
       <Pagination totalPages={pageCount} />
     </section>

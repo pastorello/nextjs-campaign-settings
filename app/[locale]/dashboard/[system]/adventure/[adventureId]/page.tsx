@@ -4,7 +4,7 @@ import { Metadata } from "next";
 
 import fetchAdventureWithScenes from "@/app/lib/data/campaigns/fetchAdventureWithScenes";
 import getBudgetTotals from "@/app/lib/data/campaigns/getBudgetTotals";
-import fetchFieldOptions from "@/app/lib/data/options/fetchFieldOptions";
+import loadAdventureOptions from "@/app/lib/data/campaigns/loadAdventureOptions";
 import { CurrencyUnit } from "@/app/lib/utils/currency/convertCurrency";
 import tierOfLevel from "@/app/lib/utils/daggerheart/tierOfLevel";
 import AdventureHeader from "@/app/features/campaigns/AdventureHeader";
@@ -54,31 +54,10 @@ export default async function AdventurePage({
     });
   }
 
-  const isDaggerheart = adventure.rulesSystem === "daggerheart";
-  const [
-    zoneOptions,
-    npcOptions,
-    magicItemOptions,
-    treasureOptions,
-    adversaryOptions,
-    weaponOptions,
-    armorOptions,
-    lootOptions,
-    totals,
-  ] = await Promise.all([
-    fetchFieldOptions("zone"),
-    fetchFieldOptions("npc"),
-    fetchFieldOptions("magicitems"),
-    fetchFieldOptions("treasure"),
-    // SPEC-030 T3: a 5e adventure has no adversaries to pick.
-    isDaggerheart ? fetchFieldOptions("dhAdversary") : Promise.resolve([]),
-    // SPEC-030 T4: nor equipment for its loot.
-    isDaggerheart ? fetchFieldOptions("dhWeapon") : Promise.resolve([]),
-    isDaggerheart ? fetchFieldOptions("dhArmor") : Promise.resolve([]),
-    isDaggerheart ? fetchFieldOptions("dhLoot") : Promise.resolve([]),
+  const [options, totals] = await Promise.all([
+    loadAdventureOptions(adventure.rulesSystem === "daggerheart"),
     getBudgetTotals(id),
   ]);
-
   const currencyUnit = (adventure.currencyUnit ?? "silver") as CurrencyUnit;
 
   return (
@@ -119,16 +98,7 @@ export default async function AdventurePage({
             adventureId={adventure.id}
             scenes={adventure.scenes}
             currencyUnit={currencyUnit}
-            zoneOptions={zoneOptions}
-            npcOptions={npcOptions}
-            magicItemOptions={magicItemOptions}
-            treasureOptions={treasureOptions}
-            adversaryOptions={adversaryOptions}
-            equipmentOptions={{
-              weapons: weaponOptions,
-              armor: armorOptions,
-              loot: lootOptions,
-            }}
+            {...options}
             partySize={adventure.partySize}
             adventureTier={tierOfLevel(adventure.targetLevel)}
             targetLevel={adventure.targetLevel}

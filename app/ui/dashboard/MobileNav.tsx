@@ -1,7 +1,7 @@
 "use client";
 
+import { MenuIcon, XIcon } from "lucide-react";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
@@ -65,7 +65,7 @@ export default function MobileNav({
         }}
         className="grid size-11 place-items-center rounded-md text-on-accent focus-visible:outline-2 focus-visible:outline-on-accent"
       >
-        <Bars3Icon aria-hidden="true" className="size-6" />
+        <MenuIcon aria-hidden="true" className="size-6" />
       </button>
       {/* Mounted only while open: a closed headlessui Dialog left mounted
           stopped the map's own dialogs from making the page behind them
@@ -84,7 +84,7 @@ export default function MobileNav({
                 onClick={() => setOpen(false)}
                 className="grid size-11 place-items-center rounded-md hover:text-accent focus-visible:outline-2 focus-visible:outline-focus"
               >
-                <XMarkIcon aria-hidden="true" className="size-6" />
+                <XIcon aria-hidden="true" className="size-6" />
               </button>
             </div>
             {switcher}

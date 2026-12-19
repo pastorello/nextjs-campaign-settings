@@ -1,8 +1,8 @@
 "use client";
 
+import { ListIcon, XIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { ListBulletIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
 /** One place on the map in view, as the side list shows it. */
 export interface MapPlaceListItem {
@@ -60,7 +60,7 @@ export default function MapPlaceList({
         onClick={() => setIsOpen(true)}
         className="absolute top-4 right-4 z-1000 flex items-center gap-2 rounded-lg border border-rule bg-surface-raised px-3 py-2 text-sm font-medium text-ink hover:bg-surface-alt lg:hidden"
       >
-        <ListBulletIcon aria-hidden="true" className="size-5" />
+        <ListIcon aria-hidden="true" className="size-5" />
         {t("open", { count: places.length })}
       </button>
       <aside
@@ -76,7 +76,7 @@ export default function MapPlaceList({
             aria-label={t("close")}
             className="grid size-9 place-items-center rounded-md text-ink hover:bg-surface-alt lg:hidden"
           >
-            <XMarkIcon aria-hidden="true" className="size-5" />
+            <XIcon aria-hidden="true" className="size-5" />
           </button>
         </div>
         <div className="px-4 py-3">

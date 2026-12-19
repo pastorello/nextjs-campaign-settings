@@ -1,6 +1,18 @@
 "use client";
 
 import {
+  BoldIcon,
+  Heading1Icon,
+  Heading2Icon,
+  ItalicIcon,
+  LinkIcon,
+  ListIcon,
+  ListOrderedIcon,
+  Redo2Icon,
+  Undo2Icon,
+  UnlinkIcon,
+} from "lucide-react";
+import {
   ComponentType,
   KeyboardEvent,
   SVGProps,
@@ -10,18 +22,6 @@ import {
 import { Editor, useEditorState } from "@tiptap/react";
 import { useTranslations } from "next-intl";
 import clsx from "clsx";
-import {
-  ArrowUturnLeftIcon,
-  ArrowUturnRightIcon,
-  BoldIcon,
-  H1Icon,
-  H2Icon,
-  ItalicIcon,
-  LinkIcon,
-  LinkSlashIcon,
-  ListBulletIcon,
-  NumberedListIcon,
-} from "@heroicons/react/20/solid";
 
 interface ToolbarAction {
   key: string;
@@ -93,28 +93,28 @@ export default function RichTextToolbar({
     },
     {
       key: "bulletList",
-      Icon: ListBulletIcon,
+      Icon: ListIcon,
       active: state.bulletList,
       enabled: true,
       run: () => chain().toggleBulletList().run(),
     },
     {
       key: "orderedList",
-      Icon: NumberedListIcon,
+      Icon: ListOrderedIcon,
       active: state.orderedList,
       enabled: true,
       run: () => chain().toggleOrderedList().run(),
     },
     {
       key: "heading",
-      Icon: H1Icon,
+      Icon: Heading1Icon,
       active: state.heading3,
       enabled: true,
       run: () => chain().toggleHeading({ level: 3 }).run(),
     },
     {
       key: "subheading",
-      Icon: H2Icon,
+      Icon: Heading2Icon,
       active: state.heading4,
       enabled: true,
       run: () => chain().toggleHeading({ level: 4 }).run(),
@@ -132,19 +132,19 @@ export default function RichTextToolbar({
         ]),
     {
       key: "unlink",
-      Icon: LinkSlashIcon,
+      Icon: UnlinkIcon,
       enabled: state.recordLink,
       run: () => chain().unsetRecordLink().run(),
     },
     {
       key: "undo",
-      Icon: ArrowUturnLeftIcon,
+      Icon: Undo2Icon,
       enabled: state.canUndo,
       run: () => chain().undo().run(),
     },
     {
       key: "redo",
-      Icon: ArrowUturnRightIcon,
+      Icon: Redo2Icon,
       enabled: state.canRedo,
       run: () => chain().redo().run(),
     },

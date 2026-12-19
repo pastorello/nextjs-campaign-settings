@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -17,7 +18,6 @@ import resolveOptions from "@/app/lib/utils/data/resolveOptions";
 import Select from "@/app/ui/forms/inputs/Select";
 import Modal from "@/app/ui/components/Modal";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
-import IconType from "@/app/ui/buttons/BaseButton/IconType";
 import SectionTitle from "@/app/ui/typography/SectionTitle";
 import type { AdventureSceneProgress } from "@/app/lib/data/campaigns/fetchAdventureSceneProgress";
 
@@ -26,7 +26,6 @@ import CopyAdventureDialog, {
   type CopyDestination,
 } from "./CopyAdventureDialog";
 import { Button } from "@/app/components/buttons/Button";
-import Icon from "@/app/ui/components/Icon";
 
 interface AdventureLadderProps {
   campaignId: number;
@@ -219,7 +218,7 @@ export default function AdventureLadder({
                           disabled={index === 0}
                           size="icon"
                         >
-                          <Icon iconType={IconType.chevronUp} />
+                          <ChevronUpIcon className="size-7" />
                         </Button>
                         <Button
                           onClick={() => void moveAdventure(index, 1)}
@@ -230,7 +229,7 @@ export default function AdventureLadder({
                           disabled={index === adventures.length - 1}
                           size="icon"
                         >
-                          <Icon iconType={IconType.chevronDown} />
+                          <ChevronDownIcon className="size-7" />
                         </Button>
                         <Button
                           onClick={() => setPendingCopy(adventure)}

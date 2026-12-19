@@ -1,6 +1,6 @@
 "use client";
 
-import { UserCircleIcon } from "@heroicons/react/24/outline";
+import { CircleUserIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -31,7 +31,7 @@ export default function AccountMenu({
   return (
     <DisclosureMenu
       label={t("accountMenu")}
-      trigger={<UserCircleIcon aria-hidden="true" className="size-7" />}
+      trigger={<CircleUserIcon aria-hidden="true" className="size-7" />}
       triggerClassName="grid size-11 place-items-center rounded-full border-2 border-on-accent/60 bg-ink text-on-accent hover:border-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-accent"
       dismissKey={pathname}
       className="w-64"

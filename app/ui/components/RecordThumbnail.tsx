@@ -1,5 +1,5 @@
+import { ImageIcon } from "lucide-react";
 import Image from "next/image";
-import { PhotoIcon } from "@heroicons/react/24/outline";
 
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
 import { recordImageUrl } from "@/app/lib/utils/images/recordImageUrls";
@@ -41,7 +41,7 @@ export default function RecordThumbnail(props: {
         aria-hidden="true"
         className={`${size.className} flex shrink-0 items-center justify-center rounded-md bg-surface-alt text-rule-strong`}
       >
-        <PhotoIcon className="size-1/2" />
+        <ImageIcon className="size-1/2" />
       </div>
     );
   }

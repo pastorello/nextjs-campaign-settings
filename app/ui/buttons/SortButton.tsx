@@ -1,7 +1,10 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/app/components/buttons/Button";
-import Icon from "../components/Icon";
-import IconType from "./BaseButton/IconType";
+import {
+  ChevronDownIcon,
+  ChevronUpIcon,
+  ChevronsUpDownIcon,
+} from "lucide-react";
 import SortOrder from "@/app/lib/definitions/types/SortOrder";
 
 interface SortButtonProps {
@@ -19,11 +22,11 @@ const SortButton = ({
   label,
 }: SortButtonProps) => {
   const t = useTranslations("common.sort");
-  const sortIcon = !isActive
-    ? IconType.chevronUpDown
+  const SortIcon = !isActive
+    ? ChevronsUpDownIcon
     : sortOrder === SortOrder.asc
-      ? IconType.chevronUp
-      : IconType.chevronDown;
+      ? ChevronUpIcon
+      : ChevronDownIcon;
 
   return (
     // Icon-only: without a name a screen reader hears "button" once per
@@ -34,7 +37,7 @@ const SortButton = ({
       variant="neutral"
       size="icon"
     >
-      <Icon iconType={sortIcon} />
+      <SortIcon className="size-7" />
     </Button>
   );
 };

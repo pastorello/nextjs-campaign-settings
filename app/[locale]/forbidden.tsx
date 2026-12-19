@@ -1,4 +1,4 @@
-import { NoSymbolIcon } from "@heroicons/react/24/outline";
+import { BanIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import SignOutButton from "@/app/ui/dashboard/SignOutButton";
@@ -16,7 +16,7 @@ export default async function Forbidden() {
 
   return (
     <main className="flex h-screen flex-col items-center justify-center gap-2 p-6 text-center">
-      <NoSymbolIcon className="w-10 text-ink-muted" />
+      <BanIcon className="w-10 text-ink-muted" />
       <h1 className="font-display text-xl font-semibold">{t("title")}</h1>
       <p>{t("description")}</p>
       <div className="mt-4">

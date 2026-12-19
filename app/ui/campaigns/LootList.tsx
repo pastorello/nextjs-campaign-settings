@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -16,14 +17,12 @@ import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import Modal from "@/app/ui/components/Modal";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
-import IconType from "@/app/ui/buttons/BaseButton/IconType";
 
 import LootForm, { DhEquipmentOptions } from "./LootForm";
 import { formatGold } from "@/app/lib/utils/daggerheart/gold";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
 import CheckOffControl from "./CheckOffControl";
 import { Button } from "@/app/components/buttons/Button";
-import Icon from "@/app/ui/components/Icon";
 
 interface LootListProps {
   /** SPEC-030 T4: Daggerheart rows hold gold and SPEC-029's equipment. */
@@ -215,7 +214,7 @@ export default function LootList({
                     disabled={index === 0}
                     size="icon"
                   >
-                    <Icon iconType={IconType.chevronUp} />
+                    <ChevronUpIcon className="size-7" />
                   </Button>
                   <Button
                     onClick={() => void moveLoot(index, 1)}
@@ -226,7 +225,7 @@ export default function LootList({
                     disabled={index === loot.length - 1}
                     size="icon"
                   >
-                    <Icon iconType={IconType.chevronDown} />
+                    <ChevronDownIcon className="size-7" />
                   </Button>
                   <Button
                     onClick={() => setEditingId(row.id)}

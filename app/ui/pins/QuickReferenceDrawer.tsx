@@ -6,8 +6,7 @@ import {
   DialogPanel,
   DialogTitle,
 } from "@headlessui/react";
-import { XMarkIcon } from "@heroicons/react/24/outline";
-import { Pin } from "lucide-react";
+import { Pin, XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   useCallback,
@@ -117,7 +116,7 @@ export default function QuickReferenceDrawer({
                   aria-label={t("close")}
                   className="grid size-10 place-items-center rounded-md text-ink-muted hover:bg-surface-alt hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
                 >
-                  <XMarkIcon aria-hidden="true" className="size-6" />
+                  <XIcon aria-hidden="true" className="size-6" />
                 </button>
               </div>
               <div className="min-h-0 grow overflow-y-auto px-3 py-2">

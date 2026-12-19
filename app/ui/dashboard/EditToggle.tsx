@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckIcon, PencilSquareIcon } from "@heroicons/react/24/outline";
+import { CheckIcon, SquarePenIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
@@ -24,7 +24,7 @@ export default function EditToggle() {
   const toggle = editToggleFor(system, pathname);
   if (readOnly || !toggle) return null;
 
-  const Icon = toggle.mode === "edit" ? PencilSquareIcon : CheckIcon;
+  const Icon = toggle.mode === "edit" ? SquarePenIcon : CheckIcon;
   return (
     <Link
       href={toggle.href}

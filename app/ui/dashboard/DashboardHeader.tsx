@@ -1,4 +1,4 @@
-import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import { SearchIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
@@ -99,7 +99,7 @@ export default async function DashboardHeader({
           aria-label={t("searchLabel")}
           className="grid size-11 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-on-accent md:hidden"
         >
-          <MagnifyingGlassIcon aria-hidden="true" className="size-6" />
+          <SearchIcon aria-hidden="true" className="size-6" />
         </Link>
       </div>
       <div className="hidden md:block">

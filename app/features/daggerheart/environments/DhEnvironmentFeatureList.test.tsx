@@ -34,6 +34,7 @@ vi.mock("@/app/features/daggerheart/shared/StatBlockFeatureForm", () => ({
     owner: string;
   }) => (
     <button
+      type="button"
       onClick={() =>
         void save({
           kind: "passive",

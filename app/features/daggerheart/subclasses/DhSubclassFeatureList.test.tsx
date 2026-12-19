@@ -49,6 +49,7 @@ vi.mock("@/app/features/daggerheart/classes/DhFeatureForm", () => ({
     initial?: { tier?: string };
   }) => (
     <button
+      type="button"
       onClick={() =>
         void save({ name: "New", text: "<p>N</p>", tier: initial?.tier })
       }

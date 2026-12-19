@@ -19,7 +19,7 @@ vi.mock("@/i18n/navigation", () => ({
 // Has its own suite; stubbed so this file stays about the images.
 vi.mock(
   "@/app/features/geography/AssignLocationButton",
-  () => ({ default: () => <button>assign</button> }) as never
+  () => ({ default: () => <button type="button">assign</button> }) as never
 );
 
 import NpcCard from "@/app/features/npc/NpcCard";

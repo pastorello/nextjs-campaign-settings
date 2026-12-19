@@ -7,7 +7,7 @@ vi.mock("next-intl", () => ({
 
 vi.mock("./CampaignForm", () => ({
   default: ({ onCancel }: { onCancel: () => void }) => (
-    <button onClick={onCancel} data-testid="campaign-form">
+    <button type="button" onClick={onCancel} data-testid="campaign-form">
       form-stub
     </button>
   ),

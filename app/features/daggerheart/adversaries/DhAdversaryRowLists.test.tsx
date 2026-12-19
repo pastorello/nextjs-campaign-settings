@@ -41,6 +41,7 @@ vi.mock("@/app/lib/data/dhAdversaries/reorderDhAdversaryFeatures", () => ({
 vi.mock("@/app/features/daggerheart/shared/StatBlockFeatureForm", () => ({
   default: ({ save }: { save: (values: object) => Promise<unknown> }) => (
     <button
+      type="button"
       onClick={() =>
         void save({
           kind: "action",

@@ -27,7 +27,7 @@ vi.mock("@/app/lib/hooks/useGameSystem", () => ({ default: () => "dnd5e" }));
 
 vi.mock("./AdventureInfoForm", () => ({
   default: ({ onCancel }: { onCancel: () => void }) => (
-    <button onClick={onCancel} data-testid="adventure-info-form">
+    <button type="button" onClick={onCancel} data-testid="adventure-info-form">
       form-stub
     </button>
   ),

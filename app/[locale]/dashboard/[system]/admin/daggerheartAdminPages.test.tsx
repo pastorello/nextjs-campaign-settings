@@ -135,7 +135,9 @@ function FormStub({
         {name}:{Object.keys(optionBundle ?? {}).join(",")}
       </p>
       <a href={handlers?.cancelHref}>cancel</a>
-      <button onClick={() => handlers?.onSaveFinished({})}>saved</button>
+      <button type="button" onClick={() => handlers?.onSaveFinished({})}>
+        saved
+      </button>
     </div>
   );
 }

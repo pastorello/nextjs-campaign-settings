@@ -21,7 +21,9 @@ vi.mock("@/app/features/geography/AssignLocationModal", () => ({
   }) => (
     <div>
       modal:{currentZoneId}:{currentPoiId}:{currentLocationLabel}
-      <button onClick={() => onAssigned?.()}>simulate-assign</button>
+      <button type="button" onClick={() => onAssigned?.()}>
+        simulate-assign
+      </button>
     </div>
   ),
 }));

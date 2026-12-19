@@ -64,7 +64,7 @@ vi.mock("@/app/lib/notifications/notify", () => ({
 
 vi.mock("./AdventureForm", () => ({
   default: ({ onSaved }: { onSaved: () => void }) => (
-    <button onClick={onSaved} data-testid="adventure-form">
+    <button type="button" onClick={onSaved} data-testid="adventure-form">
       save-stub
     </button>
   ),

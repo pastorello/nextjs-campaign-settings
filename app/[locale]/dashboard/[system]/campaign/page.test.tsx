@@ -21,7 +21,7 @@ vi.mock("@/app/features/campaigns/ArchivedCampaigns", () => ({
 }));
 
 vi.mock("@/app/features/campaigns/NewCampaignButton", () => ({
-  default: () => <button data-testid="new-campaign" />,
+  default: () => <button type="button" data-testid="new-campaign" />,
 }));
 
 vi.mock("@/app/features/campaigns/CampaignList", () => ({

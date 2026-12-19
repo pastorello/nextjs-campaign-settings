@@ -164,6 +164,7 @@ export default function AttachEntityButton({
               </div>
             )}
             <button
+              type="button"
               onClick={reset}
               className="self-end text-sm text-ink-muted hover:underline"
             >

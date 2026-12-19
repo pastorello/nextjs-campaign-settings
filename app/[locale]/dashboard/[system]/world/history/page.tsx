@@ -6,16 +6,18 @@ import { isGameSystem } from "@/app/lib/definitions/GameSystem";
 import { monthOf } from "@/app/lib/calendar/monthOf";
 import { monthRange } from "@/app/lib/calendar/monthRange";
 import { parseMonthGridParams } from "@/app/lib/calendar/parseMonthGridParams";
-import { resolveDisplayDateSystem } from "@/app/lib/calendar/resolveDisplayDateSystem";
+import type CalendarMonth from "@/app/lib/calendar/CalendarMonth";
 import fetchCalendarSettings from "@/app/lib/data/calendar/fetchCalendarSettings";
-import fetchDateSystems from "@/app/lib/data/calendar/fetchDateSystems";
+import fetchDisplayDateSystems from "@/app/lib/data/calendar/fetchDisplayDateSystems";
 import fetchWorldHistory from "@/app/lib/data/calendar/fetchWorldHistory";
 import fetchWorldHistoryMonth from "@/app/lib/data/calendar/fetchWorldHistoryMonth";
 import findEdgeEventDay from "@/app/lib/data/calendar/findEdgeEventDay";
 import parseWorldHistorySearchParams from "@/app/lib/data/calendar/parseWorldHistorySearchParams";
-import readDisplayDateSystemId from "@/app/lib/data/calendar/readDisplayDateSystemId";
 import worldHistoryWhere from "@/app/lib/data/calendar/worldHistoryWhere";
 import fetchFieldOptions from "@/app/lib/data/options/fetchFieldOptions";
+import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
+import WorldHistoryQuery from "@/app/lib/definitions/interfaces/calendar/WorldHistoryQuery";
+import type { WorldHistoryLinkOptions } from "@/app/features/calendar/WorldHistoryEventForm";
 import CalendarViewSwitch from "@/app/features/calendar/CalendarViewSwitch";
 import DateSystemToggle from "@/app/features/calendar/DateSystemToggle";
 import MonthGridNavigation from "@/app/features/calendar/MonthGridNavigation";
@@ -55,80 +57,91 @@ export default async function WorldHistoryPage(
   const searchParams = await props.searchParams;
   const query = parseWorldHistorySearchParams(searchParams);
   const grid = parseMonthGridParams(searchParams);
-  const [t, systems, preferredId, zones, npcs, deities, factions] =
+  const [t, { systems, displaySystem }, zones, npcs, deities, factions] =
     await Promise.all([
       getTranslations("calendar.history.page"),
-      fetchDateSystems(),
-      readDisplayDateSystemId(),
+      fetchDisplayDateSystems(),
       fetchFieldOptions("zone"),
       fetchFieldOptions("npc"),
       fetchFieldOptions("deities"),
       fetchFieldOptions("faction"),
     ]);
-
-  const displaySystem = resolveDisplayDateSystem(systems, preferredId);
-  // The migration seeds the universal count, so there is always a system.
-  if (displaySystem === undefined) {
-    throw new Error("No date system exists; the universal count is missing.");
-  }
   const linkOptions = { zones, npcs, deities, factions };
-
-  const header = (
-    <>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <PageHeader>{t("title")}</PageHeader>
-        <DateSystemToggle systems={systems} selectedId={displaySystem.id} />
-      </div>
-      <WorldHistoryFilters query={query} linkOptions={linkOptions} />
-      <CalendarViewSwitch view={grid.view} />
-    </>
-  );
-
-  if (grid.view === "grid") {
-    const month =
-      grid.month ??
-      monthOf(
-        await findEdgeEventDay(worldHistoryWhere(query), "last"),
-        displaySystem
-      );
-    const { firstDay, lastDay } = monthRange(month);
-    const [events, settings] = await Promise.all([
-      fetchWorldHistoryMonth(query, firstDay, lastDay),
-      fetchCalendarSettings(),
-    ]);
-    return (
-      <ResolvedRecordLinks
-        values={events.map(({ description }) => description)}
-        system={system}
-      >
-        <div>
-          {header}
-          <MonthGridNavigation
-            month={month}
-            systems={systems}
-            displaySystem={displaySystem}
-          />
-          <WorldHistoryMonthGrid
-            month={month}
-            events={events}
-            moonReferenceDay={settings.moonNewMoonDay}
-            systems={systems}
-            displaySystem={displaySystem}
-            linkOptions={linkOptions}
-          />
-        </div>
-      </ResolvedRecordLinks>
-    );
-  }
-
-  const history = await fetchWorldHistory(query);
+  const context: ViewContext = { query, systems, displaySystem, linkOptions };
+  const { events, body } =
+    grid.view === "grid"
+      ? await monthView(context, grid.month)
+      : await listView(context);
   return (
     <ResolvedRecordLinks
-      values={history.events.map(({ description }) => description)}
+      values={events.map(({ description }) => description)}
       system={system}
     >
       <div>
-        {header}
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <PageHeader>{t("title")}</PageHeader>
+          <DateSystemToggle systems={systems} selectedId={displaySystem.id} />
+        </div>
+        <WorldHistoryFilters query={query} linkOptions={linkOptions} />
+        <CalendarViewSwitch view={grid.view} />
+        {body}
+      </div>
+    </ResolvedRecordLinks>
+  );
+}
+
+interface ViewContext {
+  query: WorldHistoryQuery;
+  systems: DateSystem[];
+  displaySystem: DateSystem;
+  linkOptions: WorldHistoryLinkOptions;
+}
+
+/** The month asked for or, absent, the latest matching event's. */
+async function monthView(
+  { query, systems, displaySystem, linkOptions }: ViewContext,
+  requested: CalendarMonth | null
+) {
+  const month =
+    requested ??
+    monthOf(
+      await findEdgeEventDay(worldHistoryWhere(query), "last"),
+      displaySystem
+    );
+  const { firstDay, lastDay } = monthRange(month);
+  const [events, settings] = await Promise.all([
+    fetchWorldHistoryMonth(query, firstDay, lastDay),
+    fetchCalendarSettings(),
+  ]);
+  return {
+    events,
+    body: (
+      <>
+        <MonthGridNavigation
+          month={month}
+          systems={systems}
+          displaySystem={displaySystem}
+        />
+        <WorldHistoryMonthGrid
+          month={month}
+          events={events}
+          moonReferenceDay={settings.moonNewMoonDay}
+          systems={systems}
+          displaySystem={displaySystem}
+          linkOptions={linkOptions}
+        />
+      </>
+    ),
+  };
+}
+
+async function listView(context: ViewContext) {
+  const { query, systems, displaySystem, linkOptions } = context;
+  const history = await fetchWorldHistory(query);
+  return {
+    events: history.events,
+    body: (
+      <>
         <WorldHistoryList
           events={history.events}
           systems={systems}
@@ -140,7 +153,7 @@ export default async function WorldHistoryPage(
             <Pagination totalPages={history.pageCount} />
           </div>
         )}
-      </div>
-    </ResolvedRecordLinks>
-  );
+      </>
+    ),
+  };
 }

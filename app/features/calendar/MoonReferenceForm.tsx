@@ -1,7 +1,6 @@
 "use client";
 
-import { FormActions } from "@/app/components/forms/FormActions";
-import { FormEvent, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { useRouter } from "@/i18n/navigation";
@@ -9,10 +8,8 @@ import useMutationSubmit from "@/app/lib/hooks/useMutationSubmit";
 import calendarSettingsMeta from "@/app/lib/config/calendar/calendarSettingsMeta";
 import setMoonReferenceDay from "@/app/lib/data/calendar/setMoonReferenceDay";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
-import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
-import { Dialog } from "@/app/components/overlays/Dialog";
-import WorldDateInput from "./WorldDateInput";
+import WorldDayDialog from "./WorldDayDialog";
 import { Button } from "@/app/components/buttons/Button";
 
 interface MoonReferenceFormProps {
@@ -40,13 +37,7 @@ export default function MoonReferenceForm({
   const t = useTranslations();
   const router = useRouter();
   const { errors, isSaving, submit } = useMutationSubmit();
-  const [value, setValue] = useState<WorldDateValue>({
-    universalDay: moonNewMoonDay,
-    hour: null,
-  });
-
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [inputKey, setInputKey] = useState(0);
 
   async function save(day: number | null) {
     const saved = await submit(() =>
@@ -55,21 +46,6 @@ export default function MoonReferenceForm({
     if (!saved) return;
     setIsDialogOpen(false);
     router.refresh();
-  }
-
-  /** Closing unsaved keeps the old reference, and drops the draft (§5.4). */
-  function closeDialog() {
-    setIsDialogOpen(false);
-    setValue({ universalDay: moonNewMoonDay, hour: null });
-    setInputKey((key) => key + 1);
-  }
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    // An empty or impossible date is `null` here; sent as-is it would clear
-    // the reference, so the input's own error stands instead.
-    if (value.universalDay === null) return;
-    void save(value.universalDay);
   }
 
   return (
@@ -93,34 +69,20 @@ export default function MoonReferenceForm({
         )}
       </div>
       {isDialogOpen && (
-        <Dialog
+        <WorldDayDialog
           title={t("calendar.moon.title")}
-          size="sm"
-          onClose={() => closeDialog()}
-        >
-          <form
-            onSubmit={handleSubmit}
-            className="space-y-3"
-            data-testid="moon-reference-dialog"
-          >
+          legend={t(calendarSettingsMeta.moonNewMoonDay.labelKey)}
+          testId="moon-reference-dialog"
+          systems={systems}
+          initialDay={moonNewMoonDay}
+          initialSystemId={displaySystemId}
+          errorSummary={
             <FormErrorSummary errors={errors} meta={calendarSettingsMeta} />
-            <WorldDateInput
-              key={inputKey}
-              legend={t(calendarSettingsMeta.moonNewMoonDay.labelKey)}
-              systems={systems}
-              value={value}
-              onChange={setValue}
-              initialSystemId={displaySystemId}
-            />
-            <FormActions
-              submitLabel={t("common.form.save")}
-              cancelLabel={t("common.form.cancel")}
-              onCancel={closeDialog}
-              isSubmitDisabled={value.universalDay === null}
-              isPending={isSaving}
-            />
-          </form>
-        </Dialog>
+          }
+          isPending={isSaving}
+          onCancel={() => setIsDialogOpen(false)}
+          onSave={(day) => void save(day)}
+        />
       )}
     </>
   );

@@ -10,17 +10,16 @@ import createCampaignEvent from "@/app/lib/data/calendar/createCampaignEvent";
 import updateCampaignEvent from "@/app/lib/data/calendar/updateCampaignEvent";
 import calendarEventMeta from "@/app/lib/config/calendarEvent/calendarEventMeta";
 import campaignEventOwnerMeta from "@/app/lib/config/calendarEvent/campaignEventOwnerMeta";
-import CampaignEventOwnerField from "@/app/lib/definitions/enums/calendar/CampaignEventOwnerField";
 import CampaignEvent from "@/app/lib/definitions/interfaces/calendar/CampaignEvent";
 import CampaignEventInput from "@/app/lib/definitions/interfaces/calendar/CampaignEventInput";
 import CampaignSceneOption from "@/app/lib/definitions/interfaces/calendar/CampaignSceneOption";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import LinkedRow from "@/app/lib/definitions/interfaces/calendar/LinkedRow";
 import resolveFieldErrors from "@/app/lib/utils/i18n/resolveFieldErrors";
-import Select from "@/app/features/records/forms/inputs/Select";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import { draftFromEvent, draftToInput } from "./calendarEventDraft";
 import CalendarEventFields from "./CalendarEventFields";
+import EventOwnerSelects, { NO_OWNER } from "./EventOwnerSelects";
 
 /** The adventures and scenes an event may name — the campaign's own. */
 export interface CampaignEventOwnerOptions {
@@ -40,21 +39,12 @@ interface CampaignEventFormProps {
   onSaved: () => void;
 }
 
-/**
- * "None": never a row id, which is always positive, and the value
- * `sortSelectOptions` keeps at the top of the list.
- */
-const NONE = -1;
-
 const formMeta = { ...calendarEventMeta, ...campaignEventOwnerMeta };
 
 /**
  * Adds or edits a campaign event (SPEC-014 §5.4, T6): the fields every
  * event has (`CalendarEventFields`), then the adventure and the scene it
- * names. The scene select offers the chosen adventure's scenes, or every
- * scene of the campaign with no adventure chosen — labelled with their
- * adventure — since the action then sets the adventure from the scene.
- * Choosing another adventure drops a scene that is not in it.
+ * names (`EventOwnerSelects`).
  *
  * Labels and validators are `calendarEventMeta` / `campaignEventOwnerMeta`'s;
  * the layout is this form's (ADR-0011).
@@ -73,30 +63,19 @@ export default function CampaignEventForm({
   const isEditMode = event !== undefined;
 
   const [draft, setDraft] = useState(() => draftFromEvent(event));
-  const [adventureId, setAdventureId] = useState(event?.adventure?.id ?? NONE);
-  const [sceneId, setSceneId] = useState(event?.scene?.id ?? NONE);
+  const [owner, setOwner] = useState({
+    adventureId: event?.adventure?.id ?? NO_OWNER,
+    sceneId: event?.scene?.id ?? NO_OWNER,
+  });
   const { errors, isSaving, submit } = useMutationSubmit();
 
   const fieldErrors = resolveFieldErrors(errors, t);
-  const adventureTitle = new Map(
-    ownerOptions.adventures.map(({ id, name }) => [id, name])
-  );
-  const scenes = ownerOptions.scenes.filter(
-    (scene) => adventureId === NONE || scene.adventureId === adventureId
-  );
-
-  function chooseAdventure(id: number) {
-    setAdventureId(id);
-    const scene = ownerOptions.scenes.find(({ id: s }) => s === sceneId);
-    if (id !== NONE && scene?.adventureId !== id) setSceneId(NONE);
-  }
-
   async function handleSubmit(formEvent: FormEvent<HTMLFormElement>) {
     formEvent.preventDefault();
     const payload: CampaignEventInput = {
       ...draftToInput(draft),
-      adventureId: adventureId === NONE ? null : adventureId,
-      sceneId: sceneId === NONE ? null : sceneId,
+      adventureId: owner.adventureId === NO_OWNER ? null : owner.adventureId,
+      sceneId: owner.sceneId === NO_OWNER ? null : owner.sceneId,
     };
 
     const saved = await submit(() =>
@@ -110,9 +89,6 @@ export default function CampaignEventForm({
     onSaved();
   }
 
-  const label = (field: CampaignEventOwnerField) =>
-    t(campaignEventOwnerMeta[field].labelKey);
-
   return (
     <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
       <FormErrorSummary errors={errors} meta={formMeta} />
@@ -125,35 +101,12 @@ export default function CampaignEventForm({
         displaySystemId={displaySystemId}
         fieldErrors={fieldErrors}
       />
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Select
-          label={label(CampaignEventOwnerField.adventureId)}
-          value={adventureId}
-          options={[
-            { value: NONE, label: t("calendar.event.form.noAdventure") },
-            ...ownerOptions.adventures.map(({ id, name }) => ({
-              value: id,
-              label: name,
-            })),
-          ]}
-          onChange={(value) => chooseAdventure(Number(value))}
-        />
-        <Select
-          label={label(CampaignEventOwnerField.sceneId)}
-          value={sceneId}
-          options={[
-            { value: NONE, label: t("calendar.event.form.noScene") },
-            ...scenes.map((scene) => ({
-              value: scene.id,
-              label:
-                adventureId === NONE
-                  ? `${adventureTitle.get(scene.adventureId) ?? ""} · ${scene.title}`
-                  : scene.title,
-            })),
-          ]}
-          onChange={(value) => setSceneId(Number(value))}
-        />
-      </div>
+      <EventOwnerSelects
+        ownerOptions={ownerOptions}
+        adventureId={owner.adventureId}
+        sceneId={owner.sceneId}
+        onChange={setOwner}
+      />
       <FormActions
         submitLabel={
           isEditMode

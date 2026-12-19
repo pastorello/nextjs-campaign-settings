@@ -44,11 +44,11 @@ import DhEnvironmentLibrary from "@/app/features/daggerheart/environments/DhEnvi
 import DhWeaponLibrary from "@/app/features/daggerheart/weapons/DhWeaponLibrary";
 import DhArmorLibrary from "@/app/features/daggerheart/armor/DhArmorLibrary";
 import DhLootLibrary from "@/app/features/daggerheart/loot/DhLootLibrary";
-import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
+import ResolvedRecordLinks from "@/app/features/richText/ResolvedRecordLinks";
 import richTextValuesOf from "@/app/lib/utils/richText/richTextValuesOf";
-import ResolvedSessionMentions from "@/app/ui/sessionMentions/ResolvedSessionMentions";
+import ResolvedSessionMentions from "@/app/features/sessionMentions/ResolvedSessionMentions";
 import type RecordLinkDomain from "@/app/lib/definitions/types/RecordLinkDomain";
-import ResolvedPins from "@/app/ui/pins/ResolvedPins";
+import ResolvedPins from "@/app/features/pins/ResolvedPins";
 
 /**
  * Where each record sits in the world tree (SPEC-004 T5a), resolved here

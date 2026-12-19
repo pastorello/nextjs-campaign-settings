@@ -407,7 +407,7 @@
       "count": 1
     }
   },
-  "app/ui/accounts/AccountRowActions.tsx": {
+  "app/features/accounts/AccountRowActions.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     },
@@ -418,37 +418,37 @@
       "count": 1
     }
   },
-  "app/ui/accounts/NewAccountForm.tsx": {
+  "app/features/accounts/NewAccountForm.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
   },
-  "app/ui/accounts/OwnAccountForms.tsx": {
+  "app/features/accounts/OwnAccountForms.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
   },
-  "app/ui/accounts/SignUpForm.tsx": {
+  "app/features/accounts/SignUpForm.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
   },
-  "app/ui/calendar/CampaignCalendarList.tsx": {
+  "app/features/calendar/CampaignCalendarList.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
   },
-  "app/ui/calendar/CampaignEventForm.tsx": {
+  "app/features/calendar/CampaignEventForm.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
   },
-  "app/ui/calendar/CurrentDayForm.tsx": {
+  "app/features/calendar/CurrentDayForm.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
   },
-  "app/ui/calendar/DateSystemForm.tsx": {
+  "app/features/calendar/DateSystemForm.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -456,7 +456,7 @@
       "count": 1
     }
   },
-  "app/ui/calendar/DateSystemsPanel.tsx": {
+  "app/features/calendar/DateSystemsPanel.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -464,7 +464,7 @@
       "count": 2
     }
   },
-  "app/ui/calendar/EventList.tsx": {
+  "app/features/calendar/EventList.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -472,7 +472,7 @@
       "count": 1
     }
   },
-  "app/ui/calendar/MonthGrid.tsx": {
+  "app/features/calendar/MonthGrid.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     },
@@ -483,12 +483,12 @@
       "count": 2
     }
   },
-  "app/ui/calendar/MoonReferenceForm.tsx": {
+  "app/features/calendar/MoonReferenceForm.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
   },
-  "app/ui/calendar/TodayPanel.tsx": {
+  "app/features/calendar/TodayPanel.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -496,7 +496,7 @@
       "count": 1
     }
   },
-  "app/ui/calendar/WorldDateInput.tsx": {
+  "app/features/calendar/WorldDateInput.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     },
@@ -507,17 +507,17 @@
       "count": 1
     }
   },
-  "app/ui/calendar/WorldHistoryEventForm.tsx": {
+  "app/features/calendar/WorldHistoryEventForm.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
   },
-  "app/ui/campaigns/AdventureHeader.test.tsx": {
+  "app/features/campaigns/AdventureHeader.test.tsx": {
     "react/button-has-type": {
       "count": 1
     }
   },
-  "app/ui/campaigns/AdventureInfoForm.tsx": {
+  "app/features/campaigns/AdventureInfoForm.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -525,12 +525,12 @@
       "count": 1
     }
   },
-  "app/ui/campaigns/AdventureLadder.test.tsx": {
+  "app/features/campaigns/AdventureLadder.test.tsx": {
     "react/button-has-type": {
       "count": 1
     }
   },
-  "app/ui/campaigns/AdventureLadder.tsx": {
+  "app/features/campaigns/AdventureLadder.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -538,37 +538,37 @@
       "count": 1
     }
   },
-  "app/ui/campaigns/BudgetPanel.tsx": {
+  "app/features/campaigns/BudgetPanel.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
   },
-  "app/ui/campaigns/CampaignActions.tsx": {
+  "app/features/campaigns/CampaignActions.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
-  "app/ui/campaigns/CampaignForm.tsx": {
+  "app/features/campaigns/CampaignForm.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
   },
-  "app/ui/campaigns/CampaignHeader.test.tsx": {
+  "app/features/campaigns/CampaignHeader.test.tsx": {
     "react/button-has-type": {
       "count": 1
     }
   },
-  "app/ui/campaigns/CampaignPlayers.tsx": {
+  "app/features/campaigns/CampaignPlayers.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
   },
-  "app/ui/campaigns/CopyAdventureDialog.tsx": {
+  "app/features/campaigns/CopyAdventureDialog.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
-  "app/ui/campaigns/LootForm.tsx": {
+  "app/features/campaigns/LootForm.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -576,12 +576,12 @@
       "count": 1
     }
   },
-  "app/ui/campaigns/LootList.test.tsx": {
+  "app/features/campaigns/LootList.test.tsx": {
     "react/button-has-type": {
       "count": 1
     }
   },
-  "app/ui/campaigns/LootList.tsx": {
+  "app/features/campaigns/LootList.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -589,12 +589,12 @@
       "count": 2
     }
   },
-  "app/ui/campaigns/PlayerDiary.tsx": {
+  "app/features/campaigns/PlayerDiary.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
   },
-  "app/ui/campaigns/SceneCreatureForm.tsx": {
+  "app/features/campaigns/SceneCreatureForm.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -602,12 +602,12 @@
       "count": 1
     }
   },
-  "app/ui/campaigns/SceneCreatureList.test.tsx": {
+  "app/features/campaigns/SceneCreatureList.test.tsx": {
     "react/button-has-type": {
       "count": 1
     }
   },
-  "app/ui/campaigns/SceneCreatureList.tsx": {
+  "app/features/campaigns/SceneCreatureList.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -615,7 +615,7 @@
       "count": 2
     }
   },
-  "app/ui/campaigns/SceneForm.tsx": {
+  "app/features/campaigns/SceneForm.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -623,12 +623,12 @@
       "count": 1
     }
   },
-  "app/ui/campaigns/SceneList.test.tsx": {
+  "app/features/campaigns/SceneList.test.tsx": {
     "react/button-has-type": {
       "count": 1
     }
   },
-  "app/ui/campaigns/SceneList.tsx": {
+  "app/features/campaigns/SceneList.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -636,7 +636,7 @@
       "count": 2
     }
   },
-  "app/ui/campaigns/SessionNoteForm.tsx": {
+  "app/features/campaigns/SessionNoteForm.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -644,7 +644,7 @@
       "count": 1
     }
   },
-  "app/ui/campaigns/SessionNoteList.tsx": {
+  "app/features/campaigns/SessionNoteList.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -705,7 +705,7 @@
       "count": 1
     }
   },
-  "app/ui/import/ImportSettingForm.tsx": {
+  "app/features/import/ImportSettingForm.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -718,27 +718,27 @@
       "count": 1
     }
   },
-  "app/ui/pins/PinToggle.tsx": {
+  "app/features/pins/PinToggle.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 2
     }
   },
-  "app/ui/pins/PinnedRowControls.tsx": {
+  "app/features/pins/PinnedRowControls.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 2
     }
   },
-  "app/ui/pins/PinsProvider.tsx": {
+  "app/features/pins/PinsProvider.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
-  "app/ui/pins/QuickReferenceDrawer.tsx": {
+  "app/features/pins/QuickReferenceDrawer.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
   },
-  "app/ui/search/CrossEntitySearchResults.tsx": {
+  "app/features/search/CrossEntitySearchResults.tsx": {
     "max-lines": {
       "count": 1
     }

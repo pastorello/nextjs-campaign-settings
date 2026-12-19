@@ -10,7 +10,7 @@ import {
   EXPORT_DOMAINS,
   type ExportDomain,
 } from "@/app/lib/utils/export/exportManifest";
-import ImportSettingForm from "@/app/ui/import/ImportSettingForm";
+import ImportSettingForm from "@/app/features/import/ImportSettingForm";
 import PageHeader from "@/app/components/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {

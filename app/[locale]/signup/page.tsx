@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import SignUpForm from "@/app/ui/accounts/SignUpForm";
-import AuthBrandPanel from "@/app/ui/accounts/AuthBrandPanel";
+import SignUpForm from "@/app/features/accounts/SignUpForm";
+import AuthBrandPanel from "@/app/features/accounts/AuthBrandPanel";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("accounts.signUp");

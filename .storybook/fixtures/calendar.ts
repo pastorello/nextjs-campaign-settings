@@ -8,8 +8,8 @@ import type CalendarEventBase from "@/app/lib/definitions/interfaces/calendar/Ca
 import type CampaignEvent from "@/app/lib/definitions/interfaces/calendar/CampaignEvent";
 import type DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import type WorldHistoryEvent from "@/app/lib/definitions/interfaces/calendar/WorldHistoryEvent";
-import type { CampaignEventOwnerOptions } from "@/app/ui/calendar/CampaignEventForm";
-import type { WorldHistoryLinkOptions } from "@/app/ui/calendar/WorldHistoryEventForm";
+import type { CampaignEventOwnerOptions } from "@/app/features/calendar/CampaignEventForm";
+import type { WorldHistoryLinkOptions } from "@/app/features/calendar/WorldHistoryEventForm";
 
 /** Story fixtures; invented prose (CLAUDE.md, 2026-10-15). */
 export { humanCountFixture as human, universalCountFixture as universal };

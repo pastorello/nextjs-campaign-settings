@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import PageType from "@/app/lib/definitions/types/PageType";
-import PinsProvider from "@/app/ui/pins/PinsProvider";
+import PinsProvider from "@/app/features/pins/PinsProvider";
 import LibraryRow from "./LibraryRow";
 
 // The toggle's Server Actions reach the database: stubbed, since this suite

@@ -13,7 +13,7 @@ import PageType from "@/app/lib/definitions/types/PageType";
 const { resolvedValues } = vi.hoisted(() => ({
   resolvedValues: vi.fn(),
 }));
-vi.mock("@/app/ui/richText/ResolvedRecordLinks", () => ({
+vi.mock("@/app/features/richText/ResolvedRecordLinks", () => ({
   default: ({
     values,
     system,
@@ -33,7 +33,7 @@ vi.mock("@/app/ui/richText/ResolvedRecordLinks", () => ({
 const { mentionedRecords } = vi.hoisted(() => ({
   mentionedRecords: vi.fn(),
 }));
-vi.mock("@/app/ui/sessionMentions/ResolvedSessionMentions", () => ({
+vi.mock("@/app/features/sessionMentions/ResolvedSessionMentions", () => ({
   default: ({
     records,
     system,
@@ -51,7 +51,7 @@ vi.mock("@/app/ui/sessionMentions/ResolvedSessionMentions", () => ({
 // The list's pin toggles (SPEC-040 T3): an async server wrapper too, a
 // pass-through recording which domain and system it was asked about.
 const { pinnedLists } = vi.hoisted(() => ({ pinnedLists: vi.fn() }));
-vi.mock("@/app/ui/pins/ResolvedPins", () => ({
+vi.mock("@/app/features/pins/ResolvedPins", () => ({
   default: ({
     domain,
     system,

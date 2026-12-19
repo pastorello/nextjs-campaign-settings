@@ -6,7 +6,7 @@ import type GameSystem from "@/app/lib/definitions/GameSystem";
 import type DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import type { NextSession } from "@/app/lib/data/campaigns/fetchNextSession";
 import { dashboardPath } from "@/i18n/dashboardPath";
-import WorldDate from "@/app/ui/calendar/WorldDate";
+import WorldDate from "@/app/features/calendar/WorldDate";
 import EmptyState from "@/app/components/feedback/EmptyState";
 import Card from "@/app/components/cards/Card";
 import { displayFont } from "@/app/ui/fonts";

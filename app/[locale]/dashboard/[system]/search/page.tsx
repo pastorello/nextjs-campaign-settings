@@ -3,8 +3,8 @@ import { Metadata } from "next";
 
 import Search from "@/app/features/records/filters/search";
 import PageHeader from "@/app/components/typography/PageHeader";
-import ResolvedPins from "@/app/ui/pins/ResolvedPins";
-import CrossEntitySearchResults from "@/app/ui/search/CrossEntitySearchResults";
+import ResolvedPins from "@/app/features/pins/ResolvedPins";
+import CrossEntitySearchResults from "@/app/features/search/CrossEntitySearchResults";
 import searchAllDomains from "@/app/lib/data/search/searchAllDomains";
 import SearchParams from "@/app/lib/definitions/interfaces/pages/SearchParams";
 
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * The cross-entity search page (SPEC-011 T2) — one read across the world's
  * domains and the route system's catalogues (ADR-0013 rule 10) via
  * `searchAllDomains`, rendered as up to six grouped result
- * lists by `CrossEntitySearchResults`. Reuses `app/ui/search.tsx` for the
+ * lists by `CrossEntitySearchResults`. Reuses `app/features/records/filters/search.tsx` for the
  * debounced input: the same 300ms-debounced `?query=` pattern every list
  * page already uses, writing to this page's own pathname.
  *

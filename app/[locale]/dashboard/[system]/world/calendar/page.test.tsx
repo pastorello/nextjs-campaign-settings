@@ -29,7 +29,7 @@ vi.mock("@/app/lib/data/calendar/readDisplayDateSystemId", () => ({
   default: () => readDisplayDateSystemId(),
 }));
 
-vi.mock("@/app/ui/calendar/DateSystemsPanel", () => ({
+vi.mock("@/app/features/calendar/DateSystemsPanel", () => ({
   default: ({ systems }: { systems: { name: string }[] }) => (
     <ul data-testid="panel">
       {systems.map((system) => (
@@ -38,15 +38,15 @@ vi.mock("@/app/ui/calendar/DateSystemsPanel", () => ({
     </ul>
   ),
 }));
-vi.mock("@/app/ui/calendar/DateSystemToggle", () => ({
+vi.mock("@/app/features/calendar/DateSystemToggle", () => ({
   default: ({ selectedId }: { selectedId: number }) => (
     <div data-testid="toggle">{selectedId}</div>
   ),
 }));
-vi.mock("@/app/ui/calendar/MoonReferenceForm", () => ({
+vi.mock("@/app/features/calendar/MoonReferenceForm", () => ({
   default: () => <form data-testid="moon-form" />,
 }));
-vi.mock("@/app/ui/calendar/WorldDate", () => ({
+vi.mock("@/app/features/calendar/WorldDate", () => ({
   default: ({
     universalDay,
     system,

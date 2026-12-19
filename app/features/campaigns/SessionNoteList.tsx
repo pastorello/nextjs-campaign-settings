@@ -17,7 +17,7 @@ import { Dialog } from "@/app/components/overlays/Dialog";
 import Pagination from "@/app/components/navigation/Pagination";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 import SectionTitle from "@/app/components/typography/SectionTitle";
-import WorldDate from "@/app/ui/calendar/WorldDate";
+import WorldDate from "@/app/features/calendar/WorldDate";
 
 import SessionNoteForm from "./SessionNoteForm";
 import { Button } from "@/app/components/buttons/Button";

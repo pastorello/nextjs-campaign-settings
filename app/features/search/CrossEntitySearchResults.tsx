@@ -15,7 +15,7 @@ import type {
   SearchDomainGroup,
 } from "@/app/lib/data/search/searchAllDomains";
 import { PIN_DOMAIN_OF_SEARCH } from "@/app/lib/config/pins/pinnableDomains";
-import PinsContext from "@/app/ui/pins/PinsContext";
+import PinsContext from "@/app/features/pins/PinsContext";
 import SEARCH_DOMAIN_ICONS from "./searchDomainIcons";
 import MatchedAliasHint from "./MatchedAliasHint";
 

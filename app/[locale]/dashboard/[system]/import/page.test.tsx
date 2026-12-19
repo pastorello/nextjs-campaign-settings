@@ -23,7 +23,7 @@ vi.mock("@/app/lib/data/import/importSetting", () => ({
 const { formProps } = vi.hoisted(() => ({
   formProps: vi.fn(),
 }));
-vi.mock("@/app/ui/import/ImportSettingForm", () => ({
+vi.mock("@/app/features/import/ImportSettingForm", () => ({
   default: (props: { domainLabels: Record<ExportDomain, string> }) => {
     formProps(props);
     return <p>import form</p>;

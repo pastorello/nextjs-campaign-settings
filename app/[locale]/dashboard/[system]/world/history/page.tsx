@@ -16,15 +16,15 @@ import parseWorldHistorySearchParams from "@/app/lib/data/calendar/parseWorldHis
 import readDisplayDateSystemId from "@/app/lib/data/calendar/readDisplayDateSystemId";
 import worldHistoryWhere from "@/app/lib/data/calendar/worldHistoryWhere";
 import fetchFieldOptions from "@/app/lib/data/options/fetchFieldOptions";
-import CalendarViewSwitch from "@/app/ui/calendar/CalendarViewSwitch";
-import DateSystemToggle from "@/app/ui/calendar/DateSystemToggle";
-import MonthGridNavigation from "@/app/ui/calendar/MonthGridNavigation";
-import WorldHistoryMonthGrid from "@/app/ui/calendar/WorldHistoryMonthGrid";
-import WorldHistoryFilters from "@/app/ui/calendar/WorldHistoryFilters";
-import WorldHistoryList from "@/app/ui/calendar/WorldHistoryList";
+import CalendarViewSwitch from "@/app/features/calendar/CalendarViewSwitch";
+import DateSystemToggle from "@/app/features/calendar/DateSystemToggle";
+import MonthGridNavigation from "@/app/features/calendar/MonthGridNavigation";
+import WorldHistoryMonthGrid from "@/app/features/calendar/WorldHistoryMonthGrid";
+import WorldHistoryFilters from "@/app/features/calendar/WorldHistoryFilters";
+import WorldHistoryList from "@/app/features/calendar/WorldHistoryList";
 import Pagination from "@/app/components/navigation/Pagination";
 import PageHeader from "@/app/components/typography/PageHeader";
-import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
+import ResolvedRecordLinks from "@/app/features/richText/ResolvedRecordLinks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("calendar.history.page");

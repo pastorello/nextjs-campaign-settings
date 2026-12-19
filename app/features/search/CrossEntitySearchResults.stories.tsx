@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
 import { searchResult } from "@/.storybook/fixtures/search";
-import PinsProvider from "../pins/PinsProvider";
+import PinsProvider from "@/app/features/pins/PinsProvider";
 import CrossEntitySearchResults from "./CrossEntitySearchResults";
 
 /** The search page's results, grouped by domain in the spec's fixed order. */

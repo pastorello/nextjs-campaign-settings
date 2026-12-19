@@ -9,7 +9,7 @@ import AdventureStatus from "@/app/lib/definitions/enums/campaign/AdventureStatu
 import type Adventure from "@/app/lib/definitions/interfaces/campaign/Adventure";
 import type Campaign from "@/app/lib/definitions/interfaces/campaign/Campaign";
 import type CampaignPlayers from "@/app/lib/definitions/interfaces/campaign/CampaignPlayers";
-import type { CopyDestination } from "@/app/ui/campaigns/CopyAdventureDialog";
+import type { CopyDestination } from "@/app/features/campaigns/CopyAdventureDialog";
 
 /** Story fixtures; invented prose (CLAUDE.md, 2026-10-15). */
 export const campaign: Campaign = {

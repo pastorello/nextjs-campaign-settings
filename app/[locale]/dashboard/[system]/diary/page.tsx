@@ -10,9 +10,9 @@ import fetchDateSystems from "@/app/lib/data/calendar/fetchDateSystems";
 import readDisplayDateSystemId from "@/app/lib/data/calendar/readDisplayDateSystemId";
 import fetchPlayerDiary from "@/app/lib/data/campaigns/fetchPlayerDiary";
 import { isGameSystem } from "@/app/lib/definitions/GameSystem";
-import PlayerDiary from "@/app/ui/campaigns/PlayerDiary";
+import PlayerDiary from "@/app/features/campaigns/PlayerDiary";
 import EmptyState from "@/app/components/feedback/EmptyState";
-import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
+import ResolvedRecordLinks from "@/app/features/richText/ResolvedRecordLinks";
 import PageHeader from "@/app/components/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {

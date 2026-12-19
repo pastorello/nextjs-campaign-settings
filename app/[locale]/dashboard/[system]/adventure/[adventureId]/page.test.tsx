@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 // An async Server Component that reads the database (SPEC-019 T5); a
 // pass-through here, recording what the page asked it to resolve.
 const { resolvedValues } = vi.hoisted(() => ({ resolvedValues: vi.fn() }));
-vi.mock("@/app/ui/richText/ResolvedRecordLinks", () => ({
+vi.mock("@/app/features/richText/ResolvedRecordLinks", () => ({
   default: ({
     values,
     children,
@@ -43,15 +43,15 @@ vi.mock("@/app/lib/data/options/fetchFieldOptions", () => ({
   default: (...args: unknown[]) => fetchFieldOptions(...args),
 }));
 
-vi.mock("@/app/ui/campaigns/AdventureHeader", () => ({
+vi.mock("@/app/features/campaigns/AdventureHeader", () => ({
   default: () => <div data-testid="adventure-header" />,
 }));
 
-vi.mock("@/app/ui/campaigns/BudgetPanel", () => ({
+vi.mock("@/app/features/campaigns/BudgetPanel", () => ({
   default: () => <div data-testid="budget-panel" />,
 }));
 
-vi.mock("@/app/ui/campaigns/SceneList", () => ({
+vi.mock("@/app/features/campaigns/SceneList", () => ({
   default: () => <div data-testid="scene-list" />,
 }));
 

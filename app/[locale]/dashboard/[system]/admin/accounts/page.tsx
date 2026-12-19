@@ -4,8 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
 import requireDmPage from "@/app/lib/auth/requireDmPage";
 import fetchAccounts from "@/app/lib/data/accounts/fetchAccounts";
-import AccountsTable from "@/app/ui/accounts/AccountsTable";
-import NewAccountForm from "@/app/ui/accounts/NewAccountForm";
+import AccountsTable from "@/app/features/accounts/AccountsTable";
+import NewAccountForm from "@/app/features/accounts/NewAccountForm";
 import PageHeader from "@/app/components/typography/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -26,7 +26,7 @@ vi.mock("@/i18n/navigation", () => ({
   ),
 }));
 vi.mock("@/app/features/records/forms/inputs/Select", async () => ({
-  default: (await import("@/app/ui/accounts/SelectStub.testkit")).default,
+  default: (await import("@/app/features/accounts/SelectStub.testkit")).default,
 }));
 
 import CampaignPlayersSection from "./CampaignPlayers";

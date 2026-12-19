@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import PageType from "@/app/lib/definitions/types/PageType";
 import { buildCreateSchema } from "@/app/lib/data/validation/buildEntitySchema";
 import Faction from "@/app/lib/definitions/interfaces/faction/Faction";
-import RecordLinkContext from "@/app/ui/richText/RecordLinkContext";
+import RecordLinkContext from "@/app/features/richText/RecordLinkContext";
 
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,

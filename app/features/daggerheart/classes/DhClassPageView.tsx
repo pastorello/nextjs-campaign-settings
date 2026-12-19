@@ -17,7 +17,7 @@ import DataCard from "@/app/components/cards/DataCard";
 import OnThisPage from "@/app/components/navigation/OnThisPage";
 import DhDomainCardsByLevel from "@/app/features/daggerheart/domain-cards/DhDomainCardsByLevel";
 import DhSubclassOnClassPage from "./DhSubclassOnClassPage";
-import SessionMentions from "@/app/ui/sessionMentions/SessionMentions";
+import SessionMentions from "@/app/features/sessionMentions/SessionMentions";
 
 /** A titled section of the class page, named by its `h2`. */
 function Section({

@@ -10,7 +10,7 @@ import type OptionBundle from "@/app/lib/definitions/types/OptionBundle";
 const { resolvedValues } = vi.hoisted(() => ({
   resolvedValues: vi.fn(),
 }));
-vi.mock("@/app/ui/richText/ResolvedRecordLinks", () => ({
+vi.mock("@/app/features/richText/ResolvedRecordLinks", () => ({
   default: ({
     values,
     system,

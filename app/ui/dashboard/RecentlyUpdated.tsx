@@ -7,7 +7,7 @@ import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import recordHref from "@/app/lib/utils/search/recordHref";
 import type { RecentlyUpdatedItem } from "@/app/lib/data/search/fetchRecentlyUpdated";
 import type { SearchDomain } from "@/app/lib/data/search/searchAllDomains";
-import SEARCH_DOMAIN_ICONS from "@/app/ui/search/searchDomainIcons";
+import SEARCH_DOMAIN_ICONS from "@/app/features/search/searchDomainIcons";
 
 /**
  * The overview's "Modificati di recente" (SPEC-038 §5.4): the records the DM

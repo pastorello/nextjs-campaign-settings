@@ -13,7 +13,7 @@ import messages from "@/messages/it.json";
  * page and works relative to it.
  *
  * NOTE: the search box is matched by placeholder, not by label. Its `<label
- * for="search">` points at an id no input carries (app/ui/search.tsx), so the
+ * for="search">` points at an id no input carries (app/features/records/filters/search.tsx), so the
  * label is not programmatically associated and `getByLabel` cannot find it.
  * That is a genuine accessibility defect, filed for TD-15 — the selector here
  * works around it rather than hiding it.

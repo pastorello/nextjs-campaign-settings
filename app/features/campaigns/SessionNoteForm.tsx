@@ -19,7 +19,7 @@ import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
 import Select from "@/app/features/records/forms/inputs/Select";
 import CheckboxInput from "@/app/features/records/forms/inputs/CheckboxInput";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
-import WorldDateInput from "@/app/ui/calendar/WorldDateInput";
+import WorldDateInput from "@/app/features/calendar/WorldDateInput";
 
 const NONE = 0;
 

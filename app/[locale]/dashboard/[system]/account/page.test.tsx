@@ -16,7 +16,7 @@ vi.mock("@/app/lib/auth/requireDmPage", () => ({ default: requireDmPage }));
 vi.mock("@/app/lib/data/accounts/fetchOwnAccount", () => ({
   default: fetchOwnAccount,
 }));
-vi.mock("@/app/ui/accounts/OwnAccountForms", () => ({
+vi.mock("@/app/features/accounts/OwnAccountForms", () => ({
   default: ({ name, email }: { name: string; email: string }) => (
     <p>
       forms for {name} {email}

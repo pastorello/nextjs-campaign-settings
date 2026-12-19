@@ -15,10 +15,10 @@ vi.mock("@/app/lib/data/accounts/fetchAccounts", () => ({
       { id: "me", name: "Aldo", email: "a@x.test", role: "dm", active: true },
     ]),
 }));
-vi.mock("@/app/ui/accounts/NewAccountForm", () => ({
+vi.mock("@/app/features/accounts/NewAccountForm", () => ({
   default: () => <form aria-label="new account" />,
 }));
-vi.mock("@/app/ui/accounts/AccountsTable", () => ({
+vi.mock("@/app/features/accounts/AccountsTable", () => ({
   default: ({
     accounts,
     currentUserId,

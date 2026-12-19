@@ -16,16 +16,16 @@ import fetchCampaignEvents from "@/app/lib/data/calendar/fetchCampaignEvents";
 import fetchDateSystems from "@/app/lib/data/calendar/fetchDateSystems";
 import fetchCalendarSettings from "@/app/lib/data/calendar/fetchCalendarSettings";
 import readDisplayDateSystemId from "@/app/lib/data/calendar/readDisplayDateSystemId";
-import CampaignActions from "@/app/ui/campaigns/CampaignActions";
-import CampaignHeader from "@/app/ui/campaigns/CampaignHeader";
-import AdventureLadder from "@/app/ui/campaigns/AdventureLadder";
-import CampaignPlayersSection from "@/app/ui/campaigns/CampaignPlayers";
-import CampaignNotes from "@/app/ui/campaigns/CampaignNotes";
-import SessionNoteList from "@/app/ui/campaigns/SessionNoteList";
+import CampaignActions from "@/app/features/campaigns/CampaignActions";
+import CampaignHeader from "@/app/features/campaigns/CampaignHeader";
+import AdventureLadder from "@/app/features/campaigns/AdventureLadder";
+import CampaignPlayersSection from "@/app/features/campaigns/CampaignPlayers";
+import CampaignNotes from "@/app/features/campaigns/CampaignNotes";
+import SessionNoteList from "@/app/features/campaigns/SessionNoteList";
 import fetchSessionNotes from "@/app/lib/data/campaigns/fetchSessionNotes";
-import UpcomingEvents from "@/app/ui/calendar/UpcomingEvents";
-import TodayWidget from "@/app/ui/calendar/TodayWidget";
-import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
+import UpcomingEvents from "@/app/features/calendar/UpcomingEvents";
+import TodayWidget from "@/app/features/calendar/TodayWidget";
+import ResolvedRecordLinks from "@/app/features/richText/ResolvedRecordLinks";
 import Card from "@/app/components/cards/Card";
 import DetailLayout from "@/app/components/layout/DetailLayout";
 import TabNav from "@/app/components/navigation/TabNav";
@@ -42,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * A campaign's page (SPEC-013 §5.1/§5.2, T7; SPEC-032 §5.2): the campaign's
  * own fields plus its adventure ladder, for the campaign in the address.
  * Outside the metadata layer (ADR-0011) — bespoke components under
- * `app/ui/campaigns/`.
+ * `app/features/campaigns/`.
  *
  * A campaign opens under its own system (SPEC-018 T3, as the adventure
  * page does): under another system's URL it redirects to its own, keeping

@@ -6,7 +6,7 @@ import { universalCountFixture as universal } from "@/app/lib/calendar/dateSyste
 // An async Server Component that reads the database (SPEC-019 T5); a
 // pass-through here, recording what the page asked it to resolve.
 const { resolvedValues } = vi.hoisted(() => ({ resolvedValues: vi.fn() }));
-vi.mock("@/app/ui/richText/ResolvedRecordLinks", () => ({
+vi.mock("@/app/features/richText/ResolvedRecordLinks", () => ({
   default: ({
     values,
     children,
@@ -63,18 +63,20 @@ vi.mock("@/app/lib/data/calendar/findEdgeEventDay", () => ({
   default: (...args: unknown[]) => findEdgeEventDay(...args),
 }));
 
-vi.mock("@/app/ui/calendar/DateSystemToggle", () => ({ default: () => null }));
-vi.mock("@/app/ui/calendar/CalendarViewSwitch", () => ({
+vi.mock("@/app/features/calendar/DateSystemToggle", () => ({
+  default: () => null,
+}));
+vi.mock("@/app/features/calendar/CalendarViewSwitch", () => ({
   default: ({ view }: { view: string }) => (
     <div data-testid="view-switch">{view}</div>
   ),
 }));
-vi.mock("@/app/ui/calendar/MonthGridNavigation", () => ({
+vi.mock("@/app/features/calendar/MonthGridNavigation", () => ({
   default: ({ today }: { today: number | null }) => (
     <div data-testid="grid-navigation">{String(today)}</div>
   ),
 }));
-vi.mock("@/app/ui/calendar/CampaignMonthGrid", () => ({
+vi.mock("@/app/features/calendar/CampaignMonthGrid", () => ({
   default: ({
     month,
     events,
@@ -89,17 +91,17 @@ vi.mock("@/app/ui/calendar/CampaignMonthGrid", () => ({
     <div data-testid="grid">{`${month.universalYear}-${month.monthIndex}/${events.length}/${history.length}/${moonReferenceDay}`}</div>
   ),
 }));
-vi.mock("@/app/ui/calendar/CurrentDayForm", () => ({
+vi.mock("@/app/features/calendar/CurrentDayForm", () => ({
   default: ({ currentDay }: { currentDay: number | null }) => (
     <div data-testid="current-day">{String(currentDay)}</div>
   ),
 }));
-vi.mock("@/app/ui/calendar/CampaignCalendarFilters", () => ({
+vi.mock("@/app/features/calendar/CampaignCalendarFilters", () => ({
   default: ({ adventureId }: { adventureId: number | null }) => (
     <div data-testid="filters">{String(adventureId)}</div>
   ),
 }));
-vi.mock("@/app/ui/calendar/CampaignCalendarList", () => ({
+vi.mock("@/app/features/calendar/CampaignCalendarList", () => ({
   default: ({
     events,
     history,

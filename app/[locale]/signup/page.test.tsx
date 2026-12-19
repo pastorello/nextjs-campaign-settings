@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/app/ui/accounts/SignUpForm", () => ({
+vi.mock("@/app/features/accounts/SignUpForm", () => ({
   default: () => <form aria-label="sign up" />,
 }));
 vi.mock("@/app/components/icons/CampaignSettingsLogo", () => ({

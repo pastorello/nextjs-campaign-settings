@@ -14,7 +14,7 @@ import TextInput from "@/app/features/records/forms/inputs/TextInput";
 import TextareaInput from "@/app/features/records/forms/inputs/TextareaInput";
 import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
 import ImageInput from "@/app/features/records/forms/inputs/ImageInput";
-import ClientResolvedRecordLinks from "@/app/ui/richText/ClientResolvedRecordLinks";
+import ClientResolvedRecordLinks from "@/app/features/richText/ClientResolvedRecordLinks";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import { Button } from "@/app/components/buttons/Button";
 

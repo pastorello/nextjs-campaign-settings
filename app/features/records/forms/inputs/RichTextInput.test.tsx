@@ -13,7 +13,7 @@ vi.mock("@/app/lib/data/search/searchRecordLinks", () => ({
   default: searchRecordLinks,
 }));
 
-import DeletedRecordLinksContext from "@/app/ui/richText/DeletedRecordLinksContext";
+import DeletedRecordLinksContext from "@/app/features/richText/DeletedRecordLinksContext";
 import RichTextInput from "./RichTextInput";
 
 /** Tiptap hangs its instance on the editable element (`view.dom.editor`). */

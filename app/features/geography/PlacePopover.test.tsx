@@ -52,7 +52,7 @@ vi.mock("@/app/lib/data/dhCommunities/fetchCommunitiesAtPlace", () => ({
 vi.mock("@/app/lib/data/dhEnvironments/fetchEnvironmentsAtPlace", () => ({
   default: vi.fn(),
 }));
-vi.mock("@/app/ui/sessionMentions/PlaceSessionMentions", () => ({
+vi.mock("@/app/features/sessionMentions/PlaceSessionMentions", () => ({
   default: ({ zoneId }: { zoneId: number }) => (
     <div data-testid="place-session-mentions">{zoneId}</div>
   ),

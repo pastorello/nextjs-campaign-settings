@@ -47,20 +47,20 @@ export default async function DashboardHeader({
   // 2026-12-16 (`HeaderSelect`).
   const switcher = (tone: SelectTone, native: boolean) =>
     viewer.kind === "dm" ? (
-      <SystemSwitcher tone={tone} native={native} />
+      <SystemSwitcher tone={tone} isNative={native} />
     ) : (
       viewer.campaigns.length > 1 && (
         <CampaignSelector
           campaigns={viewer.campaigns}
           currentId={viewer.campaign?.id ?? null}
           tone={tone}
-          native={native}
+          isNative={native}
         />
       )
     );
   const accountFooter = (native: boolean) => (
     <>
-      <LocaleSwitcher native={native} />
+      <LocaleSwitcher isNative={native} />
       <div className="mt-2">
         <SignOutButton />
       </div>
@@ -72,7 +72,7 @@ export default async function DashboardHeader({
       <div className="flex items-center gap-2 bg-accent p-2 text-on-accent md:flex-wrap md:gap-4 md:px-8">
         <div className="md:hidden">
           <MobileNav
-            player={player}
+            isPlayer={player}
             switcher={switcher("panel", true)}
             footer={accountFooter(true)}
           />
@@ -84,7 +84,7 @@ export default async function DashboardHeader({
           <CampaignSettingsLogo size="sm" />
         </Link>
         <div className="hidden md:block md:flex-1">
-          <HeaderSections player={player} />
+          <HeaderSections isPlayer={player} />
         </div>
         <div className="hidden md:block">
           <HeaderSearch />
@@ -92,7 +92,7 @@ export default async function DashboardHeader({
         {quickReference}
         <div className="hidden md:block md:w-44">{switcher("band", false)}</div>
         <div className="hidden md:block">
-          <AccountMenu player={player}>{accountFooter(false)}</AccountMenu>
+          <AccountMenu isPlayer={player}>{accountFooter(false)}</AccountMenu>
         </div>
         <Link
           href={dashboardPath(system, "/search")}
@@ -103,7 +103,7 @@ export default async function DashboardHeader({
         </Link>
       </div>
       <div className="hidden md:block">
-        <SectionItems player={player} />
+        <SectionItems isPlayer={player} />
       </div>
     </header>
   );

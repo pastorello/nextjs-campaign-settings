@@ -26,8 +26,8 @@ export default function PinnedRowControls({
   domain,
   recordId,
   name,
-  first,
-  last,
+  isFirst,
+  isLast,
   onMove,
 }: {
   system: GameSystem;
@@ -35,8 +35,8 @@ export default function PinnedRowControls({
   recordId: number;
   /** The record's name, for the controls' accessible names. */
   name: string;
-  first: boolean;
-  last: boolean;
+  isFirst: boolean;
+  isLast: boolean;
   /** Moves the row by one place: -1 up, 1 down. */
   onMove: (delta: -1 | 1) => void;
 }) {
@@ -54,7 +54,7 @@ export default function PinnedRowControls({
       >
         {t(`${recordDomain}.page.itemSingular`)}
       </span>
-      {!first && (
+      {!isFirst && (
         <Button
           onClick={() => onMove(-1)}
           variant="secondary"
@@ -64,7 +64,7 @@ export default function PinnedRowControls({
           <ChevronUpIcon className="size-7" />
         </Button>
       )}
-      {!last && (
+      {!isLast && (
         <Button
           onClick={() => onMove(1)}
           variant="secondary"
@@ -86,8 +86,8 @@ export default function PinnedRowControls({
         system={system}
         domain={domain}
         recordId={recordId}
-        pinned
-        full={false}
+        isPinned
+        isFull={false}
       />
     </div>
   );

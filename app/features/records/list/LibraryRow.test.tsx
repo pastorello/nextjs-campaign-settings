@@ -78,7 +78,7 @@ describe("LibraryRow (SPEC-038 T3)", () => {
 
     it("draws it outside the row's button, beside a separate chevron, on a DM's list", () => {
       render(
-        <PinsProvider system="dnd5e" keys={["spells:7"]} full={false}>
+        <PinsProvider system="dnd5e" keys={["spells:7"]} isFull={false}>
           {row}
         </PinsProvider>
       );

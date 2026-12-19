@@ -26,7 +26,7 @@ export interface DhFeatureValues {
 interface DhFeatureFormProps {
   initial?: Partial<DhFeatureValues> | undefined;
   /** A subclass's features carry a tier; a class's do not. */
-  withTier?: boolean;
+  hasTier?: boolean;
   save: (values: DhFeatureValues) => Promise<MutationResult>;
   submitLabel: string;
   onCancel: () => void;
@@ -42,7 +42,7 @@ interface DhFeatureFormProps {
  */
 export default function DhFeatureForm({
   initial,
-  withTier = false,
+  hasTier = false,
   save,
   submitLabel,
   onCancel,
@@ -71,7 +71,7 @@ export default function DhFeatureForm({
   return (
     <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
       <FormErrorSummary errors={errors} meta={meta} />
-      {withTier && (
+      {hasTier && (
         <Select
           label={t(meta[DhFeatureMetaField.tier].labelKey)}
           value={tier}

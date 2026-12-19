@@ -50,7 +50,7 @@ describe("FileDropZone (SPEC-038 T2)", () => {
     fireEvent.drop(zone, { dataTransfer: { files: [png()] } });
     expect(onFile).toHaveBeenCalledOnce();
 
-    rerender(<FileDropZone onFile={onFile} busy />);
+    rerender(<FileDropZone onFile={onFile} isBusy />);
     fireEvent.drop(zone, { dataTransfer: { files: [png()] } });
     expect(onFile).toHaveBeenCalledOnce();
   });

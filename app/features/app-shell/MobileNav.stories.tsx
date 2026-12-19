@@ -15,9 +15,9 @@ import SystemSwitcher from "./SystemSwitcher";
 const meta = {
   component: MobileNav,
   args: {
-    player: false,
-    switcher: <SystemSwitcher native />,
-    footer: <LocaleSwitcher native />,
+    isPlayer: false,
+    switcher: <SystemSwitcher isNative />,
+    footer: <LocaleSwitcher isNative />,
   },
   parameters: {
     layout: "fullscreen",

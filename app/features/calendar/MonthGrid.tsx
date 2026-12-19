@@ -98,7 +98,7 @@ export default function MonthGrid<Event extends GridEvent>({
   const [focused, setFocused] = useState<{
     firstDay: number;
     day: number;
-    move: boolean;
+    shouldFocus: boolean;
   } | null>(null);
   const daysInMonth = month.days.length;
   const todayInMonth =
@@ -112,7 +112,7 @@ export default function MonthGrid<Event extends GridEvent>({
   const cellRefs = useRef(new Map<number, HTMLTableCellElement>());
 
   useEffect(() => {
-    if (focused?.move && focused.firstDay === month.firstDay) {
+    if (focused?.shouldFocus && focused.firstDay === month.firstDay) {
       cellRefs.current.get(activeDay)?.focus();
     }
   }, [focused, month.firstDay, activeDay]);
@@ -123,7 +123,7 @@ export default function MonthGrid<Event extends GridEvent>({
     setFocused({
       firstDay: monthRange(target).firstDay,
       day: activeDay,
-      move: true,
+      shouldFocus: true,
     });
     router.push(monthHref(target));
   }
@@ -142,7 +142,12 @@ export default function MonthGrid<Event extends GridEvent>({
     if (target === null) return;
     keyEvent.preventDefault();
     if (target.kind === "month") turnMonth(target.offset);
-    else setFocused({ firstDay: month.firstDay, day: target.day, move: true });
+    else
+      setFocused({
+        firstDay: month.firstDay,
+        day: target.day,
+        shouldFocus: true,
+      });
   }
 
   const caption = t("grid.caption", {
@@ -213,7 +218,7 @@ export default function MonthGrid<Event extends GridEvent>({
             setFocused({
               firstDay: month.firstDay,
               day: cell.day,
-              move: false,
+              shouldFocus: false,
             });
           }
         }}

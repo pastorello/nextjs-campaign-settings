@@ -13,7 +13,7 @@ const meta = {
   args: {
     children: (
       <>
-        <SelectButtonery fieldKey="classes" omitAllButton />
+        <SelectButtonery fieldKey="classes" isAllButtonOmitted />
         <SelectButtonery fieldKey="level" />
       </>
     ),

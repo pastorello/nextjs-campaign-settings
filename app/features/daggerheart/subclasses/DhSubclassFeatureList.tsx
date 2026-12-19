@@ -124,7 +124,7 @@ export default function DhSubclassFeatureList({
           {addingTier === tier && (
             <div className="mb-3 rounded-md border p-3">
               <DhFeatureForm
-                withTier
+                hasTier
                 initial={{ tier }}
                 save={(values) =>
                   createDhSubclassFeature({
@@ -152,7 +152,7 @@ export default function DhSubclassFeatureList({
                 editingId === feature.id ? (
                   <li key={feature.id} className="rounded-md border p-3">
                     <DhFeatureForm
-                      withTier
+                      hasTier
                       initial={feature}
                       save={(values) =>
                         updateDhSubclassFeature({

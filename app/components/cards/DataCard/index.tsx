@@ -9,7 +9,7 @@ export interface DataCardEntry {
   label: string;
   value: ReactNode;
   /** A big figure (Evasione 9) rather than a line of text. */
-  figure?: boolean;
+  isFigure?: boolean;
 }
 
 /**
@@ -30,10 +30,10 @@ const DataCard = ({
   const shown = entries.filter(
     ({ value }) => value !== null && value !== undefined && value !== ""
   );
-  const figures = shown.filter(({ figure }) => figure);
-  const lines = shown.filter(({ figure }) => !figure);
+  const figures = shown.filter(({ isFigure }) => isFigure);
+  const lines = shown.filter(({ isFigure }) => !isFigure);
   return (
-    <Card compact className="flex flex-col gap-4">
+    <Card isCompact className="flex flex-col gap-4">
       <Eyebrow as="h2">{title}</Eyebrow>
       {figures.length > 0 && (
         <dl className="grid grid-cols-2 gap-3">

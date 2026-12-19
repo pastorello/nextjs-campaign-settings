@@ -18,10 +18,10 @@ import { ACCOUNT_MENU_ITEMS, isNavItemShown } from "./navSections";
  * an ARIA menu: it holds a select and a form, which a menu cannot.
  */
 export default function AccountMenu({
-  player,
+  isPlayer,
   children,
 }: {
-  player: boolean;
+  isPlayer: boolean;
   children: ReactNode;
 }) {
   const t = useTranslations("common.nav");
@@ -38,7 +38,7 @@ export default function AccountMenu({
     >
       <div className="flex flex-col gap-2">
         {ACCOUNT_MENU_ITEMS.filter((item) =>
-          isNavItemShown(item, system, player)
+          isNavItemShown(item, system, isPlayer)
         ).map((item) => (
           <Link
             key={item.key}

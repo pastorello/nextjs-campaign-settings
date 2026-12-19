@@ -18,14 +18,14 @@ vi.mock("@/app/features/records/forms/EntityForm", () => ({
   default: (props: {
     pageType: PageType;
     copy: { createTitle: string };
-    disableUntilEdited?: boolean;
+    isDisabledUntilEdited?: boolean;
     children: (field: (key: string) => React.ReactNode) => React.ReactNode;
   }) => (
     <div>
       <div data-testid="page-type">{props.pageType}</div>
       <div data-testid="create-title">{props.copy.createTitle}</div>
       <div data-testid="disable-until-edited">
-        {String(props.disableUntilEdited)}
+        {String(props.isDisabledUntilEdited)}
       </div>
       {props.children((key) => (
         <span key={key}>{key}</span>

@@ -15,7 +15,7 @@ import { Button } from "@/app/components/buttons/Button";
 
 interface CampaignActionsProps {
   campaignId: number;
-  archived: boolean;
+  isArchived: boolean;
   system: GameSystem;
 }
 
@@ -27,7 +27,7 @@ interface CampaignActionsProps {
  */
 export default function CampaignActions({
   campaignId,
-  archived,
+  isArchived,
   system,
 }: CampaignActionsProps) {
   const t = useTranslations("campaign.archive");
@@ -39,7 +39,7 @@ export default function CampaignActions({
   async function toggle() {
     setBusy(true);
     try {
-      const result = archived
+      const result = isArchived
         ? await restoreCampaign({ campaignId })
         : await archiveCampaign({ campaignId });
       if (!result.ok) {
@@ -49,7 +49,7 @@ export default function CampaignActions({
         );
         return;
       }
-      notifySuccess(archived ? t("restored") : t("archived"));
+      notifySuccess(isArchived ? t("restored") : t("archived"));
       router.refresh();
     } catch (error) {
       console.error("Archiving or restoring a campaign failed:", error);
@@ -86,7 +86,7 @@ export default function CampaignActions({
         {tCopy("campaignButton")}
       </Button>
       <Button onClick={() => void toggle()} variant="secondary" disabled={busy}>
-        {archived ? t("restore") : t("archive")}
+        {isArchived ? t("restore") : t("archive")}
       </Button>
     </div>
   );

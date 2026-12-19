@@ -10,15 +10,15 @@ import type { ElementType, ReactNode } from "react";
  */
 const Card = ({
   as: Element = "div",
-  featured = false,
-  compact = false,
+  isFeatured = false,
+  isCompact = false,
   className,
   children,
   ...rest
 }: {
   as?: ElementType;
-  featured?: boolean;
-  compact?: boolean;
+  isFeatured?: boolean;
+  isCompact?: boolean;
   className?: string;
   children: ReactNode;
   "aria-label"?: string;
@@ -28,8 +28,8 @@ const Card = ({
   <Element
     className={clsx(
       "rounded-lg border border-rule bg-surface-raised text-ink",
-      compact ? "p-4" : "p-6",
-      featured &&
+      isCompact ? "p-4" : "p-6",
+      isFeatured &&
         "shadow-[0_0_0_4px_var(--color-surface),0_0_0_5px_var(--color-rule)]",
       className
     )}

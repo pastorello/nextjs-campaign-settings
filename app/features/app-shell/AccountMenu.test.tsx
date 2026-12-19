@@ -13,7 +13,7 @@ import AccountMenu from "./AccountMenu";
 
 function renderMenu() {
   render(
-    <AccountMenu player={false}>
+    <AccountMenu isPlayer={false}>
       <button type="button">signOut</button>
     </AccountMenu>
   );

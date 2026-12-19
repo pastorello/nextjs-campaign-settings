@@ -16,8 +16,8 @@ const meta = {
     system: "dnd5e",
     domain: PageType.Spell,
     recordId: 7,
-    pinned: false,
-    full: false,
+    isPinned: false,
+    isFull: false,
   },
   beforeEach: () => {
     mocked(pinRecord).mockResolvedValue({ ok: true });
@@ -42,7 +42,7 @@ export const Unpinned: Story = {
 };
 
 export const Pinned: Story = {
-  args: { pinned: true },
+  args: { isPinned: true },
   play: async ({ canvas, userEvent }) => {
     const toggle = canvas.getByRole("button", {
       name: "Togli dal riferimento rapido",
@@ -57,7 +57,7 @@ export const Pinned: Story = {
 
 /** At the cap: focusable, inert, and the tooltip says why (§5.4). */
 export const ListFull: Story = {
-  args: { full: true },
+  args: { isFull: true },
   play: async ({ canvas, userEvent }) => {
     const toggle = canvas.getByRole("button", {
       name: "Fissa nel riferimento rapido",

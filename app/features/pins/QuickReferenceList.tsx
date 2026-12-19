@@ -72,8 +72,8 @@ export default function QuickReferenceList({
           domain={domain}
           recordId={id}
           name={entry.item.name}
-          first={index === 0}
-          last={index === order.length - 1}
+          isFirst={index === 0}
+          isLast={index === order.length - 1}
           onMove={(delta) => move(index, delta)}
         />
       );

@@ -58,7 +58,7 @@ export const OneSelected: Story = {
 };
 
 export const WithoutAll: Story = {
-  args: { omitAllButton: true },
+  args: { isAllButtonOmitted: true },
 };
 
 /** A spell's ten levels: past eight options the group is a select. */

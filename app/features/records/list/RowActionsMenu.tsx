@@ -74,13 +74,13 @@ export default function RowActionsMenu({
             key: "export",
             label: t("exportMarkdown"),
             href: exportHref,
-            download: true,
+            isDownload: true,
           },
           {
             key: "delete",
             label: t("deleteEllipsis"),
             onSelect: () => setIsDeleting(true),
-            danger: true,
+            isDanger: true,
           },
         ]}
       />

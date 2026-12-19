@@ -36,7 +36,7 @@ interface RichTextInputProps {
   onChange: (value: MetaValue) => void;
   placeholder?: string;
   /** See `PageMeta.tall` (TD-120) — a taller box for long-form content. */
-  tall?: boolean;
+  isTall?: boolean;
   /** The label's id stem; the registry passes the field's key. */
   id?: string | undefined;
   /** This field's own validation message, announced with the editor. */
@@ -72,7 +72,7 @@ const RichTextInput = ({
   label,
   onChange,
   placeholder,
-  tall,
+  isTall,
   id,
   error,
 }: RichTextInputProps) => {
@@ -82,7 +82,7 @@ const RichTextInput = ({
   const attributes = editorAttributes({
     labelId: isValidString(label) ? labelId : undefined,
     errorId: isValidString(error) ? errorId : undefined,
-    isTall: tall === true,
+    isTall: isTall === true,
   });
   const attributesKey = JSON.stringify(attributes);
   const [linkPickerOpen, setLinkPickerOpen] = useState(false);

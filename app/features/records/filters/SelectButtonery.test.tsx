@@ -32,9 +32,11 @@ describe("SelectButtonery", () => {
     ).toBeInTheDocument();
   });
 
-  it("omits the 'all' button when omitAllButton is set", () => {
+  it("omits the 'all' button when isAllButtonOmitted is set", () => {
     searchParams = new URLSearchParams();
-    render(<SelectButtonery fieldKey={SpellMetaField.classes} omitAllButton />);
+    render(
+      <SelectButtonery fieldKey={SpellMetaField.classes} isAllButtonOmitted />
+    );
 
     expect(
       screen.queryByRole("button", { name: "common.filters.all" })

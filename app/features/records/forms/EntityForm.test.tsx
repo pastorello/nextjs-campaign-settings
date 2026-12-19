@@ -97,7 +97,7 @@ describe("EntityForm", () => {
     expect(screen.getByText("Save").closest("button")).toBeEnabled();
   });
 
-  it("submit stays enabled from the start when disableUntilEdited is false", () => {
+  it("submit stays enabled from the start when isDisabledUntilEdited is false", () => {
     render(
       <EntityForm<StubSpell>
         pageType={PageType.Spell}
@@ -105,7 +105,7 @@ describe("EntityForm", () => {
         copy={copy}
         onCancel={vi.fn()}
         onSaveFinished={vi.fn()}
-        disableUntilEdited={false}
+        isDisabledUntilEdited={false}
       >
         {(field) => <div>{field("name")}</div>}
       </EntityForm>
@@ -144,7 +144,7 @@ describe("EntityForm", () => {
             update: vi.fn(),
           }}
           copy={copy}
-          disableUntilEdited={false}
+          isDisabledUntilEdited={false}
         >
           {(field) => <div>{field("name")}</div>}
         </EntityForm>
@@ -171,7 +171,7 @@ describe("EntityForm", () => {
         copy={copy}
         onCancel={vi.fn()}
         onSaveFinished={onSaveFinished}
-        disableUntilEdited={false}
+        isDisabledUntilEdited={false}
       >
         {(field) => <div>{field("name")}</div>}
       </EntityForm>
@@ -227,7 +227,7 @@ describe("EntityForm", () => {
         copy={copy}
         onCancel={vi.fn()}
         onSaveFinished={onSaveFinished}
-        disableUntilEdited={false}
+        isDisabledUntilEdited={false}
       >
         {(field) => <div>{field("name")}</div>}
       </EntityForm>
@@ -252,7 +252,7 @@ describe("EntityForm", () => {
           update: vi.fn(),
         }}
         copy={copy}
-        disableUntilEdited={false}
+        isDisabledUntilEdited={false}
       >
         {(field) => <div>{field("name")}</div>}
       </EntityForm>

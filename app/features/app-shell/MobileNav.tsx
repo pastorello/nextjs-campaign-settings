@@ -21,16 +21,16 @@ import useNavLocation from "./useNavLocation";
  * closes on Esc and on the backdrop.
  */
 export default function MobileNav({
-  player,
+  isPlayer,
   switcher,
   footer,
 }: {
-  player: boolean;
+  isPlayer: boolean;
   switcher: ReactNode;
   footer: ReactNode;
 }) {
   const t = useTranslations("common.nav");
-  const { system, pathname, sections, location } = useNavLocation(player);
+  const { system, pathname, sections, location } = useNavLocation(isPlayer);
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(pathname);
 
@@ -113,7 +113,7 @@ export default function MobileNav({
             </nav>
             <div className="mt-auto flex flex-col gap-2 border-t border-rule pt-3">
               {ACCOUNT_MENU_ITEMS.filter((item) =>
-                isNavItemShown(item, system, player)
+                isNavItemShown(item, system, isPlayer)
               ).map((item) =>
                 itemLink(
                   item.key,

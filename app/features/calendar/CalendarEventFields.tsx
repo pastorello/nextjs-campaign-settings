@@ -59,7 +59,7 @@ export default function CalendarEventFields({
         label={label(CalendarEventMetaField.description)}
         value={draft.description}
         onChange={(value) => onChange({ description: String(value) })}
-        tall={calendarEventMeta.description.tall}
+        isTall={calendarEventMeta.description.tall}
       />
       <WorldDateInput
         legend={label(CalendarEventMetaField.startDay)}

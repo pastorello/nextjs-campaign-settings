@@ -34,7 +34,7 @@ export default function DhSubclassOnClassPage({
   );
 
   return (
-    <Card as="section" compact aria-labelledby={headingId}>
+    <Card as="section" isCompact aria-labelledby={headingId}>
       <h3 id={headingId} className="scroll-mt-4 font-display text-lg font-bold">
         {subclass.name}
       </h3>

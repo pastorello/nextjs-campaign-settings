@@ -25,20 +25,7 @@
       "count": 1
     }
   },
-  "app/components/cards/Card/index.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 2
-    }
-  },
-  "app/components/cards/DataCard/index.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
   "app/components/forms/FileDropZone/index.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    },
     "jsx-a11y/no-static-element-interactions": {
       "count": 1
     },
@@ -46,15 +33,7 @@
       "count": 1
     }
   },
-  "app/components/overlays/ActionsMenu/index.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 2
-    }
-  },
   "app/features/accounts/AccountRowActions.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    },
     "max-lines": {
       "count": 1
     },
@@ -77,46 +56,8 @@
       "count": 1
     }
   },
-  "app/features/app-shell/AccountMenu.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
-  "app/features/app-shell/CampaignSelector.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
-  "app/features/app-shell/HeaderSections.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
-  "app/features/app-shell/HeaderSelect.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
-  "app/features/app-shell/LocaleSwitcher.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
   "app/features/app-shell/MobileNav.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    },
     "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/app-shell/SectionItems.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
-  "app/features/app-shell/SystemSwitcher.tsx": {
-    "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
@@ -165,9 +106,6 @@
     }
   },
   "app/features/calendar/MonthGrid.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    },
     "max-lines": {
       "count": 1
     },
@@ -189,9 +127,6 @@
     }
   },
   "app/features/calendar/WorldDateInput.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    },
     "max-lines": {
       "count": 1
     },
@@ -225,11 +160,6 @@
       "count": 1
     }
   },
-  "app/features/campaigns/CampaignActions.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
   "app/features/campaigns/CampaignForm.tsx": {
     "max-lines-per-function": {
       "count": 1
@@ -237,11 +167,6 @@
   },
   "app/features/campaigns/CampaignPlayers.tsx": {
     "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/campaigns/CopyAdventureDialog.tsx": {
-    "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
@@ -340,11 +265,6 @@
       "count": 1
     }
   },
-  "app/features/daggerheart/classes/DhFeatureForm.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
   "app/features/daggerheart/environments/DhEnvironmentStatBlock.tsx": {
     "max-lines-per-function": {
       "count": 1
@@ -355,16 +275,6 @@
       "count": 1
     },
     "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/daggerheart/shared/StatBlockFeatureForm.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
-  "app/features/daggerheart/shared/StatBlockFeatureLine.tsx": {
-    "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
@@ -492,38 +402,8 @@
       "count": 1
     }
   },
-  "app/features/pins/PinToggle.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 2
-    }
-  },
-  "app/features/pins/PinnedRowControls.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 2
-    }
-  },
-  "app/features/pins/PinsProvider.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
   "app/features/pins/QuickReferenceDrawer.tsx": {
     "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/records/dialogs/DeleteRecordDialog.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
-  "app/features/records/filters/SelectButtonery.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
-  "app/features/records/forms/EntityForm.tsx": {
-    "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
@@ -533,20 +413,7 @@
     }
   },
   "app/features/records/forms/inputs/RichTextInput.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    },
     "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/records/forms/inputs/Select/index.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
-  "app/features/records/forms/inputs/TextareaInput.tsx": {
-    "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
@@ -556,9 +423,6 @@
     }
   },
   "app/features/records/forms/inputs/richText/RichTextToolbar.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 2
-    },
     "max-lines": {
       "count": 1
     },

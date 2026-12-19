@@ -30,11 +30,11 @@ const HAS_COMPATIBILITY_LINE: ReadonlySet<GameSystem> = new Set([
  */
 export default function SystemSwitcher({
   tone = "panel",
-  native = false,
+  isNative = false,
 }: {
   tone?: SelectTone;
   /** The phone drawer's native control (`HeaderSelect`). */
-  native?: boolean;
+  isNative?: boolean;
 }) {
   const t = useTranslations("common.nav");
   const tSystems = useTranslations("gameSystems");
@@ -54,7 +54,7 @@ export default function SystemSwitcher({
         describedBy={compatible ? compatibilityId : undefined}
         value={system}
         tone={tone}
-        native={native}
+        isNative={isNative}
         options={GAME_SYSTEMS.map((availableSystem) => ({
           value: availableSystem,
           label: tSystems(availableSystem),

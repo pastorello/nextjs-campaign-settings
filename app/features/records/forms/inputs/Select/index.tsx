@@ -23,7 +23,7 @@ export interface SelectProps {
    * month, an hour or a date system has an order of its own that sorting
    * by label would scramble (SPEC-038 T2).
    */
-  keepOrder?: boolean;
+  shouldKeepOrder?: boolean;
   /**
    * Options under headings, drawn after `options` — the styled stand-in for
    * a native `<optgroup>` (SPEC-038 T2). Each group keeps its own order.
@@ -54,7 +54,7 @@ const Select = (props: SelectProps) => {
     onChange,
     options = [],
     multiple,
-    keepOrder = false,
+    shouldKeepOrder = false,
     groups = [],
     ariaLabel,
     disabled = false,
@@ -72,7 +72,7 @@ const Select = (props: SelectProps) => {
         {...control}
         name={name}
         aria-label={isValidString(label) ? undefined : ariaLabel}
-        options={keepOrder ? options : sortSelectOptions(options)}
+        options={shouldKeepOrder ? options : sortSelectOptions(options)}
         value={isValidDataArray(value) ? value[0] : (value as string | number)}
         onChange={onChange}
         placeholder={t("placeholder")}

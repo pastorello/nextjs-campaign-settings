@@ -39,7 +39,7 @@ export default async function ResolvedPins({
 
   const { keys, full } = await fetchPinnedKeys(system);
   return (
-    <PinsProvider system={system} keys={keys} full={full}>
+    <PinsProvider system={system} keys={keys} isFull={full}>
       {children}
     </PinsProvider>
   );

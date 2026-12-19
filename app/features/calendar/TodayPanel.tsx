@@ -186,7 +186,7 @@ export default function TodayPanel({
               <Select
                 ariaLabel={t("hour")}
                 buttonClassName="text-sm"
-                keepOrder
+                shouldKeepOrder
                 disabled={isSaving}
                 value={currentHour ?? NO_HOUR}
                 options={[
@@ -246,7 +246,7 @@ export default function TodayPanel({
         <Select
           label={t("temperature.label")}
           buttonClassName="text-sm"
-          keepOrder
+          shouldKeepOrder
           disabled={isSaving}
           value={today.temperature}
           options={TEMPERATURE_BANDS.map((band) => ({

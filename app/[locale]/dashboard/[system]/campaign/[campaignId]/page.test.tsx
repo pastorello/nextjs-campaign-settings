@@ -71,8 +71,8 @@ vi.mock("@/app/features/campaigns/CampaignHeader", () => ({
 }));
 
 vi.mock("@/app/features/campaigns/CampaignActions", () => ({
-  default: ({ archived }: { archived: boolean }) => (
-    <div data-testid="campaign-actions">{String(archived)}</div>
+  default: ({ isArchived }: { isArchived: boolean }) => (
+    <div data-testid="campaign-actions">{String(isArchived)}</div>
   ),
 }));
 

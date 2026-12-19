@@ -12,7 +12,7 @@ const meta = {
   args: {
     label: "Altre azioni per Merla",
     items: [
-      { key: "delete", label: "Elimina…", onSelect: fn(), danger: true },
+      { key: "delete", label: "Elimina…", onSelect: fn(), isDanger: true },
       { key: "password", label: "Nuova password", onSelect: fn() },
       { key: "disable", label: "Disattiva", onSelect: fn(), disabled: true },
     ],

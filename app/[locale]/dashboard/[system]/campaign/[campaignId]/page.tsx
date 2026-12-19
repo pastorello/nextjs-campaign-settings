@@ -135,7 +135,7 @@ export default async function CampaignPage({
         />
       )}
       <Card
-        compact
+        isCompact
         className="flex flex-col gap-2"
         data-testid="players-summary"
       >
@@ -200,7 +200,7 @@ export default async function CampaignPage({
           <CampaignHeader campaign={campaign} />
           <CampaignActions
             campaignId={campaign.id}
-            archived={campaign.archivedAt !== null}
+            isArchived={campaign.archivedAt !== null}
             system={system}
           />
         </div>

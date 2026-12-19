@@ -12,7 +12,7 @@ const OnThisPage = ({
   title: string;
   sections: { id: string; title: string }[];
 }) => (
-  <Card as="nav" compact aria-label={title} className="flex flex-col gap-2">
+  <Card as="nav" isCompact aria-label={title} className="flex flex-col gap-2">
     <Eyebrow as="h2">{title}</Eyebrow>
     <ul className="flex flex-col gap-1">
       {sections.map(({ id, title: label }) => (

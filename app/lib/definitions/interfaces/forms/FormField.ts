@@ -11,7 +11,7 @@ interface FormField {
   multiple?: boolean;
   placeholder?: string;
   /** See `PageMeta.tall` (TD-120) — read by `TextareaInput` and `RichTextInput`. */
-  tall?: boolean;
+  isTall?: boolean;
   /** See `PageMeta.helpKey` (SPEC-041) — read by `TextareaInput`. */
   help?: string;
   /** A whole-number text field's phone keyboard — see `numericInputMode`. */

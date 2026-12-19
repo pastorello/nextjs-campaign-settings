@@ -31,7 +31,7 @@ describe("CampaignSelector (SPEC-022 T7)", () => {
   });
 
   it("lists the player's campaigns, the current one selected", () => {
-    render(<CampaignSelector campaigns={campaigns} currentId={1} native />);
+    render(<CampaignSelector campaigns={campaigns} currentId={1} isNative />);
 
     const select = screen.getByRole("combobox", { name: "campaignSelector" });
     expect(select).toHaveValue("1");
@@ -42,7 +42,7 @@ describe("CampaignSelector (SPEC-022 T7)", () => {
 
   it("switches campaign and opens its map, under its system", async () => {
     selectCampaign.mockResolvedValue({ ok: true, system: "daggerheart" });
-    render(<CampaignSelector campaigns={campaigns} currentId={1} native />);
+    render(<CampaignSelector campaigns={campaigns} currentId={1} isNative />);
 
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "2" } });
 
@@ -54,7 +54,7 @@ describe("CampaignSelector (SPEC-022 T7)", () => {
 
   it("says so and refreshes when the campaign is no longer the player's", async () => {
     selectCampaign.mockResolvedValue({ ok: false });
-    render(<CampaignSelector campaigns={campaigns} currentId={1} native />);
+    render(<CampaignSelector campaigns={campaigns} currentId={1} isNative />);
 
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "2" } });
 

@@ -64,7 +64,7 @@ interface EntityFormProps<T extends object> {
    * always-enabled submit means an empty magic item can be created in one
    * click.
    */
-  disableUntilEdited?: boolean | undefined;
+  isDisabledUntilEdited?: boolean | undefined;
 
   /**
    * Every table-backed field's resolved options, for whichever fields this
@@ -96,7 +96,7 @@ export default function EntityForm<T extends object>({
   copy,
   onCancel,
   onSaveFinished,
-  disableUntilEdited = true,
+  isDisabledUntilEdited = true,
   optionBundle,
   children,
 }: EntityFormProps<T>) {
@@ -176,7 +176,7 @@ export default function EntityForm<T extends object>({
             cancelLabel={t("cancel")}
             onCancel={cancel}
             cancelHref={cancelHref}
-            isSubmitDisabled={disableUntilEdited && !hasEdits}
+            isSubmitDisabled={isDisabledUntilEdited && !hasEdits}
           />
         </div>
       </Form>

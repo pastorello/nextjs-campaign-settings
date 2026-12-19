@@ -31,7 +31,7 @@ describe("CopyAdventureDialog (SPEC-032 T5)", () => {
       <CopyAdventureDialog
         adventure={{ id: 7, title: "Vault" }}
         destinations={[{ id: 2, title: "Second group" }]}
-        allowStandalone={false}
+        isStandaloneAllowed={false}
         system="dnd5e"
         onClose={onClose}
       />
@@ -53,7 +53,7 @@ describe("CopyAdventureDialog (SPEC-032 T5)", () => {
       <CopyAdventureDialog
         adventure={{ id: 7, title: "Vault" }}
         destinations={[]}
-        allowStandalone={false}
+        isStandaloneAllowed={false}
         system="daggerheart"
         onClose={() => {}}
       />
@@ -73,7 +73,7 @@ describe("CopyAdventureDialog (SPEC-032 T5)", () => {
       <CopyAdventureDialog
         adventure={{ id: 7, title: "Vault" }}
         destinations={[{ id: 2, title: "Second group" }]}
-        allowStandalone
+        isStandaloneAllowed
         system="dnd5e"
         onClose={onClose}
       />

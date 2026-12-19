@@ -80,12 +80,12 @@ export default function DhClassPageView({
           {
             label: t("dhClasses.fields.startingEvasion.label"),
             value: dhClass.startingEvasion,
-            figure: true,
+            isFigure: true,
           },
           {
             label: t("dhClasses.fields.startingHp.label"),
             value: dhClass.startingHp,
-            figure: true,
+            isFigure: true,
           },
           {
             label: t("dhClasses.classPage.domains"),

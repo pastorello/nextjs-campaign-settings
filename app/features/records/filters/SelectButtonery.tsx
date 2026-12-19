@@ -19,7 +19,7 @@ export const MAX_CHIP_OPTIONS = 8;
 interface SelectButtoneryProps {
   fieldKey: MetaConfigKey;
   /** Leaves out the "All" chip; the select keeps its "All" entry. */
-  omitAllButton?: boolean;
+  isAllButtonOmitted?: boolean;
 }
 
 // The pill shape of the list toolbar's filters (SPEC-037 §5.4): outline at
@@ -46,7 +46,7 @@ const GROUP_LABEL =
  */
 const SelectButtonery = ({
   fieldKey,
-  omitAllButton = false,
+  isAllButtonOmitted = false,
 }: SelectButtoneryProps) => {
   const t = useTranslations();
   const selectId = useId();
@@ -110,7 +110,7 @@ const SelectButtonery = ({
       <span aria-hidden="true" className={`${GROUP_LABEL} mr-1.5`}>
         {label}
       </span>
-      {!omitAllButton &&
+      {!isAllButtonOmitted &&
         chip(-1, !isActive, () => onFilter(-1), t("common.filters.all"))}
       {options.map((option) =>
         chip(

@@ -18,9 +18,9 @@ interface PinToggleProps {
   domain: PinnableDomain;
   recordId: number;
   /** Whether the record is pinned, as the server last said. */
-  pinned: boolean;
+  isPinned: boolean;
   /** The list is at the cap (§5.4). */
-  full: boolean;
+  isFull: boolean;
 }
 
 /**
@@ -41,15 +41,15 @@ export default function PinToggle({
   system,
   domain,
   recordId,
-  pinned: saved,
-  full,
+  isPinned: saved,
+  isFull,
 }: PinToggleProps) {
   const t = useTranslations("quickReference.toggle");
   const tRoot = useTranslations();
   const [pinned, setPinned] = useOptimistic(saved);
   const [pending, startTransition] = useTransition();
 
-  const blocked = !pinned && full;
+  const blocked = !pinned && isFull;
   const label = pinned ? t("unpin") : t("pin");
 
   const toggle = () => {

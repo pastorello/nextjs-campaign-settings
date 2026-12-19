@@ -1,12 +1,9 @@
 import { useTranslations } from "next-intl";
 
-import { Link } from "@/i18n/navigation";
-import { dashboardPath } from "@/i18n/dashboardPath";
-import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import LibraryRow from "@/app/features/records/list/LibraryRow";
 import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
-import AssignLocationButton from "@/app/features/geography/AssignLocationButton";
-import PlaceMapLink from "@/app/features/geography/PlaceMapLink";
+import PlacementControls from "@/app/features/geography/PlacementControls";
+import NpcFactionLink from "./NpcFactionLink";
 import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import NpcItem from "@/app/lib/definitions/interfaces/npc/NpcItem";
 import NpcMetaField from "@/app/lib/definitions/enums/npc/NpcMetaField";
@@ -22,15 +19,7 @@ const NpcCard = (props: {
   optionBundle?: OptionBundle | undefined;
 }) => {
   const t = useTranslations();
-  const system = useGameSystem();
   const locationLabel = props.placement?.place ?? t("common.location.unknown");
-  // Resolved directly from the bundle rather than through `resolveFieldValue`:
-  // the link needs the same name the label displays, and building both from
-  // one lookup is simpler than deriving the href from a rendered ReactNode.
-  const faction = props.optionBundle?.faction?.find(
-    (option) => option.value === props.cardItem[NpcMetaField.faction]
-  );
-
   return (
     <LibraryRow
       record={{ domain: "npc", id: props.cardItem.id }}
@@ -46,25 +35,15 @@ const NpcCard = (props: {
         .join(" · ")}
       actions={
         <>
-          {/* A link, so — like `AssignLocationButton` below it — a sibling of
+          {/* A link, so — like the location below it — a sibling of
               `DisclosureButton` rather than nested inside it: an `<a>` inside
               a `<button>` is invalid HTML, and its click would also toggle
-              the disclosure (SPEC-006 T8). An em dash for no faction
-              (decision 8), not a link to nowhere. */}
+              the disclosure (SPEC-006 T8). */}
           <div className="self-center text-base md:w-[150px]">
-            {faction ? (
-              <Link
-                href={dashboardPath(
-                  system,
-                  `/factions?query=${encodeURIComponent(faction.label)}`
-                )}
-                className="text-accent hover:underline"
-              >
-                {faction.label}
-              </Link>
-            ) : (
-              "—"
-            )}
+            <NpcFactionLink
+              factionId={props.cardItem[NpcMetaField.faction]}
+              optionBundle={props.optionBundle}
+            />
           </div>
           {/* Derived from the NPC's pin in the world tree, not from the
               `location` column beside it — see SPEC-004 §5 point 6.
@@ -74,21 +53,12 @@ const NpcCard = (props: {
           {/* Was text-xl — the same size as the NPC's own name above, so the
               eye went to the place first (TD-118). */}
           <div className="flex items-center gap-2 text-sm md:w-[200px]">
-            <AssignLocationButton
+            <PlacementControls
               pageType={PageType.Npc}
               entityId={props.cardItem.id}
-              currentZoneId={props.placement?.zoneId ?? null}
-              currentPoiId={props.placement?.poiId ?? null}
-              currentLocationLabel={locationLabel}
-              variant="text"
+              placement={props.placement}
+              label={locationLabel}
             />
-            {/* SPEC-026: the shortcut to the place itself. */}
-            {props.placement?.zoneId != null && (
-              <PlaceMapLink
-                zoneId={props.placement.zoneId}
-                placeLabel={locationLabel}
-              />
-            )}
           </div>
         </>
       }

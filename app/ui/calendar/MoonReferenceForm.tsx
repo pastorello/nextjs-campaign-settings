@@ -11,7 +11,7 @@ import setMoonReferenceDay from "@/app/lib/data/calendar/setMoonReferenceDay";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import WorldDateInput from "./WorldDateInput";
 import { Button } from "@/app/components/buttons/Button";
 
@@ -92,37 +92,36 @@ export default function MoonReferenceForm({
           </Button>
         )}
       </div>
-      <Modal
-        isOpen={isDialogOpen}
-        setIsOpen={(open) => {
-          if (!open) closeDialog();
-        }}
-        title={t("calendar.moon.title")}
-        size="small"
-      >
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-3"
-          data-testid="moon-reference-dialog"
+      {isDialogOpen && (
+        <Dialog
+          title={t("calendar.moon.title")}
+          size="sm"
+          onClose={() => closeDialog()}
         >
-          <FormErrorSummary errors={errors} meta={calendarSettingsMeta} />
-          <WorldDateInput
-            key={inputKey}
-            legend={t(calendarSettingsMeta.moonNewMoonDay.labelKey)}
-            systems={systems}
-            value={value}
-            onChange={setValue}
-            initialSystemId={displaySystemId}
-          />
-          <FormActions
-            submitLabel={t("common.form.save")}
-            cancelLabel={t("common.form.cancel")}
-            onCancel={closeDialog}
-            isSubmitDisabled={value.universalDay === null}
-            isPending={isSaving}
-          />
-        </form>
-      </Modal>
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-3"
+            data-testid="moon-reference-dialog"
+          >
+            <FormErrorSummary errors={errors} meta={calendarSettingsMeta} />
+            <WorldDateInput
+              key={inputKey}
+              legend={t(calendarSettingsMeta.moonNewMoonDay.labelKey)}
+              systems={systems}
+              value={value}
+              onChange={setValue}
+              initialSystemId={displaySystemId}
+            />
+            <FormActions
+              submitLabel={t("common.form.save")}
+              cancelLabel={t("common.form.cancel")}
+              onCancel={closeDialog}
+              isSubmitDisabled={value.universalDay === null}
+              isPending={isSaving}
+            />
+          </form>
+        </Dialog>
+      )}
     </>
   );
 }

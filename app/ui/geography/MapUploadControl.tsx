@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 
 import updateZoneMap from "@/app/lib/data/maps/updateZoneMap";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import FileDropZone from "@/app/ui/forms/inputs/FileDropZone";
 import { Button } from "@/app/components/buttons/Button";
 
@@ -101,54 +101,52 @@ export default function MapUploadControl({
 
   return (
     <>
-      <Modal
-        isOpen={isOpen}
-        setIsOpen={(open) => {
-          if (!open) reset();
-        }}
-        // No `title` here on purpose: the drop zone's label below already
-        // gives the file input its own accessible name. A Modal title would duplicate it — Headless UI's
-        // `Dialog` sets `aria-labelledby` on itself from the title, and an
-        // identical accessible name on two elements (the dialog and the
-        // input) makes `getByLabelText`-style lookups ambiguous.
-        title=""
-        size="small"
-      >
-        <div className="flex flex-col gap-2">
-          <FileDropZone
-            label={hasMap ? t("replaceLabel") : t("uploadLabel")}
-            onFile={setFile}
-            fileName={file?.name}
-          />
-          <Button
-            onClick={handleSubmitClick}
-            variant={hasMap ? "secondary" : "primary"}
-            isPending={isSubmitting}
-          >
-            {hasMap ? t("replaceSubmit") : t("uploadSubmit")}
-          </Button>
-        </div>
-      </Modal>
+      {isOpen && (
+        <Dialog
+          // No `title` here on purpose: the drop zone's label below already
+          // gives the file input its own accessible name, and the same name
+          // on the dialog too makes `getByLabelText`-style lookups ambiguous.
+          title=""
+          size="sm"
+          onClose={reset}
+        >
+          <div className="flex flex-col gap-2">
+            <FileDropZone
+              label={hasMap ? t("replaceLabel") : t("uploadLabel")}
+              onFile={setFile}
+              fileName={file?.name}
+            />
+            <Button
+              onClick={handleSubmitClick}
+              variant={hasMap ? "secondary" : "primary"}
+              isPending={isSubmitting}
+            >
+              {hasMap ? t("replaceSubmit") : t("uploadSubmit")}
+            </Button>
+          </div>
+        </Dialog>
+      )}
 
-      <Modal
-        isOpen={isConfirmOpen}
-        setIsOpen={setIsConfirmOpen}
-        title={t("confirmReplaceTitle")}
-        description={t("confirmReplaceDescription")}
-        size="small"
-      >
-        <FormActions
-          submitLabel={t("confirmReplaceConfirm")}
-          cancelLabel={t("confirmReplaceCancel")}
-          onCancel={() => setIsConfirmOpen(false)}
-          onSubmit={() => {
-            setIsConfirmOpen(false);
-            void submit();
-          }}
-          isPending={isSubmitting}
-          isDestructive
-        />
-      </Modal>
+      {isConfirmOpen && (
+        <Dialog
+          title={t("confirmReplaceTitle")}
+          description={t("confirmReplaceDescription")}
+          size="sm"
+          onClose={() => setIsConfirmOpen(false)}
+        >
+          <FormActions
+            submitLabel={t("confirmReplaceConfirm")}
+            cancelLabel={t("confirmReplaceCancel")}
+            onCancel={() => setIsConfirmOpen(false)}
+            onSubmit={() => {
+              setIsConfirmOpen(false);
+              void submit();
+            }}
+            isPending={isSubmitting}
+            isDestructive
+          />
+        </Dialog>
+      )}
     </>
   );
 }

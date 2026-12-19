@@ -9,7 +9,7 @@ import updateZoneDetails from "@/app/lib/data/maps/updateZoneDetails";
 import zoneMeta from "@/app/lib/config/geography/zoneMeta";
 import ZoneMetaField from "@/app/lib/definitions/enums/geography/ZoneMetaField";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
 import TextareaInput from "@/app/ui/forms/inputs/TextareaInput";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
@@ -185,15 +185,8 @@ export default function ZoneEditPanel({
     onEditOutline(saved);
   }
 
-  return (
-    <Modal
-      isOpen={isOpen}
-      setIsOpen={(open) => {
-        if (!open) onClose();
-      }}
-      title={tPanel("title")}
-      size="small"
-    >
+  return isOpen ? (
+    <Dialog title={tPanel("title")} size="sm" onClose={() => onClose()}>
       <form
         onSubmit={(event) => void handleSubmit(event)}
         className="flex flex-col gap-4"
@@ -281,6 +274,6 @@ export default function ZoneEditPanel({
           isPending={isSaving}
         />
       </form>
-    </Modal>
-  );
+    </Dialog>
+  ) : null;
 }

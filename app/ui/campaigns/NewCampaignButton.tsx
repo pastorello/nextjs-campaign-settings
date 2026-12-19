@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import CampaignForm from "./CampaignForm";
 import { Button } from "@/app/components/buttons/Button";
 
@@ -20,14 +20,16 @@ export default function NewCampaignButton() {
   return (
     <>
       <Button onClick={() => setIsOpen(true)}>{t("create")}</Button>
-      <Modal isOpen={isOpen} setIsOpen={setIsOpen} title={t("create")}>
-        <div className="w-full sm:w-lg">
-          <CampaignForm
-            onCancel={() => setIsOpen(false)}
-            onSaved={() => setIsOpen(false)}
-          />
-        </div>
-      </Modal>
+      {isOpen && (
+        <Dialog title={t("create")} onClose={() => setIsOpen(false)}>
+          <div className="w-full sm:w-lg">
+            <CampaignForm
+              onCancel={() => setIsOpen(false)}
+              onSaved={() => setIsOpen(false)}
+            />
+          </div>
+        </Dialog>
+      )}
     </>
   );
 }

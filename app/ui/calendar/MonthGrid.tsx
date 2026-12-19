@@ -24,7 +24,7 @@ import type {
 } from "@/app/lib/calendar/MonthView";
 import { systemYearFromUniversalYear } from "@/app/lib/calendar/systemYear";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import { MOON_GLYPHS, ZODIAC_GLYPHS } from "./calendarGlyphs";
 import { monthGridKeyTarget } from "./monthGridKeyTarget";
 import useMonthGridHref from "./useMonthGridHref";
@@ -339,17 +339,12 @@ export default function MonthGrid<Event extends GridEvent>({
         </tbody>
       </table>
 
-      {editing && (
-        <Modal
-          isOpen={editing !== null}
-          setIsOpen={(next) => {
-            if (!next) setEditing(null);
-          }}
-          title={editing.title}
-        >
-          {renderForm(editing, () => setEditing(null))}
-        </Modal>
-      )}
+      {editing &&
+        (editing !== null ? (
+          <Dialog title={editing.title} onClose={() => setEditing(null)}>
+            {renderForm(editing, () => setEditing(null))}
+          </Dialog>
+        ) : null)}
     </div>
   );
 }

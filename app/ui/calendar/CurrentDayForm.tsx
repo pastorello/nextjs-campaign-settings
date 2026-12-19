@@ -10,7 +10,7 @@ import setCampaignCurrentDay from "@/app/lib/data/calendar/setCampaignCurrentDay
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import WorldDate from "./WorldDate";
 import WorldDateInput from "./WorldDateInput";
 import { Button } from "@/app/components/buttons/Button";
@@ -123,42 +123,41 @@ export default function CurrentDayForm({
           </>
         )}
       </div>
-      <Modal
-        isOpen={isDialogOpen}
-        setIsOpen={(open) => {
-          if (!open) closeDialog();
-        }}
-        title={t("calendar.campaign.today.label")}
-        size="small"
-      >
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-3"
-          data-testid="current-day-dialog"
+      {isDialogOpen && (
+        <Dialog
+          title={t("calendar.campaign.today.label")}
+          size="sm"
+          onClose={() => closeDialog()}
         >
-          <FormErrorSummary errors={errors} meta={campaignCalendarMeta} />
-          <WorldDateInput
-            key={inputKey}
-            legend={t(campaignCalendarMeta.currentDay.labelKey)}
-            systems={systems}
-            value={value}
-            onChange={setValue}
-            initialSystemId={displaySystem.id}
-          />
-          <div className="flex flex-wrap justify-end gap-2">
-            <Button onClick={closeDialog} variant="neutral">
-              {t("common.form.cancel")}
-            </Button>
-            <Button
-              type="submit"
-              disabled={value.universalDay === null}
-              isPending={isSaving}
-            >
-              {t("common.form.save")}
-            </Button>
-          </div>
-        </form>
-      </Modal>
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-3"
+            data-testid="current-day-dialog"
+          >
+            <FormErrorSummary errors={errors} meta={campaignCalendarMeta} />
+            <WorldDateInput
+              key={inputKey}
+              legend={t(campaignCalendarMeta.currentDay.labelKey)}
+              systems={systems}
+              value={value}
+              onChange={setValue}
+              initialSystemId={displaySystem.id}
+            />
+            <div className="flex flex-wrap justify-end gap-2">
+              <Button onClick={closeDialog} variant="neutral">
+                {t("common.form.cancel")}
+              </Button>
+              <Button
+                type="submit"
+                disabled={value.universalDay === null}
+                isPending={isSaving}
+              >
+                {t("common.form.save")}
+              </Button>
+            </div>
+          </form>
+        </Dialog>
+      )}
     </section>
   );
 }

@@ -7,7 +7,7 @@ import fetchLandmarkDeletionImpact from "@/app/lib/data/maps/fetchLandmarkDeleti
 import { notifyError } from "@/app/lib/notifications/notify";
 import type LandmarkDeletionImpact from "@/app/lib/definitions/interfaces/maps/LandmarkDeletionImpact";
 import RemovalOutcome from "@/app/lib/definitions/types/RemovalOutcome";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import RemovalOutcomeChoices from "@/app/ui/geography/RemovalOutcomeChoices";
 import { Button } from "@/app/components/buttons/Button";
 
@@ -103,15 +103,12 @@ export default function RemoveLandmarkDialog({
 
   const isLoadingImpact = isOpen && impact === null;
 
-  return (
-    <Modal
-      isOpen={isOpen}
-      setIsOpen={(open) => {
-        if (!open) closeDialog();
-      }}
+  return isOpen ? (
+    <Dialog
       title={t("title", { title: landmarkTitle })}
       description={t("description")}
-      size="small"
+      size="sm"
+      onClose={() => closeDialog()}
     >
       {impact === null ? (
         <p className="text-sm text-ink-muted">{t("loading")}</p>
@@ -177,6 +174,6 @@ export default function RemoveLandmarkDialog({
             : t("confirm")}
         </Button>
       </div>
-    </Modal>
-  );
+    </Dialog>
+  ) : null;
 }

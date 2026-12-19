@@ -40,6 +40,16 @@
       "count": 1
     }
   },
+  "app/components/cards/Card/index.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    }
+  },
+  "app/components/cards/DataCard/index.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
   "app/ui/accounts/AccountRowActions.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
@@ -300,7 +310,7 @@
       "count": 2
     }
   },
-  "app/ui/components/ActionsMenu.tsx": {
+  "app/components/overlays/ActionsMenu/index.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 2
     }
@@ -356,16 +366,6 @@
   },
   "app/ui/containers/AdminListHeader.test.tsx": {
     "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/components/cards/Card/index.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 2
-    }
-  },
-  "app/components/cards/DataCard/index.tsx": {
-    "@typescript-eslint/naming-convention": {
       "count": 1
     }
   },
@@ -588,9 +588,6 @@
     }
   },
   "app/ui/geography/AttachEntityButton.tsx": {
-    "max-lines": {
-      "count": 1
-    },
     "max-lines-per-function": {
       "count": 1
     },

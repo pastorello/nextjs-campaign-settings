@@ -13,8 +13,8 @@ vi.mock("@/app/lib/notifications/notify", () => ({
   notifyError: notify.error,
 }));
 // The confirm dialog renders its own buttons; the stub confirms at once.
-vi.mock("@/app/ui/components/Modal", () => ({
-  default: ({ children }: { children: React.ReactNode }) => (
+vi.mock("@/app/components/overlays/Dialog", () => ({
+  Dialog: ({ children }: { children: React.ReactNode }) => (
     <div>{children}</div>
   ),
 }));

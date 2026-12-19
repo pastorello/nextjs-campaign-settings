@@ -11,7 +11,7 @@ import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 
 import DateSystemForm from "./DateSystemForm";
@@ -203,25 +203,23 @@ export default function DateSystemsPanel({ systems }: DateSystemsPanelProps) {
         </Button>
       )}
 
-      {pendingDelete && (
-        <Modal
-          isOpen={pendingDelete !== null}
-          setIsOpen={(next) => {
-            if (!next) setPendingDelete(null);
-          }}
-          title={t("common.deleteButton.confirmTitle", {
-            name: pendingDelete.name,
-          })}
-          description={t("common.deleteButton.confirmDescription")}
-          size="small"
-        >
-          <ConfirmDeleteForm
-            onCancel={() => setPendingDelete(null)}
-            onConfirm={() => void handleDelete()}
-            isPending={isDeleting}
-          />
-        </Modal>
-      )}
+      {pendingDelete &&
+        (pendingDelete !== null ? (
+          <Dialog
+            title={t("common.deleteButton.confirmTitle", {
+              name: pendingDelete.name,
+            })}
+            description={t("common.deleteButton.confirmDescription")}
+            size="sm"
+            onClose={() => setPendingDelete(null)}
+          >
+            <ConfirmDeleteForm
+              onCancel={() => setPendingDelete(null)}
+              onConfirm={() => void handleDelete()}
+              isPending={isDeleting}
+            />
+          </Dialog>
+        ) : null)}
     </div>
   );
 }

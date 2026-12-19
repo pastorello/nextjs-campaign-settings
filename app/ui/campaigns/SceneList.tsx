@@ -15,7 +15,7 @@ import { SceneWithDetails } from "@/app/lib/data/campaigns/fetchAdventureWithSce
 import { CurrencyUnit } from "@/app/lib/utils/currency/convertCurrency";
 import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 import SectionTitle from "@/app/components/typography/SectionTitle";
 
@@ -346,25 +346,23 @@ export default function SceneList({
         </ul>
       )}
 
-      {pendingDelete && (
-        <Modal
-          isOpen={pendingDelete !== null}
-          setIsOpen={(next) => {
-            if (!next) setPendingDelete(null);
-          }}
-          title={t("common.deleteButton.confirmTitle", {
-            name: pendingDelete.title,
-          })}
-          description={t("common.deleteButton.confirmDescription")}
-          size="small"
-        >
-          <ConfirmDeleteForm
-            onCancel={() => setPendingDelete(null)}
-            onConfirm={() => void handleDelete()}
-            isPending={isDeleting}
-          />
-        </Modal>
-      )}
+      {pendingDelete &&
+        (pendingDelete !== null ? (
+          <Dialog
+            title={t("common.deleteButton.confirmTitle", {
+              name: pendingDelete.title,
+            })}
+            description={t("common.deleteButton.confirmDescription")}
+            size="sm"
+            onClose={() => setPendingDelete(null)}
+          >
+            <ConfirmDeleteForm
+              onCancel={() => setPendingDelete(null)}
+              onConfirm={() => void handleDelete()}
+              isPending={isDeleting}
+            />
+          </Dialog>
+        ) : null)}
     </div>
   );
 }

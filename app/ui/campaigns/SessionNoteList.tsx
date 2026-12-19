@@ -13,7 +13,7 @@ import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import richTextFirstLine from "@/app/lib/utils/richText/richTextFirstLine";
 import EmptyState from "@/app/components/feedback/EmptyState";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import Pagination from "@/app/components/navigation/Pagination";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 import SectionTitle from "@/app/components/typography/SectionTitle";
@@ -242,25 +242,23 @@ export default function SessionNoteList({
 
       <Pagination totalPages={pageCount} />
 
-      {pendingDelete && (
-        <Modal
-          isOpen={pendingDelete !== null}
-          setIsOpen={(next) => {
-            if (!next) setPendingDelete(null);
-          }}
-          title={t("common.deleteButton.confirmTitle", {
-            name: pendingDelete.title,
-          })}
-          description={t("common.deleteButton.confirmDescription")}
-          size="small"
-        >
-          <ConfirmDeleteForm
-            onCancel={() => setPendingDelete(null)}
-            onConfirm={() => void handleDelete()}
-            isPending={isDeleting}
-          />
-        </Modal>
-      )}
+      {pendingDelete &&
+        (pendingDelete !== null ? (
+          <Dialog
+            title={t("common.deleteButton.confirmTitle", {
+              name: pendingDelete.title,
+            })}
+            description={t("common.deleteButton.confirmDescription")}
+            size="sm"
+            onClose={() => setPendingDelete(null)}
+          >
+            <ConfirmDeleteForm
+              onCancel={() => setPendingDelete(null)}
+              onConfirm={() => void handleDelete()}
+              isPending={isDeleting}
+            />
+          </Dialog>
+        ) : null)}
     </section>
   );
 }

@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 import { Button } from "@/app/components/buttons/Button";
 
@@ -168,25 +168,23 @@ export default function InlineOrderedList<
         )}
       </ul>
 
-      {pendingDelete && (
-        <Modal
-          isOpen={pendingDelete !== null}
-          setIsOpen={(next) => {
-            if (!next) setPendingDelete(null);
-          }}
-          title={t("common.deleteButton.confirmTitle", {
-            name: pendingDelete.name,
-          })}
-          description={t("common.deleteButton.confirmDescription")}
-          size="small"
-        >
-          <ConfirmDeleteForm
-            onCancel={() => setPendingDelete(null)}
-            onConfirm={() => void handleDelete()}
-            isPending={isDeleting}
-          />
-        </Modal>
-      )}
+      {pendingDelete &&
+        (pendingDelete !== null ? (
+          <Dialog
+            title={t("common.deleteButton.confirmTitle", {
+              name: pendingDelete.name,
+            })}
+            description={t("common.deleteButton.confirmDescription")}
+            size="sm"
+            onClose={() => setPendingDelete(null)}
+          >
+            <ConfirmDeleteForm
+              onCancel={() => setPendingDelete(null)}
+              onConfirm={() => void handleDelete()}
+              isPending={isDeleting}
+            />
+          </Dialog>
+        ) : null)}
     </section>
   );
 }

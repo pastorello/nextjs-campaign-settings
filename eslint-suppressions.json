@@ -100,45 +100,6 @@
       "count": 1
     }
   },
-  "app/features/geography/AssignLocationModal.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/geography/AttachEntityButton.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/geography/PlaceRevealDialog.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/geography/RemoveLandmarkDialog.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/geography/RemovePlaceDialog.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/geography/ZoneEditPanel.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/features/import/ImportSettingForm.tsx": {
     "max-lines": {
       "count": 1

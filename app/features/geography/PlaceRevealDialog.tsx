@@ -1,16 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
-import fetchPlaceReveals from "@/app/lib/data/visibility/fetchPlaceReveals";
-import setPlaceReveal from "@/app/lib/data/visibility/setPlaceReveal";
 import type { PlaceKind } from "@/app/lib/data/visibility/placeTree";
-import type PlaceReveals from "@/app/lib/definitions/interfaces/maps/PlaceReveals";
-import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors";
 import { Dialog } from "@/app/components/overlays/Dialog";
 import { Button } from "@/app/components/buttons/Button";
+import { usePlaceReveals } from "./hooks/usePlaceReveals";
 
 /**
  * Which campaigns see a place (SPEC-022 T6b), opened from the place popover
@@ -33,77 +28,7 @@ export default function PlaceRevealDialog({
   onClose: () => void;
 }) {
   const t = useTranslations("geography.revealDialog");
-  const tRoot = useTranslations();
-  const [reveals, setReveals] = useState<PlaceReveals | null>(null);
-  const [busyId, setBusyId] = useState<number | null>(null);
-  // Bumped after each write, so the effect re-reads the reveals and their
-  // hints without blanking the list first.
-  const [version, setVersion] = useState(0);
-
-  // The shape of `RemoveLandmarkDialog`'s effect: `setState` only inside the
-  // async helper, and a cancelled flag, so that a close mid-fetch never
-  // writes into a closed dialog.
-  useEffect(() => {
-    if (!isOpen) return;
-
-    let cancelled = false;
-    const load = async () => {
-      try {
-        const result = await fetchPlaceReveals({ kind, id: placeId });
-        if (!cancelled) setReveals(result);
-      } catch (error) {
-        if (cancelled) return;
-        console.error("Failed to read a place's reveals:", error);
-        notifyError(t("failed"));
-      }
-    };
-    void load();
-
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `t` intentionally excluded: a parent re-render's new translator must not re-read the reveals.
-  }, [isOpen, kind, placeId, version]);
-
-  const toggle = async (
-    campaignId: number,
-    campaign: string,
-    revealed: boolean
-  ) => {
-    setBusyId(campaignId);
-    // Ticked at once; a refused or failed write is undone by the re-read
-    // in `finally`, which also refreshes the hints.
-    setReveals((current) =>
-      current === null
-        ? current
-        : {
-            campaigns: current.campaigns.map((row) =>
-              row.id === campaignId ? { ...row, revealed } : row
-            ),
-          }
-    );
-    try {
-      const result = await setPlaceReveal({
-        kind,
-        id: placeId,
-        campaignId,
-        revealed,
-      });
-      if (!result.ok) {
-        notifyError(
-          resolveFirstFieldError(result.errors, tRoot) ?? t("failed")
-        );
-        return;
-      }
-      notifySuccess(t(revealed ? "revealed" : "hidden", { campaign }));
-    } catch (error) {
-      console.error("Failed to change a place's reveal:", error);
-      notifyError(t("failed"));
-    } finally {
-      setBusyId(null);
-      setVersion((current) => current + 1);
-    }
-  };
+  const { reveals, busyId, toggle } = usePlaceReveals(kind, placeId, isOpen);
 
   return isOpen ? (
     <Dialog

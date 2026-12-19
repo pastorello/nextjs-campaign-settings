@@ -3,20 +3,19 @@
 import { FormActions } from "@/app/components/forms/FormActions";
 import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
 import { FormEvent, useState } from "react";
-import { Field, Select } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import updateZoneGrid from "@/app/lib/data/maps/updateZoneGrid";
 import zoneGridMeta from "@/app/lib/config/geography/zoneGridMeta";
-import gridScales from "@/app/lib/config/geography/grid-scales";
 import type GridScale from "@/app/lib/definitions/enums/geography/GridScale";
 import ZoneGridMetaField from "@/app/lib/definitions/enums/geography/ZoneGridMetaField";
 import { deriveGridRows } from "@/app/modules/maps/lib/utils/grid";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { Dialog } from "@/app/components/overlays/Dialog";
-import FormLabel from "@/app/features/records/forms/inputs/FormLabel";
 import TextInput from "@/app/features/records/forms/inputs/TextInput";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
+
+import GridScaleSelect, { toInitialScale } from "./GridScaleSelect";
 
 interface MapGridConfigPanelProps {
   placeId: number;
@@ -39,15 +38,6 @@ interface MapGridConfigPanelProps {
   onSaved: (gridColumns: number, gridScale: GridScale) => void;
 }
 
-/** Narrows the stored raw string through the meta's own validator. */
-function toInitialScale(gridScale: string | null): GridScale {
-  const parsed =
-    zoneGridMeta[ZoneGridMetaField.gridScale].validator.safeParse(gridScale);
-  return parsed.success
-    ? parsed.data
-    : zoneGridMeta[ZoneGridMetaField.gridScale].defaultValue;
-}
-
 /**
  * The grid configuration panel behind the map's edit control (SPEC-015 T5,
  * §5 steps 1–4): the width in squares and one of the four scales. A bespoke
@@ -68,37 +58,36 @@ function toInitialScale(gridScale: string | null): GridScale {
  * keyboard-completable for free (§8).
  */
 export default function MapGridConfigPanel({
-  placeId,
   isOpen,
   onClose,
+  ...formProps
+}: MapGridConfigPanelProps) {
+  const t = useTranslations("geography.gridConfig");
+  // The form mounts each time the panel opens, so its fields start from
+  // the stored values every time.
+  return isOpen ? (
+    <Dialog title={t("title")} size="sm" onClose={() => onClose()}>
+      <GridConfigForm {...formProps} onClose={onClose} />
+    </Dialog>
+  ) : null;
+}
+
+function GridConfigForm({
+  placeId,
   gridColumns,
   gridScale,
   imageSize,
   onSaved,
-}: MapGridConfigPanelProps) {
+  onClose,
+}: Omit<MapGridConfigPanelProps, "isOpen">) {
   const t = useTranslations();
   const tPanel = useTranslations("geography.gridConfig");
-
   const [columns, setColumns] = useState(
     gridColumns === null ? "" : String(gridColumns)
   );
   const [scale, setScale] = useState<GridScale>(toInitialScale(gridScale));
   const [errors, setErrors] = useState<FieldErrors>({});
   const [isSaving, setIsSaving] = useState(false);
-
-  // Re-seed the fields from the stored values each time the panel opens —
-  // the "adjusting state during render" pattern `WorldMap` already uses,
-  // for the same reason (a `setState` inside an effect body trips
-  // `react-hooks/set-state-in-effect`).
-  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
-  if (isOpen !== prevIsOpen) {
-    setPrevIsOpen(isOpen);
-    if (isOpen) {
-      setColumns(gridColumns === null ? "" : String(gridColumns));
-      setScale(toInitialScale(gridScale));
-      setErrors({});
-    }
-  }
 
   const columnsNumber = Number(columns);
   const derivedRows =
@@ -115,20 +104,16 @@ export default function MapGridConfigPanel({
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setIsSaving(true);
-
     try {
       const result = await updateZoneGrid({
         id: placeId,
         gridColumns: columnsNumber,
         gridScale: scale,
       });
-
       if (!result.ok) {
         setErrors(result.errors);
         return;
       }
-
-      setErrors({});
       notifySuccess(tPanel("success"));
       onSaved(columnsNumber, scale);
       onClose();
@@ -140,49 +125,32 @@ export default function MapGridConfigPanel({
     }
   }
 
-  return isOpen ? (
-    <Dialog title={tPanel("title")} size="sm" onClose={() => onClose()}>
-      <form
-        onSubmit={(event) => void handleSubmit(event)}
-        className="flex flex-col gap-4"
-      >
-        <FormErrorSummary errors={errors} meta={zoneGridMeta} />
-        <TextInput
-          label={t(zoneGridMeta[ZoneGridMetaField.gridColumns].labelKey ?? "")}
-          value={columns}
-          onChange={(value) => setColumns(String(value))}
-        />
-        <Field className="w-full">
-          <FormLabel
-            label={t(zoneGridMeta[ZoneGridMetaField.gridScale].labelKey ?? "")}
-          />
-          <Select
-            value={scale}
-            onChange={(event) => setScale(toInitialScale(event.target.value))}
-            className="flex h-[32px] w-full items-center rounded-md border bg-surface-raised px-[5px]"
-          >
-            {gridScales.map((option) => (
-              <option key={option.value} value={option.value}>
-                {t(option.labelKey)}
-              </option>
-            ))}
-          </Select>
-        </Field>
-        <p className="text-sm text-ink">
-          <span className="font-bold uppercase">
-            {tPanel("derivedRows.label")}
-          </span>{" "}
-          <span data-testid="derived-rows">
-            {derivedRows === null ? "—" : String(derivedRows)}
-          </span>
-        </p>
-        <FormActions
-          submitLabel={tPanel("save")}
-          cancelLabel={t("common.form.cancel")}
-          onCancel={onClose}
-          isPending={isSaving}
-        />
-      </form>
-    </Dialog>
-  ) : null;
+  return (
+    <form
+      onSubmit={(event) => void handleSubmit(event)}
+      className="flex flex-col gap-4"
+    >
+      <FormErrorSummary errors={errors} meta={zoneGridMeta} />
+      <TextInput
+        label={t(zoneGridMeta[ZoneGridMetaField.gridColumns].labelKey)}
+        value={columns}
+        onChange={(value) => setColumns(String(value))}
+      />
+      <GridScaleSelect value={scale} onChange={setScale} />
+      <p className="text-sm text-ink">
+        <span className="font-bold uppercase">
+          {tPanel("derivedRows.label")}
+        </span>{" "}
+        <span data-testid="derived-rows">
+          {derivedRows === null ? "—" : String(derivedRows)}
+        </span>
+      </p>
+      <FormActions
+        submitLabel={tPanel("save")}
+        cancelLabel={t("common.form.cancel")}
+        onCancel={onClose}
+        isPending={isSaving}
+      />
+    </form>
+  );
 }

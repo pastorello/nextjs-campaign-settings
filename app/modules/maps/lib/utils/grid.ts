@@ -79,3 +79,34 @@ export function measureDistanceInMeters(
   const pixels = Math.hypot(b[0] - a[0], b[1] - a[1]);
   return (pixels / squareSize) * metersPerSquare(scale);
 }
+
+/**
+ * The grid's lines in layer coordinates (`[y, x]`, CRS.Simple). Verticals
+ * land exactly on both image edges; horizontals stop at the last whole
+ * multiple inside the image — the bottom edge is the image's own boundary,
+ * and a rounded derived height (SPEC-015 §5) is a legend figure, not
+ * geometry.
+ */
+export function gridLines(
+  columns: number,
+  squareSize: number,
+  image: { width: number; height: number }
+): [number, number][][] {
+  const lines: [number, number][][] = [];
+  for (let k = 0; k <= columns; k++) {
+    const x = k * squareSize;
+    lines.push([
+      [0, x],
+      [image.height, x],
+    ]);
+  }
+  const horizontalCount = Math.floor(image.height / squareSize + 1e-9);
+  for (let k = 0; k <= horizontalCount; k++) {
+    const y = k * squareSize;
+    lines.push([
+      [y, 0],
+      [y, image.width],
+    ]);
+  }
+  return lines;
+}

@@ -4,25 +4,50 @@ import { FormActions } from "@/app/components/forms/FormActions";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import updateZoneMap from "@/app/lib/data/maps/updateZoneMap";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { Dialog } from "@/app/components/overlays/Dialog";
 import FileDropZone from "@/app/components/forms/FileDropZone";
 import { Button } from "@/app/components/buttons/Button";
+import { uploadPlaceMap } from "./uploadPlaceMap";
 
 interface MapUploadControlProps {
   placeId: number;
   /** Whether the place currently being viewed already has a map. */
   hasMap: boolean;
-  /**
-   * Externally controlled (usability fix, 2026-08-17): this used to render
-   * as an always-open inline form in its own map corner; the trigger now
-   * lives in `MapOptionsButton`'s menu, and this component renders the
-   * form inside a `Modal` that opens on demand instead.
-   */
+  /** Opened from `MapOptionsButton`'s menu. */
   isOpen: boolean;
   onClose: () => void;
   onMapChanged: (mapImage: string) => void;
+}
+
+/** Replacing a map moves every child relative to the terrain: ask first. */
+function ConfirmReplaceDialog({
+  isPending,
+  onCancel,
+  onConfirm,
+}: {
+  isPending: boolean;
+  onCancel: () => void;
+  onConfirm: () => void;
+}) {
+  const t = useTranslations("geography.mapUpload");
+  return (
+    <Dialog
+      title={t("confirmReplaceTitle")}
+      description={t("confirmReplaceDescription")}
+      size="sm"
+      onClose={onCancel}
+    >
+      <FormActions
+        submitLabel={t("confirmReplaceConfirm")}
+        cancelLabel={t("confirmReplaceCancel")}
+        onCancel={onCancel}
+        onSubmit={onConfirm}
+        isPending={isPending}
+        isDestructive
+      />
+    </Dialog>
+  );
 }
 
 /**
@@ -57,30 +82,14 @@ export default function MapUploadControl({
   const submit = async () => {
     if (!file) return;
     setIsSubmitting(true);
-
     try {
-      const uploadBody = new FormData();
-      uploadBody.set("file", file);
-      const uploadResponse = await fetch("/api/maps/upload", {
-        method: "POST",
-        body: uploadBody,
-      });
-      if (!uploadResponse.ok) {
-        notifyError(t("errors.uploadFailed"));
-        return;
-      }
-      const { id: mapImage } = (await uploadResponse.json()) as {
-        id: string;
-      };
-
-      const result = await updateZoneMap({ id: placeId, mapImage });
+      const result = await uploadPlaceMap(placeId, file);
       if (!result.ok) {
-        notifyError(t("errors.saveFailed"));
+        notifyError(t(`errors.${result.error}`));
         return;
       }
-
       notifySuccess(t("success"));
-      onMapChanged(mapImage);
+      onMapChanged(result.mapImage);
       reset();
     } catch (error) {
       console.error("Failed to upload the place's map:", error);
@@ -128,24 +137,14 @@ export default function MapUploadControl({
       )}
 
       {isConfirmOpen && (
-        <Dialog
-          title={t("confirmReplaceTitle")}
-          description={t("confirmReplaceDescription")}
-          size="sm"
-          onClose={() => setIsConfirmOpen(false)}
-        >
-          <FormActions
-            submitLabel={t("confirmReplaceConfirm")}
-            cancelLabel={t("confirmReplaceCancel")}
-            onCancel={() => setIsConfirmOpen(false)}
-            onSubmit={() => {
-              setIsConfirmOpen(false);
-              void submit();
-            }}
-            isPending={isSubmitting}
-            isDestructive
-          />
-        </Dialog>
+        <ConfirmReplaceDialog
+          isPending={isSubmitting}
+          onCancel={() => setIsConfirmOpen(false)}
+          onConfirm={() => {
+            setIsConfirmOpen(false);
+            void submit();
+          }}
+        />
       )}
     </>
   );

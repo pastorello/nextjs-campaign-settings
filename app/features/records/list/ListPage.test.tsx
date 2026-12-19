@@ -14,10 +14,10 @@ vi.mock("next-intl/server", () => ({
 
 // This suite is about ListPage's own layout — the count and its role=status
 // wrapper — so the child controls (each with their own suite) are stubbed.
-vi.mock("../search", () => ({
+vi.mock("@/app/features/records/filters/search", () => ({
   default: () => <div data-testid="search" />,
 }));
-vi.mock("../buttons/ResetSearchButton", () => ({
+vi.mock("@/app/features/records/filters/ResetSearchButton", () => ({
   ResetButton: () => <button>reset</button>,
 }));
 vi.mock("@/app/components/navigation/Pagination", () => ({

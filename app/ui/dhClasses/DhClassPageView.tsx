@@ -10,7 +10,7 @@ import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link } from "@/i18n/navigation";
 import { displayFont } from "@/app/ui/fonts";
 import PageHeader from "@/app/components/typography/PageHeader";
-import AlsoKnownAs from "../components/AlsoKnownAs";
+import AlsoKnownAs from "@/app/features/records/list/AlsoKnownAs";
 import { splitSearchAliases } from "@/app/lib/utils/validators/searchAliasesValidator";
 import DetailLayout from "@/app/components/layout/DetailLayout";
 import DataCard from "@/app/components/cards/DataCard";

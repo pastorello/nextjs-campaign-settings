@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 
 import PageType from "@/app/lib/definitions/types/PageType";
-import LibraryRow from "../components/LibraryRow";
+import LibraryRow from "@/app/features/records/list/LibraryRow";
 
 import { Link } from "@/i18n/navigation";
 import { dashboardPath } from "@/i18n/dashboardPath";

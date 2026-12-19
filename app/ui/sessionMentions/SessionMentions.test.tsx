@@ -12,7 +12,7 @@ vi.mock("@/i18n/navigation", () => ({
   ),
 }));
 
-import LibraryRow from "../components/LibraryRow";
+import LibraryRow from "@/app/features/records/list/LibraryRow";
 import SessionMentions from "./SessionMentions";
 import SessionMentionsProvider from "./SessionMentionsProvider";
 

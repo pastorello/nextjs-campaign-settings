@@ -7,7 +7,7 @@ import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import DhAncestryMetaField from "@/app/lib/definitions/enums/daggerheart/DhAncestryMetaField";
 import DhAncestry from "@/app/lib/definitions/interfaces/daggerheart/DhAncestry";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
-import LibraryRow from "../components/LibraryRow";
+import LibraryRow from "@/app/features/records/list/LibraryRow";
 import CardListViewSwitch, {
   cardListView,
   VIEW_PARAM,

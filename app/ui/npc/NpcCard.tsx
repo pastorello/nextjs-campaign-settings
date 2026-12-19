@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
-import LibraryRow from "../components/LibraryRow";
+import LibraryRow from "@/app/features/records/list/LibraryRow";
 import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
 import AssignLocationButton from "../buttons/AssignLocationButton";
 import PlaceMapLink from "@/app/ui/geography/PlaceMapLink";

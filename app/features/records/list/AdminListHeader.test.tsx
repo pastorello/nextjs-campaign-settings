@@ -7,12 +7,12 @@ vi.mock("@/app/ui/dashboard/EditToggle", () => ({ default: () => null }));
 
 // This suite is about AdminListHeader's own layout and props wiring — the
 // child controls each have their own suite — so they are stubbed.
-vi.mock("../search", () => ({
+vi.mock("@/app/features/records/filters/search", () => ({
   default: ({ placeholder }: { placeholder: string }) => (
     <div data-testid="search">{placeholder}</div>
   ),
 }));
-vi.mock("../buttons/ResetSearchButton", () => ({
+vi.mock("@/app/features/records/filters/ResetSearchButton", () => ({
   ResetButton: () => <button>reset</button>,
 }));
 

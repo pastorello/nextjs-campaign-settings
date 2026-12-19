@@ -28,27 +28,27 @@ import fetchDerivedAncestry from "@/app/lib/data/maps/fetchDerivedAncestry";
 import { toDerivedPlacements } from "@/app/modules/maps/lib/utils/deriveEntityAncestry";
 import type { LinkableEntityType } from "@/app/modules/maps/types/poi";
 
-import DeityLibrary from "../deities/DeityLibrary";
-import MagicItemLibrary from "../magicitems/MagicItemLibrary";
-import NpcLibrary from "../npc/NpcLibrary";
-import SpellLibrary from "../spells/SpellLibrary";
-import FactionLibrary from "../factions/FactionLibrary";
-import TreasureLibrary from "../treasures/TreasureLibrary";
-import DhDomainLibrary from "../dhDomains/DhDomainLibrary";
-import DhDomainCardLibrary from "../dhDomainCards/DhDomainCardLibrary";
-import DhClassLibrary from "../dhClasses/DhClassLibrary";
-import DhAncestryLibrary from "../dhAncestries/DhAncestryLibrary";
-import DhCommunityLibrary from "../dhCommunities/DhCommunityLibrary";
-import DhAdversaryLibrary from "../dhAdversaries/DhAdversaryLibrary";
-import DhEnvironmentLibrary from "../dhEnvironments/DhEnvironmentLibrary";
-import DhWeaponLibrary from "../dhWeapons/DhWeaponLibrary";
-import DhArmorLibrary from "../dhArmor/DhArmorLibrary";
-import DhLootLibrary from "../dhLoot/DhLootLibrary";
-import ResolvedRecordLinks from "../richText/ResolvedRecordLinks";
+import DeityLibrary from "@/app/ui/deities/DeityLibrary";
+import MagicItemLibrary from "@/app/ui/magicitems/MagicItemLibrary";
+import NpcLibrary from "@/app/ui/npc/NpcLibrary";
+import SpellLibrary from "@/app/ui/spells/SpellLibrary";
+import FactionLibrary from "@/app/ui/factions/FactionLibrary";
+import TreasureLibrary from "@/app/ui/treasures/TreasureLibrary";
+import DhDomainLibrary from "@/app/ui/dhDomains/DhDomainLibrary";
+import DhDomainCardLibrary from "@/app/ui/dhDomainCards/DhDomainCardLibrary";
+import DhClassLibrary from "@/app/ui/dhClasses/DhClassLibrary";
+import DhAncestryLibrary from "@/app/ui/dhAncestries/DhAncestryLibrary";
+import DhCommunityLibrary from "@/app/ui/dhCommunities/DhCommunityLibrary";
+import DhAdversaryLibrary from "@/app/ui/dhAdversaries/DhAdversaryLibrary";
+import DhEnvironmentLibrary from "@/app/ui/dhEnvironments/DhEnvironmentLibrary";
+import DhWeaponLibrary from "@/app/ui/dhWeapons/DhWeaponLibrary";
+import DhArmorLibrary from "@/app/ui/dhArmor/DhArmorLibrary";
+import DhLootLibrary from "@/app/ui/dhLoot/DhLootLibrary";
+import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
 import richTextValuesOf from "@/app/lib/utils/richText/richTextValuesOf";
-import ResolvedSessionMentions from "../sessionMentions/ResolvedSessionMentions";
+import ResolvedSessionMentions from "@/app/ui/sessionMentions/ResolvedSessionMentions";
 import type RecordLinkDomain from "@/app/lib/definitions/types/RecordLinkDomain";
-import ResolvedPins from "../pins/ResolvedPins";
+import ResolvedPins from "@/app/ui/pins/ResolvedPins";
 
 /**
  * Where each record sits in the world tree (SPEC-004 T5a), resolved here

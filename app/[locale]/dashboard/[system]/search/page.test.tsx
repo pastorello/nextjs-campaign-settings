@@ -5,7 +5,7 @@ vi.mock("next-intl/server", () => ({
   getTranslations: () => Promise.resolve((key: string) => key),
 }));
 
-vi.mock("@/app/ui/search", () => ({
+vi.mock("@/app/features/records/filters/search", () => ({
   default: ({ placeholder }: { placeholder: string }) => (
     <input aria-label="search-input" placeholder={placeholder} />
   ),

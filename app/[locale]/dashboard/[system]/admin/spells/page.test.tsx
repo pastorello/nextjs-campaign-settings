@@ -26,15 +26,15 @@ vi.mock("@/app/components/navigation/Pagination", () => ({
     <div data-testid="pagination">{totalPages}</div>
   ),
 }));
-vi.mock("@/app/ui/search", () => ({
+vi.mock("@/app/features/records/filters/search", () => ({
   default: ({ placeholder }: { placeholder: string }) => (
     <input data-testid="search" placeholder={placeholder} />
   ),
 }));
-vi.mock("@/app/ui/buttons/ResetSearchButton", () => ({
+vi.mock("@/app/features/records/filters/ResetSearchButton", () => ({
   ResetButton: () => <button>reset</button>,
 }));
-vi.mock("@/app/ui/components/EntityList", () => ({
+vi.mock("@/app/features/records/list/EntityList", () => ({
   default: ({ pageType }: { pageType: PageType }) => (
     <div data-testid="entity-list">{pageType}</div>
   ),

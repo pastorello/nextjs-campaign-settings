@@ -3,10 +3,10 @@ import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 
 import SearchParams from "@/app/lib/definitions/interfaces/pages/SearchParams";
-import { LibrarySkeleton } from "@/app/ui/skeletons";
-import { ListPage } from "@/app/ui/containers/ListPage";
+import { LibrarySkeleton } from "@/app/features/records/list/skeletons";
+import { ListPage } from "@/app/features/records/list/ListPage";
 import { getDhDomainsCount } from "@/app/lib/data/dhDomains/getDhDomainsCount";
-import EntityLibrary from "@/app/ui/components/EntityLibrary";
+import EntityLibrary from "@/app/features/records/list/EntityLibrary";
 import PageType from "@/app/lib/definitions/types/PageType";
 
 export async function generateMetadata(): Promise<Metadata> {

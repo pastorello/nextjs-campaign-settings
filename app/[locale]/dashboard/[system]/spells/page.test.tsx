@@ -18,7 +18,7 @@ vi.mock("@/app/lib/data/spells/getSpellsCount", () => ({
   getSpellsCount: (...args: unknown[]) => getSpellsCount(...args),
 }));
 
-vi.mock("@/app/ui/containers/ListPage", () => ({
+vi.mock("@/app/features/records/list/ListPage", () => ({
   ListPage: ({
     title,
     itemCount,
@@ -38,7 +38,7 @@ vi.mock("@/app/ui/containers/ListPage", () => ({
   ),
 }));
 
-vi.mock("@/app/ui/components/EntityLibrary", () => ({
+vi.mock("@/app/features/records/list/EntityLibrary", () => ({
   default: ({ pageType }: { pageType: PageType }) => (
     <div data-testid="entity-library">{pageType}</div>
   ),

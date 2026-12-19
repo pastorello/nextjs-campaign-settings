@@ -3,12 +3,12 @@ import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import Pagination from "@/app/components/navigation/Pagination";
-import { TableSkeleton } from "@/app/ui/skeletons";
-import EntityList from "@/app/ui/components/EntityList";
+import { TableSkeleton } from "@/app/features/records/list/skeletons";
+import EntityList from "@/app/features/records/list/EntityList";
 import DhAncestryForm from "@/app/ui/dhAncestries/DhAncestryForm";
 import type DhAncestry from "@/app/lib/definitions/interfaces/daggerheart/DhAncestry";
 import PageType from "@/app/lib/definitions/types/PageType";
-import AdminListHeader from "@/app/ui/containers/AdminListHeader";
+import AdminListHeader from "@/app/features/records/list/AdminListHeader";
 import { getDhAncestriesCount } from "@/app/lib/data/dhAncestries/getDhAncestriesCount";
 import PageHeader from "@/app/components/typography/PageHeader";
 

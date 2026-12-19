@@ -1,4 +1,4 @@
-import DashboardSkeleton from "@/app/ui/skeletons";
+import DashboardSkeleton from "@/app/features/records/list/skeletons";
 
 export default function Loading() {
   return <DashboardSkeleton />;

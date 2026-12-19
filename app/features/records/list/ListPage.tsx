@@ -1,12 +1,12 @@
 import { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import SearchParams from "@/app/lib/definitions/interfaces/pages/SearchParams";
-import { ResetButton } from "../buttons/ResetSearchButton";
+import { ResetButton } from "@/app/features/records/filters/ResetSearchButton";
 import Pagination from "@/app/components/navigation/Pagination";
-import Search from "../search";
+import Search from "@/app/features/records/filters/search";
 import { ItemCount } from "@/app/lib/data/getItemsCount";
 import PageHeader from "@/app/components/typography/PageHeader";
-import EditToggle from "../dashboard/EditToggle";
+import EditToggle from "@/app/ui/dashboard/EditToggle";
 import EmptyState from "@/app/components/feedback/EmptyState";
 import { ButtonLink } from "@/app/components/buttons/ButtonLink";
 

@@ -8,7 +8,7 @@ import DhDomain from "@/app/lib/definitions/interfaces/daggerheart/DhDomain";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import { displayFont } from "@/app/ui/fonts";
 import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
-import AlsoKnownAs from "../components/AlsoKnownAs";
+import AlsoKnownAs from "@/app/features/records/list/AlsoKnownAs";
 import Ornament from "@/app/components/typography/Ornament";
 
 /**

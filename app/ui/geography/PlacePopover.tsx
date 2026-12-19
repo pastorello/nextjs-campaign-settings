@@ -25,7 +25,7 @@ import renderRichText from "@/app/lib/utils/data/renderRichText";
 import { recordImageByIdUrl } from "@/app/lib/utils/images/recordImageUrls";
 import ClientResolvedRecordLinks from "@/app/ui/richText/ClientResolvedRecordLinks";
 import Ornament from "@/app/components/typography/Ornament";
-import AlsoKnownAs from "@/app/ui/components/AlsoKnownAs";
+import AlsoKnownAs from "@/app/features/records/list/AlsoKnownAs";
 
 /**
  * What the popover is anchored to (T7) — a navigable zone (marker or drawn

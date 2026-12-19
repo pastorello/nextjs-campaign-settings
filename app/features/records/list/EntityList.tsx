@@ -19,12 +19,12 @@ import fetchDerivedAncestry from "@/app/lib/data/maps/fetchDerivedAncestry";
 import { toDerivedPlacements } from "@/app/modules/maps/lib/utils/deriveEntityAncestry";
 import type DerivedPlacement from "@/app/lib/definitions/interfaces/maps/DerivedPlacement";
 
-import SortableHeader from "../buttons/SortableHeader";
-import { ResetButton } from "../buttons/ResetSearchButton";
+import SortableHeader from "./SortableHeader";
+import { ResetButton } from "@/app/features/records/filters/ResetSearchButton";
 import EmptyState from "@/app/components/feedback/EmptyState";
 import RowActionsMenu from "./RowActionsMenu";
-import LocationFilterControl from "./LocationFilterControl";
-import ResolvedRecordLinks from "../richText/ResolvedRecordLinks";
+import LocationFilterControl from "@/app/ui/components/LocationFilterControl";
+import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
 import RecordThumbnail from "@/app/components/images/RecordThumbnail";
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
 import richTextValuesOf from "@/app/lib/utils/richText/richTextValuesOf";

@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/components/navigation/Pagination";
 import { TableSkeleton } from "@/app/features/records/list/skeletons";
 import EntityList from "@/app/features/records/list/EntityList";
-import FactionForm from "@/app/ui/factions/FactionForm";
+import FactionForm from "@/app/features/factions/FactionForm";
 import type Faction from "@/app/lib/definitions/interfaces/faction/Faction";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/features/records/list/AdminListHeader";

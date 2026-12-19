@@ -13,7 +13,7 @@ vi.mock("@/app/lib/data/maps/fetchRootPlace", () => ({
   default: () => fetchRootPlace(),
 }));
 
-vi.mock("@/app/ui/geography/CreateWorldForm", () => ({
+vi.mock("@/app/features/geography/CreateWorldForm", () => ({
   default: () => <div data-testid="create-world-form" />,
 }));
 

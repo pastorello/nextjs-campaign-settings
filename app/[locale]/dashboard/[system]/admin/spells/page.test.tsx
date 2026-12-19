@@ -40,7 +40,7 @@ vi.mock("@/app/features/records/list/EntityList", () => ({
   ),
 }));
 // The edit form reaches Server Actions and auth; its own suite covers it.
-vi.mock("@/app/ui/spells/SpellForm", () => ({ default: () => null }));
+vi.mock("@/app/features/spells/SpellForm", () => ({ default: () => null }));
 
 import Page, { generateMetadata } from "./page";
 

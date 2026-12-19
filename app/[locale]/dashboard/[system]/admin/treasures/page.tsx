@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/components/navigation/Pagination";
 import { TableSkeleton } from "@/app/features/records/list/skeletons";
 import EntityList from "@/app/features/records/list/EntityList";
-import TreasureForm from "@/app/ui/treasures/TreasureForm";
+import TreasureForm from "@/app/features/treasures/TreasureForm";
 import type Treasure from "@/app/lib/definitions/interfaces/treasure/Treasure";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/features/records/list/AdminListHeader";

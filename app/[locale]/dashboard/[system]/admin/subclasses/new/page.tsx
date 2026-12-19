@@ -1,6 +1,6 @@
 import fetchFieldOptions from "@/app/lib/data/options/fetchFieldOptions";
 import { NewRecordPage } from "@/app/features/records/NewRecordPage";
-import DhSubclassForm from "@/app/ui/dhSubclasses/DhSubclassForm";
+import DhSubclassForm from "@/app/features/daggerheart/subclasses/DhSubclassForm";
 
 // Server component so the class select is populated on first paint, as the
 // new-NPC page does for its faction (SPEC-006 §7, decision 10).

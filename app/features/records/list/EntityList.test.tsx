@@ -97,7 +97,7 @@ vi.mock("@/app/features/records/EditRecordDialog", () => ({
     </>
   ),
 }));
-vi.mock("@/app/ui/components/LocationFilterControl", () => ({
+vi.mock("@/app/features/geography/LocationFilterControl", () => ({
   default: () => <div data-testid="location-filter-control" />,
 }));
 

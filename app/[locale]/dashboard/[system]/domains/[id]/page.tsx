@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
 import fetchDhDomainWithCards from "@/app/lib/data/dhDomains/fetchDhDomainWithCards";
-import DhDomainHeader from "@/app/ui/dhDomains/DhDomainHeader";
-import DhDomainCardsByLevel from "@/app/ui/dhDomainCards/DhDomainCardsByLevel";
+import DhDomainHeader from "@/app/features/daggerheart/domains/DhDomainHeader";
+import DhDomainCardsByLevel from "@/app/features/daggerheart/domain-cards/DhDomainCardsByLevel";
 import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
 import ResolvedSessionMentions from "@/app/ui/sessionMentions/ResolvedSessionMentions";
 import SessionMentions from "@/app/ui/sessionMentions/SessionMentions";

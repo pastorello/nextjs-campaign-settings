@@ -1,5 +1,5 @@
 import { NewRecordPage } from "@/app/features/records/NewRecordPage";
-import SpellForm from "@/app/ui/spells/SpellForm";
+import SpellForm from "@/app/features/spells/SpellForm";
 
 export default function Page() {
   return (

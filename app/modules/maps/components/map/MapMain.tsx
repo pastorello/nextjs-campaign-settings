@@ -276,7 +276,7 @@ export function MapMain() {
         onClose={closeContextMenu}
         onAddMarker={handleAddMarker}
         // Measurement is a domain feature now (SPEC-015 T7,
-        // app/ui/geography/MapMeasureTool.tsx): it needs the map's grid,
+        // app/features/geography/MapMeasureTool.tsx): it needs the map's grid,
         // which this vendored composition has no notion of — so its
         // context-menu entry is a no-op here.
         onStartMeasurement={() => {}}

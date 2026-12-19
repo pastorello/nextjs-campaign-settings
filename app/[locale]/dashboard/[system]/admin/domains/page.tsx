@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import Pagination from "@/app/components/navigation/Pagination";
 import { TableSkeleton } from "@/app/features/records/list/skeletons";
 import EntityList from "@/app/features/records/list/EntityList";
-import DhDomainForm from "@/app/ui/dhDomains/DhDomainForm";
+import DhDomainForm from "@/app/features/daggerheart/domains/DhDomainForm";
 import type DhDomain from "@/app/lib/definitions/interfaces/daggerheart/DhDomain";
 import PageType from "@/app/lib/definitions/types/PageType";
 import AdminListHeader from "@/app/features/records/list/AdminListHeader";

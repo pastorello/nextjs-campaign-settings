@@ -1,6 +1,6 @@
 import fetchFieldOptions from "@/app/lib/data/options/fetchFieldOptions";
 import { NewRecordPage } from "@/app/features/records/NewRecordPage";
-import DhEnvironmentForm from "@/app/ui/dhEnvironments/DhEnvironmentForm";
+import DhEnvironmentForm from "@/app/features/daggerheart/environments/DhEnvironmentForm";
 
 // Server component so the adversary and place selects are populated on
 // first paint, as the new-community page does (SPEC-006 §7, decision 10).

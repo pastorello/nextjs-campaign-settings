@@ -1,5 +1,5 @@
 import { NewRecordPage } from "@/app/features/records/NewRecordPage";
-import DhLootForm from "@/app/ui/dhLoot/DhLootForm";
+import DhLootForm from "@/app/features/daggerheart/loot/DhLootForm";
 
 export default function Page() {
   return (

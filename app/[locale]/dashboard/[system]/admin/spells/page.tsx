@@ -7,7 +7,7 @@ import { TableSkeleton } from "@/app/features/records/list/skeletons";
 import AdminListHeader from "@/app/features/records/list/AdminListHeader";
 import { getSpellsCount } from "@/app/lib/data/spells/getSpellsCount";
 import EntityList from "@/app/features/records/list/EntityList";
-import SpellForm from "@/app/ui/spells/SpellForm";
+import SpellForm from "@/app/features/spells/SpellForm";
 import type Spell from "@/app/lib/definitions/interfaces/spells/Spell";
 import PageType from "@/app/lib/definitions/types/PageType";
 import PageHeader from "@/app/components/typography/PageHeader";

@@ -5,18 +5,15 @@ import DhClassMetaField from "@/app/lib/definitions/enums/daggerheart/DhClassMet
 import type GameSystem from "@/app/lib/definitions/GameSystem";
 import DhClassPage from "@/app/lib/definitions/interfaces/daggerheart/DhClassPage";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
-import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
-import { dashboardPath } from "@/i18n/dashboardPath";
-import { Link } from "@/i18n/navigation";
 import { displayFont } from "@/app/styles/fonts";
 import PageHeader from "@/app/components/typography/PageHeader";
 import AlsoKnownAs from "@/app/features/records/list/AlsoKnownAs";
 import { splitSearchAliases } from "@/app/lib/utils/validators/searchAliasesValidator";
 import DetailLayout from "@/app/components/layout/DetailLayout";
-import DataCard from "@/app/components/cards/DataCard";
 import OnThisPage from "@/app/components/navigation/OnThisPage";
 import DhDomainCardsByLevel from "@/app/features/daggerheart/domain-cards/DhDomainCardsByLevel";
 import DhSubclassOnClassPage from "./DhSubclassOnClassPage";
+import DhClassDataCard from "./DhClassDataCard";
 import SessionMentions from "@/app/features/sessionMentions/SessionMentions";
 
 /** A titled section of the class page, named by its `h2`. */
@@ -40,6 +37,24 @@ function Section({
       </h2>
       {children}
     </section>
+  );
+}
+
+/** The class's Hope feature, at its fixed cost (SPEC-021 §5.4). */
+function HopeFeature({ dhClass }: { dhClass: DhClassPage["dhClass"] }) {
+  const t = useTranslations();
+  return (
+    <div>
+      <h3 className="font-semibold">{dhClass.hopeFeatureName}</h3>
+      <p className="text-sm text-ink-muted">
+        {t("dhClasses.hopeFeature.cost")}
+      </p>
+      <div className="text-sm">
+        {pageMetaFields[DhClassMetaField.hopeFeatureText].getDatum(
+          dhClass.hopeFeatureText
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -74,54 +89,7 @@ export default function DhClassPageView({
 
   const aside = (
     <>
-      <DataCard
-        title={t("dhClasses.classPage.dataCard")}
-        entries={[
-          {
-            label: t("dhClasses.fields.startingEvasion.label"),
-            value: dhClass.startingEvasion,
-            isFigure: true,
-          },
-          {
-            label: t("dhClasses.fields.startingHp.label"),
-            value: dhClass.startingHp,
-            isFigure: true,
-          },
-          {
-            label: t("dhClasses.classPage.domains"),
-            value: (
-              <ul className="flex flex-wrap gap-2">
-                {domains.map((domain) => (
-                  <li key={domain.id}>
-                    <Link
-                      href={dashboardPath(system, `/domains/${domain.id}`)}
-                      className="inline-flex min-h-9 items-center rounded-full border border-rule bg-surface px-3 text-accent hover:underline"
-                    >
-                      {domain.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ),
-          },
-          {
-            label: t("daggerheart.fields.origin.label"),
-            value: resolveFieldValue(
-              pageMetaFields[DhClassMetaField.origin],
-              dhClass.origin,
-              t
-            ),
-          },
-          {
-            label: t("dhClasses.fields.classItems.label"),
-            value:
-              dhClass.classItems &&
-              pageMetaFields[DhClassMetaField.classItems].getDatum(
-                dhClass.classItems
-              ),
-          },
-        ]}
-      />
+      <DhClassDataCard dhClass={dhClass} domains={domains} system={system} />
       <OnThisPage title={t("common.detail.onThisPage")} sections={sections} />
     </>
   );
@@ -161,17 +129,7 @@ export default function DhClassPageView({
         </Section>
 
         <Section id="hope-feature" title={t("dhClasses.hopeFeature.legend")}>
-          <div>
-            <h3 className="font-semibold">{dhClass.hopeFeatureName}</h3>
-            <p className="text-sm text-ink-muted">
-              {t("dhClasses.hopeFeature.cost")}
-            </p>
-            <div className="text-sm">
-              {pageMetaFields[DhClassMetaField.hopeFeatureText].getDatum(
-                dhClass.hopeFeatureText
-              )}
-            </div>
-          </div>
+          <HopeFeature dhClass={dhClass} />
         </Section>
 
         <Section id="subclasses" title={t("dhSubclasses.page.title")}>

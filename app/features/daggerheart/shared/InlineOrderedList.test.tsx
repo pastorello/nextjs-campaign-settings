@@ -104,9 +104,8 @@ describe("InlineOrderedList (SPEC-028 §9 decision 6)", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "up Second" }));
 
-    await waitFor(() =>
-      expect(notify.error).toHaveBeenCalledWith("common.reorder.failed")
-    );
+    // `useReorder` reads the `common.reorder` namespace; the mock drops it.
+    await waitFor(() => expect(notify.error).toHaveBeenCalledWith("failed"));
     expect(refresh).not.toHaveBeenCalled();
   });
 

@@ -114,9 +114,8 @@ describe("DhClassFeatureList (SPEC-021 T4)", () => {
       })
     );
 
-    await waitFor(() =>
-      expect(notifyError).toHaveBeenCalledWith("common.reorder.failed")
-    );
+    // `useReorder` reads the `common.reorder` namespace; the mock drops it.
+    await waitFor(() => expect(notifyError).toHaveBeenCalledWith("failed"));
     expect(refresh).not.toHaveBeenCalled();
   });
 

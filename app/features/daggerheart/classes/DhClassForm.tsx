@@ -1,52 +1,25 @@
 "use client";
 
-import { useState } from "react";
 import { Fieldset } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 
 import EntityForm from "@/app/features/records/forms/EntityForm";
 import FormSection from "@/app/components/forms/FormSection";
-import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
-import TextInput from "@/app/features/records/forms/inputs/TextInput";
-import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
-import createDhClass from "@/app/lib/data/dhClasses/createDhClass";
 import updateDhClass from "@/app/lib/data/dhClasses/updateDhClass";
 import DhClass from "@/app/lib/definitions/interfaces/daggerheart/DhClass";
 import DhClassMetaField from "@/app/lib/definitions/enums/daggerheart/DhClassMetaField";
-import DhFeatureMetaField from "@/app/lib/definitions/enums/daggerheart/DhFeatureMetaField";
-import dhClassFeatureMeta from "@/app/lib/config/daggerheart/dhClassFeatureMeta";
 import PageType from "@/app/lib/definitions/types/PageType";
 import OptionBundle from "@/app/lib/definitions/types/OptionBundle";
-import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
-import MutationResult from "@/app/lib/definitions/types/MutationResult";
 
 import DhClassFeatureList from "./DhClassFeatureList";
+import DhClassFirstFeatureFields from "./DhClassFirstFeatureFields";
+import useDhClassCreate from "./hooks/useDhClassCreate";
 
 interface DhClassFormProps {
   formData?: DhClass;
   optionBundle?: OptionBundle | undefined;
   onCancel?: (() => void) | undefined;
   onSaveFinished?: ((page: DhClass) => void) | undefined;
-}
-
-/** The first feature's inputs, keyed as `createDhClass` reports them. */
-const firstFeatureMeta = {
-  firstFeatureName: dhClassFeatureMeta[DhFeatureMetaField.name],
-  firstFeatureText: dhClassFeatureMeta[DhFeatureMetaField.text],
-};
-
-/**
- * Splits a create's refusal: the first feature's errors belong to its own
- * block, whose labels `EntityForm`'s summary cannot resolve.
- */
-function splitFirstFeatureErrors(errors: FieldErrors) {
-  const feature: FieldErrors = {};
-  const rest: FieldErrors = {};
-  for (const [key, messages] of Object.entries(errors)) {
-    if (key in firstFeatureMeta) feature[key] = messages;
-    else rest[key] = messages;
-  }
-  return { feature, rest };
 }
 
 /**
@@ -65,21 +38,8 @@ export default function DhClassForm({
   const t = useTranslations();
   const isEditMode = formData !== undefined;
 
-  const [firstFeatureName, setFirstFeatureName] = useState("");
-  const [firstFeatureText, setFirstFeatureText] = useState("");
-  const [firstFeatureErrors, setFirstFeatureErrors] = useState<FieldErrors>({});
-
-  const create = async (page: DhClass): Promise<MutationResult> => {
-    const result = await createDhClass({
-      ...page,
-      firstFeatureName,
-      firstFeatureText,
-    });
-    if (result.ok) return result;
-    const { feature, rest } = splitFirstFeatureErrors(result.errors);
-    setFirstFeatureErrors(feature);
-    return { ok: false, errors: rest };
-  };
+  const { firstFeature, setFirstFeature, firstFeatureErrors, create } =
+    useDhClassCreate();
 
   return (
     <>
@@ -121,25 +81,11 @@ export default function DhClassForm({
               <div>{field(DhClassMetaField.hopeFeatureText)}</div>
             </FormSection>
             {!isEditMode && (
-              <FormSection
-                title={t("dhClasses.firstFeature.legend")}
-                description={t("dhClasses.firstFeature.hint")}
-              >
-                <FormErrorSummary
-                  errors={firstFeatureErrors}
-                  meta={firstFeatureMeta}
-                />
-                <TextInput
-                  label={t(firstFeatureMeta.firstFeatureName.labelKey)}
-                  value={firstFeatureName}
-                  onChange={(value) => setFirstFeatureName(String(value))}
-                />
-                <RichTextInput
-                  label={t(firstFeatureMeta.firstFeatureText.labelKey)}
-                  value={firstFeatureText}
-                  onChange={(value) => setFirstFeatureText(String(value))}
-                />
-              </FormSection>
+              <DhClassFirstFeatureFields
+                value={firstFeature}
+                onChange={setFirstFeature}
+                errors={firstFeatureErrors}
+              />
             )}
           </Fieldset>
         )}

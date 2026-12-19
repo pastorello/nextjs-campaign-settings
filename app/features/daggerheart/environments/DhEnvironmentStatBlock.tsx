@@ -5,12 +5,13 @@ import DhEnvironment from "@/app/lib/definitions/interfaces/daggerheart/DhEnviro
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import { dashboardPath } from "@/i18n/dashboardPath";
-import { Link } from "@/i18n/navigation";
 import optionLabel from "@/app/features/daggerheart/shared/optionLabel";
 import StatBlockView, {
   StatBlockNumber,
 } from "@/app/features/daggerheart/shared/StatBlockView";
-import StatBlockFeatureLine from "@/app/features/daggerheart/shared/StatBlockFeatureLine";
+import StatBlockFeatures from "@/app/features/daggerheart/shared/StatBlockFeatures";
+import StatBlockLine from "@/app/features/daggerheart/shared/StatBlockLine";
+import StatBlockLinks from "@/app/features/daggerheart/shared/StatBlockLinks";
 
 /**
  * An environment's stat block (SPEC-028 §5.3): tier and type on the band,
@@ -52,12 +53,9 @@ export default function DhEnvironmentStatBlock({
         <div className="italic">{renderRichText(environment.description)}</div>
       )}
       {environment.impulses && (
-        <p>
-          <span className="font-semibold">
-            {t("dhEnvironments.statBlock.impulses")}:
-          </span>{" "}
+        <StatBlockLine label={t("dhEnvironments.statBlock.impulses")}>
           {environment.impulses}
-        </p>
+        </StatBlockLine>
       )}
       <dl className="flex flex-wrap gap-x-6 gap-y-2 border-y border-rule py-2">
         <StatBlockNumber
@@ -66,60 +64,34 @@ export default function DhEnvironmentStatBlock({
         />
       </dl>
       {(adversaries.length > 0 || environment.otherAdversaries) && (
-        <p>
-          <span className="font-semibold">
-            {t("dhEnvironments.statBlock.adversaries")}:
-          </span>{" "}
-          {adversaries.map((adversary, index) => (
-            <span key={adversary.id}>
-              {index > 0 && ", "}
-              <Link
-                href={dashboardPath(
-                  system,
-                  `/adversaries?query=${encodeURIComponent(adversary.name)}&view=cards`
-                )}
-                className="text-accent underline"
-              >
-                {adversary.name}
-              </Link>
-            </span>
-          ))}
+        <StatBlockLine label={t("dhEnvironments.statBlock.adversaries")}>
+          <StatBlockLinks
+            links={adversaries.map((adversary) => ({
+              ...adversary,
+              href: dashboardPath(
+                system,
+                `/adversaries?query=${encodeURIComponent(adversary.name)}&view=cards`
+              ),
+            }))}
+          />
           {adversaries.length > 0 && environment.otherAdversaries && ", "}
           {environment.otherAdversaries}
-        </p>
+        </StatBlockLine>
       )}
       {places.length > 0 && (
-        <p>
-          <span className="font-semibold">
-            {t("dhEnvironments.statBlock.places")}:
-          </span>{" "}
-          {places.map((place, index) => (
-            <span key={place.id}>
-              {index > 0 && ", "}
-              <Link
-                href={dashboardPath(system, `/geography?place=${place.id}`)}
-                className="text-accent underline"
-              >
-                {place.name}
-              </Link>
-            </span>
-          ))}
-        </p>
+        <StatBlockLine label={t("dhEnvironments.statBlock.places")}>
+          <StatBlockLinks
+            links={places.map((place) => ({
+              ...place,
+              href: dashboardPath(system, `/geography?place=${place.id}`),
+            }))}
+          />
+        </StatBlockLine>
       )}
-      {features.length > 0 && (
-        <section className="border-t border-rule pt-2">
-          <p className="mb-1 font-semibold uppercase">
-            {t("dhEnvironments.statBlock.features")}
-          </p>
-          <ul className="space-y-2">
-            {features.map((feature) => (
-              <li key={feature.id}>
-                <StatBlockFeatureLine feature={feature} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <StatBlockFeatures
+        title={t("dhEnvironments.statBlock.features")}
+        features={features}
+      />
     </StatBlockView>
   );
 }

@@ -1,10 +1,7 @@
 "use client";
 
-import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
-import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { useRouter } from "@/i18n/navigation";
 import createDhSubclassFeature from "@/app/lib/data/dhSubclasses/createDhSubclassFeature";
 import updateDhSubclassFeature from "@/app/lib/data/dhSubclasses/updateDhSubclassFeature";
 import deleteDhSubclassFeatureById from "@/app/lib/data/dhSubclasses/deleteDhSubclassFeatureById";
@@ -12,16 +9,13 @@ import reorderDhSubclassFeatures from "@/app/lib/data/dhSubclasses/reorderDhSubc
 import DhSubclassFeature from "@/app/lib/definitions/interfaces/daggerheart/DhSubclassFeature";
 import DhSubclassFeatureTier from "@/app/lib/definitions/enums/daggerheart/DhSubclassFeatureTier";
 import groupFeaturesByTier from "@/app/lib/utils/daggerheart/groupFeaturesByTier";
-import renderRichText from "@/app/lib/utils/data/renderRichText";
-import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import { Dialog } from "@/app/components/overlays/Dialog";
-import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 import DhFeatureForm from "@/app/features/daggerheart/classes/DhFeatureForm";
-import { Button } from "@/app/components/buttons/Button";
+import DhFeatureSummary from "@/app/features/daggerheart/classes/DhFeatureSummary";
+import InlineOrderedList from "@/app/features/daggerheart/shared/InlineOrderedList";
 
-interface DhSubclassFeatureListProps {
-  subclassId: number;
-  features: DhSubclassFeature[];
+async function removeFeature(id: number) {
+  await deleteDhSubclassFeatureById(id);
+  return { ok: true as const };
 }
 
 /**
@@ -33,69 +27,14 @@ interface DhSubclassFeatureListProps {
 export default function DhSubclassFeatureList({
   subclassId,
   features,
-}: DhSubclassFeatureListProps) {
+}: {
+  subclassId: number;
+  features: DhSubclassFeature[];
+}) {
   const t = useTranslations();
-  const router = useRouter();
-
-  const [addingTier, setAddingTier] = useState<DhSubclassFeatureTier | null>(
-    null
-  );
-  const [editingId, setEditingId] = useState<number | null>(null);
-  const [pendingDelete, setPendingDelete] = useState<DhSubclassFeature | null>(
-    null
-  );
-  const [isDeleting, setIsDeleting] = useState(false);
-
   const groups = groupFeaturesByTier(features);
   const tierSize = (tier: DhSubclassFeatureTier) =>
     groups.find(([groupTier]) => groupTier === tier)?.[1].length ?? 0;
-
-  async function moveFeature(
-    tier: DhSubclassFeatureTier,
-    rows: DhSubclassFeature[],
-    index: number,
-    direction: -1 | 1
-  ) {
-    const targetIndex = index + direction;
-    if (targetIndex < 0 || targetIndex >= rows.length) return;
-
-    const reordered = [...rows];
-    const [moved] = reordered.splice(index, 1);
-    if (!moved) return;
-    reordered.splice(targetIndex, 0, moved);
-
-    try {
-      const result = await reorderDhSubclassFeatures(
-        subclassId,
-        tier,
-        reordered.map((feature) => feature.id)
-      );
-      if (!result.ok) {
-        notifyError(t("common.reorder.failed"));
-        return;
-      }
-      router.refresh();
-    } catch {
-      notifyError(t("common.reorder.failed"));
-    }
-  }
-
-  async function handleDelete() {
-    if (!pendingDelete) return;
-    setIsDeleting(true);
-    try {
-      await deleteDhSubclassFeatureById(pendingDelete.id);
-      notifySuccess(
-        t("common.deleteButton.deleted", { name: pendingDelete.name })
-      );
-      setPendingDelete(null);
-      router.refresh();
-    } catch {
-      notifyError(t("common.deleteButton.deleteFailed"));
-    } finally {
-      setIsDeleting(false);
-    }
-  }
 
   return (
     <section aria-labelledby="dh-subclass-features-title" className="p-4">
@@ -106,147 +45,58 @@ export default function DhSubclassFeatureList({
         {t("dhSubclasses.features.title")}
       </h2>
       {groups.map(([tier, rows]) => (
-        <div key={tier} className="mb-4" data-testid={`tier-${tier}`}>
-          <div className="mb-2 flex items-center justify-between">
-            <h3 className="text-sm font-semibold">
-              {t(`dhSubclasses.tiers.${tier}`)}
-            </h3>
-            <Button
-              onClick={() => setAddingTier(tier)}
-              aria-label={t("dhSubclasses.features.addToTier", {
-                tier: t(`dhSubclasses.tiers.${tier}`),
-              })}
-            >
-              {t("dhSubclasses.features.addButton")}
-            </Button>
-          </div>
-
-          {addingTier === tier && (
-            <div className="mb-3 rounded-md border p-3">
-              <DhFeatureForm
-                hasTier
-                initial={{ tier }}
-                save={(values) =>
-                  createDhSubclassFeature({
-                    subclassId,
-                    tier: values.tier,
-                    position: tierSize(values.tier) + 1,
-                    name: values.name,
-                    text: values.text,
-                  })
-                }
-                submitLabel={t("dhSubclasses.features.saveButton")}
-                onCancel={() => setAddingTier(null)}
-                onSaved={() => setAddingTier(null)}
-              />
-            </div>
-          )}
-
-          {rows.length === 0 ? (
-            <p className="text-sm text-ink-muted">
-              {t("dhSubclasses.features.emptyTier")}
-            </p>
-          ) : (
-            <ul className="space-y-2">
-              {rows.map((feature, index) =>
-                editingId === feature.id ? (
-                  <li key={feature.id} className="rounded-md border p-3">
-                    <DhFeatureForm
-                      hasTier
-                      initial={feature}
-                      save={(values) =>
-                        updateDhSubclassFeature({
-                          id: feature.id,
-                          name: values.name,
-                          text: values.text,
-                          // A new tier takes the feature to its end.
-                          ...(values.tier !== feature.tier && {
-                            tier: values.tier,
-                            position: tierSize(values.tier) + 1,
-                          }),
-                        })
-                      }
-                      submitLabel={t("dhSubclasses.features.saveButton")}
-                      onCancel={() => setEditingId(null)}
-                      onSaved={() => setEditingId(null)}
-                    />
-                  </li>
-                ) : (
-                  <li
-                    key={feature.id}
-                    className="flex items-start justify-between gap-2 rounded-md border px-3 py-2 text-sm"
-                  >
-                    <div className="flex-1">
-                      <p className="font-medium">{feature.name}</p>
-                      <div>{renderRichText(feature.text)}</div>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Button
-                        onClick={() => void moveFeature(tier, rows, index, -1)}
-                        variant="secondary"
-                        aria-label={t("dhClasses.features.moveUp", {
-                          name: feature.name,
-                        })}
-                        disabled={index === 0}
-                        size="icon"
-                      >
-                        <ChevronUpIcon className="size-7" />
-                      </Button>
-                      <Button
-                        onClick={() => void moveFeature(tier, rows, index, 1)}
-                        variant="secondary"
-                        aria-label={t("dhClasses.features.moveDown", {
-                          name: feature.name,
-                        })}
-                        disabled={index === rows.length - 1}
-                        size="icon"
-                      >
-                        <ChevronDownIcon className="size-7" />
-                      </Button>
-                      <Button
-                        onClick={() => setEditingId(feature.id)}
-                        variant="secondary"
-                        aria-label={t("common.table.editItem", {
-                          name: feature.name,
-                        })}
-                      >
-                        {t("common.table.edit")}
-                      </Button>
-                      <Button
-                        onClick={() => setPendingDelete(feature)}
-                        variant="danger"
-                        aria-label={t("common.table.deleteItem", {
-                          name: feature.name,
-                        })}
-                      >
-                        {t("common.form.delete")}
-                      </Button>
-                    </div>
-                  </li>
-                )
-              )}
-            </ul>
-          )}
-        </div>
-      ))}
-
-      {pendingDelete &&
-        (pendingDelete !== null ? (
-          <Dialog
-            title={t("common.deleteButton.confirmTitle", {
-              name: pendingDelete.name,
-            })}
-            description={t("common.deleteButton.confirmDescription")}
-            size="sm"
-            onClose={() => setPendingDelete(null)}
-          >
-            <ConfirmDeleteForm
-              onCancel={() => setPendingDelete(null)}
-              onConfirm={() => void handleDelete()}
-              isPending={isDeleting}
+        <InlineOrderedList
+          key={tier}
+          items={rows}
+          headingLevel={3}
+          className="mb-4"
+          testId={`tier-${tier}`}
+          copy={{
+            title: t(`dhSubclasses.tiers.${tier}`),
+            addButton: t("dhSubclasses.features.addButton"),
+            addButtonLabel: t("dhSubclasses.features.addToTier", {
+              tier: t(`dhSubclasses.tiers.${tier}`),
+            }),
+            moveUp: (name) => t("dhClasses.features.moveUp", { name }),
+            moveDown: (name) => t("dhClasses.features.moveDown", { name }),
+            empty: t("dhSubclasses.features.emptyTier"),
+          }}
+          renderItem={(feature) => <DhFeatureSummary feature={feature} />}
+          renderForm={(feature, onDone) => (
+            <DhFeatureForm
+              hasTier
+              initial={feature ?? { tier }}
+              save={(values) =>
+                feature
+                  ? updateDhSubclassFeature({
+                      id: feature.id,
+                      name: values.name,
+                      text: values.text,
+                      // A new tier takes the feature to its end.
+                      ...(values.tier !== feature.tier && {
+                        tier: values.tier,
+                        position: tierSize(values.tier) + 1,
+                      }),
+                    })
+                  : createDhSubclassFeature({
+                      subclassId,
+                      tier: values.tier,
+                      position: tierSize(values.tier) + 1,
+                      name: values.name,
+                      text: values.text,
+                    })
+              }
+              submitLabel={t("dhSubclasses.features.saveButton")}
+              onCancel={onDone}
+              onSaved={onDone}
             />
-          </Dialog>
-        ) : null)}
+          )}
+          reorder={(orderedIds) =>
+            reorderDhSubclassFeatures(subclassId, tier, orderedIds)
+          }
+          remove={removeFeature}
+        />
+      ))}
     </section>
   );
 }

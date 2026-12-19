@@ -9,10 +9,11 @@ import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 /**
  * An inline list's delete: the item awaiting confirmation, then the delete
  * itself, announced by name, and a refresh. A thrown delete is announced as
- * failed and leaves the dialog open.
+ * failed and leaves the dialog open. `deleteItem` resolving to `false` means
+ * it announced a refusal itself: the dialog closes, nothing else happens.
  */
 export default function usePendingDelete<Item>(
-  deleteItem: (item: Item) => Promise<void>,
+  deleteItem: (item: Item) => Promise<void | false>,
   nameOf: (item: Item) => string
 ) {
   const t = useTranslations("common.deleteButton");
@@ -24,7 +25,10 @@ export default function usePendingDelete<Item>(
     if (pendingDelete === null) return;
     setIsDeleting(true);
     try {
-      await deleteItem(pendingDelete);
+      if ((await deleteItem(pendingDelete)) === false) {
+        setPendingDelete(null);
+        return;
+      }
       notifySuccess(t("deleted", { name: nameOf(pendingDelete) }));
       setPendingDelete(null);
       router.refresh();

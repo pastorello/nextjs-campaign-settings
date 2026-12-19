@@ -7,11 +7,11 @@ import DhAdversaryType from "@/app/lib/definitions/enums/daggerheart/DhAdversary
 import DhAdversary from "@/app/lib/definitions/interfaces/daggerheart/DhAdversary";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import optionLabel from "@/app/features/daggerheart/shared/optionLabel";
-import StatBlockView, {
-  StatBlockNumber,
-} from "@/app/features/daggerheart/shared/StatBlockView";
-import StatBlockFeatureLine from "@/app/features/daggerheart/shared/StatBlockFeatureLine";
+import StatBlockView from "@/app/features/daggerheart/shared/StatBlockView";
+import StatBlockFeatures from "@/app/features/daggerheart/shared/StatBlockFeatures";
+import StatBlockLine from "@/app/features/daggerheart/shared/StatBlockLine";
 
+import DhAdversaryNumbers from "./DhAdversaryNumbers";
 import formatBonus from "./formatBonus";
 
 /**
@@ -40,10 +40,6 @@ export default function DhAdversaryStatBlock({
   ]
     .filter(Boolean)
     .join(" · ");
-  const thresholds =
-    adversary.majorThreshold !== null && adversary.severeThreshold !== null
-      ? `${adversary.majorThreshold}/${adversary.severeThreshold}`
-      : t("dhAdversaries.statBlock.noThresholds");
   const experiences = adversary.experiences ?? [];
   const features = adversary.features ?? [];
 
@@ -70,64 +66,27 @@ export default function DhAdversaryStatBlock({
           {renderRichText(adversary.motives)}
         </div>
       )}
-      <dl className="flex flex-wrap gap-x-6 gap-y-2 border-y border-rule py-2">
-        <StatBlockNumber
-          label={t("daggerheart.fields.difficulty.label")}
-          value={adversary.difficulty}
-        />
-        <StatBlockNumber
-          label={t("dhAdversaries.statBlock.thresholds")}
-          value={thresholds}
-        />
-        <StatBlockNumber
-          label={t("dhAdversaries.fields.hp.label")}
-          value={adversary.hp}
-        />
-        <StatBlockNumber
-          label={t("dhAdversaries.fields.stress.label")}
-          value={adversary.stress}
-        />
-        <StatBlockNumber
-          label={t("dhAdversaries.fields.attackModifier.label")}
-          value={formatBonus(adversary.attackModifier)}
-        />
-      </dl>
-      <p>
-        <span className="font-semibold">
-          {t("dhAdversaries.statBlock.attack")}:
-        </span>{" "}
+      <DhAdversaryNumbers adversary={adversary} />
+      <StatBlockLine label={t("dhAdversaries.statBlock.attack")}>
         {adversary.attackName} ·{" "}
         {optionLabel(dhRanges, adversary.attackRange, t)} ·{" "}
         {adversary.attackDamage}{" "}
         {optionLabel(dhDamageTypes, adversary.attackType, t)}
-      </p>
+      </StatBlockLine>
       {experiences.length > 0 && (
-        <p>
-          <span className="font-semibold">
-            {t("dhAdversaries.statBlock.experiences")}:
-          </span>{" "}
+        <StatBlockLine label={t("dhAdversaries.statBlock.experiences")}>
           {experiences
             .map(
               (experience) =>
                 `${experience.name} ${formatBonus(experience.bonus)}`
             )
             .join(", ")}
-        </p>
+        </StatBlockLine>
       )}
-      {features.length > 0 && (
-        <section className="border-t border-rule pt-2">
-          <p className="mb-1 font-semibold uppercase">
-            {t("dhAdversaries.statBlock.features")}
-          </p>
-          <ul className="space-y-2">
-            {features.map((feature) => (
-              <li key={feature.id}>
-                <StatBlockFeatureLine feature={feature} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <StatBlockFeatures
+        title={t("dhAdversaries.statBlock.features")}
+        features={features}
+      />
     </StatBlockView>
   );
 }

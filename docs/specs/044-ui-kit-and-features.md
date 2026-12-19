@@ -135,7 +135,14 @@ One PR each, merged before the next starts (AGENT_WORKFLOW).
   - [x] **T23c** — `WorldMap.tsx` and `PlacePopover.tsx` split.
     - [x] `PlacePopover` (572 lines, out of the baseline): anchoring and dismissal in `hooks/usePopoverAnchor`, keyboard focus in `hooks/usePopoverFocus`, what it reads off its target in `describePopoverTarget`, and three parts with their stories — `PlacePopoverDetails` (+ header), `PlacePopoverActions` (+ "Apri mappa", one `ActionButton` for the five identical entries) and `PlacePopoverDialogs`. The four open/closed booleans became one `openDialog`, since only one dialog is ever open.
     - [x] `WorldMap` (892 lines, out of the baseline): the props in `worldMapProps`, the hook wiring in `hooks/useWorldMap` over `hooks/useWorldMapBase`, with new hooks for the panels (`useWorldMapPanels`: one `openDialog` instead of four booleans), the landmark actions, map-click placement, adding a place and the place list; each part's props read off that state in `worldMapParts`/`poiPanelProps`. Four parts with their stories: `WorldMapControls` (now holding the measuring readout too), `WorldMapDialogs`, `WorldMapZoneEditor` and `WorldMapContextMenu` (`hideAddPlace` → `isAddPlaceHidden`). `WorldMap.tsx` is the layout, 97 lines; `WorldMap.test.tsx` passes unchanged.
-  - [ ] **T23d** — The remaining long files and functions; the feature-to-feature import ban.
+  - [ ] **T23d** — The remaining long files and functions (32 files, 78 functions when T23c merged), one area per PR; then the feature-to-feature import ban.
+    - [x] Calendar views (24 suppressions gone): `TodayPanel` is `useCampaignToday` (optimistic save and rollback) plus `TodaySummary` (date, light, sky), `TodayStepper`, `TodayConditions` (temperature, environment, weather) and `TodaySetDate`; `MonthGrid` keeps the table, with the roving focus in `useMonthGridFocus`, the cell in `MonthGridDay`, its event text in `MonthGridEventLabel` and the shared types in `monthGridTypes`; `WorldDateInput` keeps the fieldset, with the draft in `useWorldDateDraft`, the props in `worldDateInputProps`, and `WorldDateNumberField`, `WorldDateSystemSelect`, `WorldHourSelect` and `WorldDatePreview`.
+    - [ ] Calendar forms and lists.
+    - [ ] Campaigns.
+    - [ ] Geography.
+    - [ ] Records lists, search, import, rich text.
+    - [ ] Accounts, app shell, Daggerheart, cards, pages, `FileDropZone`.
+    - [ ] Feature-to-feature import ban.
   - [ ] **T23e** — `eslint-suppressions.json` deleted, every rule an error, §11 Outcome.
 
 ## 11. Outcome

@@ -1,46 +1,16 @@
 "use client";
 
-import {
-  KeyboardEvent,
-  ReactNode,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from "react";
-import clsx from "clsx";
-import { useRouter } from "next/navigation";
+import { ReactNode, useId, useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { adjacentMonth } from "@/app/lib/calendar/adjacentMonth";
-import { formatHour } from "@/app/lib/calendar/formatHour";
 import { formatSystemYear } from "@/app/lib/calendar/formatWorldDate";
-import { monthRange } from "@/app/lib/calendar/monthRange";
-import type {
-  GridEventDates,
-  MonthDayEvent,
-  MonthView,
-  MonthViewDay,
-} from "@/app/lib/calendar/MonthView";
+import type { MonthView } from "@/app/lib/calendar/MonthView";
 import { systemYearFromUniversalYear } from "@/app/lib/calendar/systemYear";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import { Dialog } from "@/app/components/overlays/Dialog";
-import { MOON_GLYPHS, ZODIAC_GLYPHS } from "./calendarGlyphs";
-import { monthGridKeyTarget } from "./monthGridKeyTarget";
-import useMonthGridHref from "./useMonthGridHref";
-
-interface GridEvent extends GridEventDates {
-  id: number;
-  title: string;
-}
-
-/** How one event is drawn in a day cell. */
-export interface MonthGridItemStyle {
-  className: string;
-  testId: string;
-  /** Read before the title by a screen reader, e.g. "World history". */
-  label?: string | undefined;
-}
+import MonthGridDay from "./MonthGridDay";
+import type { GridEvent, MonthGridItemStyle } from "./monthGridTypes";
+import { useMonthGridFocus } from "./useMonthGridFocus";
 
 interface MonthGridProps<Event extends GridEvent> {
   month: MonthView<Event>;
@@ -85,214 +55,12 @@ export default function MonthGrid<Event extends GridEvent>({
 }: MonthGridProps<Event>) {
   const t = useTranslations("calendar");
   const [editing, setEditing] = useState<Event | null>(null);
-  const router = useRouter();
-  const monthHref = useMonthGridHref();
   const captionId = useId();
-
-  /*
-   * The focused day, tied to the month it was chosen in: a different
-   * month (the navigation buttons, a jump) starts from its default day.
-   * `move` asks for DOM focus — set by a key, not by a click or Tab, which
-   * already put the focus there.
-   */
-  const [focused, setFocused] = useState<{
-    firstDay: number;
-    day: number;
-    shouldFocus: boolean;
-  } | null>(null);
-  const daysInMonth = month.days.length;
-  const todayInMonth =
-    today !== null && today >= month.firstDay && today <= month.lastDay
-      ? today - month.firstDay + 1
-      : null;
-  const activeDay =
-    focused !== null && focused.firstDay === month.firstDay
-      ? Math.min(focused.day, daysInMonth)
-      : (todayInMonth ?? 1);
-  const cellRefs = useRef(new Map<number, HTMLTableCellElement>());
-
-  useEffect(() => {
-    if (focused?.shouldFocus && focused.firstDay === month.firstDay) {
-      cellRefs.current.get(activeDay)?.focus();
-    }
-  }, [focused, month.firstDay, activeDay]);
-
-  function turnMonth(offset: -1 | 1) {
-    const target = adjacentMonth(month, offset);
-    if (target === null) return;
-    setFocused({
-      firstDay: monthRange(target).firstDay,
-      day: activeDay,
-      shouldFocus: true,
-    });
-    router.push(monthHref(target));
-  }
-
-  function handleKeyDown(
-    cell: MonthViewDay<Event>,
-    keyEvent: KeyboardEvent<HTMLTableCellElement>
-  ) {
-    if (keyEvent.altKey || keyEvent.ctrlKey || keyEvent.metaKey) return;
-    const target = monthGridKeyTarget(keyEvent.key, {
-      day: cell.day,
-      weekday: cell.weekday,
-      daysInMonth,
-      weekLength: displaySystem.weekdayNames.length,
-    });
-    if (target === null) return;
-    keyEvent.preventDefault();
-    if (target.kind === "month") turnMonth(target.offset);
-    else
-      setFocused({
-        firstDay: month.firstDay,
-        day: target.day,
-        shouldFocus: true,
-      });
-  }
-
-  const caption = t("grid.caption", {
-    month: displaySystem.monthNames[month.monthIndex] ?? "",
-    year: formatSystemYear(
-      systemYearFromUniversalYear(
-        month.universalYear,
-        displaySystem.anchorYear
-      ),
-      displaySystem
-    ),
-  });
-
-  function eventContent(placement: MonthDayEvent<Event>) {
-    const { event, startHour, endHour } = placement;
-    const { label } = itemStyle(event);
-    return (
-      <>
-        {label !== undefined && <span className="sr-only">{label}: </span>}
-        {placement.continuesFromBefore && (
-          <>
-            <span aria-hidden="true">← </span>
-            <span className="sr-only">({t("grid.continuesFromBefore")}) </span>
-          </>
-        )}
-        {startHour !== null && <span>{formatHour(startHour)} </span>}
-        <span>{event.title}</span>
-        {endHour !== null && (
-          <span>
-            {" "}
-            {t("history.list.rangeSeparator")} {formatHour(endHour)}
-          </span>
-        )}
-        {placement.continuesAfter && (
-          <>
-            <span aria-hidden="true"> →</span>
-            <span className="sr-only"> ({t("grid.continuesAfter")})</span>
-          </>
-        )}
-      </>
-    );
-  }
-
-  function dayCell(cell: MonthViewDay<Event>) {
-    const isToday = today !== null && cell.universalDay === today;
-    const isPast = today !== null && cell.universalDay < today;
-    const isActive = cell.day === activeDay;
-    const moon =
-      cell.moonPhase === null
-        ? null
-        : t("grid.moon", { phase: t(`moonPhases.${cell.moonPhase}`) });
-    const zodiac = t("grid.zodiac", {
-      sign: t(`zodiacSigns.${cell.zodiacSign}`),
-    });
-
-    return (
-      <td
-        key={cell.universalDay}
-        ref={(element) => {
-          if (element) cellRefs.current.set(cell.day, element);
-          else cellRefs.current.delete(cell.day);
-        }}
-        role="gridcell"
-        tabIndex={isActive ? 0 : -1}
-        onKeyDown={(keyEvent) => handleKeyDown(cell, keyEvent)}
-        onFocus={() => {
-          if (!isActive) {
-            setFocused({
-              firstDay: month.firstDay,
-              day: cell.day,
-              shouldFocus: false,
-            });
-          }
-        }}
-        className={clsx(
-          "h-24 border border-rule p-1 align-top focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
-          isPast ? "bg-surface-alt text-ink-muted" : "bg-surface-raised",
-          isToday && "ring-2 ring-inset ring-accent"
-        )}
-        aria-current={isToday ? "date" : undefined}
-        data-testid="month-grid-day"
-        data-day={cell.day}
-      >
-        <div className="flex items-start justify-between gap-1 text-sm">
-          {/*
-           * Today and the past are not told by colour alone: today's word
-           * is shown, a past day's number is struck through.
-           */}
-          <span className="font-semibold">
-            <span className={clsx(isPast && "line-through")}>{cell.day}</span>
-            {isToday && (
-              <span className="font-normal"> ({t("grid.isToday")})</span>
-            )}
-            {isPast && <span className="sr-only"> ({t("grid.isPast")})</span>}
-          </span>
-          <span className="flex gap-1">
-            {moon !== null && cell.moonPhase !== null && (
-              <span title={moon} data-testid="month-grid-moon">
-                <span aria-hidden="true">{MOON_GLYPHS[cell.moonPhase]}</span>
-                <span className="sr-only">{moon}</span>
-              </span>
-            )}
-            <span title={zodiac}>
-              <span aria-hidden="true">{ZODIAC_GLYPHS[cell.zodiacSign]}</span>
-              <span className="sr-only">{zodiac}</span>
-            </span>
-          </span>
-        </div>
-        {cell.events.length > 0 && (
-          <ul className="mt-1 space-y-1">
-            {cell.events.map((placement) => {
-              const { event } = placement;
-              const { className, testId } = itemStyle(event);
-              const itemClass = clsx(
-                "block w-full rounded px-1 text-left text-sm wrap-break-word",
-                className
-              );
-              return (
-                <li
-                  key={`${itemKey(event)}-${placement.occurrenceStartDay}`}
-                  data-testid={testId}
-                >
-                  {isEditable(event) ? (
-                    <button
-                      type="button"
-                      tabIndex={isActive ? 0 : -1}
-                      className={clsx(
-                        itemClass,
-                        "hover:underline focus-visible:outline-2 focus-visible:outline-focus"
-                      )}
-                      onClick={() => setEditing(event)}
-                    >
-                      {eventContent(placement)}
-                    </button>
-                  ) : (
-                    <span className={itemClass}>{eventContent(placement)}</span>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </td>
-    );
-  }
+  const focus = useMonthGridFocus(
+    month,
+    today,
+    displaySystem.weekdayNames.length
+  );
 
   return (
     // `relative`: the cells' `sr-only` labels are absolutely positioned, and
@@ -309,22 +77,9 @@ export default function MonthGrid<Event extends GridEvent>({
           id={captionId}
           className="mb-2 text-left font-display text-xl font-semibold"
         >
-          {caption}
+          {t("grid.caption", monthCaptionValues(month, displaySystem))}
         </caption>
-        <thead>
-          <tr role="row">
-            {displaySystem.weekdayNames.map((name, weekday) => (
-              <th
-                key={weekday}
-                scope="col"
-                role="columnheader"
-                className="border border-rule bg-surface-alt p-1 font-display text-sm font-medium tracking-[.08em] text-ink-muted uppercase"
-              >
-                {name}
-              </th>
-            ))}
-          </tr>
-        </thead>
+        <WeekdayHeader names={displaySystem.weekdayNames} />
         <tbody>
           {month.weeks.map((week, row) => (
             <tr key={row} role="row">
@@ -336,7 +91,21 @@ export default function MonthGrid<Event extends GridEvent>({
                     className="border border-rule bg-surface-sunken"
                   />
                 ) : (
-                  dayCell(cell)
+                  <MonthGridDay
+                    key={cell.universalDay}
+                    cell={cell}
+                    today={today}
+                    isActive={cell.day === focus.activeDay}
+                    cellRef={focus.cellRef(cell.day)}
+                    onKeyDown={(keyEvent) =>
+                      focus.handleKeyDown(cell, keyEvent)
+                    }
+                    onFocus={() => focus.handleFocus(cell.day)}
+                    itemKey={itemKey}
+                    itemStyle={itemStyle}
+                    isEditable={isEditable}
+                    onEdit={setEditing}
+                  />
                 )
               )}
             </tr>
@@ -344,12 +113,43 @@ export default function MonthGrid<Event extends GridEvent>({
         </tbody>
       </table>
 
-      {editing &&
-        (editing !== null ? (
-          <Dialog title={editing.title} onClose={() => setEditing(null)}>
-            {renderForm(editing, () => setEditing(null))}
-          </Dialog>
-        ) : null)}
+      {editing !== null && (
+        <Dialog title={editing.title} onClose={() => setEditing(null)}>
+          {renderForm(editing, () => setEditing(null))}
+        </Dialog>
+      )}
     </div>
   );
+}
+
+function WeekdayHeader({ names }: { names: readonly string[] }) {
+  return (
+    <thead>
+      <tr role="row">
+        {names.map((name, weekday) => (
+          <th
+            key={weekday}
+            scope="col"
+            role="columnheader"
+            className="border border-rule bg-surface-alt p-1 font-display text-sm font-medium tracking-[.08em] text-ink-muted uppercase"
+          >
+            {name}
+          </th>
+        ))}
+      </tr>
+    </thead>
+  );
+}
+
+function monthCaptionValues(
+  month: { monthIndex: number; universalYear: number },
+  system: DateSystem
+) {
+  return {
+    month: system.monthNames[month.monthIndex] ?? "",
+    year: formatSystemYear(
+      systemYearFromUniversalYear(month.universalYear, system.anchorYear),
+      system
+    ),
+  };
 }

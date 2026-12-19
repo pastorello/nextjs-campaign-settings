@@ -105,31 +105,7 @@
       "count": 1
     }
   },
-  "app/features/calendar/MonthGrid.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 2
-    }
-  },
   "app/features/calendar/MoonReferenceForm.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/calendar/TodayPanel.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/calendar/WorldDateInput.tsx": {
-    "max-lines": {
-      "count": 1
-    },
     "max-lines-per-function": {
       "count": 1
     }

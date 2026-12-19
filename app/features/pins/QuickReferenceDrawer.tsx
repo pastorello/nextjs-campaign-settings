@@ -6,21 +6,13 @@ import {
   DialogPanel,
   DialogTitle,
 } from "@headlessui/react";
-import { Pin, XIcon } from "lucide-react";
+import { XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 
-import isQuickReferenceKey, {
-  QUICK_REFERENCE_KEY,
-} from "@/app/lib/utils/keyboard/isQuickReferenceKey";
-
+import QuickReferenceButton from "./QuickReferenceButton";
 import QuickReferenceClose from "./QuickReferenceClose";
+import useQuickReferenceKey from "./hooks/useQuickReferenceKey";
 
 /**
  * The quick-reference panel's client shell (SPEC-040 §5.3): the header's
@@ -49,43 +41,15 @@ export default function QuickReferenceDrawer({
   const heading = useRef<HTMLHeadingElement>(null);
   const close = useCallback(() => setOpen(false), []);
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (!isQuickReferenceKey(event)) return;
-      // Another dialog owns the keyboard (§5.3, edge cases); ours, when
-      // open, is the one dialog on the page, and `p` closes it.
-      if (!open && document.querySelector('dialog[open], [role="dialog"]'))
-        return;
-      event.preventDefault();
-      setOpen((wasOpen) => !wasOpen);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+  useQuickReferenceKey(open, setOpen);
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label={t("open", { count })}
-        aria-keyshortcuts={QUICK_REFERENCE_KEY}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        title={t("title")}
-        data-testid="quick-reference-button"
-        className="relative grid size-11 shrink-0 place-items-center rounded-md text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-accent"
-      >
-        <Pin aria-hidden="true" className="size-6" />
-        {count > 0 && (
-          <span
-            aria-hidden="true"
-            className="absolute top-0.5 right-0.5 min-w-5 rounded-full bg-surface-raised px-1 text-center text-sm/5 font-bold text-accent"
-          >
-            {count}
-          </span>
-        )}
-      </button>
+      <QuickReferenceButton
+        count={count}
+        isOpen={open}
+        onOpen={() => setOpen(true)}
+      />
       {/* Mounted only while open, as `Modal` does: a closed Headless UI
           Dialog left in the tree stopped another dialog from making the page
           behind it inert (the map's reveal dialog, PR #517's CI). */}

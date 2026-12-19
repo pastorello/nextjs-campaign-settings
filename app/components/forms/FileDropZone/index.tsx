@@ -1,11 +1,12 @@
 "use client";
 
-import { DragEvent, ReactNode, useId, useRef, useState } from "react";
+import { type ReactNode, useId, useRef } from "react";
 import { useTranslations } from "next-intl";
 
 import { ALLOWED_IMAGE_CONTENT_TYPES } from "@/app/lib/storage/imageUploadRules";
 import isValidString from "@/app/lib/utils/validators/isValidString";
 import { Button } from "@/app/components/buttons/Button";
+import useFileDrop from "./useFileDrop";
 
 interface FileDropZoneProps {
   /** Called with the file chosen through the button or dropped on the zone. */
@@ -64,14 +65,7 @@ export default function FileDropZone({
   const errorId = `${inputId}-error`;
   const hasError = isValidString(error);
   const fileInput = useRef<HTMLInputElement>(null);
-  const [isDragOver, setIsDragOver] = useState(false);
-
-  function handleDrop(event: DragEvent<HTMLDivElement>) {
-    event.preventDefault();
-    setIsDragOver(false);
-    const file = event.dataTransfer.files[0];
-    if (file && !isBusy) onFile(file);
-  }
+  const { isDragOver, dropHandlers } = useFileDrop(onFile, isBusy);
 
   return (
     <div className="w-full">
@@ -84,13 +78,9 @@ export default function FileDropZone({
         </label>
       )}
       <div
+        role="group"
         data-testid={testId}
-        onDragOver={(event) => {
-          event.preventDefault();
-          setIsDragOver(true);
-        }}
-        onDragLeave={() => setIsDragOver(false)}
-        onDrop={handleDrop}
+        {...dropHandlers}
         className={`flex items-center gap-3 rounded-md border border-dashed p-3 ${
           isDragOver ? "border-accent bg-surface-alt" : "border-rule-strong"
         }`}
@@ -122,24 +112,50 @@ export default function FileDropZone({
             </Button>
             {actions}
           </div>
-          {isValidString(fileName) && (
-            <p
-              className="truncate text-sm text-ink"
-              data-testid={`${testId}-file-name`}
-            >
-              {fileName}
-            </p>
-          )}
-          <p id={hintId} className="text-sm text-ink-muted">
-            {hint ?? t("dropHint")}
-          </p>
-          {hasError && (
-            <p id={errorId} role="alert" className="text-sm text-danger">
-              {error}
-            </p>
-          )}
+          <FileDropZoneNotes
+            fileName={fileName}
+            fileNameTestId={`${testId}-file-name`}
+            hint={hint ?? t("dropHint")}
+            hintId={hintId}
+            error={hasError ? error : null}
+            errorId={errorId}
+          />
         </div>
       </div>
     </div>
+  );
+}
+
+function FileDropZoneNotes({
+  fileName,
+  fileNameTestId,
+  hint,
+  hintId,
+  error,
+  errorId,
+}: {
+  fileName: string | null | undefined;
+  fileNameTestId: string;
+  hint: string;
+  hintId: string;
+  error: string | null | undefined;
+  errorId: string;
+}) {
+  return (
+    <>
+      {isValidString(fileName) && (
+        <p className="truncate text-sm text-ink" data-testid={fileNameTestId}>
+          {fileName}
+        </p>
+      )}
+      <p id={hintId} className="text-sm text-ink-muted">
+        {hint}
+      </p>
+      {isValidString(error) && (
+        <p id={errorId} role="alert" className="text-sm text-danger">
+          {error}
+        </p>
+      )}
+    </>
   );
 }

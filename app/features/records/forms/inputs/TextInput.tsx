@@ -24,7 +24,7 @@ interface TextInputProps {
    */
   inputType?: "text" | "email" | "password" | "date";
   /** The browser's autofill hint, e.g. `current-password`. */
-  autoComplete?: string;
+  autoComplete?: string | undefined;
   /** `numeric` opens a phone's number pad (see `numericInputMode`). */
   inputMode?: "numeric";
 }

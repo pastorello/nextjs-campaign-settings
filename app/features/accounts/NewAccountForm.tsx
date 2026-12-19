@@ -10,7 +10,9 @@ import UserRole, { USER_ROLES } from "@/app/lib/definitions/UserRole";
 import { useRouter } from "@/i18n/navigation";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import Select from "@/app/features/records/forms/inputs/Select";
-import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import AccountCredentialsFields, {
+  EMPTY_CREDENTIALS,
+} from "./AccountCredentialsFields";
 import { Button } from "@/app/components/buttons/Button";
 
 /**
@@ -21,9 +23,7 @@ import { Button } from "@/app/components/buttons/Button";
 export default function NewAccountForm() {
   const t = useTranslations("accounts");
   const router = useRouter();
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [credentials, setCredentials] = useState(EMPTY_CREDENTIALS);
   const [role, setRole] = useState<UserRole>("player");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [saving, setSaving] = useState(false);
@@ -31,15 +31,13 @@ export default function NewAccountForm() {
   const create = async () => {
     setSaving(true);
     try {
-      const result = await createAccount({ name, email, password, role });
+      const result = await createAccount({ ...credentials, role });
       if (!result.ok) {
         setErrors(result.errors);
         return;
       }
       setErrors({});
-      setName("");
-      setEmail("");
-      setPassword("");
+      setCredentials(EMPTY_CREDENTIALS);
       setRole("player");
       notifySuccess(t("page.created"));
       router.refresh();
@@ -72,24 +70,15 @@ export default function NewAccountForm() {
           role: t("page.role"),
         }}
       />
-      <TextInput
-        label={t("page.name")}
-        value={name}
-        onChange={(value) => setName(String(value ?? ""))}
-      />
-      <TextInput
-        label={t("page.email")}
-        inputType="email"
-        autoComplete="off"
-        value={email}
-        onChange={(value) => setEmail(String(value ?? ""))}
-      />
-      <TextInput
-        label={t("page.password")}
-        inputType="password"
-        autoComplete="new-password"
-        value={password}
-        onChange={(value) => setPassword(String(value ?? ""))}
+      <AccountCredentialsFields
+        value={credentials}
+        onChange={setCredentials}
+        labels={{
+          name: t("page.name"),
+          email: t("page.email"),
+          password: t("page.password"),
+        }}
+        emailAutoComplete="off"
       />
       <p className="text-sm text-ink-muted">{t("page.firstPasswordHint")}</p>
       <Select

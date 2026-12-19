@@ -1,45 +1,4 @@
 {
-  "app/components/forms/FileDropZone/index.tsx": {
-    "jsx-a11y/no-static-element-interactions": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/accounts/AccountRowActions.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/accounts/NewAccountForm.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/accounts/OwnAccountForms.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/accounts/SignUpForm.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/app-shell/MobileNav.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/auth/LoginForm.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/features/daggerheart/adversaries/DhAdversaryStatBlock.tsx": {
     "max-lines-per-function": {
       "count": 1
@@ -87,11 +46,6 @@
       "count": 2
     }
   },
-  "app/features/dashboard/NextSessionCard.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/features/deities/DeityCard.tsx": {
     "max-lines": {
       "count": 1
@@ -101,11 +55,6 @@
     }
   },
   "app/features/npc/NpcCard.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/pins/QuickReferenceDrawer.tsx": {
     "max-lines-per-function": {
       "count": 1
     }

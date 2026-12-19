@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import { human, today } from "@/.storybook/fixtures/calendar";
-import AdventureStatus from "@/app/lib/definitions/enums/campaign/AdventureStatus";
+import { human } from "@/.storybook/fixtures/calendar";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import NextSessionCard from "./NextSessionCard";
+import { nextSession } from "./nextSessionStoryFixtures";
 
 /**
  * The overview's lead card (SPEC-037 §5.7): the next session of the most
@@ -15,22 +15,7 @@ const meta = {
   args: {
     system: "dnd5e",
     dateSystem: human,
-    session: {
-      campaignId: 1,
-      campaignTitle: "La Corona di Cenere",
-      currentDay: today,
-      currentHour: null,
-      adventure: {
-        id: 3,
-        title: "Le miniere di Valleferro",
-        status: AdventureStatus.Active,
-        position: 3,
-        sceneCount: 4,
-      },
-      adventureCount: 3,
-      partySize: 4,
-      playerCount: 3,
-    },
+    session: nextSession,
   },
 } satisfies Meta<typeof NextSessionCard>;
 

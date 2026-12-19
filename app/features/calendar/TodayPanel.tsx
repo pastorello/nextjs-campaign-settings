@@ -1,46 +1,16 @@
 "use client";
 
-import { Eyebrow } from "@/app/components/typography/Eyebrow";
-import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
 
-import { useRouter } from "@/i18n/navigation";
-import { daylightPeriodOf } from "@/app/lib/calendar/daylightPeriodOf";
-import { formatHour } from "@/app/lib/calendar/formatHour";
-import { formatWorldDate } from "@/app/lib/calendar/formatWorldDate";
-import { moonPhaseOf } from "@/app/lib/calendar/moonPhaseOf";
-import { seasonOf } from "@/app/lib/calendar/seasonOf";
-import { stepHour } from "@/app/lib/calendar/stepHour";
-import { zodiacSignOf } from "@/app/lib/calendar/zodiacSignOf";
 import campaignCalendarMeta from "@/app/lib/config/calendar/campaignCalendarMeta";
-import updateCampaignToday from "@/app/lib/data/calendar/updateCampaignToday";
 import CampaignToday from "@/app/lib/definitions/interfaces/calendar/CampaignToday";
-import CampaignTodayPatch from "@/app/lib/definitions/interfaces/calendar/CampaignTodayPatch";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
-import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
-import useMutationSubmit from "@/app/lib/hooks/useMutationSubmit";
-import { generateWeather } from "@/app/lib/weather/generateWeather";
-import {
-  TEMPERATURE_BANDS,
-  isTemperatureBand,
-} from "@/app/lib/weather/TemperatureBand";
-import {
-  COMMON_ENVIRONMENTS,
-  EXTREME_ENVIRONMENTS,
-  isWorldEnvironment,
-} from "@/app/lib/weather/WorldEnvironment";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
-import Select from "@/app/features/records/forms/inputs/Select";
-import Ornament from "@/app/components/typography/Ornament";
-import { MOON_GLYPHS, ZODIAC_GLYPHS } from "./calendarGlyphs";
-import TodayWeather from "./TodayWeather";
-import WorldDateInput from "./WorldDateInput";
-import { Button } from "@/app/components/buttons/Button";
-
-const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
-/** The hour list's "no hour" entry; a listbox value cannot be `null`. */
-const NO_HOUR = -1;
+import TodayConditions from "./TodayConditions";
+import TodaySetDate from "./TodaySetDate";
+import TodayStepper from "./TodayStepper";
+import TodaySummary from "./TodaySummary";
+import { useCampaignToday } from "./useCampaignToday";
 
 export interface TodayPanelProps {
   campaignId: number;
@@ -68,327 +38,54 @@ export default function TodayPanel({
   moonReferenceDay,
 }: TodayPanelProps) {
   const t = useTranslations("calendar.today");
-  const tRoot = useTranslations();
-  const router = useRouter();
-  const id = useId();
-  const { errors, isSaving, submit } = useMutationSubmit();
-  const [today, setToday] = useState<CampaignToday>(saved);
-  const [jump, setJump] = useState<WorldDateValue>({
-    universalDay: saved.currentDay,
-    hour: saved.currentHour,
-  });
-  const [jumpKey, setJumpKey] = useState(0);
-
-  async function save(patch: CampaignTodayPatch) {
-    const previous = today;
-    setToday({ ...today, ...patch });
-    const ok = await submit(() => updateCampaignToday(campaignId, patch));
-    if (!ok) {
-      setToday(previous);
-      return;
-    }
-    router.refresh();
-  }
-
-  function moveHours(delta: number) {
-    if (today.currentDay === null) return;
-    const next = stepHour(today.currentDay, today.currentHour ?? 0, delta);
-    if (next === null) return;
-    void save({ currentDay: next.universalDay, currentHour: next.hour });
-  }
-
-  function moveDays(delta: number) {
-    if (today.currentDay === null) return;
-    const day = today.currentDay + delta;
-    if (day < 0) return;
-    void save({ currentDay: day });
-  }
-
-  function jumpTo() {
-    if (jump.universalDay === null) return;
-    void save({ currentDay: jump.universalDay, currentHour: jump.hour });
-    setJumpKey((key) => key + 1);
-  }
-
+  const { today, errors, isSaving, save, moveHours, moveDays } =
+    useCampaignToday(campaignId, saved);
   const { currentDay, currentHour } = today;
-  const date =
-    currentDay === null
-      ? null
-      : formatWorldDate(currentDay, currentHour, displaySystem);
-  const underground = today.environment === "underground";
-
   return (
     <div className="w-full space-y-5 sm:w-136" data-testid="today-panel">
       <FormErrorSummary errors={errors} meta={campaignCalendarMeta} />
-
-      {date === null || currentDay === null ? (
+      {currentDay === null ? (
         <p className="text-center text-ink-muted" data-testid="today-unset">
           {t("unset")}
         </p>
       ) : (
         <>
-          <header className="text-center" data-testid="today-date">
-            <p className="font-display text-sm tracking-[.12em] text-ink-muted uppercase">
-              {date.weekday}
-            </p>
-            <p className="font-display text-6xl leading-none font-bold text-accent">
-              {date.day}
-            </p>
-            <p className="mt-1 font-display text-xl text-ink">
-              {date.month} {date.year}
-            </p>
-            <Ornament className="mx-auto mt-2" />
-            <p
-              className="mt-2 font-display text-2xl text-ink"
-              data-testid="today-hour"
-            >
-              {date.hour ?? t("hourUnset")}
-              {currentHour !== null && (
-                <span
-                  className="ml-2 text-lg text-ink-muted"
-                  data-testid="today-light"
-                >
-                  · {t(`light.${daylightPeriodOf(currentDay, currentHour)}`)}
-                </span>
-              )}
-            </p>
-            {currentHour === null && (
-              <p className="text-sm text-ink-muted">{t("light.noHour")}</p>
-            )}
-            {underground && (
-              <p className="text-sm text-ink-muted italic">
-                {t("light.underground")}
-              </p>
-            )}
-          </header>
-
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <Button
-              variant="secondary"
-              onClick={() => moveDays(-1)}
-              aria-label={t("previousDay")}
-              disabled={currentDay === 0 || isSaving}
-            >
-              <ChevronLeft aria-hidden="true" className="size-4" />
-              <span className="hidden sm:inline">{t("previousDay")}</span>
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => moveHours(-1)}
-              aria-label={t("previousHour")}
-              disabled={
-                (currentDay === 0 && (currentHour ?? 0) === 0) || isSaving
-              }
-            >
-              <Minus aria-hidden="true" className="size-4" />
-            </Button>
-            <div className="w-28">
-              <Select
-                ariaLabel={t("hour")}
-                buttonClassName="text-sm"
-                shouldKeepOrder
-                disabled={isSaving}
-                value={currentHour ?? NO_HOUR}
-                options={[
-                  { value: NO_HOUR, label: "—" },
-                  ...HOURS.map((hour) => ({
-                    value: hour,
-                    label: formatHour(hour),
-                  })),
-                ]}
-                onChange={(next) =>
-                  void save({
-                    currentHour: next === NO_HOUR ? null : Number(next),
-                  })
-                }
-              />
-            </div>
-            <Button
-              variant="secondary"
-              onClick={() => moveHours(1)}
-              aria-label={t("nextHour")}
-              disabled={isSaving}
-            >
-              <Plus aria-hidden="true" className="size-4" />
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => moveDays(1)}
-              aria-label={t("nextDay")}
-              disabled={isSaving}
-            >
-              <span className="hidden sm:inline">{t("nextDay")}</span>
-              <ChevronRight aria-hidden="true" className="size-4" />
-            </Button>
-          </div>
-
-          <dl
-            className="grid grid-cols-1 gap-x-4 gap-y-3 rounded-md text-center sm:grid-cols-3 border border-rule bg-surface-alt p-3 text-sm"
-            data-testid="today-sky"
-          >
-            <SkyFact label={t("season.label")}>
-              {t(`season.${seasonOf(currentDay)}`)}
-            </SkyFact>
-            <SkyFact label={t("moon.label")}>
-              <MoonFact day={currentDay} reference={moonReferenceDay} />
-            </SkyFact>
-            <SkyFact label={t("zodiac.label")}>
-              <span aria-hidden="true" className="mr-1">
-                {ZODIAC_GLYPHS[zodiacSignOf(currentDay)]}
-              </span>
-              {tRoot(`calendar.zodiacSigns.${zodiacSignOf(currentDay)}`)}
-            </SkyFact>
-          </dl>
+          <TodaySummary
+            currentDay={currentDay}
+            currentHour={currentHour}
+            isUnderground={today.environment === "underground"}
+            displaySystem={displaySystem}
+            moonReferenceDay={moonReferenceDay}
+          />
+          <TodayStepper
+            currentDay={currentDay}
+            currentHour={currentHour}
+            isSaving={isSaving}
+            onMoveDays={moveDays}
+            onMoveHours={moveHours}
+            onHourChange={(hour) => void save({ currentHour: hour })}
+          />
         </>
       )}
-
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Select
-          label={t("temperature.label")}
-          buttonClassName="text-sm"
-          shouldKeepOrder
-          disabled={isSaving}
-          value={today.temperature}
-          options={TEMPERATURE_BANDS.map((band) => ({
-            value: band,
-            label: t(`temperature.options.${band}`),
-          }))}
-          onChange={(next) => {
-            if (isTemperatureBand(next)) void save({ temperature: next });
-          }}
-        />
-        <Select
-          label={t("environment.label")}
-          buttonClassName="text-sm"
-          disabled={isSaving}
-          value={today.environment}
-          groups={[
-            {
-              label: t("environment.common"),
-              options: COMMON_ENVIRONMENTS.map((environment) => ({
-                value: environment,
-                label: t(`environment.options.${environment}`),
-              })),
-            },
-            {
-              label: t("environment.extreme"),
-              options: EXTREME_ENVIRONMENTS.map((environment) => ({
-                value: environment,
-                label: t(`environment.options.${environment}`),
-              })),
-            },
-          ]}
-          onChange={(next) => {
-            if (isWorldEnvironment(next)) void save({ environment: next });
-          }}
-        />
-        <p
-          className="text-sm text-ink-muted sm:col-span-2"
-          data-testid="today-temperature-effect"
-        >
-          {t(`temperature.effects.${today.temperature}`)}{" "}
-          {t("temperature.humidityNote")}
-        </p>
-      </div>
-
-      {currentDay !== null && (
-        <section
-          className="rounded-md border border-rule bg-surface p-4"
-          aria-labelledby={`${id}-weather`}
-        >
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <h3
-              id={`${id}-weather`}
-              className="font-display text-lg font-semibold"
-            >
-              {t("weather.title")}
-            </h3>
-            <Button
-              variant="secondary"
-              onClick={() => void save({ weatherSeed: today.weatherSeed + 1 })}
-              disabled={isSaving}
-            >
-              {t("weather.reroll")}
-            </Button>
-          </div>
-          <TodayWeather
-            report={generateWeather({
-              campaignId,
-              universalDay: currentDay,
-              hour: currentHour,
-              environment: today.environment,
-              temperature: today.temperature,
-              reroll: today.weatherSeed,
-            })}
-          />
-        </section>
-      )}
-
-      <details
-        className="rounded-md border border-rule p-3"
-        open={currentDay === null}
-        data-testid="today-jump"
-      >
-        <summary className="cursor-pointer text-sm font-medium text-accent">
-          {t("setDate.summary")}
-        </summary>
-        <div className="mt-3 space-y-3">
-          <WorldDateInput
-            key={jumpKey}
-            legend={t("setDate.legend")}
-            systems={systems}
-            value={jump}
-            onChange={setJump}
-            initialSystemId={displaySystem.id}
-          />
-          <div className="flex justify-end">
-            <Button
-              onClick={jumpTo}
-              disabled={jump.universalDay === null}
-              isPending={isSaving}
-            >
-              {t("setDate.button")}
-            </Button>
-          </div>
-        </div>
-      </details>
+      <TodayConditions
+        campaignId={campaignId}
+        today={today}
+        isSaving={isSaving}
+        onSave={(patch) => void save(patch)}
+      />
+      <TodaySetDate
+        systems={systems}
+        displaySystem={displaySystem}
+        initialValue={{
+          universalDay: saved.currentDay,
+          hour: saved.currentHour,
+        }}
+        isOpen={currentDay === null}
+        isPending={isSaving}
+        onSet={({ universalDay, hour }) =>
+          void save({ currentDay: universalDay, currentHour: hour })
+        }
+      />
     </div>
-  );
-}
-
-function SkyFact({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <Eyebrow as="dt">{label}</Eyebrow>
-      <dd className="text-ink">{children}</dd>
-    </div>
-  );
-}
-
-function MoonFact({
-  day,
-  reference,
-}: {
-  day: number;
-  reference: number | null;
-}) {
-  const t = useTranslations("calendar");
-  const phase = moonPhaseOf(day, reference);
-  if (phase === null) {
-    return <span className="text-ink-muted">{t("today.moon.notSet")}</span>;
-  }
-  return (
-    <>
-      <span aria-hidden="true" className="mr-1">
-        {MOON_GLYPHS[phase]}
-      </span>
-      {t(`moonPhases.${phase}`)}
-    </>
   );
 }

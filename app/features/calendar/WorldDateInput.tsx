@@ -1,54 +1,19 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId } from "react";
 import { useTranslations } from "next-intl";
 
-import { formatHour } from "@/app/lib/calendar/formatHour";
-import {
-  parseWorldDateFields,
-  type WorldDateSubField,
-} from "@/app/lib/calendar/parseWorldDateFields";
-import { resolveDisplayDateSystem } from "@/app/lib/calendar/resolveDisplayDateSystem";
-import type WorldDateFields from "@/app/lib/calendar/WorldDateFields";
-import { worldDateFieldsFromDay } from "@/app/lib/calendar/worldDateFieldsFromDay";
-import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
-import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
+import { parseWorldDateFields } from "@/app/lib/calendar/parseWorldDateFields";
 import Select from "@/app/features/records/forms/inputs/Select";
-import WorldDate from "./WorldDate";
+import WorldDatePreview from "./WorldDatePreview";
+import WorldDateSystemSelect from "./WorldDateSystemSelect";
+import WorldDateNumberField from "./WorldDateNumberField";
+import WorldHourSelect from "./WorldHourSelect";
+import type WorldDateInputProps from "./worldDateInputProps";
 
-const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
-/** The hour list's "no hour" entry; a listbox value cannot be `null`. */
-const NO_HOUR = -1;
-
-const CONTROL_CLASS =
-  "h-[32px] w-full rounded-md border border-rule-strong bg-surface-raised px-[5px] text-sm text-ink focus:outline-2 focus:outline-offset-1 focus:outline-focus aria-invalid:border-danger";
-
-interface WorldDateInputProps {
-  /** The field's label, resolved from its `PageMeta.labelKey` by the form. */
-  legend: string;
-  /** Every date system, as `fetchDateSystems` returns them. */
-  systems: readonly DateSystem[];
-  /**
-   * The starting value. Read once: the input keeps its own draft (a year
-   * half-typed is not a date yet) and reports every change through
-   * `onChange`, like the other bespoke forms' fields.
-   */
-  value: WorldDateValue;
-  onChange: (value: WorldDateValue) => void;
-  /** The system the input opens in; the world default when absent. */
-  initialSystemId?: number | undefined;
-  /**
-   * A refusal the fields cannot see on their own — "end before start" from
-   * the form's validator — already translated, shown under the fieldset.
-   */
-  error?: string | undefined;
-  /**
-   * Whether the hour is asked for (the default). A field that stores only a
-   * day — a session note's in-world day (SPEC-039) — turns it off, and the
-   * input then always reports `hour: null`.
-   */
-  hasHour?: boolean;
-}
+const GRID_WITH_HOUR = "grid grid-cols-2 gap-3 sm:grid-cols-6";
+const GRID_WITHOUT_HOUR = "grid grid-cols-2 gap-3 sm:grid-cols-4";
+import { useWorldDateDraft } from "./useWorldDateDraft";
 
 /**
  * Entering a date (SPEC-014 §5.8): a date system (the default unless
@@ -74,60 +39,17 @@ export default function WorldDateInput({
   error,
   hasHour = true,
 }: WorldDateInputProps) {
-  const t = useTranslations();
+  const t = useTranslations("calendar.input");
   const id = useId();
-  const [system, setSystem] = useState(() =>
-    resolveDisplayDateSystem(systems, initialSystemId ?? null)
-  );
-  const [fields, setFields] = useState<WorldDateFields>(() =>
-    system === undefined
-      ? { year: "", monthIndex: 0, day: "", hour: hasHour ? value.hour : null }
-      : worldDateFieldsFromDay(
-          value.universalDay,
-          hasHour ? value.hour : null,
-          system
-        )
-  );
-
+  const { system, fields, update, changeSystem } = useWorldDateDraft({
+    systems,
+    value,
+    onChange,
+    initialSystemId,
+    hasHour,
+  });
   if (system === undefined) return null;
-
   const parsed = parseWorldDateFields(fields, system);
-
-  function update(nextFields: WorldDateFields, nextSystem: DateSystem) {
-    setFields(nextFields);
-    const next = parseWorldDateFields(nextFields, nextSystem);
-    onChange({ universalDay: next.universalDay, hour: nextFields.hour });
-  }
-
-  function changeSystem(systemId: number) {
-    const nextSystem = systems.find((candidate) => candidate.id === systemId);
-    if (!nextSystem) return;
-    setSystem(nextSystem);
-    // A date already typed stays the same day, re-labelled in the new
-    // system; a half-typed one keeps its fields and is re-read there.
-    update(
-      parsed.universalDay === null
-        ? fields
-        : worldDateFieldsFromDay(parsed.universalDay, fields.hour, nextSystem),
-      nextSystem
-    );
-  }
-
-  const errorId = (field: WorldDateSubField) => `${id}-${field}-error`;
-  const errorProps = (field: WorldDateSubField) =>
-    parsed.errors[field]
-      ? { "aria-invalid": true, "aria-describedby": errorId(field) }
-      : {};
-  const errorText = (field: WorldDateSubField) => {
-    const message = parsed.errors[field];
-    if (!message) return null;
-    return (
-      <p id={errorId(field)} className="mt-1 text-sm text-danger">
-        {t(`common.fieldErrors.${message.key}`, message.values)}
-      </p>
-    );
-  };
-
   return (
     <fieldset
       className="rounded-md border border-rule p-3"
@@ -138,129 +60,78 @@ export default function WorldDateInput({
       </legend>
       {/* The hour takes two columns: in one, the "no hour" label was cut
           off in the today dialog (browser QA sweep, 2026-12-17). */}
-      <div
-        className={
-          hasHour
-            ? "grid grid-cols-2 gap-3 sm:grid-cols-6"
-            : "grid grid-cols-2 gap-3 sm:grid-cols-4"
-        }
-      >
-        <div
-          className={
-            hasHour ? "col-span-2 sm:col-span-6" : "col-span-2 sm:col-span-4"
-          }
-        >
-          <Select
-            label={t("calendar.input.system")}
-            buttonClassName="text-sm"
-            shouldKeepOrder
-            value={system.id}
-            options={systems.map((candidate) => ({
-              value: candidate.id,
-              label: candidate.name,
-            }))}
-            onChange={(next) => changeSystem(Number(next))}
-          />
-        </div>
-        <div>
-          <label
-            htmlFor={`${id}-year`}
-            className="mb-1.5 block text-sm font-semibold text-ink"
-          >
-            {t("calendar.input.year")}
-          </label>
-          <input
-            id={`${id}-year`}
-            type="number"
-            step={1}
-            className={CONTROL_CLASS}
-            value={fields.year}
-            onChange={(event) =>
-              update({ ...fields, year: event.target.value }, system)
-            }
-            {...errorProps("year")}
-          />
-          {errorText("year")}
-        </div>
-        <div className="sm:col-span-2">
-          <Select
-            label={t("calendar.input.month")}
-            buttonClassName="text-sm"
-            shouldKeepOrder
-            value={fields.monthIndex}
-            options={system.monthNames.map((name, index) => ({
-              value: index,
-              label: name,
-            }))}
-            onChange={(next) =>
-              update({ ...fields, monthIndex: Number(next) }, system)
-            }
-          />
-        </div>
-        <div>
-          <label
-            htmlFor={`${id}-day`}
-            className="mb-1.5 block text-sm font-semibold text-ink"
-          >
-            {t("calendar.input.day")}
-          </label>
-          <input
-            id={`${id}-day`}
-            type="number"
-            min={1}
-            max={31}
-            step={1}
-            className={CONTROL_CLASS}
-            value={fields.day}
-            onChange={(event) =>
-              update({ ...fields, day: event.target.value }, system)
-            }
-            {...errorProps("day")}
-          />
-          {errorText("day")}
-        </div>
+      <div className={hasHour ? GRID_WITH_HOUR : GRID_WITHOUT_HOUR}>
+        <WorldDateSystemSelect
+          systems={systems}
+          systemId={system.id}
+          isWide={hasHour}
+          onChange={changeSystem}
+        />
+        <WorldDateNumberField
+          id={`${id}-year`}
+          label={t("year")}
+          value={fields.year}
+          error={parsed.errors.year}
+          onChange={(year) => update({ ...fields, year }, system)}
+        />
+        <MonthSelect
+          monthNames={system.monthNames}
+          monthIndex={fields.monthIndex}
+          onChange={(monthIndex) => update({ ...fields, monthIndex }, system)}
+        />
+        <WorldDateNumberField
+          id={`${id}-day`}
+          label={t("day")}
+          value={fields.day}
+          min={1}
+          max={31}
+          error={parsed.errors.day}
+          onChange={(day) => update({ ...fields, day }, system)}
+        />
         {hasHour && (
-          <div className="sm:col-span-2">
-            <Select
-              label={t("calendar.input.hour")}
-              buttonClassName="text-sm"
-              shouldKeepOrder
-              value={fields.hour ?? NO_HOUR}
-              options={[
-                { value: NO_HOUR, label: t("calendar.input.noHour") },
-                ...HOURS.map((hour) => ({
-                  value: hour,
-                  label: formatHour(hour),
-                })),
-              ]}
-              onChange={(next) =>
-                update(
-                  { ...fields, hour: next === NO_HOUR ? null : Number(next) },
-                  system
-                )
-              }
-            />
-          </div>
+          <WorldHourSelect
+            hour={fields.hour}
+            onChange={(hour) => update({ ...fields, hour }, system)}
+          />
         )}
       </div>
-      {/* Always mounted, so a screen reader announces the date as it forms. */}
-      <p className="mt-2 text-sm text-ink-muted" aria-live="polite">
-        {parsed.universalDay !== null && (
-          <>
-            {t("calendar.input.preview")}{" "}
-            <WorldDate
-              universalDay={parsed.universalDay}
-              hour={fields.hour}
-              system={system}
-            />
-          </>
-        )}
-      </p>
+      <WorldDatePreview
+        universalDay={parsed.universalDay}
+        hour={fields.hour}
+        system={system}
+      />
       {error !== undefined && (
         <p id={`${id}-error`} className="mt-2 text-sm text-danger">
           {error}
         </p>
       )}
     </fieldset>
+  );
+}
+
+function MonthSelect({
+  monthNames,
+  monthIndex,
+  onChange,
+}: {
+  monthNames: readonly string[];
+  monthIndex: number;
+  onChange: (monthIndex: number) => void;
+}) {
+  const t = useTranslations("calendar.input");
+  return (
+    <div className="sm:col-span-2">
+      <Select
+        label={t("month")}
+        buttonClassName="text-sm"
+        shouldKeepOrder
+        value={monthIndex}
+        options={monthNames.map((name, index) => ({
+          value: index,
+          label: name,
+        }))}
+        onChange={(next) => onChange(Number(next))}
+      />
+    </div>
   );
 }

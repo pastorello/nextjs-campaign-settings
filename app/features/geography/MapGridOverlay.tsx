@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import parseGridScale from "@/app/lib/config/geography/parseGridScale";
 import {
   deriveGridRows,
+  gridLines,
   metersPerSquare,
   squareSizeInPixels,
 } from "@/app/modules/maps/lib/utils/grid";
@@ -76,31 +77,7 @@ export default function MapGridOverlay({
       .then((L) => {
         if (cancelled) return;
 
-        // Layer coordinates are `[y, x]` (CRS.Simple, latitude-first).
-        // Verticals land exactly on both image edges; horizontals stop at
-        // the last whole multiple inside the image — the bottom edge is
-        // the image's own boundary, and a rounded derived height (§5) is
-        // a legend figure, not geometry.
-        const lines: [number, number][][] = [];
-        for (let k = 0; k <= gridColumns; k++) {
-          const x = k * squareSize;
-          lines.push([
-            [0, x],
-            [imageSize.height, x],
-          ]);
-        }
-        const horizontalCount = Math.floor(
-          imageSize.height / squareSize + 1e-9
-        );
-        for (let k = 0; k <= horizontalCount; k++) {
-          const y = k * squareSize;
-          lines.push([
-            [y, 0],
-            [y, imageSize.width],
-          ]);
-        }
-
-        layer = L.polyline(lines, {
+        layer = L.polyline(gridLines(gridColumns, squareSize, imageSize), {
           // SPEC-035 §5.6 — ink through its token class (beats the SVG
           // attribute Leaflet writes from its default `color`).
           className: "stroke-ink",

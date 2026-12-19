@@ -113,41 +113,6 @@
       "count": 1
     }
   },
-  "app/features/geography/GeographyExplorer.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/geography/MapGridConfigPanel.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/geography/MapGridOverlay.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/geography/MapMeasureTool.tsx": {
-    "max-lines-per-function": {
-      "count": 2
-    }
-  },
-  "app/features/geography/MapPlaceList.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/geography/MapUploadControl.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/geography/PlaceEntityList.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/features/geography/PlaceRevealDialog.tsx": {
     "max-lines-per-function": {
       "count": 1

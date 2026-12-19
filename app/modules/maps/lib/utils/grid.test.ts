@@ -4,6 +4,7 @@ import GridScale from "@/app/lib/definitions/enums/geography/GridScale";
 import gridScales from "@/app/lib/config/geography/grid-scales";
 import {
   deriveGridRows,
+  gridLines,
   measureDistanceInMeters,
   metersPerSquare,
   squareSizeInPixels,
@@ -121,5 +122,21 @@ describe("measureDistanceInMeters", () => {
     expect(
       measureDistanceInMeters([0, 0], [0, 150], 0, 1800, GridScale.Kingdom)
     ).toBeNull();
+  });
+});
+
+describe("gridLines", () => {
+  it("draws every column edge and the whole rows inside the image", () => {
+    const lines = gridLines(2, 50, { width: 100, height: 120 });
+    // 3 verticals (0, 50, 100) and 3 horizontals (0, 50, 100).
+    expect(lines).toHaveLength(6);
+    expect(lines[0]).toEqual([
+      [0, 0],
+      [120, 0],
+    ]);
+    expect(lines[5]).toEqual([
+      [100, 0],
+      [100, 100],
+    ]);
   });
 });

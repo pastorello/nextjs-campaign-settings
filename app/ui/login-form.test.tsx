@@ -1,7 +1,9 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/app/lib/actions/authenticate", () => ({ authenticate: vi.fn() }));
+vi.mock("@/app/lib/actions/authenticate", () => ({
+  authenticate: vi.fn(() => Promise.resolve("Invalid credentials.")),
+}));
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
@@ -31,5 +33,25 @@ describe("LoginForm", () => {
       "value",
       "/dashboard/dnd5e"
     );
+  });
+
+  // D9 (SPEC-044 T16): the live region is there before the error lands in
+  // it, so a screen reader announces the failed sign-in.
+  it("announces the sign-in error in a live region", async () => {
+    const { container } = render(<LoginForm />);
+    const alert = screen.getByRole("alert");
+    expect(alert).toBeEmptyDOMElement();
+
+    for (const [name, value] of [
+      ["email", "dm@example.com"],
+      ["password", "secret1"],
+    ] as const) {
+      const input = container.querySelector(`input[name="${name}"]`);
+      if (input) fireEvent.change(input, { target: { value } });
+    }
+    fireEvent.click(screen.getByRole("button", { name: /submit/ }));
+
+    expect(await screen.findByText("Invalid credentials.")).toBeVisible();
+    expect(alert).toHaveTextContent("Invalid credentials.");
   });
 });

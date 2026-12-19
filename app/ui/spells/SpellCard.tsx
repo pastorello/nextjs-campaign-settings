@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 
 import PageType from "@/app/lib/definitions/types/PageType";
 import Spell from "@/app/lib/definitions/interfaces/spells/Spell";
-import LibraryRow from "../components/LibraryRow";
+import LibraryRow from "@/app/features/records/list/LibraryRow";
 import ItemMeta from "@/app/components/data-display/ItemMeta";
 import SpellMetaField from "@/app/lib/definitions/enums/spells/SpellMetaField";
 import isValidString from "@/app/lib/utils/validators/isValidString";

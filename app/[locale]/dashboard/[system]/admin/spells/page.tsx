@@ -3,10 +3,10 @@ import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import Pagination from "@/app/components/navigation/Pagination";
-import { TableSkeleton } from "@/app/ui/skeletons";
-import AdminListHeader from "@/app/ui/containers/AdminListHeader";
+import { TableSkeleton } from "@/app/features/records/list/skeletons";
+import AdminListHeader from "@/app/features/records/list/AdminListHeader";
 import { getSpellsCount } from "@/app/lib/data/spells/getSpellsCount";
-import EntityList from "@/app/ui/components/EntityList";
+import EntityList from "@/app/features/records/list/EntityList";
 import SpellForm from "@/app/ui/spells/SpellForm";
 import type Spell from "@/app/lib/definitions/interfaces/spells/Spell";
 import PageType from "@/app/lib/definitions/types/PageType";

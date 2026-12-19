@@ -2,7 +2,7 @@ import { useId, type ReactNode } from "react";
 
 import { Eyebrow } from "@/app/components/typography/Eyebrow";
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
-import AlsoKnownAs from "../components/AlsoKnownAs";
+import AlsoKnownAs from "@/app/features/records/list/AlsoKnownAs";
 import RecordThumbnail from "@/app/components/images/RecordThumbnail";
 
 /**

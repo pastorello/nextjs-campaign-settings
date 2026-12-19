@@ -63,7 +63,7 @@ vi.mock("@/app/lib/data/dhLoot/getDhLootCount", () => ({
   getDhLootCount: counts.getDhLootCount,
 }));
 
-vi.mock("@/app/ui/containers/ListPage", () => ({
+vi.mock("@/app/features/records/list/ListPage", () => ({
   ListPage: ({
     title,
     children,
@@ -77,7 +77,7 @@ vi.mock("@/app/ui/containers/ListPage", () => ({
     </section>
   ),
 }));
-vi.mock("@/app/ui/components/EntityLibrary", () => ({
+vi.mock("@/app/features/records/list/EntityLibrary", () => ({
   default: ({ pageType, system }: { pageType: PageType; system: string }) => (
     <div data-testid="library">
       {pageType}:{system}

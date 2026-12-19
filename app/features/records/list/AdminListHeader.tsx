@@ -1,6 +1,6 @@
-import { ResetButton } from "../buttons/ResetSearchButton";
-import Search from "../search";
-import EditToggle from "../dashboard/EditToggle";
+import { ResetButton } from "@/app/features/records/filters/ResetSearchButton";
+import Search from "@/app/features/records/filters/search";
+import EditToggle from "@/app/ui/dashboard/EditToggle";
 import { ButtonLink } from "@/app/components/buttons/ButtonLink";
 
 interface AdminListHeaderProps {

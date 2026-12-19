@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import CardWrapper from "@/app/ui/dashboard/cards";
 import PageHeader from "@/app/components/typography/PageHeader";
 import { Suspense } from "react";
-import { CardsSkeleton } from "@/app/ui/skeletons";
+import { CardsSkeleton } from "@/app/features/records/list/skeletons";
 import { isGameSystem } from "@/app/lib/definitions/GameSystem";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
 import getViewer from "@/app/lib/auth/getViewer";

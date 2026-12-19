@@ -10,7 +10,7 @@ import {
 } from "next/navigation";
 
 import SortOrder from "@/app/lib/definitions/types/SortOrder";
-import SortButton from "../buttons/SortButton";
+import SortButton from "./SortButton";
 import Select from "@/app/features/records/forms/inputs/Select";
 import { fieldMeta } from "@/app/lib/config/pageMetaFields";
 import isValidDataArray from "@/app/lib/utils/validators/isValidDataArray";

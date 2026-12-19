@@ -4,7 +4,7 @@ import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import DhArmorMetaField from "@/app/lib/definitions/enums/daggerheart/DhArmorMetaField";
 import DhArmor from "@/app/lib/definitions/interfaces/daggerheart/DhArmor";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
-import LibraryRow from "../components/LibraryRow";
+import LibraryRow from "@/app/features/records/list/LibraryRow";
 import DhArmorCard from "./DhArmorCard";
 
 /**

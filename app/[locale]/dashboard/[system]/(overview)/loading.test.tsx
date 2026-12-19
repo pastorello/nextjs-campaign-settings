@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/app/ui/skeletons", () => ({
+vi.mock("@/app/features/records/list/skeletons", () => ({
   default: () => <div data-testid="dashboard-skeleton" />,
 }));
 

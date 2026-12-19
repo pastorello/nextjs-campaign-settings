@@ -9,10 +9,10 @@ import { useTranslations } from "next-intl";
 
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
 import RecordThumbnail from "@/app/components/images/RecordThumbnail";
-import SessionMentions from "../sessionMentions/SessionMentions";
+import SessionMentions from "@/app/ui/sessionMentions/SessionMentions";
 import type RecordLinkDomain from "@/app/lib/definitions/types/RecordLinkDomain";
 import type PinnableDomain from "@/app/lib/definitions/types/PinnableDomain";
-import PinsContext from "../pins/PinsContext";
+import PinsContext from "@/app/ui/pins/PinsContext";
 import AlsoKnownAs from "./AlsoKnownAs";
 
 interface LibraryRowProps {

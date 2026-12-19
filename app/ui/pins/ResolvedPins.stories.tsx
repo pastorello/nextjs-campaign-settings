@@ -6,7 +6,7 @@ import getViewer from "@/app/lib/auth/getViewer";
 import fetchLivePins from "@/app/lib/data/pins/fetchLivePins";
 import PageType from "@/app/lib/definitions/types/PageType";
 import { dm, dmSession, player } from "@/.storybook/fixtures/viewers";
-import LibraryRow from "../components/LibraryRow";
+import LibraryRow from "@/app/features/records/list/LibraryRow";
 import ResolvedPins from "./ResolvedPins";
 
 /**

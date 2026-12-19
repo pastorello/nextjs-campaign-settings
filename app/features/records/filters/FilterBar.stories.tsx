@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
-import FilterBar from ".";
-import SelectButtonery from "@/app/ui/buttons/SelectButtonery";
+import FilterBar from "./FilterBar";
+import SelectButtonery from "@/app/features/records/filters/SelectButtonery";
 import { dashboardPath } from "@/i18n/dashboardPath";
 
 /**

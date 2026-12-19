@@ -66,6 +66,21 @@
       "count": 2
     }
   },
+  "app/features/records/dialogs/DeleteRecordDialog.test.tsx": {
+    "react/button-has-type": {
+      "count": 2
+    }
+  },
+  "app/features/records/dialogs/DeleteRecordDialog.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/features/records/filters/SelectButtonery.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
   "app/features/records/forms/EntityForm.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
@@ -110,6 +125,47 @@
       "count": 1
     }
   },
+  "app/features/records/list/AdminListHeader.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/features/records/list/EntityLibrary.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/records/list/EntityList.test.tsx": {
+    "react/button-has-type": {
+      "count": 3
+    }
+  },
+  "app/features/records/list/EntityList.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/records/list/LibraryRow.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/records/list/ListPage.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/features/records/list/SortableHeader.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
   "app/ui/accounts/AccountRowActions.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
@@ -138,16 +194,6 @@
   },
   "app/ui/buttons/AssignLocationButton.test.tsx": {
     "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/ui/buttons/SelectButtonery.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
-  "app/ui/buttons/SortableHeader.tsx": {
-    "max-lines-per-function": {
       "count": 1
     }
   },
@@ -378,53 +424,7 @@
       "count": 1
     }
   },
-  "app/ui/components/DeleteRecordDialog.test.tsx": {
-    "react/button-has-type": {
-      "count": 2
-    }
-  },
-  "app/ui/components/DeleteRecordDialog.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
-  "app/ui/components/EntityLibrary.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/components/EntityList.test.tsx": {
-    "react/button-has-type": {
-      "count": 3
-    }
-  },
-  "app/ui/components/EntityList.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/components/LibraryRow.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/ui/components/cardImages.test.tsx": {
-    "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/ui/containers/AdminListHeader.test.tsx": {
-    "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/ui/containers/ListPage.test.tsx": {
     "react/button-has-type": {
       "count": 1
     }

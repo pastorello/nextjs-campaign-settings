@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 
 import PageType from "@/app/lib/definitions/types/PageType";
-import LibraryRow from "../components/LibraryRow";
+import LibraryRow from "@/app/features/records/list/LibraryRow";
 
 import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
 import pageMetaFields from "@/app/lib/config/pageMetaFields";

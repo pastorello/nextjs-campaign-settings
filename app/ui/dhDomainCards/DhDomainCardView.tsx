@@ -8,7 +8,7 @@ import DhDomainCardMetaField from "@/app/lib/definitions/enums/daggerheart/DhDom
 import DhDomainCard from "@/app/lib/definitions/interfaces/daggerheart/DhDomainCard";
 import DhDomainCardDomain from "@/app/lib/definitions/interfaces/daggerheart/DhDomainCardDomain";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
-import AlsoKnownAs from "../components/AlsoKnownAs";
+import AlsoKnownAs from "@/app/features/records/list/AlsoKnownAs";
 import RecordThumbnail from "@/app/components/images/RecordThumbnail";
 
 interface DhDomainCardViewProps {

@@ -1,7 +1,7 @@
 "use client";
 
-import SelectButtonery from "../buttons/SelectButtonery";
-import FilterBar from "@/app/components/layout/FilterBar";
+import SelectButtonery from "@/app/features/records/filters/SelectButtonery";
+import FilterBar from "@/app/features/records/filters/FilterBar";
 
 import DeityCard from "./DeityCard";
 import Deity from "@/app/lib/definitions/interfaces/deities/Deity";

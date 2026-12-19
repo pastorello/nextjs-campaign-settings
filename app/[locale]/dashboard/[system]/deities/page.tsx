@@ -3,11 +3,11 @@ import { getTranslations } from "next-intl/server";
 import SearchParams from "@/app/lib/definitions/interfaces/pages/SearchParams";
 import { Metadata } from "next";
 
-import { LibrarySkeleton } from "@/app/ui/skeletons";
-import { ListPage } from "@/app/ui/containers/ListPage";
+import { LibrarySkeleton } from "@/app/features/records/list/skeletons";
+import { ListPage } from "@/app/features/records/list/ListPage";
 
 import { getDeitiesCount } from "@/app/lib/data/deities/getDeitiesCount";
-import EntityLibrary from "@/app/ui/components/EntityLibrary";
+import EntityLibrary from "@/app/features/records/list/EntityLibrary";
 import PageType from "@/app/lib/definitions/types/PageType";
 
 export async function generateMetadata(): Promise<Metadata> {

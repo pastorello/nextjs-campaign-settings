@@ -4,7 +4,7 @@ import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import DhAdversaryMetaField from "@/app/lib/definitions/enums/daggerheart/DhAdversaryMetaField";
 import DhAdversary from "@/app/lib/definitions/interfaces/daggerheart/DhAdversary";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
-import LibraryRow from "../components/LibraryRow";
+import LibraryRow from "@/app/features/records/list/LibraryRow";
 import DhAdversaryStatBlock from "./DhAdversaryStatBlock";
 
 /**

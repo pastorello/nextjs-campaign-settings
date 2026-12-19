@@ -3,10 +3,10 @@ import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import Pagination from "@/app/components/navigation/Pagination";
-import { TableSkeleton } from "@/app/ui/skeletons";
-import AdminListHeader from "@/app/ui/containers/AdminListHeader";
+import { TableSkeleton } from "@/app/features/records/list/skeletons";
+import AdminListHeader from "@/app/features/records/list/AdminListHeader";
 import { getNpcCount } from "@/app/lib/data/npc/getNpcCount";
-import EntityList from "@/app/ui/components/EntityList";
+import EntityList from "@/app/features/records/list/EntityList";
 import NpcForm from "@/app/ui/npc/NpcForm";
 import type NpcItem from "@/app/lib/definitions/interfaces/npc/NpcItem";
 import PageType from "@/app/lib/definitions/types/PageType";

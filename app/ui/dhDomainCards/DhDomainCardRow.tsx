@@ -5,7 +5,7 @@ import DhDomainCardMetaField from "@/app/lib/definitions/enums/daggerheart/DhDom
 import DhDomainCard from "@/app/lib/definitions/interfaces/daggerheart/DhDomainCard";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import DhDomainCardView from "./DhDomainCardView";
-import LibraryRow from "../components/LibraryRow";
+import LibraryRow from "@/app/features/records/list/LibraryRow";
 
 /**
  * One domain card as a compendium row (SPEC-021): the list's row view draws it, and

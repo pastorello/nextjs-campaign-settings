@@ -4,8 +4,8 @@ import { useSearchParams } from "next/navigation";
 
 import DhDomainCardMetaField from "@/app/lib/definitions/enums/daggerheart/DhDomainCardMetaField";
 import DhDomainCard from "@/app/lib/definitions/interfaces/daggerheart/DhDomainCard";
-import SelectButtonery from "../buttons/SelectButtonery";
-import FilterBar from "@/app/components/layout/FilterBar";
+import SelectButtonery from "@/app/features/records/filters/SelectButtonery";
+import FilterBar from "@/app/features/records/filters/FilterBar";
 import DhDomainCardView from "./DhDomainCardView";
 import DhDomainCardRow from "./DhDomainCardRow";
 import CardListViewSwitch, {

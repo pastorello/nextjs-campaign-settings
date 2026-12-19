@@ -10,7 +10,7 @@ import type OptionBundle from "@/app/lib/definitions/types/OptionBundle";
 const { resolvedValues } = vi.hoisted(() => ({
   resolvedValues: vi.fn(),
 }));
-vi.mock("../richText/ResolvedRecordLinks", () => ({
+vi.mock("@/app/ui/richText/ResolvedRecordLinks", () => ({
   default: ({
     values,
     system,
@@ -41,7 +41,7 @@ vi.mock("next-intl/server", () => ({
 // name/subtitle cell, and the column list from listConfig. The header stub
 // echoes the two props EntityList itself decides — whether the column filters,
 // and the option bundle it filters from — so that wiring stays covered here.
-vi.mock("../buttons/SortableHeader", () => ({
+vi.mock("./SortableHeader", () => ({
   default: ({
     label,
     isFiltrable,
@@ -78,7 +78,7 @@ vi.mock("./RowActionsMenu", () => ({
     </button>
   ),
 }));
-vi.mock("../buttons/ResetSearchButton", () => ({
+vi.mock("@/app/features/records/filters/ResetSearchButton", () => ({
   ResetButton: () => <button>reset</button>,
 }));
 vi.mock("@/app/features/records/EditRecordDialog", () => ({
@@ -97,7 +97,7 @@ vi.mock("@/app/features/records/EditRecordDialog", () => ({
     </>
   ),
 }));
-vi.mock("./LocationFilterControl", () => ({
+vi.mock("@/app/ui/components/LocationFilterControl", () => ({
   default: () => <div data-testid="location-filter-control" />,
 }));
 

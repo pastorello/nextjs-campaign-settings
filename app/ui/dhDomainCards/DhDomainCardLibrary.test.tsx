@@ -18,7 +18,9 @@ vi.mock("next/navigation", () => ({
 }));
 
 // The filter chips have their own suite.
-vi.mock("../buttons/SelectButtonery", () => ({ default: () => null }));
+vi.mock("@/app/features/records/filters/SelectButtonery", () => ({
+  default: () => null,
+}));
 
 import DhDomainCardLibrary from "./DhDomainCardLibrary";
 

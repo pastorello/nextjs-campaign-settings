@@ -86,7 +86,7 @@ vi.mock("@/app/lib/data/options/fetchFieldOptions", () => ({
 vi.mock("@/app/components/typography/PageHeader", () => ({
   default: ({ children }: { children: React.ReactNode }) => <h1>{children}</h1>,
 }));
-vi.mock("@/app/ui/containers/AdminListHeader", () => ({
+vi.mock("@/app/features/records/list/AdminListHeader", () => ({
   default: ({
     countText,
     newItemHref,
@@ -99,7 +99,7 @@ vi.mock("@/app/ui/containers/AdminListHeader", () => ({
     </a>
   ),
 }));
-vi.mock("@/app/ui/components/EntityList", () => ({
+vi.mock("@/app/features/records/list/EntityList", () => ({
   default: ({ pageType }: { pageType: PageType }) => (
     <div data-testid="entity-list">{pageType}</div>
   ),

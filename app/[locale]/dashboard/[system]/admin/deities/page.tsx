@@ -2,11 +2,11 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import { TableSkeleton } from "@/app/ui/skeletons";
+import { TableSkeleton } from "@/app/features/records/list/skeletons";
 import Pagination from "@/app/components/navigation/Pagination";
-import AdminListHeader from "@/app/ui/containers/AdminListHeader";
+import AdminListHeader from "@/app/features/records/list/AdminListHeader";
 
-import EntityList from "@/app/ui/components/EntityList";
+import EntityList from "@/app/features/records/list/EntityList";
 import DeityForm from "@/app/ui/deities/DeityForm";
 import type Deity from "@/app/lib/definitions/interfaces/deities/Deity";
 import PageType from "@/app/lib/definitions/types/PageType";

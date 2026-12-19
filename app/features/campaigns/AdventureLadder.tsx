@@ -1,31 +1,24 @@
 "use client";
 
-import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { Link, useRouter } from "@/i18n/navigation";
-import { dashboardPath } from "@/i18n/dashboardPath";
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
-import updateAdventure from "@/app/lib/data/campaigns/updateAdventure";
+import useReorder from "@/app/lib/hooks/useReorder";
+import usePendingDelete from "@/app/lib/hooks/usePendingDelete";
 import reorderAdventures from "@/app/lib/data/campaigns/reorderAdventures";
 import deleteAdventureById from "@/app/lib/data/campaigns/deleteAdventureById";
-import adventureStatuses from "@/app/lib/config/campaigns/adventure-statuses";
 import Adventure from "@/app/lib/definitions/interfaces/campaign/Adventure";
-import AdventureStatus from "@/app/lib/definitions/enums/campaign/AdventureStatus";
-import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import resolveOptions from "@/app/lib/utils/data/resolveOptions";
-import Select from "@/app/features/records/forms/inputs/Select";
-import { Dialog } from "@/app/components/overlays/Dialog";
-import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
+import ConfirmDeleteDialog from "@/app/features/records/dialogs/ConfirmDeleteDialog";
 import SectionTitle from "@/app/components/typography/SectionTitle";
+import { Button } from "@/app/components/buttons/Button";
 import type { AdventureSceneProgress } from "@/app/lib/data/campaigns/fetchAdventureSceneProgress";
 
 import AdventureForm from "./AdventureForm";
+import AdventureLadderRow from "./AdventureLadderRow";
 import CopyAdventureDialog, {
   type CopyDestination,
 } from "./CopyAdventureDialog";
-import { Button } from "@/app/components/buttons/Button";
 
 interface AdventureLadderProps {
   campaignId: number;
@@ -53,72 +46,17 @@ export default function AdventureLadder({
   copyDestinations,
 }: AdventureLadderProps) {
   const t = useTranslations();
-  const statusLabel = (title: string) =>
-    t("adventure.ladder.statusOf", { title });
-  const router = useRouter();
   const system = useGameSystem();
-
   const [isAdding, setIsAdding] = useState(false);
-  const [pendingDelete, setPendingDelete] = useState<Adventure | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
   const [pendingCopy, setPendingCopy] = useState<Adventure | null>(null);
-
-  const statusOptions = resolveOptions(adventureStatuses, t);
-
-  async function handleStatusChange(adventure: Adventure, status: string) {
-    const result = await updateAdventure({
-      id: adventure.id,
-      status: status as AdventureStatus,
-    } as Adventure);
-
-    if (!result.ok) {
-      notifyError(t("common.deleteButton.deleteFailed"));
-      return;
-    }
-    router.refresh();
-  }
-
-  async function moveAdventure(index: number, direction: -1 | 1) {
-    const targetIndex = index + direction;
-    if (targetIndex < 0 || targetIndex >= adventures.length) return;
-
-    const reordered = [...adventures];
-    const [moved] = reordered.splice(index, 1);
-    if (!moved) return;
-    reordered.splice(targetIndex, 0, moved);
-
-    try {
-      const result = await reorderAdventures(
-        campaignId,
-        reordered.map((adventure) => adventure.id)
-      );
-
-      if (!result.ok) {
-        notifyError(t("common.reorder.failed"));
-        return;
-      }
-      router.refresh();
-    } catch {
-      notifyError(t("common.reorder.failed"));
-    }
-  }
-
-  async function handleDelete() {
-    if (!pendingDelete) return;
-    setIsDeleting(true);
-    try {
-      await deleteAdventureById(pendingDelete.id);
-      notifySuccess(
-        t("common.deleteButton.deleted", { name: pendingDelete.title })
-      );
-      setPendingDelete(null);
-      router.refresh();
-    } catch {
-      notifyError(t("common.deleteButton.deleteFailed"));
-    } finally {
-      setIsDeleting(false);
-    }
-  }
+  const positionOf = useReorder(adventures, (ids) =>
+    reorderAdventures(campaignId, ids)
+  );
+  const { pendingDelete, setPendingDelete, isDeleting, confirmDelete } =
+    usePendingDelete<Adventure>(
+      (adventure) => deleteAdventureById(adventure.id),
+      (adventure) => adventure.title
+    );
 
   return (
     <div className="mt-8">
@@ -145,109 +83,18 @@ export default function AdventureLadder({
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b-2 border-accent font-display text-sm uppercase tracking-[.08em] text-ink-muted">
-              <tr>
-                <th scope="col" className="px-3 py-2 font-medium">
-                  {t("adventure.fields.position.label")}
-                </th>
-                <th scope="col" className="px-3 py-2 font-medium">
-                  {t("adventure.fields.targetLevel.label")}
-                </th>
-                <th scope="col" className="px-3 py-2 font-medium">
-                  {t("adventure.fields.title.label")}
-                </th>
-                <th scope="col" className="px-3 py-2 font-medium">
-                  {t("adventure.fields.status.label")}
-                </th>
-                <th scope="col" className="px-3 py-2 font-medium">
-                  {t("adventure.ladder.columns.progress")}
-                </th>
-                <th scope="col" className="px-3 py-2 font-medium">
-                  {t("common.table.actions")}
-                </th>
-              </tr>
-            </thead>
+            <LadderHeader />
             <tbody>
-              {adventures.map((adventure, index) => {
-                const rowProgress = progress[adventure.id] ?? {
-                  total: 0,
-                  awarded: 0,
-                };
-                return (
-                  <tr
-                    key={adventure.id}
-                    className="border-b border-rule even:bg-surface-alt last:border-none"
-                  >
-                    <td className="p-3">{adventure.position}</td>
-                    <td className="p-3">{adventure.targetLevel}</td>
-                    <td className="p-3">
-                      <Link
-                        href={dashboardPath(
-                          system,
-                          `/adventure/${adventure.id}`
-                        )}
-                        className="text-accent underline"
-                      >
-                        {adventure.title}
-                      </Link>
-                    </td>
-                    <td className="p-3">
-                      <Select
-                        value={adventure.status}
-                        ariaLabel={statusLabel(adventure.title)}
-                        options={statusOptions}
-                        onChange={(value) =>
-                          void handleStatusChange(adventure, String(value))
-                        }
-                      />
-                    </td>
-                    <td className="p-3">
-                      {t("adventure.ladder.columns.progressReadout", {
-                        awarded: rowProgress.awarded,
-                        total: rowProgress.total,
-                      })}
-                    </td>
-                    <td className="p-3">
-                      <div className="flex items-center gap-2">
-                        <Button
-                          onClick={() => void moveAdventure(index, -1)}
-                          variant="secondary"
-                          aria-label={t("adventure.ladder.moveUp", {
-                            title: adventure.title,
-                          })}
-                          disabled={index === 0}
-                          size="icon"
-                        >
-                          <ChevronUpIcon className="size-7" />
-                        </Button>
-                        <Button
-                          onClick={() => void moveAdventure(index, 1)}
-                          variant="secondary"
-                          aria-label={t("adventure.ladder.moveDown", {
-                            title: adventure.title,
-                          })}
-                          disabled={index === adventures.length - 1}
-                          size="icon"
-                        >
-                          <ChevronDownIcon className="size-7" />
-                        </Button>
-                        <Button
-                          onClick={() => setPendingCopy(adventure)}
-                          variant="secondary"
-                        >
-                          {t("campaign.copy.button")}
-                        </Button>
-                        <Button
-                          onClick={() => setPendingDelete(adventure)}
-                          variant="danger"
-                        >
-                          {t("common.form.delete")}
-                        </Button>
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
+              {adventures.map((adventure, index) => (
+                <AdventureLadderRow
+                  key={adventure.id}
+                  adventure={adventure}
+                  progress={progress[adventure.id]}
+                  move={positionOf(index)}
+                  onCopy={() => setPendingCopy(adventure)}
+                  onDelete={() => setPendingDelete(adventure)}
+                />
+              ))}
             </tbody>
           </table>
         </div>
@@ -263,23 +110,38 @@ export default function AdventureLadder({
         />
       )}
 
-      {pendingDelete &&
-        (pendingDelete !== null ? (
-          <Dialog
-            title={t("common.deleteButton.confirmTitle", {
-              name: pendingDelete.title,
-            })}
-            description={t("common.deleteButton.confirmDescription")}
-            size="sm"
-            onClose={() => setPendingDelete(null)}
-          >
-            <ConfirmDeleteForm
-              onCancel={() => setPendingDelete(null)}
-              onConfirm={() => void handleDelete()}
-              isPending={isDeleting}
-            />
-          </Dialog>
-        ) : null)}
+      {pendingDelete && (
+        <ConfirmDeleteDialog
+          name={pendingDelete.title}
+          isPending={isDeleting}
+          onCancel={() => setPendingDelete(null)}
+          onConfirm={() => void confirmDelete()}
+        />
+      )}
     </div>
+  );
+}
+
+const COLUMN_KEYS = [
+  "adventure.fields.position.label",
+  "adventure.fields.targetLevel.label",
+  "adventure.fields.title.label",
+  "adventure.fields.status.label",
+  "adventure.ladder.columns.progress",
+  "common.table.actions",
+] as const;
+
+function LadderHeader() {
+  const t = useTranslations();
+  return (
+    <thead className="border-b-2 border-accent font-display text-sm uppercase tracking-[.08em] text-ink-muted">
+      <tr>
+        {COLUMN_KEYS.map((key) => (
+          <th key={key} scope="col" className="px-3 py-2 font-medium">
+            {t(key)}
+          </th>
+        ))}
+      </tr>
+    </thead>
   );
 }

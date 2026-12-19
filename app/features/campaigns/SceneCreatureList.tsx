@@ -1,29 +1,17 @@
 "use client";
 
-import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
-import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { Link, useRouter } from "@/i18n/navigation";
 import reorderSceneCreatures from "@/app/lib/data/campaigns/reorderSceneCreatures";
 import deleteSceneCreatureById from "@/app/lib/data/campaigns/deleteSceneCreatureById";
-import setSceneCreatureAwarded from "@/app/lib/data/campaigns/setSceneCreatureAwarded";
 import { SceneCreatureWithAdversary } from "@/app/lib/data/campaigns/fetchAdventureWithScenes";
-import { rowBattlePoints } from "@/app/lib/utils/daggerheart/battlePoints";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
-import useGameSystem from "@/app/lib/hooks/useGameSystem";
-import useEncounterAdjustments, {
-  type EncounterAdjustmentsApi,
-} from "@/app/lib/hooks/useEncounterAdjustments";
-import recordHref from "@/app/lib/utils/search/recordHref";
 import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
-import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import { Dialog } from "@/app/components/overlays/Dialog";
-import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
+import OrderedRowList from "@/app/features/records/list/OrderedRowList";
+import RowActions from "@/app/features/records/list/RowActions";
 
 import SceneCreatureForm from "./SceneCreatureForm";
-import CheckOffControl from "./CheckOffControl";
-import { Button } from "@/app/components/buttons/Button";
+import SceneCreatureSummary from "./SceneCreatureSummary";
 
 interface SceneCreatureListProps {
   /** SPEC-030: Daggerheart prices rows in Battle Points, not XP. */
@@ -70,331 +58,48 @@ export default function SceneCreatureList({
   partySize = 4,
   isFight = false,
 }: SceneCreatureListProps) {
-  const t = useTranslations();
-  const isDaggerheart = rulesSystem === "daggerheart";
-  const router = useRouter();
-  // The dashboard the page is under, which an NPC's page link stays in.
-  const dashboardSystem = useGameSystem();
-  const adjustments = useEncounterAdjustments();
-  const pricedPartySize = adjustments?.partySize ?? partySize;
-  const canAdjust = isFight && adjustments !== null;
-
-  function npcName(npcId: number) {
-    return npcOptions.find((option) => option.value === npcId)?.label;
-  }
-
-  const [isAdding, setIsAdding] = useState(false);
-  const [editingId, setEditingId] = useState<number | null>(null);
-  const [pendingDelete, setPendingDelete] =
-    useState<SceneCreatureWithAdversary | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  async function moveCreature(index: number, direction: -1 | 1) {
-    const targetIndex = index + direction;
-    if (targetIndex < 0 || targetIndex >= creatures.length) return;
-
-    const reordered = [...creatures];
-    const [moved] = reordered.splice(index, 1);
-    if (!moved) return;
-    reordered.splice(targetIndex, 0, moved);
-
-    try {
-      const result = await reorderSceneCreatures(
-        sceneId,
-        reordered.map((creature) => creature.id)
-      );
-
-      if (!result.ok) {
-        notifyError(t("common.reorder.failed"));
-        return;
-      }
-      router.refresh();
-    } catch {
-      notifyError(t("common.reorder.failed"));
-    }
-  }
-
-  async function handleDelete() {
-    if (!pendingDelete) return;
-    setIsDeleting(true);
-    try {
-      await deleteSceneCreatureById(pendingDelete.id);
-      notifySuccess(
-        t("common.deleteButton.deleted", { name: pendingDelete.name })
-      );
-      setPendingDelete(null);
-      router.refresh();
-    } catch {
-      notifyError(t("common.deleteButton.deleteFailed"));
-    } finally {
-      setIsDeleting(false);
-    }
-  }
+  const t = useTranslations("sceneCreature.list");
+  const npcName = (npcId: number | null) =>
+    npcOptions.find((option) => option.value === npcId)?.label;
 
   return (
-    <div>
-      <div className="mb-2 flex items-center justify-between">
-        <h4 className="font-display text-sm font-semibold">
-          {t("sceneCreature.list.title")}
-        </h4>
-        <Button onClick={() => setIsAdding(true)}>
-          {t("sceneCreature.list.addButton")}
-        </Button>
-      </div>
-
-      {isAdding && (
-        <div className="mb-3 rounded-md border border-rule bg-surface-alt p-3">
-          <SceneCreatureForm
-            sceneId={sceneId}
-            nextPosition={creatures.length + 1}
-            npcOptions={npcOptions}
-            rulesSystem={rulesSystem}
-            adversaryOptions={adversaryOptions}
-            onCancel={() => setIsAdding(false)}
-            onSaved={() => setIsAdding(false)}
-          />
-        </div>
+    <OrderedRowList<SceneCreatureWithAdversary>
+      variant="nested"
+      title={t("title")}
+      addLabel={t("addButton")}
+      emptyMessage={t("emptyMessage")}
+      items={creatures}
+      reorder={(ids) => reorderSceneCreatures(sceneId, ids)}
+      moveLabels={({ name }) => ({
+        moveUpLabel: t("moveUp", { name }),
+        moveDownLabel: t("moveDown", { name }),
+      })}
+      deleteItem={(creature) => deleteSceneCreatureById(creature.id)}
+      nameOf={(creature) => creature.name}
+      renderForm={(creature, onDone) => (
+        <SceneCreatureForm
+          sceneId={sceneId}
+          nextPosition={creature?.position ?? creatures.length + 1}
+          npcOptions={npcOptions}
+          rulesSystem={rulesSystem}
+          adversaryOptions={adversaryOptions}
+          creature={creature}
+          onCancel={onDone}
+          onSaved={onDone}
+        />
       )}
-
-      {creatures.length === 0 ? (
-        <p className="text-sm text-ink-muted">
-          {t("sceneCreature.list.emptyMessage")}
-        </p>
-      ) : (
-        <ul className="space-y-2">
-          {creatures.map((creature, index) =>
-            editingId === creature.id ? (
-              <li
-                key={creature.id}
-                className="rounded-md border border-rule p-3"
-              >
-                <SceneCreatureForm
-                  sceneId={sceneId}
-                  nextPosition={creature.position}
-                  npcOptions={npcOptions}
-                  rulesSystem={rulesSystem}
-                  adversaryOptions={adversaryOptions}
-                  creature={creature}
-                  onCancel={() => setEditingId(null)}
-                  onSaved={() => setEditingId(null)}
-                />
-              </li>
-            ) : (
-              <li
-                key={creature.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-rule px-3 py-2 text-sm"
-              >
-                <div className="grow basis-48">
-                  <span className="font-medium">{creature.name}</span>
-                  <span className="ml-2 text-ink-muted">
-                    ×{creature.quantity}
-                  </span>
-                  {!isDaggerheart && creature.challengeRating && (
-                    <span className="ml-2 whitespace-nowrap text-ink-muted">
-                      {t("sceneCreature.list.challengeRating")}{" "}
-                      {creature.challengeRating}
-                    </span>
-                  )}
-                  {isDaggerheart ? (
-                    <span className="ml-2 text-ink-muted">
-                      {t("sceneCreature.list.battlePoints")}:{" "}
-                      {rowBattlePoints(
-                        {
-                          ...creature,
-                          quantity:
-                            adjustments?.counted(creature).quantity ??
-                            creature.quantity,
-                        },
-                        pricedPartySize
-                      ) ?? t("sceneCreature.list.unpriced")}
-                    </span>
-                  ) : (
-                    <>
-                      <span className="ml-2 text-ink-muted">
-                        {t("sceneCreature.list.xpTotal")}:{" "}
-                        {creature.xpEach === null
-                          ? "—"
-                          : creature.xpEach * creature.quantity}
-                      </span>
-                      <div className="mt-1 max-w-[120px]">
-                        <CheckOffControl
-                          label={t("sceneCreature.checkOff.label")}
-                          checked={creature.awarded}
-                          onToggle={(next) =>
-                            setSceneCreatureAwarded(creature.id, next)
-                          }
-                          errorMessage={t("common.checkOff.failed")}
-                        />
-                      </div>
-                    </>
-                  )}
-                  {canAdjust && (
-                    <CountControls
-                      creature={creature}
-                      adjustments={adjustments}
-                    />
-                  )}
-                  {(creature.statsUrl || creature.npcId !== null) && (
-                    <div className="mt-1 flex flex-wrap gap-3">
-                      {creature.statsUrl && (
-                        <a
-                          href={creature.statsUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={t("sceneCreature.list.statsLinkLabel", {
-                            name: creature.name,
-                          })}
-                          className="text-accent hover:underline"
-                        >
-                          {t("sceneCreature.list.statsLink")}
-                        </a>
-                      )}
-                      {creature.npcId !== null && (
-                        <Link
-                          href={recordHref(dashboardSystem, "npc", {
-                            id: creature.npcId,
-                            name: npcName(creature.npcId) ?? creature.name,
-                          })}
-                          aria-label={t("sceneCreature.list.npcLinkLabel", {
-                            name: npcName(creature.npcId) ?? creature.name,
-                          })}
-                          className="text-accent hover:underline"
-                        >
-                          {t("sceneCreature.list.npcLink")}
-                        </Link>
-                      )}
-                    </div>
-                  )}
-                </div>
-                <div className="flex flex-wrap items-center gap-1">
-                  <Button
-                    onClick={() => void moveCreature(index, -1)}
-                    variant="secondary"
-                    aria-label={t("sceneCreature.list.moveUp", {
-                      name: creature.name,
-                    })}
-                    disabled={index === 0}
-                    size="icon"
-                  >
-                    <ChevronUpIcon className="size-7" />
-                  </Button>
-                  <Button
-                    onClick={() => void moveCreature(index, 1)}
-                    variant="secondary"
-                    aria-label={t("sceneCreature.list.moveDown", {
-                      name: creature.name,
-                    })}
-                    disabled={index === creatures.length - 1}
-                    size="icon"
-                  >
-                    <ChevronDownIcon className="size-7" />
-                  </Button>
-                  <Button
-                    onClick={() => setEditingId(creature.id)}
-                    variant="secondary"
-                  >
-                    {t("common.table.edit")}
-                  </Button>
-                  <Button
-                    onClick={() => setPendingDelete(creature)}
-                    variant="danger"
-                  >
-                    {t("common.form.delete")}
-                  </Button>
-                </div>
-              </li>
-            )
-          )}
-        </ul>
-      )}
-
-      {pendingDelete &&
-        (pendingDelete !== null ? (
-          <Dialog
-            title={t("common.deleteButton.confirmTitle", {
-              name: pendingDelete.name,
-            })}
-            description={t("common.deleteButton.confirmDescription")}
-            size="sm"
-            onClose={() => setPendingDelete(null)}
-          >
-            <ConfirmDeleteForm
-              onCancel={() => setPendingDelete(null)}
-              onConfirm={() => void handleDelete()}
-              isPending={isDeleting}
-            />
-          </Dialog>
-        ) : null)}
-    </div>
-  );
-}
-
-interface CountControlsProps {
-  creature: SceneCreatureWithAdversary;
-  adjustments: EncounterAdjustmentsApi;
-}
-
-/** A fight row's on-the-fly count: Exclude/Include and − / + (SPEC-031 §5.C.9). */
-function CountControls({ creature, adjustments }: CountControlsProps) {
-  const t = useTranslations();
-  const { excluded, quantity } = adjustments.counted(creature);
-  const name = creature.name;
-
-  return (
-    <div className="mt-1 flex flex-wrap items-center gap-1">
-      <Button
-        onClick={() => adjustments.setExcluded(creature, !excluded)}
-        variant="secondary"
-        aria-label={t(
-          excluded
-            ? "sceneCreature.adjust.includeLabel"
-            : "sceneCreature.adjust.excludeLabel",
-          { name }
-        )}
-      >
-        {t(
-          excluded
-            ? "sceneCreature.adjust.include"
-            : "sceneCreature.adjust.exclude"
-        )}
-      </Button>
-      {!excluded && (
+      renderItem={(creature, actions) => (
         <>
-          <Button
-            onClick={() =>
-              adjustments.setCountedQuantity(creature, quantity - 1)
-            }
-            variant="secondary"
-            aria-label={t("sceneCreature.adjust.decreaseLabel", { name })}
-            disabled={quantity <= 1}
-          >
-            −
-          </Button>
-          <Button
-            onClick={() =>
-              adjustments.setCountedQuantity(creature, quantity + 1)
-            }
-            variant="secondary"
-            aria-label={t("sceneCreature.adjust.increaseLabel", { name })}
-          >
-            +
-          </Button>
+          <SceneCreatureSummary
+            creature={creature}
+            rulesSystem={rulesSystem}
+            npcName={npcName(creature.npcId)}
+            partySize={partySize}
+            isFight={isFight}
+          />
+          <RowActions {...actions} />
         </>
       )}
-      {excluded ? (
-        <span className="text-ornament">
-          {t("sceneCreature.adjust.excluded")}
-        </span>
-      ) : (
-        quantity !== creature.quantity && (
-          <span className="text-ornament">
-            {t("sceneCreature.adjust.counted", {
-              counted: quantity,
-              stored: creature.quantity,
-            })}
-          </span>
-        )
-      )}
-    </div>
+    />
   );
 }

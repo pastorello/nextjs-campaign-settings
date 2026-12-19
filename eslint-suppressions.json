@@ -61,14 +61,6 @@
       "count": 1
     }
   },
-  "app/features/campaigns/AdventureLadder.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/features/campaigns/BudgetPanel.tsx": {
     "max-lines-per-function": {
       "count": 1
@@ -92,14 +84,6 @@
       "count": 1
     }
   },
-  "app/features/campaigns/LootList.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 2
-    }
-  },
   "app/features/campaigns/PlayerDiary.tsx": {
     "max-lines-per-function": {
       "count": 1
@@ -113,14 +97,6 @@
       "count": 1
     }
   },
-  "app/features/campaigns/SceneCreatureList.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 2
-    }
-  },
   "app/features/campaigns/SceneForm.tsx": {
     "max-lines": {
       "count": 1
@@ -129,28 +105,12 @@
       "count": 1
     }
   },
-  "app/features/campaigns/SceneList.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 2
-    }
-  },
   "app/features/campaigns/SessionNoteForm.tsx": {
     "max-lines": {
       "count": 1
     },
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "app/features/campaigns/SessionNoteList.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 2
     }
   },
   "app/features/daggerheart/adversaries/DhAdversaryStatBlock.tsx": {

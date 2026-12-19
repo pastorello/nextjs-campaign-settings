@@ -4,32 +4,15 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import fetchEntitiesAtPlace from "@/app/lib/data/maps/fetchEntitiesAtPlace";
-import assignNpcLocation from "@/app/lib/data/npc/assignLocation";
-import assignDeityLocation from "@/app/lib/data/deities/assignLocation";
 import { notifyError } from "@/app/lib/notifications/notify";
+import { ASSIGN_LOCATION_ACTIONS } from "../assignLocationActions";
 import type EntityAtPlace from "@/app/lib/definitions/interfaces/maps/EntityAtPlace";
-import type AssignLocationInput from "@/app/lib/definitions/interfaces/maps/AssignLocationInput";
-import type MutationResult from "@/app/lib/definitions/types/MutationResult";
-import type { LinkableEntityType } from "@/app/modules/maps/types/poi";
 
 /**
  * Which place's attachments to list — a zone's direct ones, or a
  * landmark's. The same discriminant `fetchEntitiesAtPlace` takes.
  */
 export type EntityListTarget = { zoneId: number } | { poiId: number };
-
-/**
- * Detaching is SPEC-008's assign mutation with both slots cleared (SPEC-016
- * §6): "no longer at this landmark" means back to the unattached pool, not
- * demoted to the enclosing zone.
- */
-const ASSIGN_ACTIONS: Record<
-  LinkableEntityType,
-  (input: AssignLocationInput) => Promise<MutationResult>
-> = {
-  npc: assignNpcLocation,
-  deity: assignDeityLocation,
-};
 
 export const entityRowKey = (entity: EntityAtPlace) =>
   `${entity.type}-${entity.id}`;
@@ -90,7 +73,8 @@ export function usePlaceEntities(
     const key = entityRowKey(entity);
     setDetachingKey(key);
     try {
-      const result = await ASSIGN_ACTIONS[entity.type]({
+      // Both slots cleared: back to the unattached pool (SPEC-016 §6).
+      const result = await ASSIGN_LOCATION_ACTIONS[entity.type]({
         id: entity.id,
         zoneId: null,
         poiId: null,

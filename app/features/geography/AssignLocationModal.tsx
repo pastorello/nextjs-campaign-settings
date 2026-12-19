@@ -1,55 +1,17 @@
 "use client";
 
 import { FormActions } from "@/app/components/forms/FormActions";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { Dialog } from "@/app/components/overlays/Dialog";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import Select from "@/app/features/records/forms/inputs/Select";
-import fetchZones from "@/app/lib/data/maps/fetchZones";
-import fetchZoneLandmarks from "@/app/lib/data/maps/fetchZoneLandmarks";
 import type AssignLocationInput from "@/app/lib/definitions/interfaces/maps/AssignLocationInput";
-import fieldError from "@/app/lib/data/validation/fieldError";
-import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
 import type MutationResult from "@/app/lib/definitions/types/MutationResult";
-import type ZoneOption from "@/app/lib/definitions/interfaces/maps/ZoneOption";
-import type { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
-import type { PickerPlace } from "@/app/lib/definitions/interfaces/maps/PickerPlace";
 import CreatePlaceForm from "@/app/features/geography/CreatePlaceForm";
-
-const NO_LANDMARK = 0;
-const NO_ZONE = 0;
-
-/**
- * The "none" entry is what makes TD-93's refusal recoverable from this
- * surface: with the invariant in place an entity has to be removed from
- * where it is before it can be assigned elsewhere, and until now this modal
- * could only ever set a zone, never clear one — the removal existed on the
- * map's place popover alone (SPEC-016 T4).
- */
-function toZoneOptions(
-  zones: ZoneOption[],
-  noneLabel: string
-): ResolvedOption[] {
-  return [
-    { value: NO_ZONE, label: noneLabel },
-    ...zones.map((zone) => ({ value: zone.id, label: zone.title })),
-  ];
-}
-
-function toLandmarkOptions(
-  landmarks: ZoneOption[],
-  noneLabel: string
-): ResolvedOption[] {
-  return [
-    { value: NO_LANDMARK, label: noneLabel },
-    ...landmarks.map((landmark) => ({
-      value: landmark.id,
-      label: landmark.title,
-    })),
-  ];
-}
+import { useLocationChoice } from "./hooks/useLocationChoice";
+import { NO_PLACE, toPlaceId, toPlaceOptions } from "./locationOptions";
 
 interface AssignLocationModalProps {
   isOpen: boolean;
@@ -82,67 +44,11 @@ function AssignLocationModalBody({
   const t = useTranslations("common.locationModal");
   const tForm = useTranslations("common.form");
 
-  const [zones, setZones] = useState<ZoneOption[]>([]);
-  const [landmarks, setLandmarks] = useState<ZoneOption[]>([]);
-  const [zoneId, setZoneId] = useState<number | null>(currentZoneId);
-  const [poiId, setPoiId] = useState<number | null>(currentPoiId);
+  const choice = useLocationChoice(currentZoneId, currentPoiId);
+  const { zones, zoneId, poiId, errors, setErrors } = choice;
   const [isSaving, setIsSaving] = useState(false);
-  const [errors, setErrors] = useState<FieldErrors>({});
   // SPEC-026 — the place the DM meant may not exist yet.
   const [isCreatingPlace, setIsCreatingPlace] = useState(false);
-
-  useEffect(() => {
-    fetchZones()
-      .then(setZones)
-      .catch(() => {
-        setErrors({ zoneId: [fieldError("noZonesAvailable")] });
-      });
-    // Loads once per mount (i.e. once per time the modal opens) — no
-    // dependency on anything that changes while it stays open.
-  }, []);
-
-  // Re-scope the POI options to whichever Zone is currently selected —
-  // changing the Zone always clears a POI that no longer belongs to it.
-  useEffect(() => {
-    // A null zoneId hides the POI select entirely (below), so a stale
-    // `landmarks` value in that state is never rendered — nothing to reset.
-    if (zoneId === null) return;
-    fetchZoneLandmarks(zoneId)
-      .then(setLandmarks)
-      .catch(() => setLandmarks([]));
-  }, [zoneId]);
-
-  const handleZoneChange = (value: number) => {
-    setZoneId(value === NO_ZONE ? null : value);
-    setPoiId(null);
-  };
-
-  const handlePoiChange = (value: number) => {
-    setPoiId(value === NO_LANDMARK ? null : value);
-  };
-
-  // SPEC-026 §5.3 — the new place is the one selected. A landmark is
-  // selected as the landmark of its parent zone, so that zone's list is
-  // re-read even when it was already the selection; a zone joins the zone
-  // list, which is re-read, and becomes the selection itself.
-  const handlePlaceCreated = (place: PickerPlace) => {
-    setIsCreatingPlace(false);
-    if (place.kind === "poi") {
-      setZoneId(place.parentId);
-      setPoiId(place.id);
-      fetchZoneLandmarks(place.parentId)
-        .then(setLandmarks)
-        .catch(() => setLandmarks([]));
-      return;
-    }
-    fetchZones()
-      .then(setZones)
-      .catch(() => {
-        setErrors({ zoneId: [fieldError("noZonesAvailable")] });
-      });
-    setZoneId(place.id);
-    setPoiId(null);
-  };
 
   const handleSubmit = async () => {
     setIsSaving(true);
@@ -150,10 +56,6 @@ function AssignLocationModalBody({
     setIsSaving(false);
 
     if (!result.ok) {
-      // TD-93's refusal arrives like any other: as a catalogue key
-      // (`alreadyAtLocation`) that `FormErrorSummary` translates. Before
-      // TD-124 the data layer wrote English prose here, so this branch
-      // swapped in a catalogue message by `result.code`; it no longer has to.
       setErrors(result.errors);
       return;
     }
@@ -171,28 +73,27 @@ function AssignLocationModalBody({
       <FormErrorSummary errors={errors} />
       <Select
         label={t("zoneLabel")}
-        value={zoneId ?? NO_ZONE}
-        onChange={(value) => handleZoneChange(Number(value))}
-        options={toZoneOptions(zones, t("zoneNoneOption"))}
+        value={zoneId ?? NO_PLACE}
+        onChange={(value) => choice.chooseZone(toPlaceId(value))}
+        options={toPlaceOptions(zones, t("zoneNoneOption"))}
       />
       {zoneId !== null && (
         <Select
           label={t("poiLabel")}
-          value={poiId ?? NO_LANDMARK}
-          onChange={(value) => handlePoiChange(Number(value))}
-          options={toLandmarkOptions(landmarks, t("poiNoneOption"))}
+          value={poiId ?? NO_PLACE}
+          onChange={(value) => choice.choosePoi(toPlaceId(value))}
+          options={toPlaceOptions(choice.landmarks, t("poiNoneOption"))}
         />
       )}
-      {/* SPEC-026: create the place instead of leaving to find it. Inline
-          rather than a second modal over this one, so the selection above
-          stays in view and focus never leaves the dialog the DM is in.
-          The parent defaults to the zone selected here — the entity's
-          current place, or the place whose popover opened this (§5.2). */}
+      {/* SPEC-026: inline, not a second modal, so the selection stays in view. */}
       {isCreatingPlace ? (
         <CreatePlaceForm
           zones={zones}
           defaultParentId={zoneId}
-          onCreated={handlePlaceCreated}
+          onCreated={(place) => {
+            setIsCreatingPlace(false);
+            choice.chooseCreated(place);
+          }}
           onCancel={() => setIsCreatingPlace(false)}
         />
       ) : (

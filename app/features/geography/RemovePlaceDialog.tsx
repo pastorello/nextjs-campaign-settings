@@ -1,16 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
-import fetchPlaceDeletionImpact from "@/app/lib/data/maps/fetchPlaceDeletionImpact";
-import deletePlace from "@/app/lib/data/maps/deletePlace";
-import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import type PlaceDeletionImpact from "@/app/lib/definitions/interfaces/maps/PlaceDeletionImpact";
-import RemovalOutcome from "@/app/lib/definitions/types/RemovalOutcome";
 import { Dialog } from "@/app/components/overlays/Dialog";
-import RemovalOutcomeChoices from "@/app/features/geography/RemovalOutcomeChoices";
-import { Button } from "@/app/components/buttons/Button";
+import PlaceRemovalChoices from "./PlaceRemovalChoices";
+import PlaceDeletionImpactLines from "./PlaceDeletionImpactLines";
+import RemovalDialogActions from "./RemovalDialogActions";
+import { usePlaceRemoval } from "./hooks/usePlaceRemoval";
 
 interface RemovePlaceDialogProps {
   placeId: number;
@@ -23,12 +19,7 @@ interface RemovePlaceDialogProps {
    * rendered and then refusing (§5 edge cases).
    */
   isRoot: boolean;
-  /**
-   * Externally controlled (usability fix, 2026-08-17): this used to be a
-   * floating trigger button in its own map corner; the trigger now lives
-   * in `MapOptionsButton`'s menu, and this component renders only the
-   * confirmation dialog.
-   */
+  /** Opened from `MapOptionsButton`'s menu. */
   isOpen: boolean;
   onClose: () => void;
   /** The place was deleted; the caller should navigate off it. */
@@ -50,24 +41,11 @@ interface RemovePlaceDialogProps {
 
 /**
  * The one question SPEC-023 asks when a place is removed — "off this map,
- * or gone for good?" — and, where only one of those is on offer, the
- * SPEC-010 delete confirmation it grew out of.
- *
- * Two outcomes, named (§5.2), never a checkbox modifying a delete:
- * **Rimuovi dalla mappa** hands back to `onUnplace` (SPEC-017's pool,
- * unchanged), **Elimina definitivamente** runs SPEC-010's `deletePlace`.
- * The DM chose option A on 2026-09-24, so "definitivamente" still means
- * rule 2 — this place goes, its children move up to the grandparent and
- * lose their position — not a cascade; the counts say so in as many words
- * before either outcome is taken.
- *
- * Counts are fetched fresh the moment the dialog opens (§7: "at the moment
- * of asking"), not baked into a generic confirm — a place delete does not
- * refuse on having children or entities the way SPEC-006's faction delete
- * does, it proceeds, so the only safeguard is showing exactly what moves and
- * what loses its location before the DM confirms. One fetch serves both
- * outcomes: the same figures that say what a delete scatters say what an
- * un-place keeps.
+ * or gone for good?" — or, where only deleting is on offer, SPEC-010's
+ * delete confirmation. Two named outcomes, never a checkbox modifying a
+ * delete (§5.2); "definitivamente" is not a cascade (option A, 2026-09-24):
+ * the children move up to the grandparent, and the counts say so before
+ * either outcome is taken.
  */
 export default function RemovePlaceDialog({
   placeId,
@@ -80,110 +58,17 @@ export default function RemovePlaceDialog({
   onUnplace,
 }: RemovePlaceDialogProps) {
   const t = useTranslations("geography.removePlace");
-  const [impact, setImpact] = useState<PlaceDeletionImpact | null>(null);
-  const [isLoadingImpact, setIsLoadingImpact] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [chosenOutcome, setChosenOutcome] = useState<RemovalOutcome | null>(
-    null
-  );
+  const removal = usePlaceRemoval({
+    placeId,
+    placeTitle,
+    isEnabled: isOpen && !isRoot,
+    onClose,
+    onDeleted,
+    onUnplace,
+  });
+  const { impact, offersChoice } = removal;
 
-  // Fetches fresh the moment the dialog opens (§7: "at the moment of
-  // asking") — previously triggered by this component's own click handler
-  // on its floating button; now the button lives elsewhere, so the fetch is
-  // keyed on the `isOpen` prop transitioning to true instead. The `setState`
-  // calls live inside `loadImpact`, an async function invoked from the
-  // effect rather than run directly in its body — same shape
-  // `AttachEntityButton`'s own entity-type effect uses, since a synchronous
-  // `setState` at the top of an effect body trips `react-hooks/set-state-in-effect`.
-  useEffect(() => {
-    if (!isOpen || isRoot) return;
-
-    let cancelled = false;
-
-    const loadImpact = async () => {
-      setIsLoadingImpact(true);
-      try {
-        const result = await fetchPlaceDeletionImpact(placeId);
-        if (!cancelled) setImpact(result);
-      } catch (error) {
-        if (cancelled) return;
-        console.error("Failed to load the place's deletion impact:", error);
-        notifyError(t("errors.loadImpactFailed"));
-        onClose();
-      } finally {
-        if (!cancelled) setIsLoadingImpact(false);
-      }
-    };
-
-    void loadImpact();
-
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `t`/`onClose`/`placeId` intentionally excluded: this effect must run exactly once per open, not re-run because a parent re-render gave it a new function reference.
-  }, [isOpen, isRoot]);
-
-  if (isRoot) {
-    return null;
-  }
-
-  // Only one outcome to offer: the dialog is the delete confirmation it has
-  // always been, with that outcome already chosen rather than a one-item
-  // radio group asking the DM to pick it.
-  const offersChoice = onUnplace !== undefined;
-  const outcome = offersChoice ? chosenOutcome : RemovalOutcome.delete;
-
-  const closeDialog = () => {
-    onClose();
-    setImpact(null);
-    setChosenOutcome(null);
-  };
-
-  const handleConfirm = async () => {
-    if (outcome === RemovalOutcome.unplace) {
-      // Nothing to await: the mutation, the refetch that drops this
-      // place's marker and closing the popover are all the caller's, the
-      // same split `onDeleted` has always used.
-      closeDialog();
-      onUnplace?.();
-      return;
-    }
-
-    setIsSubmitting(true);
-    try {
-      await deletePlace(placeId);
-      notifySuccess(t("success", { title: placeTitle }));
-      closeDialog();
-      onDeleted();
-    } catch (error) {
-      console.error("Failed to delete the place:", error);
-      notifyError(t("errors.deleteFailed"));
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const hasImpact =
-    impact !== null &&
-    (impact.placeCount > 0 || impact.npcCount > 0 || impact.deityCount > 0);
-
-  // What "elimina definitivamente" costs (SPEC-010 rule 2/3) — the dialog's
-  // whole body when there is nothing else on offer, and the destructive
-  // outcome's detail when there is.
-  const deleteImpact = impact !== null && (
-    <>
-      {!hasImpact && <p>{t("noImpact")}</p>}
-      {impact.placeCount > 0 && (
-        <p>{t("placesImpact", { count: impact.placeCount, parentTitle })}</p>
-      )}
-      {impact.npcCount > 0 && (
-        <p>{t("npcsImpact", { count: impact.npcCount })}</p>
-      )}
-      {impact.deityCount > 0 && (
-        <p>{t("deitiesImpact", { count: impact.deityCount })}</p>
-      )}
-    </>
-  );
+  if (isRoot) return null;
 
   return isOpen ? (
     <Dialog
@@ -196,73 +81,41 @@ export default function RemovePlaceDialog({
         offersChoice ? t("chooseDescription") : t("confirmDescription")
       }
       size="sm"
-      onClose={() => closeDialog()}
+      onClose={removal.close}
     >
-      {isLoadingImpact ? (
+      {removal.isLoading ? (
         <p className="text-sm text-ink-muted">{t("loading")}</p>
       ) : (
         impact !== null &&
         (offersChoice ? (
-          <RemovalOutcomeChoices
-            name="remove-place-outcome"
-            legend={t("chooseLegend")}
-            value={chosenOutcome}
-            onChange={setChosenOutcome}
-            options={[
-              {
-                outcome: RemovalOutcome.unplace,
-                label: t("outcomes.unplaceLabel"),
-                detail: (
-                  <>
-                    <p>{t("outcomes.unplaceSummary", { title: placeTitle })}</p>
-                    {/* The same `placeCount` the delete outcome scatters,
-                        read the other way round: un-placing takes this
-                        place off the map and leaves everything inside it
-                        exactly where it is, on its own map. */}
-                    <p>
-                      {t("outcomes.unplaceKeeps", { count: impact.placeCount })}
-                    </p>
-                    {impact.npcCount + impact.deityCount > 0 && (
-                      <p>{t("outcomes.unplaceEntities")}</p>
-                    )}
-                  </>
-                ),
-              },
-              {
-                outcome: RemovalOutcome.delete,
-                label: t("outcomes.deleteLabel"),
-                isDestructive: true,
-                detail: (
-                  <>
-                    <p>{t("outcomes.deleteSummary", { title: placeTitle })}</p>
-                    {deleteImpact}
-                  </>
-                ),
-              },
-            ]}
+          <PlaceRemovalChoices
+            impact={impact}
+            placeTitle={placeTitle}
+            parentTitle={parentTitle}
+            value={removal.outcome}
+            onChange={removal.chooseOutcome}
           />
         ) : (
-          <div className="space-y-2 text-sm text-ink-muted">{deleteImpact}</div>
+          <div className="space-y-2 text-sm text-ink-muted">
+            <PlaceDeletionImpactLines
+              impact={impact}
+              parentTitle={parentTitle}
+            />
+          </div>
         ))
       )}
 
-      <div className="flex justify-end gap-2 pt-2">
-        <Button variant="neutral" onClick={closeDialog}>
-          {t("cancel")}
-        </Button>
-        <Button
-          variant={outcome === RemovalOutcome.unplace ? "primary" : "danger"}
-          isPending={isSubmitting || isLoadingImpact}
-          onClick={() => void handleConfirm()}
-          // Nothing is preselected (§5.2), so there is nothing to
-          // confirm until the DM has answered the question.
-          disabled={outcome === null}
-        >
-          {outcome === RemovalOutcome.unplace
-            ? t("confirmUnplace")
-            : t("confirm")}
-        </Button>
-      </div>
+      <RemovalDialogActions
+        outcome={removal.outcome}
+        isPending={removal.isSubmitting || removal.isLoading}
+        labels={{
+          cancel: t("cancel"),
+          confirm: t("confirm"),
+          confirmUnplace: t("confirmUnplace"),
+        }}
+        onCancel={removal.close}
+        onConfirm={removal.confirm}
+      />
     </Dialog>
   ) : null;
 }

@@ -86,10 +86,13 @@ export default function LoginForm() {
           {t("submit")}{" "}
           <ArrowRightIcon className="ml-auto size-5 text-on-accent" />
         </Button>
-        <div className="flex h-8 items-end space-x-1">
+        <div role="alert" className="flex h-8 items-end space-x-1">
           {errorMessage && (
             <>
-              <ExclamationCircleIcon className="size-5 text-danger" />
+              <ExclamationCircleIcon
+                aria-hidden="true"
+                className="size-5 text-danger"
+              />
               <p className="text-sm text-danger">{errorMessage}</p>
             </>
           )}

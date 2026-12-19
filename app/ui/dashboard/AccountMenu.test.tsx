@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/i18n/navigation", () => ({
@@ -13,61 +13,34 @@ import AccountMenu from "./AccountMenu";
 
 function renderMenu() {
   render(
-    <>
-      <AccountMenu player={false}>
-        <button type="button">signOut</button>
-      </AccountMenu>
-      <p>outside</p>
-    </>
+    <AccountMenu player={false}>
+      <button type="button">signOut</button>
+    </AccountMenu>
   );
   return screen.getByRole("button", { name: "accountMenu" });
 }
 
-// SPEC-044 T4: what AccountMenu does today, pinned before T16's
-// DisclosureMenu (popover) replaces its hand-written open/close.
-describe("AccountMenu — characterisation (SPEC-044 T4)", () => {
-  it("is a closed disclosure button that controls its panel", () => {
+// Opening, Escape and light dismiss are the browser's own (native popover):
+// e2e/account-menu.spec.ts covers them.
+describe("AccountMenu", () => {
+  it("is a disclosure button targeting its popover panel", () => {
     const trigger = renderMenu();
     expect(trigger).toHaveAttribute("type", "button");
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
-  });
-
-  it("opens on click, with the account links and what it is given", () => {
-    const trigger = renderMenu();
-    fireEvent.click(trigger);
-    expect(trigger).toHaveAttribute("aria-expanded", "true");
     const panel = document.getElementById(
-      trigger.getAttribute("aria-controls") ?? ""
+      trigger.getAttribute("popovertarget") ?? ""
     );
-    expect(panel).not.toBeNull();
+    expect(panel).toHaveAttribute("popover", "auto");
+  });
+
+  it("holds the account links and what it is given", () => {
+    renderMenu();
     expect(
-      screen.getAllByRole("link").map((link) => link.getAttribute("href"))
+      screen
+        .getAllByRole("link", { hidden: true })
+        .map((link) => link.getAttribute("href"))
     ).toEqual(["/dashboard/dnd5e/account", "/dashboard/dnd5e/credits"]);
-    expect(screen.getByRole("button", { name: "signOut" })).toBeVisible();
-  });
-
-  it("closes on Escape and gives focus back to its button", () => {
-    const trigger = renderMenu();
-    fireEvent.click(trigger);
-    fireEvent.keyDown(document, { key: "Escape" });
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
-    expect(trigger).toHaveFocus();
-  });
-
-  it("closes on a pointer press outside it, and not inside it", () => {
-    const trigger = renderMenu();
-    fireEvent.click(trigger);
-    fireEvent.pointerDown(screen.getByRole("button", { name: "signOut" }));
-    expect(trigger).toHaveAttribute("aria-expanded", "true");
-    fireEvent.pointerDown(screen.getByText("outside"));
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
-  });
-
-  it("toggles closed on a second click", () => {
-    const trigger = renderMenu();
-    fireEvent.click(trigger);
-    fireEvent.click(trigger);
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(
+      screen.getByRole("button", { name: "signOut", hidden: true })
+    ).toBeInTheDocument();
   });
 });

@@ -52,6 +52,23 @@ if (
   });
 }
 
+// jsdom has no Popover API (SPEC-044 T16): stand in with no-ops so a
+// component that closes its popover can render. jsdom keeps every popover
+// hidden, so query its content with `{ hidden: true }`; opening, light
+// dismiss and Escape are browser tests.
+if (
+  typeof HTMLElement !== "undefined" &&
+  !("showPopover" in HTMLElement.prototype)
+) {
+  Object.assign(HTMLElement.prototype, {
+    showPopover() {},
+    hidePopover() {},
+    togglePopover() {
+      return false;
+    },
+  });
+}
+
 // The TextEncoder/TextDecoder polyfills the Jest setup carried are gone: they
 // existed because the suite ran under `jest-environment-node`, and Vitest's
 // jsdom environment provides both.

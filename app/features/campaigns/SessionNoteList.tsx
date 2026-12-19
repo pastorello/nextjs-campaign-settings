@@ -1,26 +1,21 @@
 "use client";
 
-import { Tag } from "@/app/components/labels/Tag";
 import { useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
-import { useRouter } from "@/i18n/navigation";
 import deleteSessionNoteById from "@/app/lib/data/campaigns/deleteSessionNoteById";
 import type SessionNote from "@/app/lib/definitions/interfaces/campaign/SessionNote";
 import type DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import type { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
-import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import renderRichText from "@/app/lib/utils/data/renderRichText";
-import richTextFirstLine from "@/app/lib/utils/richText/richTextFirstLine";
+import usePendingDelete from "@/app/lib/hooks/usePendingDelete";
 import EmptyState from "@/app/components/feedback/EmptyState";
-import { Dialog } from "@/app/components/overlays/Dialog";
 import Pagination from "@/app/components/navigation/Pagination";
-import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 import SectionTitle from "@/app/components/typography/SectionTitle";
-import WorldDate from "@/app/features/calendar/WorldDate";
+import { Button } from "@/app/components/buttons/Button";
+import ConfirmDeleteDialog from "@/app/features/records/dialogs/ConfirmDeleteDialog";
 
 import SessionNoteForm from "./SessionNoteForm";
-import { Button } from "@/app/components/buttons/Button";
+import SessionNoteItem from "./SessionNoteItem";
 
 interface SessionNoteListProps {
   campaignId: number;
@@ -52,84 +47,40 @@ interface SessionNoteListProps {
  * `#session-note-<id>` (T4). The DM's view: the player's read-only "Diario" is T3b.
  */
 export default function SessionNoteList({
-  campaignId,
   notes,
   total,
   pageCount,
-  currentDay,
-  adventureOptions,
-  systems,
   displaySystem,
   openNoteId = null,
+  ...formFields
 }: SessionNoteListProps) {
-  const t = useTranslations();
-  const format = useFormatter();
-  const router = useRouter();
+  const t = useTranslations("sessionNote.list");
   const [isAdding, setIsAdding] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
-  const [openIds, setOpenIds] = useState<ReadonlySet<number>>(
-    () => new Set(openNoteId === null ? [] : [openNoteId])
-  );
-  const [pendingDelete, setPendingDelete] = useState<SessionNote | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
+  const { pendingDelete, setPendingDelete, isDeleting, confirmDelete } =
+    usePendingDelete<SessionNote>(
+      (note) => deleteSessionNoteById(note.id),
+      (note) => note.title
+    );
 
   const formProps = {
-    campaignId,
+    ...formFields,
     noteCount: total,
-    currentDay,
-    adventureOptions,
-    systems,
     displaySystemId: displaySystem?.id,
   };
-  const adventureTitle = (id: number | null) =>
-    id === null
-      ? null
-      : (adventureOptions.find((option) => option.value === id)?.label ?? null);
-  const playedOnText = (playedOn: string) =>
-    format.dateTime(new Date(`${playedOn}T00:00:00.000Z`), {
-      dateStyle: "long",
-      timeZone: "UTC",
-    });
-
-  function toggleOpen(id: number) {
-    setOpenIds((current) => {
-      const next = new Set(current);
-      if (!next.delete(id)) next.add(id);
-      return next;
-    });
-  }
-
-  async function handleDelete() {
-    if (!pendingDelete) return;
-    setIsDeleting(true);
-    try {
-      await deleteSessionNoteById(pendingDelete.id);
-      notifySuccess(
-        t("common.deleteButton.deleted", { name: pendingDelete.title })
-      );
-      setPendingDelete(null);
-      router.refresh();
-    } catch {
-      notifyError(t("common.deleteButton.deleteFailed"));
-    } finally {
-      setIsDeleting(false);
-    }
-  }
 
   const addButton = (
-    <Button onClick={() => setIsAdding(true)}>
-      {t("sessionNote.list.addButton")}
-    </Button>
+    <Button onClick={() => setIsAdding(true)}>{t("addButton")}</Button>
   );
 
   return (
     <section
       className="flex flex-col gap-4"
-      aria-label={t("sessionNote.list.title")}
+      aria-label={t("title")}
       data-testid="session-notes"
     >
       <div className="flex items-center justify-between gap-3">
-        <SectionTitle>{t("sessionNote.list.title")}</SectionTitle>
+        <SectionTitle>{t("title")}</SectionTitle>
         {notes.length > 0 && !isAdding && addButton}
       </div>
 
@@ -145,120 +96,38 @@ export default function SessionNoteList({
 
       {notes.length === 0 && !isAdding ? (
         <EmptyState
-          title={t("sessionNote.list.emptyTitle")}
-          description={t("sessionNote.list.emptyDescription")}
+          title={t("emptyTitle")}
+          description={t("emptyDescription")}
           action={addButton}
         />
       ) : (
         <ul className="flex flex-col gap-3">
-          {notes.map((note) => {
-            const isOpen = openIds.has(note.id);
-            const adventure = adventureTitle(note.adventureId);
-            const preview = richTextFirstLine(note.body);
-            return (
-              <li
-                key={note.id}
-                // The anchor "Citato nelle sessioni" links to (T4).
-                id={`session-note-${note.id}`}
-                className="scroll-mt-4 rounded-lg border border-rule bg-surface-raised p-4"
-                data-testid="session-note"
-              >
-                {editingId === note.id ? (
-                  <SessionNoteForm
-                    {...formProps}
-                    note={note}
-                    onCancel={() => setEditingId(null)}
-                    onSaved={() => setEditingId(null)}
-                  />
-                ) : (
-                  <article className="flex flex-col gap-2">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div className="grow basis-64">
-                        <p className="text-sm text-ink-muted">
-                          <time dateTime={note.playedOn}>
-                            {playedOnText(note.playedOn)}
-                          </time>
-                          {note.worldDay !== null && displaySystem && (
-                            <>
-                              {" · "}
-                              <WorldDate
-                                universalDay={note.worldDay}
-                                system={displaySystem}
-                              />
-                            </>
-                          )}
-                          {adventure && <>{` · ${adventure}`}</>}
-                        </p>
-                        <h3 className="font-display text-lg font-semibold text-ink">
-                          {note.title}
-                        </h3>
-                        {!note.visibleToPlayers && (
-                          <Tag className="mt-1">
-                            {t("sessionNote.list.hidden")}
-                          </Tag>
-                        )}
-                      </div>
-                      <div className="flex flex-wrap items-center gap-1">
-                        {note.body !== null && (
-                          <Button
-                            onClick={() => toggleOpen(note.id)}
-                            variant="secondary"
-                          >
-                            {isOpen
-                              ? t("sessionNote.list.close")
-                              : t("sessionNote.list.open")}
-                          </Button>
-                        )}
-                        <Button
-                          onClick={() => setEditingId(note.id)}
-                          variant="secondary"
-                        >
-                          {t("common.table.edit")}
-                        </Button>
-                        <Button
-                          onClick={() => setPendingDelete(note)}
-                          variant="danger"
-                        >
-                          {t("common.form.delete")}
-                        </Button>
-                      </div>
-                    </div>
-                    {isOpen && note.body !== null ? (
-                      <div className="border-t border-rule pt-2 text-ink">
-                        {renderRichText(note.body)}
-                      </div>
-                    ) : (
-                      preview && (
-                        <p className="truncate text-ink-muted">{preview}</p>
-                      )
-                    )}
-                  </article>
-                )}
-              </li>
-            );
-          })}
+          {notes.map((note) => (
+            <SessionNoteItem
+              key={note.id}
+              note={note}
+              isEditing={editingId === note.id}
+              formProps={formProps}
+              displaySystem={displaySystem}
+              isInitiallyOpen={note.id === openNoteId}
+              onEdit={() => setEditingId(note.id)}
+              onDoneEditing={() => setEditingId(null)}
+              onDelete={() => setPendingDelete(note)}
+            />
+          ))}
         </ul>
       )}
 
       <Pagination totalPages={pageCount} />
 
-      {pendingDelete &&
-        (pendingDelete !== null ? (
-          <Dialog
-            title={t("common.deleteButton.confirmTitle", {
-              name: pendingDelete.title,
-            })}
-            description={t("common.deleteButton.confirmDescription")}
-            size="sm"
-            onClose={() => setPendingDelete(null)}
-          >
-            <ConfirmDeleteForm
-              onCancel={() => setPendingDelete(null)}
-              onConfirm={() => void handleDelete()}
-              isPending={isDeleting}
-            />
-          </Dialog>
-        ) : null)}
+      {pendingDelete && (
+        <ConfirmDeleteDialog
+          name={pendingDelete.title}
+          isPending={isDeleting}
+          onCancel={() => setPendingDelete(null)}
+          onConfirm={() => void confirmDelete()}
+        />
+      )}
     </section>
   );
 }

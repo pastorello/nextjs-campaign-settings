@@ -1,36 +1,20 @@
 "use client";
 
-import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
-import { Tag } from "@/app/components/labels/Tag";
-import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { Link, useRouter } from "@/i18n/navigation";
-import { dashboardPath } from "@/i18n/dashboardPath";
-import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import reorderScenes from "@/app/lib/data/campaigns/reorderScenes";
 import deleteSceneById from "@/app/lib/data/campaigns/deleteSceneById";
-import setSceneAwarded from "@/app/lib/data/campaigns/setSceneAwarded";
 import { SceneWithDetails } from "@/app/lib/data/campaigns/fetchAdventureWithScenes";
 import { CurrencyUnit } from "@/app/lib/utils/currency/convertCurrency";
 import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
-import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import { Dialog } from "@/app/components/overlays/Dialog";
-import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
-import SectionTitle from "@/app/components/typography/SectionTitle";
+import type GameSystem from "@/app/lib/definitions/GameSystem";
+import OrderedRowList from "@/app/features/records/list/OrderedRowList";
+import RowActions from "@/app/features/records/list/RowActions";
 
 import SceneForm from "./SceneForm";
-import SceneCreatureList from "./SceneCreatureList";
-import LootList from "./LootList";
+import SceneSummary from "./SceneSummary";
+import SceneRows from "./SceneRows";
 import { DhEquipmentOptions } from "./LootForm";
-import CheckOffControl from "./CheckOffControl";
-import BattlePointsSummary from "./BattlePointsSummary";
-import EncounterSummary from "./EncounterSummary";
-import useEncounterAdjustments from "@/app/lib/hooks/useEncounterAdjustments";
-import SceneKind from "@/app/lib/definitions/enums/campaign/SceneKind";
-import renderRichText from "@/app/lib/utils/data/renderRichText";
-import type GameSystem from "@/app/lib/definitions/GameSystem";
-import { Button } from "@/app/components/buttons/Button";
 
 interface SceneListProps {
   /** SPEC-030: which system's scene fields to show and edit. */
@@ -54,315 +38,72 @@ interface SceneListProps {
   targetLevel?: number;
 }
 
-function zoneName(
-  zoneOptions: ResolvedOption<number>[],
-  zoneId: number | null
-): string | null {
-  if (zoneId === null) return null;
-  return zoneOptions.find((option) => option.value === zoneId)?.label ?? null;
-}
-
 /**
  * An adventure's scenes, in position order (SPEC-013 §5.3/§5.4, T8) — the
  * adventure page's main content. Each scene nests its own creatures and
  * loot (`SceneCreatureList`/`LootList`), edited inline. Outside the
  * metadata layer (ADR-0011), same shape as `AdventureLadder`.
- *
- * A fight is priced from its counted rows and the page's party size
- * (SPEC-031 §5.C) when `EncounterAdjustmentsProvider` is above it, and from
- * the stored rows and `partySize` otherwise.
  */
 export default function SceneList({
   rulesSystem = "dnd5e",
   adventureId,
   scenes,
-  currencyUnit,
   zoneOptions,
-  npcOptions,
-  magicItemOptions,
-  treasureOptions,
-  adversaryOptions = [],
-  equipmentOptions,
   partySize = 4,
   adventureTier = 1,
   targetLevel = 1,
+  ...rowOptions
 }: SceneListProps) {
-  const t = useTranslations();
-  const adjustments = useEncounterAdjustments();
-  const pricedPartySize = adjustments?.partySize ?? partySize;
-  const counted = (scene: SceneWithDetails) =>
-    adjustments?.countedRows(scene.creatures) ?? scene.creatures;
-  const router = useRouter();
-  const system = useGameSystem();
-
-  const [isAdding, setIsAdding] = useState(false);
-  const [editingId, setEditingId] = useState<number | null>(null);
-  const [pendingDelete, setPendingDelete] = useState<SceneWithDetails | null>(
-    null
-  );
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  async function moveScene(index: number, direction: -1 | 1) {
-    const targetIndex = index + direction;
-    if (targetIndex < 0 || targetIndex >= scenes.length) return;
-
-    const reordered = [...scenes];
-    const [moved] = reordered.splice(index, 1);
-    if (!moved) return;
-    reordered.splice(targetIndex, 0, moved);
-
-    try {
-      const result = await reorderScenes(
-        adventureId,
-        reordered.map((scene) => scene.id)
-      );
-
-      if (!result.ok) {
-        notifyError(t("common.reorder.failed"));
-        return;
-      }
-      router.refresh();
-    } catch {
-      notifyError(t("common.reorder.failed"));
-    }
-  }
-
-  async function handleDelete() {
-    if (!pendingDelete) return;
-    setIsDeleting(true);
-    try {
-      await deleteSceneById(pendingDelete.id);
-      notifySuccess(
-        t("common.deleteButton.deleted", { name: pendingDelete.title })
-      );
-      setPendingDelete(null);
-      router.refresh();
-    } catch {
-      notifyError(t("common.deleteButton.deleteFailed"));
-    } finally {
-      setIsDeleting(false);
-    }
-  }
+  const t = useTranslations("scene.list");
+  const zoneName = (zoneId: number | null) =>
+    zoneOptions.find((option) => option.value === zoneId)?.label ?? null;
 
   return (
-    <div className="mt-8">
-      <div className="mb-4 flex items-center justify-between">
-        <SectionTitle>{t("scene.list.title")}</SectionTitle>
-        <Button onClick={() => setIsAdding(true)}>
-          {t("scene.list.addButton")}
-        </Button>
-      </div>
-
-      {isAdding && (
-        <div className="mb-6 rounded-lg border border-rule bg-surface-raised p-4">
-          <SceneForm
-            rulesSystem={rulesSystem}
-            adventureId={adventureId}
-            nextPosition={scenes.length + 1}
-            zoneOptions={zoneOptions}
-            onCancel={() => setIsAdding(false)}
-            onSaved={() => setIsAdding(false)}
-          />
-        </div>
+    <OrderedRowList<SceneWithDetails>
+      variant="section"
+      title={t("title")}
+      addLabel={t("addButton")}
+      emptyMessage={t("emptyMessage")}
+      items={scenes}
+      reorder={(ids) => reorderScenes(adventureId, ids)}
+      moveLabels={({ title }) => ({
+        moveUpLabel: t("moveUp", { title }),
+        moveDownLabel: t("moveDown", { title }),
+      })}
+      deleteItem={(scene) => deleteSceneById(scene.id)}
+      nameOf={(scene) => scene.title}
+      renderForm={(scene, onDone) => (
+        <SceneForm
+          rulesSystem={rulesSystem}
+          adventureId={adventureId}
+          nextPosition={scene?.position ?? scenes.length + 1}
+          zoneOptions={zoneOptions}
+          scene={scene}
+          onCancel={onDone}
+          onSaved={onDone}
+        />
       )}
-
-      {scenes.length === 0 ? (
-        <p>{t("scene.list.emptyMessage")}</p>
-      ) : (
-        <ul className="space-y-4">
-          {scenes.map((scene, index) => (
-            <li
-              key={scene.id}
-              className="rounded-lg border border-rule bg-surface-raised p-4"
-            >
-              {editingId === scene.id ? (
-                <SceneForm
-                  rulesSystem={rulesSystem}
-                  adventureId={adventureId}
-                  nextPosition={scene.position}
-                  zoneOptions={zoneOptions}
-                  scene={scene}
-                  onCancel={() => setEditingId(null)}
-                  onSaved={() => setEditingId(null)}
-                />
-              ) : (
-                <>
-                  <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
-                    <div className="grow basis-64">
-                      <Tag isUppercase className="mr-2">
-                        {t(`scene.kinds.${scene.kind}`)}
-                      </Tag>
-                      <h3 className="inline font-display text-lg font-semibold">
-                        {scene.title}
-                      </h3>
-                      {scene.description && (
-                        <div className="mt-1 text-sm text-ink-muted">
-                          {renderRichText(scene.description)}
-                        </div>
-                      )}
-                      {rulesSystem === "daggerheart" ? (
-                        <>
-                          {scene.milestone && (
-                            <p className="mt-1 text-sm font-medium text-milestone">
-                              {t("scene.milestone")}
-                            </p>
-                          )}
-                          {scene.kind === SceneKind.Fight && (
-                            <BattlePointsSummary
-                              creatures={counted(scene)}
-                              partySize={pricedPartySize}
-                              adventureTier={adventureTier}
-                              adjustments={scene.battleAdjustments ?? []}
-                            />
-                          )}
-                        </>
-                      ) : (
-                        <p className="mt-1 text-sm text-ink-muted">
-                          {t("scene.fields.xpAward.label")}
-                          {": "}
-                          {scene.xpAward === null ? "—" : scene.xpAward}
-                          {scene.grantsHeroPoint &&
-                            ` · ${t("scene.fields.grantsHeroPoint.label")}`}
-                        </p>
-                      )}
-                      {rulesSystem === "dnd5e" &&
-                        scene.kind === SceneKind.Fight && (
-                          <EncounterSummary
-                            creatures={counted(scene)}
-                            partySize={pricedPartySize}
-                            targetLevel={targetLevel}
-                          />
-                        )}
-                      {adjustments?.isAdjusted(scene.creatures) && (
-                        <div className="mt-1">
-                          <Button
-                            onClick={() =>
-                              adjustments.resetCreatures(
-                                scene.creatures.map((creature) => creature.id)
-                              )
-                            }
-                            variant="secondary"
-                            aria-label={t("scene.encounter.resetLabel", {
-                              title: scene.title,
-                            })}
-                          >
-                            {t("scene.encounter.reset")}
-                          </Button>
-                        </div>
-                      )}
-                      <p className="mt-1 text-sm">
-                        {scene.zoneId !== null ? (
-                          <Link
-                            href={dashboardPath(
-                              system,
-                              `/geography?place=${scene.zoneId}`
-                            )}
-                            className="text-accent underline"
-                          >
-                            {zoneName(zoneOptions, scene.zoneId) ??
-                              t("scene.place.viewMap")}
-                          </Link>
-                        ) : (
-                          <span className="text-ink-muted">
-                            {t("scene.place.unassigned")}
-                          </span>
-                        )}
-                      </p>
-                      <div className="mt-2 max-w-[140px]">
-                        <CheckOffControl
-                          label={
-                            rulesSystem === "daggerheart"
-                              ? t("scene.checkOff.played")
-                              : t("scene.checkOff.label")
-                          }
-                          checked={scene.awarded}
-                          onToggle={(next) => setSceneAwarded(scene.id, next)}
-                          errorMessage={t("common.checkOff.failed")}
-                        />
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-1">
-                      <Button
-                        onClick={() => void moveScene(index, -1)}
-                        variant="secondary"
-                        aria-label={t("scene.list.moveUp", {
-                          title: scene.title,
-                        })}
-                        disabled={index === 0}
-                        size="icon"
-                      >
-                        <ChevronUpIcon className="size-7" />
-                      </Button>
-                      <Button
-                        onClick={() => void moveScene(index, 1)}
-                        variant="secondary"
-                        aria-label={t("scene.list.moveDown", {
-                          title: scene.title,
-                        })}
-                        disabled={index === scenes.length - 1}
-                        size="icon"
-                      >
-                        <ChevronDownIcon className="size-7" />
-                      </Button>
-                      <Button
-                        onClick={() => setEditingId(scene.id)}
-                        variant="secondary"
-                      >
-                        {t("common.table.edit")}
-                      </Button>
-                      <Button
-                        onClick={() => setPendingDelete(scene)}
-                        variant="danger"
-                      >
-                        {t("common.form.delete")}
-                      </Button>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-4 border-t border-rule pt-3 md:grid-cols-2">
-                    <SceneCreatureList
-                      rulesSystem={rulesSystem}
-                      sceneId={scene.id}
-                      creatures={scene.creatures}
-                      npcOptions={npcOptions}
-                      adversaryOptions={adversaryOptions}
-                      partySize={partySize}
-                      isFight={scene.kind === SceneKind.Fight}
-                    />
-                    <LootList
-                      rulesSystem={rulesSystem}
-                      {...(equipmentOptions && { equipmentOptions })}
-                      sceneId={scene.id}
-                      loot={scene.loot}
-                      currencyUnit={currencyUnit}
-                      magicItemOptions={magicItemOptions}
-                      treasureOptions={treasureOptions}
-                    />
-                  </div>
-                </>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {pendingDelete &&
-        (pendingDelete !== null ? (
-          <Dialog
-            title={t("common.deleteButton.confirmTitle", {
-              name: pendingDelete.title,
-            })}
-            description={t("common.deleteButton.confirmDescription")}
-            size="sm"
-            onClose={() => setPendingDelete(null)}
-          >
-            <ConfirmDeleteForm
-              onCancel={() => setPendingDelete(null)}
-              onConfirm={() => void handleDelete()}
-              isPending={isDeleting}
+      renderItem={(scene, actions) => (
+        <>
+          <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+            <SceneSummary
+              scene={scene}
+              rulesSystem={rulesSystem}
+              zoneName={zoneName(scene.zoneId)}
+              partySize={partySize}
+              adventureTier={adventureTier}
+              targetLevel={targetLevel}
             />
-          </Dialog>
-        ) : null)}
-    </div>
+            <RowActions {...actions} />
+          </div>
+          <SceneRows
+            scene={scene}
+            rulesSystem={rulesSystem}
+            partySize={partySize}
+            {...rowOptions}
+          />
+        </>
+      )}
+    />
   );
 }

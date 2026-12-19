@@ -1,6 +1,6 @@
 # SPEC-044: A UI kit by family and features by domain
 
-- **Status:** Agreed
+- **Status:** Shipped 2026-12-19 — agreed 2026-12-18 (#528), T1–T23e in #529–#572
 - **Date:** 2026-12-18
 - **Phase:** 2 (quality, permanent)
 - **Related:** [ADR-0030](../adr/0030-components-by-family-features-by-domain.md), [ADR-0021](../adr/0021-storybook-for-ui-components.md), [ADR-0022](../adr/0022-semantic-colour-tokens-in-theme.md), SPEC-035, SPEC-037, SPEC-038
@@ -79,9 +79,9 @@ Per PR:
 
 Overall:
 
-- [ ] D1–D11 each have a regression test
-- [ ] `app/ui/` no longer exists
-- [ ] The ratchet baseline file is deleted and every new rule is an error
+- [x] D1–D11 each have a regression test
+- [x] `app/ui/` no longer exists
+- [x] The ratchet baseline file is deleted and every new rule is an error
 
 ## 9. Implementation plan
 
@@ -97,7 +97,7 @@ The folder mapping, the kit choices and the glossary are in [ADR-0030](../adr/00
 
 One PR each, merged before the next starts (AGENT_WORKFLOW).
 
-- [ ] **T0** — This spec, ADR-0030, CLAUDE.md rule 4 and "Where things live", ARCHITECTURE §4.
+- [x] **T0** — This spec, ADR-0030, CLAUDE.md rule 4 and "Where things live", ARCHITECTURE §4.
 - [x] **T1** — Lint tooling as a ratchet: `eslint-plugin-better-tailwindcss` (canonical and known classes), stricter `jsx-a11y`, `react/button-has-type`, a `summary`-as-popup ban, `no-restricted-imports` for `app/components/`, `max-lines` 150/80, boolean naming — all errors, with today's violations in ESLint's bulk-suppressions file `eslint-suppressions.json` (a fix must `pnpm lint:prune`; an unused suppression fails). `jscpd` at 5.43% duplicated lines and `knip --max-issues 10` on `app/ui` (2 since T18), both in CI's static job. The feature-to-feature import ban lands with T21, when `app/features/` exists.
 - [x] **T2** — Canonical classes: `--fix` of class names only (82 classes in 47 files; `size-*`, `p-*`, `z-1000`…, `text-base/relaxed`, `has-data-full-height:`). The six unit tests that asserted the old spelling (`h-10 w-10`, `h-full`) assert the canonical one.
 - [x] **T3** — `import "server-only"` in every Prisma module that is not a `"use server"` module: 124 modules under `app/lib/{data,auth,connections}`, pinned by `app/lib/connections/serverOnlyGuard.test.ts`. Vitest aliases `server-only` to its empty entry (unit tests import server modules directly); `db:import` runs `tsx --conditions=react-server`. Route handlers and the seed are left as they are.
@@ -110,7 +110,7 @@ One PR each, merged before the next starts (AGENT_WORKFLOW).
 - [x] **T9** — Remove `BaseButton`, `ButtonState`, `getCSSClasses` (and `ButtonVariant`, now the kit's union type). `IconType` and `ButtonSize` stay in `buttons/BaseButton/` because the hand-drawn `Icon` still reads them; T17 removes them with it.
 - [x] **T10** — `overlays/Dialog` on `<dialog>` (D2): `showModal()` while mounted, `closedby="any"` for Esc and a click outside (both arrive as `cancel`), focus back to the opener on unmount, content-sized up to 25 rem (`sm`) or 56.25 rem (`md`). `Modal` keeps its API as an adapter over it until its call sites move. jsdom has no `showModal()`, so `vitest.setup.ts` stands in for it; jsdom also does not make the page inert behind the dialog, so a test looks its controls up inside the dialog.
 - [x] **T11** — Remove `ModalButton`'s switch: `EditRecordDialog` takes the form as children.
-- [ ] **T12** — `forms/Field` and the controls (D1, D7, D8); per-type resolvers. Split in three PRs:
+- [x] **T12** — `forms/Field` and the controls (D1, D7, D8); per-type resolvers. Split in three PRs:
   - [x] **T12a** — `components/forms/Field` and `components/forms/TextInput`; the registry's text control is an adapter over them, submits under its field's name and id (D1), and carries its own error as `aria-invalid` + description (D8 for text). `EntityForm` hands each field its resolved error.
   - [x] **T12b** — Native `components/forms/Select` for single choice (D7); the Listbox stays for multiple selection and groups, and shows the placeholder when empty too. Selects that had no name now carry one (the table header filters, the adventure ladder's status).
   - [x] **T12c** — `forms/TextArea` and `forms/Checkbox` (native `input type="checkbox"`, label beside it) in the kit; the registry's textarea, checkbox, rich text and image controls take `name`/`id`/`error` and mark themselves invalid, described by the error (D8 for the rest). The rich-text editor is a `contenteditable`, so it keeps its own `aria-labelledby` label instead of `Field`.
@@ -120,7 +120,7 @@ One PR each, merged before the next starts (AGENT_WORKFLOW).
 - [x] **T15** — `labels/Tag` with `tone` (`ornament`, `muted`, `fear`; pill-shaped, `isUppercase`), `typography/Eyebrow` (Cinzel small caps, tracking unified at 0.12em, `as` for `p`/`span`/headings/`dt`), the `focus-ring` utility in `global.css`. Tag replaced six hand-rolled chips and the unused `app/ui/components/Tag`; Eyebrow replaced `DataCard`'s `dataLabelClass` and four ad-hoc label strings; `focus-ring` replaced the 14 offset-1/offset-2 outline trios. The outlines on the accent (`outline-on-accent`) and the zero-offset ones inside tight cells (calendar grid, mobile nav rows, view switch, sign-out row) stay as they are.
 - [x] **T16** — `overlays/DisclosureMenu`: a `button` with `popovertarget` and a `popover="auto"` panel placed by CSS anchor positioning (the invoker is the implicit anchor; `align` start/end), closing when its `dismissKey` changes. The account menu uses it, so its hand-written outside-click, Escape and focus-return code is gone; `e2e/account-menu.spec.ts` covers what only trusted input exercises (Escape, light dismiss, focus back, closing on a followed link). The sign-in error sits in a `role="alert"` region that is there before the error (D9). The map's vendored and popover handlers stay for T23.
 - [x] **T17** — One icon library: every `@heroicons/react` import (46 icons in 25 files) moved to its `lucide-react` counterpart, the hand-drawn `Icon` with `IconType` and `ButtonSize` became lucide chevrons, and `@heroicons/react` left `package.json` and Storybook's `UI_DEPENDENCIES`. Lucide's `…Icon`-suffixed exports are used so no name shadows `Link` or `Map`. Lucide draws at stroke 2 where heroicons drew at 1.5: the only visible change.
-- [ ] **T18–T20** — Move the kit to `app/components/<family>/<Component>/` (renames only).
+- [x] **T18–T20** — Move the kit to `app/components/<family>/<Component>/` (renames only).
   - [x] **T18** — 18 domain-free components, with their tests and stories, to `feedback/` (`EmptyState`, `Spinner`, `Toaster`), `navigation/` (`Pagination`, `TabNav`, `OnThisPage`), `cards/` (`Card`, `DataCard`), `layout/` (`DetailLayout`, `FilterBar`), `data-display/ItemMeta`, `images/` (`RecordThumbnail`, `RecordDisplayImage`), `icons/CampaignSettingsLogo`, `typography/` (`PageHeader`, `SectionTitle`, `Ornament`) and `forms/FormSection`. Names and exports unchanged; the renames the plan's map proposes (`Toolbar`, `DescriptionItem`, `Thumbnail`, `Logo`) are left for a later pass, so this PR is moves alone. `knip` now covers `app/components/` and `app/features/` too, ignores types used in their own file (a kit's prop types are its API) and its ceiling drops from 10 to 2. Labels still read through `next-intl` inside `Spinner`, `Pagination`, `FilterBar` and `TabNav`: lifting them to props is a behaviour change, not a move.
   - [x] **T19** — The `Modal` adapter is inlined: its 30 call sites render `overlays/Dialog` directly (the open condition moves to the caller, `onClose` replaces `setIsOpen(false)`, `"small"` becomes `"sm"`), and `Modal` with its story and test is deleted. `ActionsMenu` moves to `overlays/ActionsMenu` (it stays a headless UI `Menu`: its items are actions).
   - [x] **T20** — The metadata-driven form machinery leaves `app/ui/forms/` for `app/features/records/forms/` (same inner layout: `EntityForm`, `inputs/`, `controlResolvers/`, `richText/`), with `FormErrorSummary`, which reads `pageMetaFields`, so it is a feature rather than the plan's `components/forms`. `FileDropZone`, which knows no domain, goes to `components/forms/FileDropZone`. `FormSection`'s story composes the kit's `Field` + `TextInput`, since a kit story may not import a feature.
@@ -129,7 +129,7 @@ One PR each, merged before the next starts (AGENT_WORKFLOW).
   - [x] **T21b** — The domains: `spells`, `magic-items` (was `magicitems`), `npc`, `deities`, `factions`, `treasures` to `app/features/<domain>/`; the eleven `dh*` folders to `app/features/daggerheart/<domain>/` (`adversaries`, `ancestries`, `armor`, `classes`, `communities`, `domain-cards`, `domains`, `environments`, `loot`, `subclasses`, `weapons`) and `daggerheart/` to `daggerheart/shared/`; `geography/` with `AssignLocationButton`, `AssignLocationModal` and `LocationFilterControl` to `app/features/geography/`. The two source-scanning tests now read repo-root paths (`alsoKnownAsCoverage`) and every UI root (`noDarkClasses`), so a move cannot quietly shrink what they check.
   - [x] **T21c** — The remaining domain folders keep their names under `app/features/`: `campaigns`, `calendar`, `pins`, `sessionMentions`, `richText`, `search`, `import`, `accounts`. Comments and `ARCHITECTURE.md` paths that named the old folders now name the new ones; the closed specs keep their history.
   - [x] **T22** — The last of `app/ui/` and the folder itself: the header, navigation, switchers and account menu to `app/features/app-shell/`; the overview cards, `NextSessionCard` and `RecentlyUpdated` to `app/features/dashboard/`; `login-form` to `app/features/auth/LoginForm`; `global.css`, `fonts.ts`, the Foundations story and the `dark:` scan to `app/styles/`. Storybook's `UI` root became `Styles`; the ESLint Tailwind entry point, knip, story coverage and the docs follow. The generic hooks stay in `app/lib/hooks/` (most are record or campaign hooks, not generic).
-- [ ] **T23** — Split `WorldMap.tsx` and `PlacePopover.tsx`; delete the baseline; every rule an error.
+- [x] **T23** — Split `WorldMap.tsx` and `PlacePopover.tsx`; delete the baseline; every rule an error.
   - [x] **T23a** — Every `<button>` states its `type` (41 suppressions gone, `react/button-has-type` no longer in the baseline). All were `type="button"` — test doubles and the map's control buttons — except the sign-out row, which submits its form and says `type="submit"`.
   - [x] **T23b** — Boolean props renamed to `is*`/`has*`/`should*` (35 suppressions gone): e.g. `Card` `isFeatured`/`isCompact`, `ActionsMenu` items `isDanger`/`isDownload`, the switchers' `isNative`, the shell's `isPlayer`, `Select` `shouldKeepOrder`, `EntityForm` `isDisabledUntilEdited`, and `FormField.isTall`, which reaches the long-text controls through a spread. Renamed with the TypeScript language service, locals included; stories' `args` (typed through a mapped type the rename does not follow) fixed from the compiler's errors. Two names stay, listed in the rule's filter: `fear` (a Prisma column the Daggerheart feature forms mirror) and `success` (the DELETE route handlers' answer).
   - [x] **T23c** — `WorldMap.tsx` and `PlacePopover.tsx` split.
@@ -148,8 +148,16 @@ One PR each, merged before the next starts (AGENT_WORKFLOW).
     - [x] Daggerheart (13 suppressions gone): the class features, each subclass tier and the adversary and environment lists are all `shared/InlineOrderedList` now (the two feature lists were copies of its shell), which runs on the campaign lists' `useReorder` and `usePendingDelete` through `useInlineRows` and draws `RowActions`; `usePendingDelete` takes a `false` from a delete that announced its own refusal (the last class feature). The class form's first feature is `DhClassFirstFeatureFields` + `useDhClassCreate`; the class page's side card is `DhClassDataCard`; both stat blocks share `StatBlockLine`, `StatBlockFeatures` and `StatBlockLinks`, and the adversary's numbers are `DhAdversaryNumbers`.
     - [x] Record cards (6 suppressions gone; the baseline is now empty): a card reads each field through `app/lib/hooks/useFieldDisplay` (`show(field)` instead of the meta, the value and the translator at every line); the spell card's details are one column table; the NPC's faction link is `NpcFactionLink`; the NPC's and the deity's location are one `geography/PlacementControls`; the deity's opened body is `DeityCardDetails`.
     - [x] Feature-to-feature import ban: `eslint/featureImportBan.mjs` (+ test), domain features vs shared features as recorded in ADR-0030's follow-up notes; zero violations when it landed.
-  - [ ] **T23e** — `eslint-suppressions.json` deleted, every rule an error, §11 Outcome.
+  - [x] **T23e** — `eslint-suppressions.json` deleted (empty since the record cards), with the `lint:prune` script and its mentions; every rule an error; D2 gained its own regression test in `Dialog.test.tsx`; §11 Outcome.
 
 ## 11. Outcome
 
-_Fill in at close._
+Shipped on 2026-12-19, one day after the spec was agreed, in 45 PRs (#528–#572), each merged at green CI before the next began.
+
+- **Ratchet (T1–T4, #529–#532).** The rules landed as errors with a bulk-suppressions baseline, `jscpd` and `knip` in CI's static job; canonical classes and `server-only` followed, then characterisation tests pinning D1–D8 as they were.
+- **Kit (T5–T17, #533–#548).** `Button`/`ButtonLink`/`DownloadLink` replaced `BaseButton` at every call site; native `Dialog` replaced `Modal` and `ModalButton`; `Field`, `TextInput`, `Select`, `TextArea`, `Checkbox` and one resolver per control type replaced the registry's controls; `FormActions`, `ConfirmDeleteForm`, `NewRecordPage`, `Tag`, `Eyebrow`, `focus-ring`, `DisclosureMenu`; lucide as the one icon library. D1–D11 are fixed, each with a regression test.
+- **Moves (T18–T22, #549–#555).** `app/ui/` is gone: the domain-free kit lives in `app/components/<family>/`, everything that knows a domain in `app/features/<domain>/`, the styles in `app/styles/`.
+- **Size and names (T23a–d, #556–#571).** Every button states its type; booleans read `is*`/`has*`/`should*`; `WorldMap` and `PlacePopover` were split; the remaining 32 long files and 78 long functions were split area by area into hooks, pure modules and parts with stories, which also merged copies (one `OrderedRowList`, one `InlineOrderedList`, one `useReorder`, one `usePendingDelete`). The feature-to-feature import ban landed at zero violations, with the domain/shared split recorded in ADR-0030.
+- **Close (T23e, #572).** The baseline, empty since #570, is deleted with its `lint:prune` script; every rule is a plain error.
+
+Left as they are, on purpose: the plan's renames for moved kit pieces (`Toolbar`, `DescriptionItem`, `Thumbnail`, `Logo`), and the labels four kit components still read through `next-intl` (T18); lifting them is behaviour work for a later spec, not a move.

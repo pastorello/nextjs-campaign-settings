@@ -95,4 +95,4 @@ place aliases are SPEC-043.
 | 040 | [The quick-reference panel](./040-quick-reference-panel.md) | Shipped 2026-12-17 | 4 |
 | 041 | [Search aliases](./041-search-aliases.md) | Shipped 2026-12-17 | 5 |
 | 043 | [Search aliases for places](./043-place-search-aliases.md) | Shipped 2026-12-17 | 5 |
-| 044 | [A UI kit by family and features by domain](./044-ui-kit-and-features.md) | Agreed 2026-12-18 | 2 |
+| 044 | [A UI kit by family and features by domain](./044-ui-kit-and-features.md) | Shipped 2026-12-19 | 2 |

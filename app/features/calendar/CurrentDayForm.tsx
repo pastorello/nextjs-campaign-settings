@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { useRouter } from "@/i18n/navigation";
@@ -8,11 +8,9 @@ import useMutationSubmit from "@/app/lib/hooks/useMutationSubmit";
 import campaignCalendarMeta from "@/app/lib/config/calendar/campaignCalendarMeta";
 import setCampaignCurrentDay from "@/app/lib/data/calendar/setCampaignCurrentDay";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
-import WorldDateValue from "@/app/lib/definitions/interfaces/calendar/WorldDateValue";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
-import { Dialog } from "@/app/components/overlays/Dialog";
 import WorldDate from "./WorldDate";
-import WorldDateInput from "./WorldDateInput";
+import WorldDayDialog from "./WorldDayDialog";
 import { Button } from "@/app/components/buttons/Button";
 
 interface CurrentDayFormProps {
@@ -44,13 +42,6 @@ export default function CurrentDayForm({
   const t = useTranslations();
   const router = useRouter();
   const { errors, isSaving, submit } = useMutationSubmit();
-  const [value, setValue] = useState<WorldDateValue>({
-    universalDay: currentDay,
-    hour: null,
-  });
-  // Remounts the input on a save or a cancel, so it shows the saved day
-  // rather than the draft it read once when it first rendered.
-  const [inputKey, setInputKey] = useState(0);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   async function save(day: number | null) {
@@ -58,25 +49,8 @@ export default function CurrentDayForm({
       setCampaignCurrentDay(campaignId, { currentDay: day })
     );
     if (!saved) return;
-    setValue({ universalDay: day, hour: null });
-    setInputKey((key) => key + 1);
     setIsDialogOpen(false);
     router.refresh();
-  }
-
-  /** Closing unsaved keeps the old date, and drops the draft (§5.4). */
-  function closeDialog() {
-    setIsDialogOpen(false);
-    setValue({ universalDay: currentDay, hour: null });
-    setInputKey((key) => key + 1);
-  }
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    // An empty or impossible date is `null` here; sent as-is it would clear
-    // today, so the input's own error stands instead.
-    if (value.universalDay === null) return;
-    void save(value.universalDay);
   }
 
   return (
@@ -84,18 +58,7 @@ export default function CurrentDayForm({
       className="mt-4 rounded-md border border-rule bg-surface-raised p-3"
       data-testid="current-day"
     >
-      <p className="mb-2 text-sm" data-testid="current-day-value">
-        {currentDay === null ? (
-          t("calendar.campaign.today.unset")
-        ) : (
-          <>
-            <span className="font-medium">
-              {t(campaignCalendarMeta.currentDay.labelKey)}:
-            </span>{" "}
-            <WorldDate universalDay={currentDay} system={displaySystem} />
-          </>
-        )}
-      </p>
+      <CurrentDayValue currentDay={currentDay} system={displaySystem} />
       <div className="flex flex-wrap gap-2">
         <Button
           onClick={() => setIsDialogOpen(true)}
@@ -124,40 +87,45 @@ export default function CurrentDayForm({
         )}
       </div>
       {isDialogOpen && (
-        <Dialog
+        <WorldDayDialog
           title={t("calendar.campaign.today.label")}
-          size="sm"
-          onClose={() => closeDialog()}
-        >
-          <form
-            onSubmit={handleSubmit}
-            className="space-y-3"
-            data-testid="current-day-dialog"
-          >
+          legend={t(campaignCalendarMeta.currentDay.labelKey)}
+          testId="current-day-dialog"
+          systems={systems}
+          initialDay={currentDay}
+          initialSystemId={displaySystem.id}
+          errorSummary={
             <FormErrorSummary errors={errors} meta={campaignCalendarMeta} />
-            <WorldDateInput
-              key={inputKey}
-              legend={t(campaignCalendarMeta.currentDay.labelKey)}
-              systems={systems}
-              value={value}
-              onChange={setValue}
-              initialSystemId={displaySystem.id}
-            />
-            <div className="flex flex-wrap justify-end gap-2">
-              <Button onClick={closeDialog} variant="neutral">
-                {t("common.form.cancel")}
-              </Button>
-              <Button
-                type="submit"
-                disabled={value.universalDay === null}
-                isPending={isSaving}
-              >
-                {t("common.form.save")}
-              </Button>
-            </div>
-          </form>
-        </Dialog>
+          }
+          isPending={isSaving}
+          onCancel={() => setIsDialogOpen(false)}
+          onSave={(day) => void save(day)}
+        />
       )}
     </section>
+  );
+}
+
+function CurrentDayValue({
+  currentDay,
+  system,
+}: {
+  currentDay: number | null;
+  system: DateSystem;
+}) {
+  const t = useTranslations();
+  return (
+    <p className="mb-2 text-sm" data-testid="current-day-value">
+      {currentDay === null ? (
+        t("calendar.campaign.today.unset")
+      ) : (
+        <>
+          <span className="font-medium">
+            {t(campaignCalendarMeta.currentDay.labelKey)}:
+          </span>{" "}
+          <WorldDate universalDay={currentDay} system={system} />
+        </>
+      )}
+    </p>
   );
 }

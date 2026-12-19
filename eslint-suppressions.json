@@ -4,23 +4,10 @@
       "count": 1
     }
   },
-  "app/[locale]/dashboard/[system]/campaign/[campaignId]/calendar/page.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/[locale]/dashboard/[system]/campaign/[campaignId]/page.tsx": {
     "max-lines": {
       "count": 1
     },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/[locale]/dashboard/[system]/world/history/page.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
@@ -62,55 +49,6 @@
     }
   },
   "app/features/auth/LoginForm.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/calendar/CampaignCalendarList.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/calendar/CampaignEventForm.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/calendar/CurrentDayForm.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/calendar/DateSystemForm.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/calendar/DateSystemsPanel.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 2
-    }
-  },
-  "app/features/calendar/EventList.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/calendar/MoonReferenceForm.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/calendar/WorldHistoryEventForm.tsx": {
     "max-lines-per-function": {
       "count": 1
     }

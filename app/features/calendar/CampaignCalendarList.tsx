@@ -65,8 +65,6 @@ export default function CampaignCalendarList({
   ownerOptions,
 }: CampaignCalendarListProps) {
   const t = useTranslations();
-  const system = useGameSystem();
-
   const items = toCampaignCalendarItems(events, history);
 
   const timingOf = (item: CampaignCalendarItem) =>
@@ -84,22 +82,6 @@ export default function CampaignCalendarList({
       testId: "campaign-event",
       timing: timing ?? undefined,
     };
-  }
-
-  function badges(item: CampaignCalendarItem) {
-    if (item.kind === "history") {
-      return (
-        <EventBadge>{t("calendar.campaign.list.worldHistory")}</EventBadge>
-      );
-    }
-    const timing = timingOf(item);
-    if (timing === "past") {
-      return <EventBadge>{t("calendar.campaign.list.past")}</EventBadge>;
-    }
-    if (timing === "current") {
-      return <EventBadge>{t("calendar.campaign.list.current")}</EventBadge>;
-    }
-    return null;
   }
 
   return (
@@ -128,30 +110,53 @@ export default function CampaignCalendarList({
         <EventSummary
           event={item}
           displaySystem={displaySystem}
-          badges={badges(item)}
+          badges={<ItemBadge item={item} timing={timingOf(item)} />}
         >
-          {item.kind === "campaign" && item.adventure !== null && (
-            <p className="mt-1 text-sm">
-              {t(campaignEventOwnerMeta.adventureId.labelKey)}
-              {": "}
-              <Link
-                href={dashboardPath(system, `/adventure/${item.adventure.id}`)}
-                className="text-accent underline"
-              >
-                {item.adventure.name}
-              </Link>
-              {item.scene !== null && (
-                <>
-                  {" · "}
-                  {t(campaignEventOwnerMeta.sceneId.labelKey)}
-                  {": "}
-                  {item.scene.name}
-                </>
-              )}
-            </p>
-          )}
+          {item.kind === "campaign" && <EventOwnerLine event={item} />}
         </EventSummary>
       )}
     />
+  );
+}
+
+function ItemBadge({
+  item,
+  timing,
+}: {
+  item: CampaignCalendarItem;
+  timing: EventTiming | null;
+}) {
+  const t = useTranslations("calendar.campaign.list");
+  if (item.kind === "history")
+    return <EventBadge>{t("worldHistory")}</EventBadge>;
+  if (timing === "past") return <EventBadge>{t("past")}</EventBadge>;
+  if (timing === "current") return <EventBadge>{t("current")}</EventBadge>;
+  return null;
+}
+
+/** The adventure an event names, linked, and its scene. */
+function EventOwnerLine({ event }: { event: CampaignEvent }) {
+  const t = useTranslations();
+  const system = useGameSystem();
+  if (event.adventure === null) return null;
+  return (
+    <p className="mt-1 text-sm">
+      {t(campaignEventOwnerMeta.adventureId.labelKey)}
+      {": "}
+      <Link
+        href={dashboardPath(system, `/adventure/${event.adventure.id}`)}
+        className="text-accent underline"
+      >
+        {event.adventure.name}
+      </Link>
+      {event.scene !== null && (
+        <>
+          {" · "}
+          {t(campaignEventOwnerMeta.sceneId.labelKey)}
+          {": "}
+          {event.scene.name}
+        </>
+      )}
+    </p>
   );
 }

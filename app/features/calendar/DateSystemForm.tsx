@@ -1,22 +1,21 @@
 "use client";
 
-import { FormActions } from "@/app/components/forms/FormActions";
-import { FormEvent, useState } from "react";
+import { FormEvent } from "react";
 import { useTranslations } from "next-intl";
 
+import { FormActions } from "@/app/components/forms/FormActions";
 import { useRouter } from "@/i18n/navigation";
 import useMutationSubmit from "@/app/lib/hooks/useMutationSubmit";
 import dateSystemMeta from "@/app/lib/config/calendar/dateSystemMeta";
-import { MONTHS_PER_YEAR } from "@/app/lib/calendar/monthLengths";
-import { DAYS_PER_WEEK } from "@/app/lib/calendar/weekdayOf";
-import createDateSystem from "@/app/lib/data/calendar/createDateSystem";
-import updateDateSystem from "@/app/lib/data/calendar/updateDateSystem";
-import updateUniversalDateSystem from "@/app/lib/data/calendar/updateUniversalDateSystem";
 import DateSystemMetaField from "@/app/lib/definitions/enums/calendar/DateSystemMetaField";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
-import DateSystemInput from "@/app/lib/definitions/interfaces/calendar/DateSystemInput";
 import TextInput from "@/app/features/records/forms/inputs/TextInput";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
+import NameListFieldset from "./NameListFieldset";
+import {
+  type DateSystemTextField,
+  useDateSystemDraft,
+} from "./useDateSystemDraft";
 
 interface DateSystemFormProps {
   /** The system being edited; absent to create a new one. */
@@ -24,18 +23,6 @@ interface DateSystemFormProps {
   onCancel: () => void;
   onSaved: () => void;
 }
-
-/** A name list's draft, padded to its fixed length so every input exists. */
-function namesDraft(names: readonly string[] | undefined, length: number) {
-  return Array.from({ length }, (_, index) => names?.[index] ?? "");
-}
-
-type TextField = Exclude<
-  DateSystemMetaField,
-  | DateSystemMetaField.anchorYear
-  | DateSystemMetaField.monthNames
-  | DateSystemMetaField.weekdayNames
->;
 
 /**
  * Creates or edits a date system (SPEC-014 §5.2) — the bespoke editor §7
@@ -56,72 +43,21 @@ export default function DateSystemForm({
   const t = useTranslations();
   const router = useRouter();
   const { errors, isSaving, submit } = useMutationSubmit();
-  const isUniversal = system?.isUniversal ?? false;
-
-  const [text, setText] = useState<Record<TextField, string>>({
-    name: system?.name ?? "",
-    anchorEvent: system?.anchorEvent ?? "",
-    afterLabel: system?.afterLabel ?? "",
-    afterAbbrev: system?.afterAbbrev ?? "",
-    beforeLabel: system?.beforeLabel ?? "",
-    beforeAbbrev: system?.beforeAbbrev ?? "",
-  });
-  const [anchorYear, setAnchorYear] = useState(
-    system === undefined ? "" : String(system.anchorYear)
-  );
-  const [monthNames, setMonthNames] = useState(() =>
-    namesDraft(system?.monthNames, MONTHS_PER_YEAR)
-  );
-  const [weekdayNames, setWeekdayNames] = useState(() =>
-    namesDraft(system?.weekdayNames, DAYS_PER_WEEK)
-  );
-
-  const anchorChanged =
-    system !== undefined &&
-    !isUniversal &&
-    anchorYear.trim() !== "" &&
-    Number(anchorYear) !== system.anchorYear;
-
+  const draft = useDateSystemDraft(system);
+  const { isUniversal } = draft;
   const label = (field: DateSystemMetaField) =>
     t(dateSystemMeta[field].labelKey);
-
-  const textInput = (field: TextField) => (
+  const textInput = (field: DateSystemTextField) => (
     <TextInput
       label={label(field)}
-      value={text[field]}
-      onChange={(value) =>
-        setText((current) => ({ ...current, [field]: String(value) }))
-      }
+      value={draft.text[field]}
+      onChange={(value) => draft.setTextField(field, String(value))}
     />
   );
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const common = {
-      name: text.name,
-      afterLabel: text.afterLabel,
-      afterAbbrev: text.afterAbbrev,
-      monthNames,
-      weekdayNames,
-    };
-    const full: DateSystemInput = {
-      ...common,
-      anchorEvent: text.anchorEvent,
-      // An empty year is NaN, which the validator refuses as a field error.
-      anchorYear: anchorYear.trim() === "" ? Number.NaN : Number(anchorYear),
-      beforeLabel: text.beforeLabel,
-      beforeAbbrev: text.beforeAbbrev,
-    };
-
-    const saved = await submit(() =>
-      system === undefined
-        ? createDateSystem(full)
-        : isUniversal
-          ? updateUniversalDateSystem(common)
-          : updateDateSystem({ ...full, id: system.id })
-    );
-    if (!saved) return;
-
+    if (!(await submit(draft.save))) return;
     router.refresh();
     onSaved();
   }
@@ -133,21 +69,12 @@ export default function DateSystemForm({
         {textInput(DateSystemMetaField.name)}
         {!isUniversal && textInput(DateSystemMetaField.anchorEvent)}
         {!isUniversal && (
-          <div>
-            <TextInput
-              label={label(DateSystemMetaField.anchorYear)}
-              value={anchorYear}
-              onChange={(value) => setAnchorYear(String(value))}
-            />
-            {anchorChanged && (
-              <p
-                role="status"
-                className="mt-1 rounded-md border border-ornament bg-surface-alt p-2 text-sm text-ink"
-              >
-                {t("calendar.systems.form.anchorWarning")}
-              </p>
-            )}
-          </div>
+          <AnchorYearField
+            label={label(DateSystemMetaField.anchorYear)}
+            value={draft.anchorYear}
+            isChanged={draft.isAnchorChanged}
+            onChange={draft.setAnchorYear}
+          />
         )}
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -156,48 +83,22 @@ export default function DateSystemForm({
         {!isUniversal && textInput(DateSystemMetaField.beforeLabel)}
         {!isUniversal && textInput(DateSystemMetaField.beforeAbbrev)}
       </div>
-      <fieldset className="rounded-md border border-rule p-3">
-        <legend className="px-1 font-display text-sm font-medium text-ink">
-          {label(DateSystemMetaField.monthNames)}
-        </legend>
-        <div className="grid gap-2 sm:grid-cols-3">
-          {monthNames.map((name, index) => (
-            <TextInput
-              key={index}
-              label={t("calendar.systems.form.monthName", {
-                number: index + 1,
-              })}
-              value={name}
-              onChange={(value) =>
-                setMonthNames((current) =>
-                  current.map((old, at) => (at === index ? String(value) : old))
-                )
-              }
-            />
-          ))}
-        </div>
-      </fieldset>
-      <fieldset className="rounded-md border border-rule p-3">
-        <legend className="px-1 font-display text-sm font-medium text-ink">
-          {label(DateSystemMetaField.weekdayNames)}
-        </legend>
-        <div className="grid gap-2 sm:grid-cols-4">
-          {weekdayNames.map((name, index) => (
-            <TextInput
-              key={index}
-              label={t("calendar.systems.form.weekdayName", {
-                number: index + 1,
-              })}
-              value={name}
-              onChange={(value) =>
-                setWeekdayNames((current) =>
-                  current.map((old, at) => (at === index ? String(value) : old))
-                )
-              }
-            />
-          ))}
-        </div>
-      </fieldset>
+      <NameListFieldset
+        legend={label(DateSystemMetaField.monthNames)}
+        names={draft.monthNames}
+        itemLabel={(number) => t("calendar.systems.form.monthName", { number })}
+        gridClassName="sm:grid-cols-3"
+        onChange={draft.setMonthNames}
+      />
+      <NameListFieldset
+        legend={label(DateSystemMetaField.weekdayNames)}
+        names={draft.weekdayNames}
+        itemLabel={(number) =>
+          t("calendar.systems.form.weekdayName", { number })
+        }
+        gridClassName="sm:grid-cols-4"
+        onChange={draft.setWeekdayNames}
+      />
       <FormActions
         submitLabel={
           system === undefined
@@ -209,5 +110,36 @@ export default function DateSystemForm({
         isPending={isSaving}
       />
     </form>
+  );
+}
+
+function AnchorYearField({
+  label,
+  value,
+  isChanged,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  isChanged: boolean;
+  onChange: (value: string) => void;
+}) {
+  const t = useTranslations("calendar.systems.form");
+  return (
+    <div>
+      <TextInput
+        label={label}
+        value={value}
+        onChange={(next) => onChange(String(next))}
+      />
+      {isChanged && (
+        <p
+          role="status"
+          className="mt-1 rounded-md border border-ornament bg-surface-alt p-2 text-sm text-ink"
+        >
+          {t("anchorWarning")}
+        </p>
+      )}
+    </div>
   );
 }

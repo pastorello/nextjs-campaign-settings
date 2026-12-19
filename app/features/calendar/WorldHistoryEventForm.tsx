@@ -43,6 +43,17 @@ interface WorldHistoryEventFormProps {
 
 const formMeta = { ...calendarEventMeta, ...worldHistoryLinkMeta };
 
+/** Each link select's field, and the options it picks from. */
+const LINK_FIELDS: readonly [
+  WorldHistoryLinkField,
+  keyof WorldHistoryLinkOptions,
+][] = [
+  [WorldHistoryLinkField.zoneIds, "zones"],
+  [WorldHistoryLinkField.npcIds, "npcs"],
+  [WorldHistoryLinkField.deityIds, "deities"],
+  [WorldHistoryLinkField.factionIds, "factions"],
+];
+
 const toIds = (value: MetaValue): number[] =>
   Array.isArray(value) ? value.map(Number) : [];
 
@@ -70,10 +81,14 @@ export default function WorldHistoryEventForm({
   const isEditMode = event !== undefined;
 
   const [draft, setDraft] = useState(() => draftFromEvent(event));
-  const [zoneIds, setZoneIds] = useState(ids(event?.zones));
-  const [npcIds, setNpcIds] = useState(ids(event?.npcs));
-  const [deityIds, setDeityIds] = useState(ids(event?.deities));
-  const [factionIds, setFactionIds] = useState(ids(event?.factions));
+  const [links, setLinks] = useState<Record<WorldHistoryLinkField, number[]>>(
+    () => ({
+      zoneIds: ids(event?.zones),
+      npcIds: ids(event?.npcs),
+      deityIds: ids(event?.deities),
+      factionIds: ids(event?.factions),
+    })
+  );
   const { errors, isSaving, submit } = useMutationSubmit();
 
   const fieldErrors = resolveFieldErrors(errors, t);
@@ -82,10 +97,7 @@ export default function WorldHistoryEventForm({
     formEvent.preventDefault();
     const payload: WorldHistoryEventInput = {
       ...draftToInput(draft),
-      zoneIds,
-      npcIds,
-      deityIds,
-      factionIds,
+      ...links,
     };
 
     const saved = await submit(() =>
@@ -114,34 +126,18 @@ export default function WorldHistoryEventForm({
         fieldErrors={fieldErrors}
       />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Select
-          label={label(WorldHistoryLinkField.zoneIds)}
-          value={zoneIds}
-          options={linkOptions.zones}
-          multiple
-          onChange={(value) => setZoneIds(toIds(value))}
-        />
-        <Select
-          label={label(WorldHistoryLinkField.npcIds)}
-          value={npcIds}
-          options={linkOptions.npcs}
-          multiple
-          onChange={(value) => setNpcIds(toIds(value))}
-        />
-        <Select
-          label={label(WorldHistoryLinkField.deityIds)}
-          value={deityIds}
-          options={linkOptions.deities}
-          multiple
-          onChange={(value) => setDeityIds(toIds(value))}
-        />
-        <Select
-          label={label(WorldHistoryLinkField.factionIds)}
-          value={factionIds}
-          options={linkOptions.factions}
-          multiple
-          onChange={(value) => setFactionIds(toIds(value))}
-        />
+        {LINK_FIELDS.map(([field, optionsKey]) => (
+          <Select
+            key={field}
+            label={label(field)}
+            value={links[field]}
+            options={linkOptions[optionsKey]}
+            multiple
+            onChange={(value) =>
+              setLinks((current) => ({ ...current, [field]: toIds(value) }))
+            }
+          />
+        ))}
       </div>
       <FormActions
         submitLabel={

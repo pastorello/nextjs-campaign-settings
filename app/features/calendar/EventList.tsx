@@ -1,17 +1,15 @@
 "use client";
 
 import { ReactNode, useState } from "react";
-import { useTranslations } from "next-intl";
 
-import { useRouter } from "@/i18n/navigation";
 import { formatSystemYear } from "@/app/lib/calendar/formatWorldDate";
 import { groupEventsByYearAndMonth } from "@/app/lib/calendar/groupEventsByYearAndMonth";
 import { systemYearFromUniversalYear } from "@/app/lib/calendar/systemYear";
 import DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
-import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import { Dialog } from "@/app/components/overlays/Dialog";
-import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
+import usePendingDelete from "@/app/lib/hooks/usePendingDelete";
+import ConfirmDeleteDialog from "@/app/features/records/dialogs/ConfirmDeleteDialog";
 import { Button } from "@/app/components/buttons/Button";
+import EventListItem from "./EventListItem";
 
 /** What the list needs of an item: where it sorts, and a name to confirm. */
 interface ListedEvent {
@@ -67,30 +65,10 @@ export default function EventList<Event extends ListedEvent>({
   addLabel,
   emptyMessage,
 }: EventListProps<Event>) {
-  const t = useTranslations();
-  const router = useRouter();
-
   const [isAdding, setIsAdding] = useState(false);
   const [editingKey, setEditingKey] = useState<string | number | null>(null);
-  const [pendingDelete, setPendingDelete] = useState<Event | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  async function handleDelete() {
-    if (!pendingDelete) return;
-    setIsDeleting(true);
-    try {
-      await onDelete(pendingDelete);
-      notifySuccess(
-        t("common.deleteButton.deleted", { name: pendingDelete.title })
-      );
-      setPendingDelete(null);
-      router.refresh();
-    } catch {
-      notifyError(t("common.deleteButton.deleteFailed"));
-    } finally {
-      setIsDeleting(false);
-    }
-  }
+  const { pendingDelete, setPendingDelete, isDeleting, confirmDelete } =
+    usePendingDelete(onDelete, (event) => event.title);
 
   return (
     <div className="mt-6">
@@ -126,38 +104,19 @@ export default function EventList<Event extends ListedEvent>({
                 <ul className="space-y-3">
                   {month.events.map((event) => {
                     const key = itemKey(event);
-                    const { className, testId, timing } = itemAttributes(event);
                     return (
-                      <li
+                      <EventListItem
                         key={key}
-                        className={className}
-                        data-testid={testId}
-                        data-timing={timing}
-                      >
-                        {editingKey === key ? (
+                        attributes={itemAttributes(event)}
+                        isEditing={editingKey === key}
+                        isEditable={isEditable(event)}
+                        details={renderDetails(event)}
+                        renderForm={() =>
                           renderForm(event, () => setEditingKey(null))
-                        ) : (
-                          <div className="flex items-start justify-between gap-2">
-                            {renderDetails(event)}
-                            {isEditable(event) && (
-                              <div className="flex items-center gap-1">
-                                <Button
-                                  onClick={() => setEditingKey(key)}
-                                  variant="secondary"
-                                >
-                                  {t("common.table.edit")}
-                                </Button>
-                                <Button
-                                  onClick={() => setPendingDelete(event)}
-                                  variant="danger"
-                                >
-                                  {t("common.form.delete")}
-                                </Button>
-                              </div>
-                            )}
-                          </div>
-                        )}
-                      </li>
+                        }
+                        onEdit={() => setEditingKey(key)}
+                        onDelete={() => setPendingDelete(event)}
+                      />
                     );
                   })}
                 </ul>
@@ -167,23 +126,14 @@ export default function EventList<Event extends ListedEvent>({
         ))
       )}
 
-      {pendingDelete &&
-        (pendingDelete !== null ? (
-          <Dialog
-            title={t("common.deleteButton.confirmTitle", {
-              name: pendingDelete.title,
-            })}
-            description={t("common.deleteButton.confirmDescription")}
-            size="sm"
-            onClose={() => setPendingDelete(null)}
-          >
-            <ConfirmDeleteForm
-              onCancel={() => setPendingDelete(null)}
-              onConfirm={() => void handleDelete()}
-              isPending={isDeleting}
-            />
-          </Dialog>
-        ) : null)}
+      {pendingDelete !== null && (
+        <ConfirmDeleteDialog
+          name={pendingDelete.title}
+          isPending={isDeleting}
+          onCancel={() => setPendingDelete(null)}
+          onConfirm={() => void confirmDelete()}
+        />
+      )}
     </div>
   );
 }

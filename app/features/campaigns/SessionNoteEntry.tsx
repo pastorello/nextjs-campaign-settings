@@ -20,8 +20,11 @@ interface SessionNoteEntryProps {
   displaySystem?: DateSystem | undefined;
   /** Open at first: the entry a "Citato nelle sessioni" link named. */
   isInitiallyOpen?: boolean | undefined;
-  onEdit: () => void;
-  onDelete: () => void;
+  /** Edit and delete: the DM's list only; the player's diary reads. */
+  onEdit?: (() => void) | undefined;
+  onDelete?: (() => void) | undefined;
+  /** 2 on the player's diary page, where the entries are the page's sections. */
+  headingLevel?: 2 | 3;
 }
 
 /**
@@ -35,10 +38,17 @@ export default function SessionNoteEntry({
   isInitiallyOpen = false,
   onEdit,
   onDelete,
+  headingLevel = 3,
 }: SessionNoteEntryProps) {
   const t = useTranslations("sessionNote.list");
   const format = useFormatter();
   const [isOpen, setIsOpen] = useState(isInitiallyOpen);
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+  const toggle = note.body !== null && (
+    <Button onClick={() => setIsOpen(!isOpen)} variant="secondary">
+      {isOpen ? t("close") : t("open")}
+    </Button>
+  );
   const preview = richTextFirstLine(note.body);
   const playedOn = format.dateTime(new Date(`${note.playedOn}T00:00:00.000Z`), {
     dateStyle: "long",
@@ -62,18 +72,18 @@ export default function SessionNoteEntry({
             )}
             {adventure && <>{` · ${adventure}`}</>}
           </p>
-          <h3 className="font-display text-lg font-semibold text-ink">
+          <Heading className="font-display text-lg font-semibold text-ink">
             {note.title}
-          </h3>
+          </Heading>
           {!note.visibleToPlayers && <Tag className="mt-1">{t("hidden")}</Tag>}
         </div>
-        <RowActions onEdit={onEdit} onDelete={onDelete}>
-          {note.body !== null && (
-            <Button onClick={() => setIsOpen(!isOpen)} variant="secondary">
-              {isOpen ? t("close") : t("open")}
-            </Button>
-          )}
-        </RowActions>
+        {onEdit && onDelete ? (
+          <RowActions onEdit={onEdit} onDelete={onDelete}>
+            {toggle}
+          </RowActions>
+        ) : (
+          toggle
+        )}
       </div>
       {isOpen && note.body !== null ? (
         <div className="border-t border-rule pt-2 text-ink">

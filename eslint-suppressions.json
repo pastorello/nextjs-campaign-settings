@@ -1,17 +1,4 @@
 {
-  "app/[locale]/dashboard/[system]/adventure/[adventureId]/page.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/[locale]/dashboard/[system]/campaign/[campaignId]/page.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/components/forms/FileDropZone/index.tsx": {
     "jsx-a11y/no-static-element-interactions": {
       "count": 1
@@ -49,66 +36,6 @@
     }
   },
   "app/features/auth/LoginForm.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/campaigns/AdventureInfoForm.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/campaigns/BudgetPanel.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/campaigns/CampaignForm.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/campaigns/CampaignPlayers.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/campaigns/LootForm.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/campaigns/PlayerDiary.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/campaigns/SceneCreatureForm.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/campaigns/SceneForm.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/features/campaigns/SessionNoteForm.tsx": {
-    "max-lines": {
-      "count": 1
-    },
     "max-lines-per-function": {
       "count": 1
     }

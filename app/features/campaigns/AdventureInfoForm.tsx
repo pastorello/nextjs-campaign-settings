@@ -1,6 +1,5 @@
 "use client";
 
-import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -8,20 +7,19 @@ import { useRouter } from "@/i18n/navigation";
 import useMutationSubmit from "@/app/lib/hooks/useMutationSubmit";
 import updateAdventure from "@/app/lib/data/campaigns/updateAdventure";
 import adventureMeta from "@/app/lib/config/campaigns/adventureMeta";
-import currencyUnits from "@/app/lib/config/campaigns/currency-units";
 import AdventureMetaField from "@/app/lib/definitions/enums/campaign/AdventureMetaField";
 import Adventure from "@/app/lib/definitions/interfaces/campaign/Adventure";
-import {
-  CurrencyUnit,
-  toDisplayAmount,
-  toStoredSilver,
-} from "@/app/lib/utils/currency/convertCurrency";
-import resolveOptions from "@/app/lib/utils/data/resolveOptions";
+import type GameSystem from "@/app/lib/definitions/GameSystem";
+import { FormActions } from "@/app/components/forms/FormActions";
 import TextInput from "@/app/features/records/forms/inputs/TextInput";
 import RichTextInput from "@/app/features/records/forms/inputs/RichTextInput";
-import Select from "@/app/features/records/forms/inputs/Select";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
-import type GameSystem from "@/app/lib/definitions/GameSystem";
+
+import {
+  adventureInfoFields,
+  toAdventureInfoDraft,
+} from "./adventureInfoDraft";
+import AdventureTargetFields from "./AdventureTargetFields";
 
 interface AdventureInfoFormProps {
   adventure: Adventure;
@@ -29,15 +27,6 @@ interface AdventureInfoFormProps {
   rulesSystem?: GameSystem;
   onCancel: () => void;
   onSaved: () => void;
-}
-
-function toAmountInput(silver: number | null, unit: CurrencyUnit): string {
-  return silver === null ? "" : String(toDisplayAmount(silver, unit));
-}
-
-function fromAmountInput(raw: string, unit: CurrencyUnit): number | null {
-  if (raw.trim() === "") return null;
-  return toStoredSilver(Number(raw), unit);
 }
 
 /**
@@ -60,62 +49,20 @@ export default function AdventureInfoForm({
 }: AdventureInfoFormProps) {
   const t = useTranslations();
   const router = useRouter();
-
-  const unitOptions = resolveOptions(currencyUnits, t);
-  const initialUnit = (adventure.currencyUnit ?? "silver") as CurrencyUnit;
-
-  const [title, setTitle] = useState(adventure.title);
-  const [targetLevel, setTargetLevel] = useState(String(adventure.targetLevel));
-  const [synopsis, setSynopsis] = useState(adventure.synopsis ?? "");
-  const [xpTarget, setXpTarget] = useState(
-    adventure.xpTarget === null ? "" : String(adventure.xpTarget)
-  );
-  const [currencyUnit, setCurrencyUnit] = useState<CurrencyUnit>(initialUnit);
-  const [currencyTarget, setCurrencyTarget] = useState(
-    toAmountInput(adventure.currencyTarget, initialUnit)
-  );
-  const [permanentItemTarget, setPermanentItemTarget] = useState(
-    adventure.permanentItemTarget === null
-      ? ""
-      : String(adventure.permanentItemTarget)
-  );
-  const [consumableTarget, setConsumableTarget] = useState(
-    adventure.consumableTarget === null
-      ? ""
-      : String(adventure.consumableTarget)
-  );
-  const [goldTarget, setGoldTarget] = useState(
-    adventure.goldTarget === null || adventure.goldTarget === undefined
-      ? ""
-      : String(adventure.goldTarget)
-  );
+  const [draft, setDraft] = useState(() => toAdventureInfoDraft(adventure));
   const isDaggerheart = rulesSystem === "daggerheart";
   const { errors, isSaving, submit } = useMutationSubmit();
+  const label = (field: AdventureMetaField) => t(adventureMeta[field].labelKey);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const payload = {
       id: adventure.id,
-      title,
-      targetLevel: Number(targetLevel),
-      synopsis: synopsis.trim() === "" ? null : synopsis,
-      // Each system writes its own targets (SPEC-030 §9 decision 2).
-      ...(isDaggerheart
-        ? { goldTarget: goldTarget.trim() === "" ? null : Number(goldTarget) }
-        : {
-            xpTarget: xpTarget.trim() === "" ? null : Number(xpTarget),
-            currencyTarget: fromAmountInput(currencyTarget, currencyUnit),
-            currencyUnit,
-          }),
-      permanentItemTarget:
-        permanentItemTarget.trim() === "" ? null : Number(permanentItemTarget),
-      consumableTarget:
-        consumableTarget.trim() === "" ? null : Number(consumableTarget),
+      ...adventureInfoFields(draft, isDaggerheart),
     } as Adventure;
 
     const saved = await submit(() => updateAdventure(payload));
     if (!saved) return;
-
     router.refresh();
     onSaved();
   }
@@ -127,75 +74,24 @@ export default function AdventureInfoForm({
     >
       <FormErrorSummary errors={errors} meta={adventureMeta} />
       <TextInput
-        label={t(adventureMeta[AdventureMetaField.title].labelKey ?? "")}
-        value={title}
-        onChange={(value) => setTitle(String(value))}
+        label={label(AdventureMetaField.title)}
+        value={draft.title}
+        onChange={(value) => setDraft({ ...draft, title: String(value) })}
       />
       <TextInput
-        label={t(adventureMeta[AdventureMetaField.targetLevel].labelKey ?? "")}
-        value={targetLevel}
-        onChange={(value) => setTargetLevel(String(value))}
+        label={label(AdventureMetaField.targetLevel)}
+        value={draft.targetLevel}
+        onChange={(value) => setDraft({ ...draft, targetLevel: String(value) })}
       />
       <RichTextInput
-        label={t(adventureMeta[AdventureMetaField.synopsis].labelKey ?? "")}
-        value={synopsis}
-        onChange={(value) => setSynopsis(String(value))}
+        label={label(AdventureMetaField.synopsis)}
+        value={draft.synopsis}
+        onChange={(value) => setDraft({ ...draft, synopsis: String(value) })}
       />
-      {isDaggerheart ? (
-        <TextInput
-          label={t(adventureMeta[AdventureMetaField.goldTarget].labelKey ?? "")}
-          value={goldTarget}
-          onChange={(value) => setGoldTarget(String(value))}
-        />
-      ) : (
-        <>
-          <TextInput
-            label={t(adventureMeta[AdventureMetaField.xpTarget].labelKey ?? "")}
-            value={xpTarget}
-            onChange={(value) => setXpTarget(String(value))}
-          />
-          <Select
-            label={t(
-              adventureMeta[AdventureMetaField.currencyUnit].labelKey ?? ""
-            )}
-            value={currencyUnit}
-            options={unitOptions}
-            onChange={(value) => {
-              const nextUnit = value as CurrencyUnit;
-              // Re-derive the displayed target through stored silver as the
-              // pivot, so switching units mid-edit never silently changes what
-              // gets saved (§6: switching units rewrites no stored value).
-              setCurrencyTarget(
-                toAmountInput(
-                  fromAmountInput(currencyTarget, currencyUnit),
-                  nextUnit
-                )
-              );
-              setCurrencyUnit(nextUnit);
-            }}
-          />
-          <TextInput
-            label={t(
-              adventureMeta[AdventureMetaField.currencyTarget].labelKey ?? ""
-            )}
-            value={currencyTarget}
-            onChange={(value) => setCurrencyTarget(String(value))}
-          />
-        </>
-      )}
-      <TextInput
-        label={t(
-          adventureMeta[AdventureMetaField.permanentItemTarget].labelKey ?? ""
-        )}
-        value={permanentItemTarget}
-        onChange={(value) => setPermanentItemTarget(String(value))}
-      />
-      <TextInput
-        label={t(
-          adventureMeta[AdventureMetaField.consumableTarget].labelKey ?? ""
-        )}
-        value={consumableTarget}
-        onChange={(value) => setConsumableTarget(String(value))}
+      <AdventureTargetFields
+        draft={draft}
+        onChange={setDraft}
+        isDaggerheart={isDaggerheart}
       />
       <FormActions
         submitLabel={t("adventure.form.editButton")}

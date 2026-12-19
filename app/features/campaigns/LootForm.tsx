@@ -1,6 +1,5 @@
 "use client";
 
-import { FormActions } from "@/app/components/forms/FormActions";
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -11,27 +10,17 @@ import updateLoot from "@/app/lib/data/campaigns/updateLoot";
 import lootMeta from "@/app/lib/config/campaigns/lootMeta";
 import LootMetaField from "@/app/lib/definitions/enums/campaign/LootMetaField";
 import Loot from "@/app/lib/definitions/interfaces/campaign/Loot";
-import {
-  CurrencyUnit,
-  toDisplayAmount,
-  toStoredSilver,
-} from "@/app/lib/utils/currency/convertCurrency";
+import { CurrencyUnit } from "@/app/lib/utils/currency/convertCurrency";
 import { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
-import TextInput from "@/app/features/records/forms/inputs/TextInput";
-import Select from "@/app/features/records/forms/inputs/Select";
-import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
+import { FormActions } from "@/app/components/forms/FormActions";
+import TextInput from "@/app/features/records/forms/inputs/TextInput";
+import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 
-const NONE = 0;
+import { lootFields, toLootDraft } from "./lootDraft";
+import LootSystemFields, { type DhEquipmentOptions } from "./LootSystemFields";
 
-const idOrNull = (id: number) => (id === NONE ? null : id);
-
-/** SPEC-029's catalogues a Daggerheart loot row may link, one at most. */
-export interface DhEquipmentOptions {
-  weapons: ResolvedOption<number>[];
-  armor: ResolvedOption<number>[];
-  loot: ResolvedOption<number>[];
-}
+export type { DhEquipmentOptions };
 
 const NO_EQUIPMENT: DhEquipmentOptions = { weapons: [], armor: [], loot: [] };
 
@@ -75,100 +64,22 @@ export default function LootForm({
 }: LootFormProps) {
   const t = useTranslations();
   const router = useRouter();
-  const isEditMode = loot !== undefined;
-
-  const [description, setDescription] = useState(loot?.description ?? "");
-  const [quantity, setQuantity] = useState(String(loot?.quantity ?? 1));
-  const [value, setValue] = useState(
-    loot?.value === null || loot?.value === undefined
-      ? ""
-      : String(toDisplayAmount(loot.value, currencyUnit))
-  );
-  const [magicItemId, setMagicItemId] = useState<number>(
-    loot?.magicItemId ?? NONE
-  );
-  const [treasureId, setTreasureId] = useState<number>(
-    loot?.treasureId ?? NONE
-  );
-  const [gold, setGold] = useState(
-    loot?.gold === null || loot?.gold === undefined ? "" : String(loot.gold)
-  );
-  const [equipment, setEquipment] = useState({
-    dhWeaponId: loot?.dhWeaponId ?? NONE,
-    dhArmorId: loot?.dhArmorId ?? NONE,
-    dhLootId: loot?.dhLootId ?? NONE,
-  });
+  const [draft, setDraft] = useState(() => toLootDraft(loot, currencyUnit));
   const isDaggerheart = rulesSystem === "daggerheart";
   const { errors, isSaving, submit } = useMutationSubmit();
 
-  // Picking one link clears the other two, as `magicItemId` and
-  // `treasureId` clear each other.
-  function chooseEquipment(field: keyof typeof equipment, id: number) {
-    setEquipment(
-      id === NONE
-        ? { ...equipment, [field]: NONE }
-        : { dhWeaponId: NONE, dhArmorId: NONE, dhLootId: NONE, [field]: id }
-    );
-  }
-  const equipmentSelects = [
-    {
-      field: "dhWeaponId",
-      metaField: LootMetaField.dhWeaponId,
-      options: equipmentOptions.weapons,
-    },
-    {
-      field: "dhArmorId",
-      metaField: LootMetaField.dhArmorId,
-      options: equipmentOptions.armor,
-    },
-    {
-      field: "dhLootId",
-      metaField: LootMetaField.dhLootId,
-      options: equipmentOptions.loot,
-    },
-  ] as const;
-
-  const magicItemSelectOptions = [
-    { value: NONE, label: t("loot.fields.magicItemId.noneOption") },
-    ...magicItemOptions,
-  ];
-  const treasureSelectOptions = [
-    { value: NONE, label: t("loot.fields.treasureId.noneOption") },
-    ...treasureOptions,
-  ];
-
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const parsedValue = value.trim() === "" ? null : Number(value);
-
     const payload = {
-      ...(isEditMode ? { id: loot.id } : { sceneId }),
-      position: isEditMode ? loot.position : nextPosition,
-      description,
-      quantity: Number(quantity),
-      // Each system writes its own fields (SPEC-030 §9 decision 2).
-      ...(isDaggerheart
-        ? {
-            gold: gold.trim() === "" ? null : Number(gold),
-            dhWeaponId: idOrNull(equipment.dhWeaponId),
-            dhArmorId: idOrNull(equipment.dhArmorId),
-            dhLootId: idOrNull(equipment.dhLootId),
-          }
-        : {
-            value:
-              parsedValue === null
-                ? null
-                : toStoredSilver(parsedValue, currencyUnit),
-            magicItemId: idOrNull(magicItemId),
-            treasureId: idOrNull(treasureId),
-          }),
+      ...(loot ? { id: loot.id } : { sceneId }),
+      position: loot?.position ?? nextPosition,
+      ...lootFields(draft, isDaggerheart, currencyUnit),
     } as Loot;
 
     const saved = await submit(() =>
-      isEditMode ? updateLoot(payload) : createLoot(payload)
+      loot ? updateLoot(payload) : createLoot(payload)
     );
     if (!saved) return;
-
     router.refresh();
     onSaved();
   }
@@ -177,69 +88,28 @@ export default function LootForm({
     <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
       <FormErrorSummary errors={errors} meta={lootMeta} />
       <TextInput
-        label={t(lootMeta[LootMetaField.description].labelKey ?? "")}
-        value={description}
-        onChange={(value) => setDescription(String(value))}
+        label={t(lootMeta[LootMetaField.description].labelKey)}
+        value={draft.description}
+        onChange={(value) => setDraft({ ...draft, description: String(value) })}
       />
       <TextInput
-        label={t(lootMeta[LootMetaField.quantity].labelKey ?? "")}
-        value={quantity}
-        onChange={(value) => setQuantity(String(value))}
+        label={t(lootMeta[LootMetaField.quantity].labelKey)}
+        value={draft.quantity}
+        onChange={(value) => setDraft({ ...draft, quantity: String(value) })}
       />
-      {isDaggerheart ? (
-        <>
-          <TextInput
-            label={t(lootMeta[LootMetaField.gold].labelKey)}
-            value={gold}
-            onChange={(value) => setGold(String(value))}
-          />
-          {equipmentSelects.map(({ field, metaField, options }) => (
-            <Select
-              key={field}
-              label={t(lootMeta[metaField].labelKey)}
-              value={equipment[field]}
-              options={[
-                {
-                  value: NONE,
-                  label: t(`loot.fields.${field}.noneOption`),
-                },
-                ...options,
-              ]}
-              onChange={(value) => chooseEquipment(field, Number(value))}
-            />
-          ))}
-        </>
-      ) : (
-        <>
-          <TextInput
-            label={`${t(lootMeta[LootMetaField.value].labelKey ?? "")} (${t(`adventure.currencyUnits.${currencyUnit}`)})`}
-            value={value}
-            onChange={(value) => setValue(String(value))}
-          />
-          <Select
-            label={t(lootMeta[LootMetaField.magicItemId].labelKey ?? "")}
-            value={magicItemId}
-            options={magicItemSelectOptions}
-            onChange={(value) => {
-              setMagicItemId(Number(value));
-              if (Number(value) !== NONE) setTreasureId(NONE);
-            }}
-          />
-          <Select
-            label={t(lootMeta[LootMetaField.treasureId].labelKey ?? "")}
-            value={treasureId}
-            options={treasureSelectOptions}
-            onChange={(value) => {
-              setTreasureId(Number(value));
-              if (Number(value) !== NONE) setMagicItemId(NONE);
-            }}
-          />
-        </>
-      )}
+      <LootSystemFields
+        draft={draft}
+        onChange={setDraft}
+        isDaggerheart={isDaggerheart}
+        currencyUnit={currencyUnit}
+        magicItemOptions={magicItemOptions}
+        treasureOptions={treasureOptions}
+        equipmentOptions={equipmentOptions}
+      />
       <FormActions
-        submitLabel={
-          isEditMode ? t("loot.form.editButton") : t("loot.form.createButton")
-        }
+        submitLabel={t(
+          loot ? "loot.form.editButton" : "loot.form.createButton"
+        )}
         cancelLabel={t("common.form.cancel")}
         onCancel={onCancel}
         isPending={isSaving}

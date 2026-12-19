@@ -1,15 +1,13 @@
 import { getTranslations } from "next-intl/server";
 
 import { BudgetTotals } from "@/app/lib/data/campaigns/getBudgetTotals";
-import {
-  CurrencyUnit,
-  toDisplayAmount,
-} from "@/app/lib/utils/currency/convertCurrency";
+import { CurrencyUnit } from "@/app/lib/utils/currency/convertCurrency";
 import SectionTitle from "@/app/components/typography/SectionTitle";
-import { formatGold } from "@/app/lib/utils/daggerheart/gold";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
 
-interface BudgetPanelProps {
+import budgetRows from "./budgetRows";
+
+export interface BudgetPanelProps {
   /**
    * SPEC-030: Daggerheart counts milestones and items, not XP, silver or
    * hero points.
@@ -37,83 +35,11 @@ interface BudgetPanelProps {
  * check-off actions plus the adventure page's `router.refresh()` are what
  * makes it update without a full page reload, not client state here.
  */
-export default async function BudgetPanel({
-  rulesSystem = "dnd5e",
-  totals,
-  currencyUnit,
-  xpTarget,
-  currencyTarget,
-  permanentItemTarget,
-  consumableTarget,
-  goldTarget = null,
-}: BudgetPanelProps) {
+export default async function BudgetPanel(props: BudgetPanelProps) {
+  const { rulesSystem = "dnd5e", totals } = props;
   const t = await getTranslations();
-  const gold = (handfuls: number) =>
-    formatGold(handfuls, (unit, count) =>
-      t(`daggerheart.gold.${unit}`, { count })
-    );
-
-  const currencyDisplayTarget =
-    currencyTarget === null
-      ? null
-      : toDisplayAmount(currencyTarget, currencyUnit);
-  const currencyAssigned = toDisplayAmount(
-    totals.currency.assigned,
-    currencyUnit
-  );
-  const currencyFound = toDisplayAmount(totals.currency.found, currencyUnit);
-
   const isDaggerheart = rulesSystem === "daggerheart";
-  const allRows = [
-    {
-      key: "xp",
-      label: t("budget.categories.xp"),
-      target: xpTarget,
-      assigned: totals.xp.assigned,
-      found: totals.xp.found,
-    },
-    {
-      key: "currency",
-      label: `${t("budget.categories.currency")} (${t(`adventure.currencyUnits.${currencyUnit}`)})`,
-      target: currencyDisplayTarget,
-      assigned: currencyAssigned,
-      found: currencyFound,
-    },
-    {
-      key: "gold",
-      label: t("budget.categories.gold"),
-      target: goldTarget,
-      assigned: totals.gold.assigned,
-      found: totals.gold.found,
-      format: gold,
-    },
-    {
-      key: "permanentItems",
-      label: t("budget.categories.permanentItems"),
-      target: permanentItemTarget,
-      assigned: totals.permanentItems.assigned,
-      found: totals.permanentItems.found,
-    },
-    {
-      key: "consumables",
-      label: t("budget.categories.consumables"),
-      target: consumableTarget,
-      assigned: totals.consumables.assigned,
-      found: totals.consumables.found,
-    },
-  ];
-  // Daggerheart has no XP and no silver, and 5e no handfuls (SPEC-030 §5).
-  const notInSystem = isDaggerheart ? ["xp", "currency"] : ["gold"];
-  const rows = allRows
-    .filter((row) => !notInSystem.includes(row.key))
-    .map(({ format = String, ...row }) => ({
-      ...row,
-      target: row.target === null ? "—" : format(row.target),
-      assigned: format(row.assigned),
-      remaining: row.target === null ? "—" : format(row.target - row.assigned),
-      found: format(row.found),
-      missed: format(row.assigned - row.found),
-    }));
+  const rows = budgetRows(props, t);
 
   return (
     <div className="mb-6 rounded-lg border border-rule bg-surface-raised p-4">
@@ -122,22 +48,14 @@ export default async function BudgetPanel({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b-2 border-accent text-left font-display text-sm uppercase tracking-[.08em] text-ink-muted">
-              <th className="pr-4 py-1 font-medium">
-                {t("budget.columns.category")}
-              </th>
-              <th className="pr-4 py-1 font-medium">
-                {t("budget.columns.target")}
-              </th>
-              <th className="pr-4 py-1 font-medium">
-                {t("budget.columns.assigned")}
-              </th>
-              <th className="pr-4 py-1 font-medium">
-                {t("budget.columns.remaining")}
-              </th>
-              <th className="pr-4 py-1 font-medium">
-                {t("budget.columns.found")}
-              </th>
-              <th className="py-1 font-medium">{t("budget.columns.missed")}</th>
+              {COLUMNS.map((column) => (
+                <th
+                  key={column}
+                  className={`py-1 font-medium ${column === "missed" ? "" : "pr-4"}`}
+                >
+                  {t(`budget.columns.${column}`)}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
@@ -168,3 +86,12 @@ export default async function BudgetPanel({
     </div>
   );
 }
+
+const COLUMNS = [
+  "category",
+  "target",
+  "assigned",
+  "remaining",
+  "found",
+  "missed",
+] as const;

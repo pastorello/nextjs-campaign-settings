@@ -1,5 +1,6 @@
 "use client";
 
+import { Tag } from "@/app/components/labels/Tag";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -189,9 +190,9 @@ export default function SceneList({
                 <>
                   <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
                     <div className="grow basis-64">
-                      <span className="mr-2 rounded-full border border-ornament px-2 py-0.5 text-sm font-medium uppercase text-ornament">
+                      <Tag isUppercase className="mr-2">
                         {t(`scene.kinds.${scene.kind}`)}
-                      </span>
+                      </Tag>
                       <h3 className="inline font-display text-lg font-semibold">
                         {scene.title}
                       </h3>

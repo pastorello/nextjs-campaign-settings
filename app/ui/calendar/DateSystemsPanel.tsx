@@ -1,5 +1,6 @@
 "use client";
 
+import { Tag } from "@/app/components/labels/Tag";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -115,14 +116,12 @@ export default function DateSystemsPanel({ systems }: DateSystemsPanelProps) {
           <p>
             <span className="font-medium">{system.name}</span>
             {system.isUniversal && (
-              <span className="ml-2 rounded bg-surface-alt px-1.5 py-0.5 text-sm text-ink-muted">
+              <Tag tone="muted" className="ml-2">
                 {t("calendar.systems.universalBadge")}
-              </span>
+              </Tag>
             )}
             {system.isDefault && (
-              <span className="ml-2 rounded border border-ornament px-1.5 py-0.5 text-sm text-ornament">
-                {t("calendar.systems.defaultBadge")}
-              </span>
+              <Tag className="ml-2">{t("calendar.systems.defaultBadge")}</Tag>
             )}
           </p>
           {system.isUniversal ? (

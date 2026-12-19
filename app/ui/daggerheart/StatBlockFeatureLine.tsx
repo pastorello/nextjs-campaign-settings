@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 
+import { Tag } from "@/app/components/labels/Tag";
 import dhFeatureKinds from "@/app/lib/config/daggerheart/dhFeatureKinds";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 
@@ -31,9 +32,9 @@ export default function StatBlockFeatureLine({
         {" – "}
         <span className="italic">{kindLabel}</span>
         {feature.fear && (
-          <span className="ml-2 rounded bg-fear px-1.5 py-0.5 text-sm font-semibold text-surface-raised">
+          <Tag tone="fear" className="ml-2">
             {t("dhAdversaries.statBlock.fear")}
-          </span>
+          </Tag>
         )}
       </p>
       <div>{renderRichText(feature.text)}</div>

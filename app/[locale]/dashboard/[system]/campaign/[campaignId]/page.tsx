@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Eyebrow } from "@/app/components/typography/Eyebrow";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -26,7 +27,6 @@ import UpcomingEvents from "@/app/ui/calendar/UpcomingEvents";
 import TodayWidget from "@/app/ui/calendar/TodayWidget";
 import ResolvedRecordLinks from "@/app/ui/richText/ResolvedRecordLinks";
 import Card from "@/app/ui/containers/Card";
-import { dataLabelClass } from "@/app/ui/containers/DataCard";
 import DetailLayout from "@/app/ui/containers/DetailLayout";
 import TabNav from "@/app/ui/containers/TabNav";
 
@@ -140,7 +140,7 @@ export default async function CampaignPage({
         data-testid="players-summary"
       >
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className={dataLabelClass}>{t("campaign.players.title")}</h2>
+          <Eyebrow as="h2">{t("campaign.players.title")}</Eyebrow>
           <Link
             href={tabHref("players")}
             className="text-accent hover:underline"

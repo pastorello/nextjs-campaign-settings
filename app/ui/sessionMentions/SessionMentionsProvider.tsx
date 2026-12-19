@@ -1,5 +1,6 @@
 "use client";
 
+import { Eyebrow } from "@/app/components/typography/Eyebrow";
 import { ReactNode, useCallback } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 
@@ -11,7 +12,6 @@ import recordLinkKey from "@/app/lib/utils/richText/recordLinkKey";
 import sessionNoteHref, {
   type SessionNoteReader,
 } from "@/app/lib/utils/campaigns/sessionNoteHref";
-import { dataLabelClass } from "@/app/ui/containers/DataCard";
 import SessionMentionsContext, {
   type RenderSessionMentions,
 } from "./SessionMentionsContext";
@@ -49,7 +49,7 @@ export default function SessionMentionsProvider({
           className="mt-3 flex flex-col gap-1 border-t border-rule pt-3"
           data-testid="session-mentions"
         >
-          <Heading className={dataLabelClass}>{t("title")}</Heading>
+          <Eyebrow as={Heading}>{t("title")}</Eyebrow>
           <ul className="flex flex-col gap-1">
             {entries.map((mention) => (
               <li key={mention.noteId} className="text-sm">

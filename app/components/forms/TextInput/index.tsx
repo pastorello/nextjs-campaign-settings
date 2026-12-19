@@ -22,7 +22,7 @@ export function TextInput({
       onChange={(event) => onChange?.(event.target.value)}
       className={clsx(
         "min-h-11 w-full truncate rounded-md border border-rule-strong bg-surface-raised px-3 text-ink placeholder:text-ink-muted",
-        "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
+        "focus-ring",
         "aria-invalid:border-danger",
         className
       )}

@@ -35,7 +35,7 @@ export default function SectionItems({ player }: { player: boolean }) {
             aria-current={current ? "page" : undefined}
             className={clsx(
               "inline-flex min-h-11 items-center border-b-[3px] px-3 text-base",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+              "focus-ring",
               current
                 ? "border-accent font-semibold text-accent"
                 : "border-transparent text-ink hover:text-accent"

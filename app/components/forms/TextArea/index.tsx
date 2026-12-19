@@ -22,7 +22,7 @@ export function TextArea({
       onChange={(event) => onChange?.(event.target.value)}
       className={clsx(
         "block w-full resize-none rounded-md border border-rule-strong bg-surface-raised px-3 py-2 text-ink placeholder:text-ink-muted",
-        "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
+        "focus-ring",
         "aria-invalid:border-danger",
         isTall ? "h-70" : "h-38",
         className

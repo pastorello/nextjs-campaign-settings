@@ -1,5 +1,6 @@
 "use client";
 
+import { Tag } from "@/app/components/labels/Tag";
 import { useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 
@@ -192,9 +193,9 @@ export default function SessionNoteList({
                           {note.title}
                         </h3>
                         {!note.visibleToPlayers && (
-                          <span className="mt-1 inline-block rounded-full border border-ornament px-2 py-0.5 text-sm font-medium text-ornament">
+                          <Tag className="mt-1">
                             {t("sessionNote.list.hidden")}
-                          </span>
+                          </Tag>
                         )}
                       </div>
                       <div className="flex flex-wrap items-center gap-1">

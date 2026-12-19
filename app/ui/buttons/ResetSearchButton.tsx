@@ -16,7 +16,7 @@ export function ResetButton() {
     <button
       type="button"
       onClick={clearSearchParams}
-      className="shrink-0 text-accent underline underline-offset-2 hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      className="shrink-0 text-accent underline underline-offset-2 hover:text-accent-strong focus-ring"
     >
       {t("reset")}
     </button>

@@ -69,7 +69,7 @@ export default function ActionsMenu({
     <Menu>
       <MenuButton
         aria-label={label}
-        className="grid h-9 w-10 place-items-center rounded-md border border-rule-strong bg-surface-raised text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-open:bg-surface-alt"
+        className="grid h-9 w-10 place-items-center rounded-md border border-rule-strong bg-surface-raised text-ink hover:bg-surface-alt focus-ring data-open:bg-surface-alt"
       >
         <EllipsisHorizontalIcon aria-hidden="true" className="size-5" />
       </MenuButton>

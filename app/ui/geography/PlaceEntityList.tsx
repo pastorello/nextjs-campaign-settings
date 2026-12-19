@@ -1,5 +1,6 @@
 "use client";
 
+import { Eyebrow } from "@/app/components/typography/Eyebrow";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
@@ -142,9 +143,9 @@ export default function PlaceEntityList({
 
   return (
     <section className="mb-3">
-      <h4 className="mb-1 font-display text-sm font-semibold uppercase tracking-[.08em] text-ink-muted">
+      <Eyebrow as="h4" className="mb-1">
         {t("entities")}
-      </h4>
+      </Eyebrow>
 
       {isLoading ? (
         <p className="text-sm text-ink-muted">{t("entitiesLoading")}</p>

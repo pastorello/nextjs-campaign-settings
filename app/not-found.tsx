@@ -42,7 +42,7 @@ export default async function NotFound() {
       <p>{COPY.body}</p>
       <Link
         href={dashboardHref}
-        className="mt-4 rounded-md bg-accent px-4 py-2 text-sm text-on-accent transition-colors hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className="mt-4 rounded-md bg-accent px-4 py-2 text-sm text-on-accent transition-colors hover:bg-accent-strong focus-ring"
       >
         {COPY.goBack}
       </Link>

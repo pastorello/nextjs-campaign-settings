@@ -1,5 +1,5 @@
 import Card from "./Card";
-import { dataLabelClass } from "./DataCard";
+import { Eyebrow } from "@/app/components/typography/Eyebrow";
 
 /**
  * "In questa pagina" (SPEC-037 §5.7): links to a long record page's own
@@ -13,7 +13,7 @@ const OnThisPage = ({
   sections: { id: string; title: string }[];
 }) => (
   <Card as="nav" compact aria-label={title} className="flex flex-col gap-2">
-    <h2 className={dataLabelClass}>{title}</h2>
+    <Eyebrow as="h2">{title}</Eyebrow>
     <ul className="flex flex-col gap-1">
       {sections.map(({ id, title: label }) => (
         <li key={id}>

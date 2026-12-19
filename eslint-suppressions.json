@@ -66,6 +66,242 @@
       "count": 2
     }
   },
+  "app/features/daggerheart/adversaries/DhAdversaryRowLists.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/features/daggerheart/adversaries/DhAdversaryStatBlock.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/daggerheart/classes/DhClassFeatureList.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/features/daggerheart/classes/DhClassFeatureList.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/daggerheart/classes/DhClassForm.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/daggerheart/classes/DhClassPageView.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/daggerheart/classes/DhFeatureForm.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/features/daggerheart/environments/DhEnvironmentFeatureList.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/features/daggerheart/environments/DhEnvironmentStatBlock.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/daggerheart/shared/InlineOrderedList.test.tsx": {
+    "react/button-has-type": {
+      "count": 2
+    }
+  },
+  "app/features/daggerheart/shared/InlineOrderedList.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/daggerheart/shared/StatBlockFeatureForm.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/features/daggerheart/shared/StatBlockFeatureLine.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "app/features/daggerheart/subclasses/DhSubclassFeatureList.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/features/daggerheart/subclasses/DhSubclassFeatureList.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "app/features/deities/DeityCard.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/features/deities/DeityCard.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/geography/AssignLocationButton.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/features/geography/AssignLocationModal.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/geography/AttachEntityButton.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/features/geography/AttachEntityButton.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/features/geography/GeographyExplorer.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/geography/MapGridConfigPanel.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/geography/MapGridOverlay.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/geography/MapGridToggle.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/features/geography/MapMeasureTool.tsx": {
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/features/geography/MapOptionsButton.tsx": {
+    "react/button-has-type": {
+      "count": 5
+    }
+  },
+  "app/features/geography/MapPlaceList.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/geography/MapUploadControl.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/geography/PlaceEntityList.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/geography/PlacePopover.test.tsx": {
+    "react/button-has-type": {
+      "count": 5
+    }
+  },
+  "app/features/geography/PlacePopover.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/geography/PlaceRevealDialog.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/geography/RemoveLandmarkDialog.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/geography/RemovePlaceDialog.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/geography/WorldMap.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/geography/ZoneEditPanel.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/npc/NpcCard.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
+  "app/features/npc/NpcCard.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "app/features/records/cardImages.test.tsx": {
+    "react/button-has-type": {
+      "count": 1
+    }
+  },
   "app/features/records/dialogs/DeleteRecordDialog.test.tsx": {
     "react/button-has-type": {
       "count": 2
@@ -166,6 +402,11 @@
       "count": 1
     }
   },
+  "app/features/spells/SpellCard.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
   "app/ui/accounts/AccountRowActions.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
@@ -189,11 +430,6 @@
   },
   "app/ui/accounts/SignUpForm.tsx": {
     "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/buttons/AssignLocationButton.test.tsx": {
-    "react/button-has-type": {
       "count": 1
     }
   },
@@ -416,42 +652,6 @@
       "count": 2
     }
   },
-  "app/ui/components/AssignLocationModal.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/components/cardImages.test.tsx": {
-    "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/ui/daggerheart/InlineOrderedList.test.tsx": {
-    "react/button-has-type": {
-      "count": 2
-    }
-  },
-  "app/ui/daggerheart/InlineOrderedList.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/daggerheart/StatBlockFeatureForm.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
-  "app/ui/daggerheart/StatBlockFeatureLine.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
   "app/ui/dashboard/AccountMenu.tsx": {
     "@typescript-eslint/naming-convention": {
       "count": 1
@@ -505,191 +705,6 @@
       "count": 1
     }
   },
-  "app/ui/deities/DeityCard.test.tsx": {
-    "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/ui/deities/DeityCard.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/dhAdversaries/DhAdversaryRowLists.test.tsx": {
-    "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/ui/dhAdversaries/DhAdversaryStatBlock.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/dhClasses/DhClassFeatureList.test.tsx": {
-    "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/ui/dhClasses/DhClassFeatureList.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/dhClasses/DhClassForm.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/dhClasses/DhClassPageView.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/dhClasses/DhFeatureForm.tsx": {
-    "@typescript-eslint/naming-convention": {
-      "count": 1
-    }
-  },
-  "app/ui/dhEnvironments/DhEnvironmentFeatureList.test.tsx": {
-    "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/ui/dhEnvironments/DhEnvironmentStatBlock.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/dhSubclasses/DhSubclassFeatureList.test.tsx": {
-    "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/ui/dhSubclasses/DhSubclassFeatureList.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 2
-    }
-  },
-  "app/ui/geography/AttachEntityButton.test.tsx": {
-    "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/AttachEntityButton.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/GeographyExplorer.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/MapGridConfigPanel.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/MapGridOverlay.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/MapGridToggle.tsx": {
-    "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/MapMeasureTool.tsx": {
-    "max-lines-per-function": {
-      "count": 2
-    },
-    "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/MapOptionsButton.tsx": {
-    "react/button-has-type": {
-      "count": 5
-    }
-  },
-  "app/ui/geography/MapPlaceList.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/MapUploadControl.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/PlaceEntityList.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/PlacePopover.test.tsx": {
-    "react/button-has-type": {
-      "count": 5
-    }
-  },
-  "app/ui/geography/PlacePopover.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/PlaceRevealDialog.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/RemoveLandmarkDialog.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/RemovePlaceDialog.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/WorldMap.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/geography/ZoneEditPanel.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "app/ui/import/ImportSettingForm.tsx": {
     "max-lines": {
       "count": 1
@@ -699,16 +714,6 @@
     }
   },
   "app/ui/login-form.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "app/ui/npc/NpcCard.test.tsx": {
-    "react/button-has-type": {
-      "count": 1
-    }
-  },
-  "app/ui/npc/NpcCard.tsx": {
     "max-lines-per-function": {
       "count": 1
     }
@@ -735,11 +740,6 @@
   },
   "app/ui/search/CrossEntitySearchResults.tsx": {
     "max-lines": {
-      "count": 1
-    }
-  },
-  "app/ui/spells/SpellCard.tsx": {
-    "max-lines-per-function": {
       "count": 1
     }
   }

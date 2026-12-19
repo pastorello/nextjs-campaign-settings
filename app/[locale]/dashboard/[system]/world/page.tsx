@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
 import fetchRootPlace from "@/app/lib/data/maps/fetchRootPlace";
-import CreateWorldForm from "@/app/ui/geography/CreateWorldForm";
+import CreateWorldForm from "@/app/features/geography/CreateWorldForm";
 import PageHeader from "@/app/components/typography/PageHeader";
 import { Link } from "@/i18n/navigation";
 import { dashboardPath } from "@/i18n/dashboardPath";

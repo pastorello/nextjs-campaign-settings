@@ -9,5 +9,5 @@ export const RAW_PALETTE_ALLOW_LIST = [
   "app/lib/config/daggerheart/dhDomainColours.ts",
   "app/lib/config/deity/magicColors.ts",
   "app/lib/utils/data/getOptionColorClass.test.ts",
-  "app/ui/dhDomainCards/DhDomainCardView.test.tsx",
+  "app/features/daggerheart/domain-cards/DhDomainCardView.test.tsx",
 ];

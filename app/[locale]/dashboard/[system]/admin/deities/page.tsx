@@ -7,7 +7,7 @@ import Pagination from "@/app/components/navigation/Pagination";
 import AdminListHeader from "@/app/features/records/list/AdminListHeader";
 
 import EntityList from "@/app/features/records/list/EntityList";
-import DeityForm from "@/app/ui/deities/DeityForm";
+import DeityForm from "@/app/features/deities/DeityForm";
 import type Deity from "@/app/lib/definitions/interfaces/deities/Deity";
 import PageType from "@/app/lib/definitions/types/PageType";
 import { getDeitiesCount } from "@/app/lib/data/deities/getDeitiesCount";

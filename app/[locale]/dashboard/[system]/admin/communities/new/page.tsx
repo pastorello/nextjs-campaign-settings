@@ -1,6 +1,6 @@
 import fetchFieldOptions from "@/app/lib/data/options/fetchFieldOptions";
 import { NewRecordPage } from "@/app/features/records/NewRecordPage";
-import DhCommunityForm from "@/app/ui/dhCommunities/DhCommunityForm";
+import DhCommunityForm from "@/app/features/daggerheart/communities/DhCommunityForm";
 
 // Server component so the place and faction selects are populated on first
 // paint, as the new-NPC page does for factions (SPEC-006 §7, decision 10).

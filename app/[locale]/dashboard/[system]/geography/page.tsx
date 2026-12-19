@@ -13,7 +13,7 @@ import fetchRootPlace from "@/app/lib/data/maps/fetchRootPlace";
 import fetchPlaceAncestryChain from "@/app/lib/data/maps/fetchPlaceAncestryChain";
 import countUnpositionedPlaces from "@/app/lib/data/maps/countUnpositionedPlaces";
 import countBlockedUnpositionedPlaces from "@/app/lib/data/maps/countBlockedUnpositionedPlaces";
-import GeographyExplorer from "@/app/ui/geography/GeographyExplorer";
+import GeographyExplorer from "@/app/features/geography/GeographyExplorer";
 import toStackEntry, {
   type PlaceStackEntry,
 } from "@/app/modules/maps/lib/utils/toStackEntry";

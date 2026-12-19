@@ -139,37 +139,37 @@ function FormStub({
     </div>
   );
 }
-vi.mock("@/app/ui/dhDomains/DhDomainForm", () => ({
+vi.mock("@/app/features/daggerheart/domains/DhDomainForm", () => ({
   default: formStub("DhDomainForm"),
 }));
-vi.mock("@/app/ui/dhDomainCards/DhDomainCardForm", () => ({
+vi.mock("@/app/features/daggerheart/domain-cards/DhDomainCardForm", () => ({
   default: formStub("DhDomainCardForm"),
 }));
-vi.mock("@/app/ui/dhClasses/DhClassForm", () => ({
+vi.mock("@/app/features/daggerheart/classes/DhClassForm", () => ({
   default: formStub("DhClassForm"),
 }));
-vi.mock("@/app/ui/dhSubclasses/DhSubclassForm", () => ({
+vi.mock("@/app/features/daggerheart/subclasses/DhSubclassForm", () => ({
   default: formStub("DhSubclassForm"),
 }));
-vi.mock("@/app/ui/dhAncestries/DhAncestryForm", () => ({
+vi.mock("@/app/features/daggerheart/ancestries/DhAncestryForm", () => ({
   default: formStub("DhAncestryForm"),
 }));
-vi.mock("@/app/ui/dhCommunities/DhCommunityForm", () => ({
+vi.mock("@/app/features/daggerheart/communities/DhCommunityForm", () => ({
   default: formStub("DhCommunityForm"),
 }));
-vi.mock("@/app/ui/dhAdversaries/DhAdversaryForm", () => ({
+vi.mock("@/app/features/daggerheart/adversaries/DhAdversaryForm", () => ({
   default: formStub("DhAdversaryForm"),
 }));
-vi.mock("@/app/ui/dhEnvironments/DhEnvironmentForm", () => ({
+vi.mock("@/app/features/daggerheart/environments/DhEnvironmentForm", () => ({
   default: formStub("DhEnvironmentForm"),
 }));
-vi.mock("@/app/ui/dhWeapons/DhWeaponForm", () => ({
+vi.mock("@/app/features/daggerheart/weapons/DhWeaponForm", () => ({
   default: formStub("DhWeaponForm"),
 }));
-vi.mock("@/app/ui/dhArmor/DhArmorForm", () => ({
+vi.mock("@/app/features/daggerheart/armor/DhArmorForm", () => ({
   default: formStub("DhArmorForm"),
 }));
-vi.mock("@/app/ui/dhLoot/DhLootForm", () => ({
+vi.mock("@/app/features/daggerheart/loot/DhLootForm", () => ({
   default: formStub("DhLootForm"),
 }));
 

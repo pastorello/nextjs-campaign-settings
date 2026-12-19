@@ -1,6 +1,6 @@
 import fetchFieldOptions from "@/app/lib/data/options/fetchFieldOptions";
 import { NewRecordPage } from "@/app/features/records/NewRecordPage";
-import NpcForm from "@/app/ui/npc/NpcForm";
+import NpcForm from "@/app/features/npc/NpcForm";
 
 // Server component so the faction select is populated on first paint
 // (SPEC-006 §7, decision 10) — this route has no other server ancestor to

@@ -63,7 +63,7 @@ const notFound = vi.fn(() => {
 });
 vi.mock("next/navigation", () => ({ notFound: () => notFound() }));
 
-vi.mock("@/app/ui/geography/GeographyExplorer", () => ({
+vi.mock("@/app/features/geography/GeographyExplorer", () => ({
   default: ({
     root,
     unpositionedCount,

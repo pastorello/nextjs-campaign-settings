@@ -10,7 +10,7 @@ import assignDeityLocation from "@/app/lib/data/deities/assignLocation";
 import type DerivedPlacement from "@/app/lib/definitions/interfaces/maps/DerivedPlacement";
 import { useReadOnlyView } from "@/app/ui/dashboard/ReadOnlyView";
 import ActionsMenu from "@/app/components/overlays/ActionsMenu";
-import AssignLocationModal from "@/app/ui/components/AssignLocationModal";
+import AssignLocationModal from "@/app/features/geography/AssignLocationModal";
 import DeleteRecordDialog from "@/app/features/records/dialogs/DeleteRecordDialog";
 
 interface RowActionsMenuProps {

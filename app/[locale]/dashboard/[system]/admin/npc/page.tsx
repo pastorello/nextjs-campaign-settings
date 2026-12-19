@@ -7,7 +7,7 @@ import { TableSkeleton } from "@/app/features/records/list/skeletons";
 import AdminListHeader from "@/app/features/records/list/AdminListHeader";
 import { getNpcCount } from "@/app/lib/data/npc/getNpcCount";
 import EntityList from "@/app/features/records/list/EntityList";
-import NpcForm from "@/app/ui/npc/NpcForm";
+import NpcForm from "@/app/features/npc/NpcForm";
 import type NpcItem from "@/app/lib/definitions/interfaces/npc/NpcItem";
 import PageType from "@/app/lib/definitions/types/PageType";
 import PageHeader from "@/app/components/typography/PageHeader";

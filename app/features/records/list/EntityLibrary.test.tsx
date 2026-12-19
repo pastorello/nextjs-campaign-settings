@@ -66,17 +66,17 @@ vi.mock("@/app/ui/pins/ResolvedPins", () => ({
   },
 }));
 
-vi.mock("@/app/ui/deities/DeityLibrary", () => ({
+vi.mock("@/app/features/deities/DeityLibrary", () => ({
   default: ({ items }: { items: unknown[] }) => (
     <div>DeityLibrary:{items.length}</div>
   ),
 }));
-vi.mock("@/app/ui/magicitems/MagicItemLibrary", () => ({
+vi.mock("@/app/features/magic-items/MagicItemLibrary", () => ({
   default: ({ items }: { items: unknown[] }) => (
     <div>MagicItemLibrary:{items.length}</div>
   ),
 }));
-vi.mock("@/app/ui/npc/NpcLibrary", () => ({
+vi.mock("@/app/features/npc/NpcLibrary", () => ({
   default: ({
     items,
     placements,
@@ -90,7 +90,7 @@ vi.mock("@/app/ui/npc/NpcLibrary", () => ({
     </div>
   ),
 }));
-vi.mock("@/app/ui/spells/SpellLibrary", () => ({
+vi.mock("@/app/features/spells/SpellLibrary", () => ({
   default: ({ items }: { items: unknown[] }) => (
     <div>SpellLibrary:{items.length}</div>
   ),
@@ -100,7 +100,7 @@ vi.mock("@/app/ui/spells/SpellLibrary", () => ({
 // cannot be imported in this test environment (see other suites that mock
 // this same module), so FactionLibrary is stubbed like its four siblings
 // above even though no case here exercises PageType.Faction yet.
-vi.mock("@/app/ui/factions/FactionLibrary", () => ({
+vi.mock("@/app/features/factions/FactionLibrary", () => ({
   default: ({
     items,
     communities,
@@ -115,23 +115,23 @@ vi.mock("@/app/ui/factions/FactionLibrary", () => ({
   ),
 }));
 // SPEC-027: the heritage libraries, and the faction cards' communities.
-vi.mock("@/app/ui/dhAncestries/DhAncestryLibrary", () => ({
+vi.mock("@/app/features/daggerheart/ancestries/DhAncestryLibrary", () => ({
   default: ({ items }: { items: unknown[] }) => (
     <div>DhAncestryLibrary:{items.length}</div>
   ),
 }));
-vi.mock("@/app/ui/dhCommunities/DhCommunityLibrary", () => ({
+vi.mock("@/app/features/daggerheart/communities/DhCommunityLibrary", () => ({
   default: ({ items }: { items: unknown[] }) => (
     <div>DhCommunityLibrary:{items.length}</div>
   ),
 }));
 // SPEC-028: the stat block libraries.
-vi.mock("@/app/ui/dhAdversaries/DhAdversaryLibrary", () => ({
+vi.mock("@/app/features/daggerheart/adversaries/DhAdversaryLibrary", () => ({
   default: ({ items }: { items: unknown[] }) => (
     <div>DhAdversaryLibrary:{items.length}</div>
   ),
 }));
-vi.mock("@/app/ui/dhEnvironments/DhEnvironmentLibrary", () => ({
+vi.mock("@/app/features/daggerheart/environments/DhEnvironmentLibrary", () => ({
   default: ({ items }: { items: unknown[] }) => (
     <div>DhEnvironmentLibrary:{items.length}</div>
   ),
@@ -170,17 +170,17 @@ vi.mock("@/app/lib/data/faction/fetchFactionRosters", () => ({
 
 // SPEC-021's Daggerheart libraries reach the same next-intl navigation (the
 // domain list links each domain's page), so they are stubbed too.
-vi.mock("@/app/ui/dhDomains/DhDomainLibrary", () => ({
+vi.mock("@/app/features/daggerheart/domains/DhDomainLibrary", () => ({
   default: ({ items }: { items: unknown[] }) => (
     <div>DhDomainLibrary:{items.length}</div>
   ),
 }));
-vi.mock("@/app/ui/dhDomainCards/DhDomainCardLibrary", () => ({
+vi.mock("@/app/features/daggerheart/domain-cards/DhDomainCardLibrary", () => ({
   default: ({ items }: { items: unknown[] }) => (
     <div>DhDomainCardLibrary:{items.length}</div>
   ),
 }));
-vi.mock("@/app/ui/dhClasses/DhClassLibrary", () => ({
+vi.mock("@/app/features/daggerheart/classes/DhClassLibrary", () => ({
   default: ({
     items,
     optionBundle,

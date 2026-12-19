@@ -3,17 +3,17 @@
 import PageType from "@/app/lib/definitions/types/PageType";
 import type PinnedEntry from "@/app/lib/definitions/types/PinnedEntry";
 
-import SpellCard from "../spells/SpellCard";
-import MagicItemCard from "../magicitems/MagicItemCard";
-import NpcCard from "../npc/NpcCard";
-import DeityCard from "../deities/DeityCard";
-import FactionCard from "../factions/FactionCard";
-import DhDomainCardRow from "../dhDomainCards/DhDomainCardRow";
-import DhWeaponRow from "../dhWeapons/DhWeaponRow";
-import DhArmorRow from "../dhArmor/DhArmorRow";
-import DhLootRow from "../dhLoot/DhLootRow";
-import DhAdversaryRow from "../dhAdversaries/DhAdversaryRow";
-import DhEnvironmentRow from "../dhEnvironments/DhEnvironmentRow";
+import SpellCard from "@/app/features/spells/SpellCard";
+import MagicItemCard from "@/app/features/magic-items/MagicItemCard";
+import NpcCard from "@/app/features/npc/NpcCard";
+import DeityCard from "@/app/features/deities/DeityCard";
+import FactionCard from "@/app/features/factions/FactionCard";
+import DhDomainCardRow from "@/app/features/daggerheart/domain-cards/DhDomainCardRow";
+import DhWeaponRow from "@/app/features/daggerheart/weapons/DhWeaponRow";
+import DhArmorRow from "@/app/features/daggerheart/armor/DhArmorRow";
+import DhLootRow from "@/app/features/daggerheart/loot/DhLootRow";
+import DhAdversaryRow from "@/app/features/daggerheart/adversaries/DhAdversaryRow";
+import DhEnvironmentRow from "@/app/features/daggerheart/environments/DhEnvironmentRow";
 
 /**
  * One pinned record in the quick-reference panel (SPEC-040 §5.3): the very

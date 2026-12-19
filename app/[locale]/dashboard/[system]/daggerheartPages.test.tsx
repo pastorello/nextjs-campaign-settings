@@ -118,13 +118,13 @@ vi.mock("@/app/lib/data/dhClasses/fetchDhClassPage", () => ({
 vi.mock("@/app/lib/data/dhSubclasses/fetchDhSubclassClassId", () => ({
   default: fetches.fetchDhSubclassClassId,
 }));
-vi.mock("@/app/ui/dhDomains/DhDomainHeader", () => ({
+vi.mock("@/app/features/daggerheart/domains/DhDomainHeader", () => ({
   default: ({ domain }: { domain: { name: string } }) => <h1>{domain.name}</h1>,
 }));
-vi.mock("@/app/ui/dhDomainCards/DhDomainCardsByLevel", () => ({
+vi.mock("@/app/features/daggerheart/domain-cards/DhDomainCardsByLevel", () => ({
   default: ({ cards }: { cards: unknown[] }) => <p>cards:{cards.length}</p>,
 }));
-vi.mock("@/app/ui/dhClasses/DhClassPageView", () => ({
+vi.mock("@/app/features/daggerheart/classes/DhClassPageView", () => ({
   default: ({
     page,
     system,

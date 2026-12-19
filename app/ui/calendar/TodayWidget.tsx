@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { daylightPeriodOf } from "@/app/lib/calendar/daylightPeriodOf";
 import { formatWorldDate } from "@/app/lib/calendar/formatWorldDate";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import TodayPanel, { TodayPanelProps } from "./TodayPanel";
 import { Button } from "@/app/components/buttons/Button";
 
@@ -57,9 +57,11 @@ export default function TodayWidget(props: TodayPanelProps) {
       <Button variant="secondary" onClick={() => setIsOpen(true)}>
         {t("card.openButton")}
       </Button>
-      <Modal isOpen={isOpen} setIsOpen={setIsOpen} title={t("title")}>
-        <TodayPanel {...props} />
-      </Modal>
+      {isOpen && (
+        <Dialog title={t("title")} onClose={() => setIsOpen(false)}>
+          <TodayPanel {...props} />
+        </Dialog>
+      )}
     </section>
   );
 }

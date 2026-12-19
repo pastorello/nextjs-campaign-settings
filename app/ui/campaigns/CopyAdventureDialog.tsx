@@ -9,7 +9,7 @@ import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors"
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { useRouter } from "@/i18n/navigation";
 import type GameSystem from "@/app/lib/definitions/GameSystem";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import Select from "@/app/ui/forms/inputs/Select";
 import { Button } from "@/app/components/buttons/Button";
 
@@ -79,14 +79,11 @@ export default function CopyAdventureDialog({
   }
 
   return (
-    <Modal
-      isOpen
-      setIsOpen={(next) => {
-        if (!next) onClose();
-      }}
+    <Dialog
       title={t("title", { title: adventure.title })}
       description={t("description")}
-      size="small"
+      size="sm"
+      onClose={() => onClose()}
     >
       {options.length === 0 ? (
         <p>{t("noDestination")}</p>
@@ -109,6 +106,6 @@ export default function CopyAdventureDialog({
           {busy ? t("copying") : t("confirm")}
         </Button>
       </div>
-    </Modal>
+    </Dialog>
   );
 }

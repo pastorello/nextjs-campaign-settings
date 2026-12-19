@@ -42,7 +42,7 @@ import {
   type MapCorners,
 } from "@/app/modules/maps/lib/utils/percentPosition";
 import { ALLOWED_IMAGE_CONTENT_TYPES } from "@/app/lib/storage/imageUploadRules";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import RichTextInput from "@/app/ui/forms/inputs/RichTextInput";
 import ImageInput from "@/app/ui/forms/inputs/ImageInput";
 import zoneMeta from "@/app/lib/config/geography/zoneMeta";
@@ -1265,27 +1265,28 @@ export const MapPOIPanel = memo(function MapPOIPanel({
       />
 
       {/* Clear-all confirmation (TD-123) — replaces the native confirm() */}
-      <Modal
-        isOpen={isClearAllConfirmOpen}
-        setIsOpen={setIsClearAllConfirmOpen}
-        title={t("geography.poiPanel.clearAllConfirm.title", {
-          count: pois.length,
-        })}
-        description={t("geography.poiPanel.clearAllConfirm.description")}
-        size="small"
-      >
-        <div className="flex justify-end gap-2">
-          <Button
-            variant="neutral"
-            onClick={() => setIsClearAllConfirmOpen(false)}
-          >
-            {t("geography.poiPanel.clearAllConfirm.cancel")}
-          </Button>
-          <Button variant="danger" onClick={handleConfirmClearAll}>
-            {t("geography.poiPanel.clearAllConfirm.confirm")}
-          </Button>
-        </div>
-      </Modal>
+      {isClearAllConfirmOpen && (
+        <Dialog
+          title={t("geography.poiPanel.clearAllConfirm.title", {
+            count: pois.length,
+          })}
+          description={t("geography.poiPanel.clearAllConfirm.description")}
+          size="sm"
+          onClose={() => setIsClearAllConfirmOpen(false)}
+        >
+          <div className="flex justify-end gap-2">
+            <Button
+              variant="neutral"
+              onClick={() => setIsClearAllConfirmOpen(false)}
+            >
+              {t("geography.poiPanel.clearAllConfirm.cancel")}
+            </Button>
+            <Button variant="danger" onClick={handleConfirmClearAll}>
+              {t("geography.poiPanel.clearAllConfirm.confirm")}
+            </Button>
+          </div>
+        </Dialog>
+      )}
     </div>
   );
 

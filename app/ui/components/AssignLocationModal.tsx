@@ -4,7 +4,7 @@ import { FormActions } from "@/app/components/forms/FormActions";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
 import Select from "@/app/ui/forms/inputs/Select";
 import fetchZones from "@/app/lib/data/maps/fetchZones";
@@ -233,16 +233,9 @@ export default function AssignLocationModal({
 }: AssignLocationModalProps) {
   const t = useTranslations("common.locationModal");
 
-  return (
-    <Modal
-      isOpen={isOpen}
-      setIsOpen={(next) => {
-        if (!next) bodyProps.onClose();
-      }}
-      title={t("title")}
-      size="small"
-    >
-      {isOpen && <AssignLocationModalBody {...bodyProps} />}
-    </Modal>
-  );
+  return isOpen ? (
+    <Dialog title={t("title")} size="sm" onClose={bodyProps.onClose}>
+      <AssignLocationModalBody {...bodyProps} />
+    </Dialog>
+  ) : null;
 }

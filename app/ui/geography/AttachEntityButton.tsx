@@ -3,7 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { useTranslations } from "next-intl";
 
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import AssignLocationModal from "@/app/ui/components/AssignLocationModal";
 import fetchLinkableEntities, {
   type LinkableEntityOption,
@@ -106,77 +106,72 @@ export default function AttachEntityButton({
 
   return (
     <>
-      <Modal
-        isOpen={isOpen && selected === null}
-        setIsOpen={(open) => {
-          if (!open) reset();
-        }}
-        title={tAttach("trigger")}
-        size="small"
-      >
-        <div className="flex flex-col gap-2">
-          <div>
-            <label htmlFor={`${id}-type`} className="text-sm text-ink">
-              {tAttach("typeLabel")}
-            </label>
-            <select
-              id={`${id}-type`}
-              value={entityType ?? ""}
-              onChange={(e) => {
-                const value = e.target.value;
-                setEntityType(
-                  value === "" ? null : (value as LinkableEntityType)
-                );
-                setOptions([]);
-              }}
-              className="w-full px-3 py-2 border border-rule-strong rounded-lg bg-surface-raised text-ink text-sm"
-            >
-              <option value="">{tAttach("typePlaceholder")}</option>
-              {LINKABLE_ENTITY_TYPES.map((type) => (
-                <option key={type.id} value={type.id}>
-                  {t(type.labelKey)}
-                </option>
-              ))}
-            </select>
-          </div>
-          {entityType !== null && (
+      {isOpen && selected === null && (
+        <Dialog title={tAttach("trigger")} size="sm" onClose={() => reset()}>
+          <div className="flex flex-col gap-2">
             <div>
-              <label htmlFor={`${id}-entity`} className="text-sm text-ink">
-                {tAttach("entityLabel")}
+              <label htmlFor={`${id}-type`} className="text-sm text-ink">
+                {tAttach("typeLabel")}
               </label>
               <select
-                id={`${id}-entity`}
-                value=""
-                disabled={isLoading}
+                id={`${id}-type`}
+                value={entityType ?? ""}
                 onChange={(e) => {
-                  const option = options.find(
-                    (candidate) => String(candidate.id) === e.target.value
+                  const value = e.target.value;
+                  setEntityType(
+                    value === "" ? null : (value as LinkableEntityType)
                   );
-                  if (option) setSelected(option);
+                  setOptions([]);
                 }}
-                className="w-full px-3 py-2 border border-rule-strong rounded-lg bg-surface-raised text-ink text-sm disabled:opacity-50"
+                className="w-full px-3 py-2 border border-rule-strong rounded-lg bg-surface-raised text-ink text-sm"
               >
-                <option value="">
-                  {isLoading
-                    ? t("common.loading")
-                    : tAttach("entityPlaceholder")}
-                </option>
-                {options.map((option) => (
-                  <option key={option.id} value={option.id}>
-                    {option.name}
+                <option value="">{tAttach("typePlaceholder")}</option>
+                {LINKABLE_ENTITY_TYPES.map((type) => (
+                  <option key={type.id} value={type.id}>
+                    {t(type.labelKey)}
                   </option>
                 ))}
               </select>
             </div>
-          )}
-          <button
-            onClick={reset}
-            className="self-end text-sm text-ink-muted hover:underline"
-          >
-            {tForm("cancel")}
-          </button>
-        </div>
-      </Modal>
+            {entityType !== null && (
+              <div>
+                <label htmlFor={`${id}-entity`} className="text-sm text-ink">
+                  {tAttach("entityLabel")}
+                </label>
+                <select
+                  id={`${id}-entity`}
+                  value=""
+                  disabled={isLoading}
+                  onChange={(e) => {
+                    const option = options.find(
+                      (candidate) => String(candidate.id) === e.target.value
+                    );
+                    if (option) setSelected(option);
+                  }}
+                  className="w-full px-3 py-2 border border-rule-strong rounded-lg bg-surface-raised text-ink text-sm disabled:opacity-50"
+                >
+                  <option value="">
+                    {isLoading
+                      ? t("common.loading")
+                      : tAttach("entityPlaceholder")}
+                  </option>
+                  {options.map((option) => (
+                    <option key={option.id} value={option.id}>
+                      {option.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+            <button
+              onClick={reset}
+              className="self-end text-sm text-ink-muted hover:underline"
+            >
+              {tForm("cancel")}
+            </button>
+          </div>
+        </Dialog>
+      )}
 
       {selected !== null && entityType !== null && (
         <AssignLocationModal

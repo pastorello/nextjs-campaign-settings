@@ -9,7 +9,7 @@ import type { PlaceKind } from "@/app/lib/data/visibility/placeTree";
 import type PlaceReveals from "@/app/lib/definitions/interfaces/maps/PlaceReveals";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import { Button } from "@/app/components/buttons/Button";
 
 /**
@@ -105,15 +105,12 @@ export default function PlaceRevealDialog({
     }
   };
 
-  return (
-    <Modal
-      isOpen={isOpen}
-      setIsOpen={(open) => {
-        if (!open) onClose();
-      }}
+  return isOpen ? (
+    <Dialog
       title={t("title", { title })}
       description={t("intro")}
-      size="small"
+      size="sm"
+      onClose={() => onClose()}
     >
       {reveals === null ? (
         <p className="text-sm text-ink-muted">{t("loading")}</p>
@@ -153,6 +150,6 @@ export default function PlaceRevealDialog({
           {t("close")}
         </Button>
       </div>
-    </Modal>
-  );
+    </Dialog>
+  ) : null;
 }

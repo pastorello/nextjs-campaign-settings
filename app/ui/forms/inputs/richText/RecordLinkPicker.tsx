@@ -4,7 +4,7 @@ import { Dispatch, SetStateAction, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useDebouncedCallback } from "use-debounce";
 
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import searchRecordLinks from "@/app/lib/data/search/searchRecordLinks";
 import type { SearchAllDomainsResult } from "@/app/lib/data/search/searchAllDomains";
@@ -76,13 +76,8 @@ export default function RecordLinkPicker({
         })).filter(({ items }) => items.length > 0)
       : [];
 
-  return (
-    <Modal
-      isOpen={isOpen}
-      setIsOpen={setIsOpen}
-      title={t("title")}
-      size="small"
-    >
+  return isOpen ? (
+    <Dialog title={t("title")} size="sm" onClose={() => setIsOpen(false)}>
       <div className="w-80 space-y-3">
         <label htmlFor={inputId} className="block text-sm font-medium">
           {t("searchLabel")}
@@ -132,6 +127,6 @@ export default function RecordLinkPicker({
           </section>
         ))}
       </div>
-    </Modal>
-  );
+    </Dialog>
+  ) : null;
 }

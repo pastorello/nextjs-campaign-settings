@@ -17,7 +17,7 @@ import { resolveFirstFieldError } from "@/app/lib/utils/i18n/resolveFieldErrors"
 import { useRouter } from "@/i18n/navigation";
 import ActionsMenu from "@/app/ui/components/ActionsMenu";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import Select from "@/app/ui/forms/inputs/Select";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
 import { Button } from "@/app/components/buttons/Button";
@@ -125,113 +125,110 @@ export default function AccountRowActions({ account }: { account: Account }) {
         ]}
       />
 
-      <Modal
-        isOpen={dialog === "edit"}
-        setIsOpen={(value) => {
-          if (!value) setDialog(null);
-        }}
-        title={t("page.editTitle", { name: account.name })}
-        size="small"
-      >
-        <form
-          className="space-y-3"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void run(
-              () => updateAccount({ id: account.id, name, role }),
-              t("page.saved"),
-              { inDialog: true }
-            );
-          }}
+      {dialog === "edit" && (
+        <Dialog
+          title={t("page.editTitle", { name: account.name })}
+          size="sm"
+          onClose={() => setDialog(null)}
+        >
+          <form
+            className="space-y-3"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void run(
+                () => updateAccount({ id: account.id, name, role }),
+                t("page.saved"),
+                { inDialog: true }
+              );
+            }}
+          >
+            <FormErrorSummary errors={errors} labels={labels} />
+            <TextInput
+              label={t("page.name")}
+              value={name}
+              onChange={(value) => setName(String(value ?? ""))}
+            />
+            <Select
+              label={t("page.role")}
+              value={role}
+              onChange={(value) => setRole(value === "dm" ? "dm" : "player")}
+              options={USER_ROLES.map((option) => ({
+                value: option,
+                label: t(`roles.${option}`),
+              }))}
+            />
+            <FormActions
+              submitLabel={t("page.save")}
+              cancelLabel={t("page.cancel")}
+              onCancel={() => setDialog(null)}
+              isSubmitDisabled={busy}
+            />
+          </form>
+        </Dialog>
+      )}
+
+      {dialog === "password" && (
+        <Dialog
+          title={t("page.setPasswordTitle", { name: account.name })}
+          size="sm"
+          onClose={() => setDialog(null)}
+        >
+          <form
+            className="space-y-3"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void run(
+                () => setAccountPassword({ id: account.id, password }),
+                t("page.passwordSet", { name: account.name }),
+                { inDialog: true }
+              );
+            }}
+          >
+            <FormErrorSummary errors={errors} labels={labels} />
+            <TextInput
+              label={t("page.password")}
+              inputType="password"
+              autoComplete="new-password"
+              value={password}
+              onChange={(value) => setPassword(String(value ?? ""))}
+            />
+            <p className="text-sm text-ink-muted">
+              {t("page.firstPasswordHint")}
+            </p>
+            <FormActions
+              submitLabel={t("page.save")}
+              cancelLabel={t("page.cancel")}
+              onCancel={() => setDialog(null)}
+              isSubmitDisabled={busy}
+            />
+          </form>
+        </Dialog>
+      )}
+
+      {dialog === "delete" && (
+        <Dialog
+          title={t("page.deleteTitle", { name: account.name })}
+          description={t("page.deleteBody")}
+          size="sm"
+          onClose={() => setDialog(null)}
         >
           <FormErrorSummary errors={errors} labels={labels} />
-          <TextInput
-            label={t("page.name")}
-            value={name}
-            onChange={(value) => setName(String(value ?? ""))}
-          />
-          <Select
-            label={t("page.role")}
-            value={role}
-            onChange={(value) => setRole(value === "dm" ? "dm" : "player")}
-            options={USER_ROLES.map((option) => ({
-              value: option,
-              label: t(`roles.${option}`),
-            }))}
-          />
           <FormActions
-            submitLabel={t("page.save")}
+            submitLabel={t("page.confirmDelete")}
             cancelLabel={t("page.cancel")}
             onCancel={() => setDialog(null)}
+            onSubmit={() =>
+              void run(
+                () => deleteAccount({ id: account.id }),
+                t("page.deleted"),
+                { inDialog: true }
+              )
+            }
             isSubmitDisabled={busy}
+            isDestructive
           />
-        </form>
-      </Modal>
-
-      <Modal
-        isOpen={dialog === "password"}
-        setIsOpen={(value) => {
-          if (!value) setDialog(null);
-        }}
-        title={t("page.setPasswordTitle", { name: account.name })}
-        size="small"
-      >
-        <form
-          className="space-y-3"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void run(
-              () => setAccountPassword({ id: account.id, password }),
-              t("page.passwordSet", { name: account.name }),
-              { inDialog: true }
-            );
-          }}
-        >
-          <FormErrorSummary errors={errors} labels={labels} />
-          <TextInput
-            label={t("page.password")}
-            inputType="password"
-            autoComplete="new-password"
-            value={password}
-            onChange={(value) => setPassword(String(value ?? ""))}
-          />
-          <p className="text-sm text-ink-muted">
-            {t("page.firstPasswordHint")}
-          </p>
-          <FormActions
-            submitLabel={t("page.save")}
-            cancelLabel={t("page.cancel")}
-            onCancel={() => setDialog(null)}
-            isSubmitDisabled={busy}
-          />
-        </form>
-      </Modal>
-
-      <Modal
-        isOpen={dialog === "delete"}
-        setIsOpen={(value) => {
-          if (!value) setDialog(null);
-        }}
-        title={t("page.deleteTitle", { name: account.name })}
-        description={t("page.deleteBody")}
-        size="small"
-      >
-        <FormErrorSummary errors={errors} labels={labels} />
-        <FormActions
-          submitLabel={t("page.confirmDelete")}
-          cancelLabel={t("page.cancel")}
-          onCancel={() => setDialog(null)}
-          onSubmit={() =>
-            void run(
-              () => deleteAccount({ id: account.id }),
-              t("page.deleted"),
-              { inDialog: true }
-            )
-          }
-          isSubmitDisabled={busy}
-          isDestructive
-        />
-      </Modal>
+        </Dialog>
+      )}
     </div>
   );
 }

@@ -13,7 +13,7 @@ import type GridScale from "@/app/lib/definitions/enums/geography/GridScale";
 import ZoneGridMetaField from "@/app/lib/definitions/enums/geography/ZoneGridMetaField";
 import { deriveGridRows } from "@/app/modules/maps/lib/utils/grid";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import FormLabel from "@/app/ui/forms/inputs/FormLabel";
 import TextInput from "@/app/ui/forms/inputs/TextInput";
 import FormErrorSummary from "@/app/ui/components/FormErrorSummary";
@@ -140,15 +140,8 @@ export default function MapGridConfigPanel({
     }
   }
 
-  return (
-    <Modal
-      isOpen={isOpen}
-      setIsOpen={(open) => {
-        if (!open) onClose();
-      }}
-      title={tPanel("title")}
-      size="small"
-    >
+  return isOpen ? (
+    <Dialog title={tPanel("title")} size="sm" onClose={() => onClose()}>
       <form
         onSubmit={(event) => void handleSubmit(event)}
         className="flex flex-col gap-4"
@@ -190,6 +183,6 @@ export default function MapGridConfigPanel({
           isPending={isSaving}
         />
       </form>
-    </Modal>
-  );
+    </Dialog>
+  ) : null;
 }

@@ -1,16 +1,12 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-// Isolates this suite from Modal's own animation/Dialog machinery (its own
+// Isolates this suite from the native dialog (its own
 // suite covers that) — the same stubbing approach as EntityList.test.tsx.
-vi.mock("@/app/ui/components/Modal", () => ({
-  default: ({
-    isOpen,
-    children,
-  }: {
-    isOpen: boolean;
-    children: React.ReactNode;
-  }) => (isOpen ? <div>{children}</div> : null),
+vi.mock("@/app/components/overlays/Dialog", () => ({
+  Dialog: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
 }));
 
 // A plain <select> stand-in — Select's own Listbox rendering has its own

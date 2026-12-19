@@ -8,7 +8,7 @@ import deletePlace from "@/app/lib/data/maps/deletePlace";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import type PlaceDeletionImpact from "@/app/lib/definitions/interfaces/maps/PlaceDeletionImpact";
 import RemovalOutcome from "@/app/lib/definitions/types/RemovalOutcome";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import RemovalOutcomeChoices from "@/app/ui/geography/RemovalOutcomeChoices";
 import { Button } from "@/app/components/buttons/Button";
 
@@ -185,12 +185,8 @@ export default function RemovePlaceDialog({
     </>
   );
 
-  return (
-    <Modal
-      isOpen={isOpen}
-      setIsOpen={(open) => {
-        if (!open) closeDialog();
-      }}
+  return isOpen ? (
+    <Dialog
       title={
         offersChoice
           ? t("chooseTitle", { title: placeTitle })
@@ -199,7 +195,8 @@ export default function RemovePlaceDialog({
       description={
         offersChoice ? t("chooseDescription") : t("confirmDescription")
       }
-      size="small"
+      size="sm"
+      onClose={() => closeDialog()}
     >
       {isLoadingImpact ? (
         <p className="text-sm text-ink-muted">{t("loading")}</p>
@@ -266,6 +263,6 @@ export default function RemovePlaceDialog({
             : t("confirm")}
         </Button>
       </div>
-    </Modal>
-  );
+    </Dialog>
+  ) : null;
 }

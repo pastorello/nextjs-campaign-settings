@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import PageType from "@/app/lib/definitions/types/PageType";
 import type FieldErrorMessage from "@/app/lib/definitions/types/FieldErrorMessage";
-import Modal from "./Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 
 interface DeleteRecordDialogProps {
@@ -65,13 +65,12 @@ const DeleteRecordDialog = ({
     }
   };
 
-  return (
-    <Modal
-      isOpen={isOpen}
-      setIsOpen={setIsOpen}
+  return isOpen ? (
+    <Dialog
       title={t("deleteButton.confirmTitle", { name: pageName })}
       description={t("deleteButton.confirmDescription")}
-      size="small"
+      size="sm"
+      onClose={() => setIsOpen(false)}
     >
       <ConfirmDeleteForm
         onCancel={() => setIsOpen(false)}
@@ -80,8 +79,8 @@ const DeleteRecordDialog = ({
           void handleDelete();
         }}
       />
-    </Modal>
-  );
+    </Dialog>
+  ) : null;
 };
 
 export default DeleteRecordDialog;

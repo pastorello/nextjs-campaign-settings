@@ -14,7 +14,7 @@ import DhSubclassFeatureTier from "@/app/lib/definitions/enums/daggerheart/DhSub
 import groupFeaturesByTier from "@/app/lib/utils/daggerheart/groupFeaturesByTier";
 import renderRichText from "@/app/lib/utils/data/renderRichText";
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
-import Modal from "@/app/ui/components/Modal";
+import { Dialog } from "@/app/components/overlays/Dialog";
 import { ConfirmDeleteForm } from "@/app/features/records/ConfirmDeleteForm";
 import DhFeatureForm from "@/app/ui/dhClasses/DhFeatureForm";
 import { Button } from "@/app/components/buttons/Button";
@@ -230,25 +230,23 @@ export default function DhSubclassFeatureList({
         </div>
       ))}
 
-      {pendingDelete && (
-        <Modal
-          isOpen={pendingDelete !== null}
-          setIsOpen={(next) => {
-            if (!next) setPendingDelete(null);
-          }}
-          title={t("common.deleteButton.confirmTitle", {
-            name: pendingDelete.name,
-          })}
-          description={t("common.deleteButton.confirmDescription")}
-          size="small"
-        >
-          <ConfirmDeleteForm
-            onCancel={() => setPendingDelete(null)}
-            onConfirm={() => void handleDelete()}
-            isPending={isDeleting}
-          />
-        </Modal>
-      )}
+      {pendingDelete &&
+        (pendingDelete !== null ? (
+          <Dialog
+            title={t("common.deleteButton.confirmTitle", {
+              name: pendingDelete.name,
+            })}
+            description={t("common.deleteButton.confirmDescription")}
+            size="sm"
+            onClose={() => setPendingDelete(null)}
+          >
+            <ConfirmDeleteForm
+              onCancel={() => setPendingDelete(null)}
+              onConfirm={() => void handleDelete()}
+              isPending={isDeleting}
+            />
+          </Dialog>
+        ) : null)}
     </section>
   );
 }

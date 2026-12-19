@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 const header = vi.fn();
-vi.mock("@/app/ui/dashboard/DashboardHeader", () => ({
+vi.mock("@/app/features/app-shell/DashboardHeader", () => ({
   default: ({
     viewer,
     quickReference,

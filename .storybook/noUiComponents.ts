@@ -8,7 +8,7 @@ export const NO_UI_OF_THEIR_OWN: readonly string[] = [
   "app/modules/maps/contexts/MapContext.tsx",
   "app/modules/maps/contexts/ThemeContext.tsx",
   "app/features/campaigns/EncounterAdjustmentsProvider.tsx",
-  "app/ui/dashboard/ReadOnlyView.tsx",
+  "app/features/app-shell/ReadOnlyView.tsx",
   "app/features/richText/DeletedRecordLinksContext.tsx",
   "app/features/richText/RecordLinkContext.tsx",
   "app/features/richText/RecordLinkTargetsProvider.tsx",

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 // SPEC-037's edit toggle reads next-intl's navigation, which the unit
 // environment cannot load; `EditToggle.test.tsx` covers it.
-vi.mock("@/app/ui/dashboard/EditToggle", () => ({ default: () => null }));
+vi.mock("@/app/features/app-shell/EditToggle", () => ({ default: () => null }));
 
 vi.mock("next-intl/server", () => ({
   getTranslations: () =>

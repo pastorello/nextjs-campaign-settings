@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import AssignLocationModal from "@/app/features/geography/AssignLocationModal";
-import { useReadOnlyView } from "@/app/ui/dashboard/ReadOnlyView";
+import { useReadOnlyView } from "@/app/features/app-shell/ReadOnlyView";
 import assignNpcLocation from "@/app/lib/data/npc/assignLocation";
 import assignDeityLocation from "@/app/lib/data/deities/assignLocation";
 import PageType from "@/app/lib/definitions/types/PageType";

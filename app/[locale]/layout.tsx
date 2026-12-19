@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
 import { routing } from "@/i18n/routing";
-import { displayFont, textFont } from "../ui/fonts";
+import { displayFont, textFont } from "@/app/styles/fonts";
 import Toaster from "@/app/components/feedback/Toaster";
 
-import "@/app/ui/global.css";
+import "@/app/styles/global.css";
 
 export const metadata: Metadata = {
   title: {

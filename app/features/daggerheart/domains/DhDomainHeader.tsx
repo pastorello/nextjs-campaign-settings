@@ -6,7 +6,7 @@ import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import DhDomainMetaField from "@/app/lib/definitions/enums/daggerheart/DhDomainMetaField";
 import DhDomain from "@/app/lib/definitions/interfaces/daggerheart/DhDomain";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
-import { displayFont } from "@/app/ui/fonts";
+import { displayFont } from "@/app/styles/fonts";
 import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
 import AlsoKnownAs from "@/app/features/records/list/AlsoKnownAs";
 import Ornament from "@/app/components/typography/Ornament";

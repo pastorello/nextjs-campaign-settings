@@ -6,7 +6,7 @@ import { routing } from "@/i18n/routing";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { DEFAULT_GAME_SYSTEM } from "@/app/lib/definitions/GameSystem";
 
-import "@/app/ui/global.css";
+import "@/app/styles/global.css";
 
 // All user-facing copy for this component, in one place for TD-21.
 const COPY = {

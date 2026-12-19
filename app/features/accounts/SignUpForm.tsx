@@ -7,7 +7,7 @@ import requestDmAccount from "@/app/lib/data/accounts/requestDmAccount";
 import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
 import { notifyError } from "@/app/lib/notifications/notify";
 import { Link } from "@/i18n/navigation";
-import { displayFont } from "@/app/ui/fonts";
+import { displayFont } from "@/app/styles/fonts";
 import FormErrorSummary from "@/app/features/records/forms/FormErrorSummary";
 import TextInput from "@/app/features/records/forms/inputs/TextInput";
 import { Button } from "@/app/components/buttons/Button";

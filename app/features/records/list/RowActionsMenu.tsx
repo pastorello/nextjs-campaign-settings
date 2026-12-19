@@ -8,7 +8,7 @@ import PageType from "@/app/lib/definitions/types/PageType";
 import assignNpcLocation from "@/app/lib/data/npc/assignLocation";
 import assignDeityLocation from "@/app/lib/data/deities/assignLocation";
 import type DerivedPlacement from "@/app/lib/definitions/interfaces/maps/DerivedPlacement";
-import { useReadOnlyView } from "@/app/ui/dashboard/ReadOnlyView";
+import { useReadOnlyView } from "@/app/features/app-shell/ReadOnlyView";
 import ActionsMenu from "@/app/components/overlays/ActionsMenu";
 import AssignLocationModal from "@/app/features/geography/AssignLocationModal";
 import DeleteRecordDialog from "@/app/features/records/dialogs/DeleteRecordDialog";

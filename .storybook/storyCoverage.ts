@@ -9,7 +9,7 @@ import { dirname, join, relative, resolve } from "node:path";
 
 export const ROOT = resolve(__dirname, "..");
 const COMPONENT_ROOTS = [
-  "app/ui",
+  "app/styles",
   "app/components",
   "app/features",
   "app/modules",

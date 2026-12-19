@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("next-intl/server", () => ({
   getTranslations: () => Promise.resolve((key: string) => key),
 }));
-vi.mock("@/app/ui/dashboard/cards", () => ({
+vi.mock("@/app/features/dashboard/cards", () => ({
   default: () => <div data-testid="card-wrapper" />,
 }));
 
@@ -22,7 +22,7 @@ vi.mock("@/app/lib/data/calendar/readDisplayDateSystemId", () => ({
 vi.mock("@/app/lib/calendar/resolveDisplayDateSystem", () => ({
   resolveDisplayDateSystem: (systems: unknown[]) => systems[0],
 }));
-vi.mock("@/app/ui/dashboard/NextSessionCard", () => ({
+vi.mock("@/app/features/dashboard/NextSessionCard", () => ({
   default: ({ session }: { session: { campaignTitle: string } | null }) => (
     <div data-testid="next-session">{session?.campaignTitle ?? "none"}</div>
   ),
@@ -33,7 +33,7 @@ const fetchRecentlyUpdated = vi.fn<(system: string) => Promise<unknown[]>>();
 vi.mock("@/app/lib/data/search/fetchRecentlyUpdated", () => ({
   default: (system: string) => fetchRecentlyUpdated(system),
 }));
-vi.mock("@/app/ui/dashboard/RecentlyUpdated", () => ({
+vi.mock("@/app/features/dashboard/RecentlyUpdated", () => ({
   default: ({ items }: { items: { name: string }[] }) => (
     <ul data-testid="recently-updated">
       {items.map((item) => (

@@ -7,7 +7,7 @@ import serverModuleStubs from "./serverModuleStubs.ts";
 const mock = (file: string) =>
   fileURLToPath(new URL(`./mocks/${file}`, import.meta.url));
 
-/** The browser libraries `app/ui` and `app/modules` import. */
+/** The browser libraries `app/components`, `app/features` and `app/modules` import. */
 const UI_DEPENDENCIES = [
   "@headlessui/react",
   "@radix-ui/react-dialog",
@@ -42,8 +42,8 @@ const config: StorybookConfig = {
   stories: [
     { directory: "../docs/storybook", titlePrefix: "Guide", files: "*.mdx" },
     {
-      directory: "../app/ui",
-      titlePrefix: "UI",
+      directory: "../app/styles",
+      titlePrefix: "Styles",
       files: "**/*.@(mdx|stories.@(ts|tsx))",
     },
     {

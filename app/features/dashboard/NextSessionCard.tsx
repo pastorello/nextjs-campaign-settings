@@ -9,7 +9,7 @@ import { dashboardPath } from "@/i18n/dashboardPath";
 import WorldDate from "@/app/features/calendar/WorldDate";
 import EmptyState from "@/app/components/feedback/EmptyState";
 import Card from "@/app/components/cards/Card";
-import { displayFont } from "@/app/ui/fonts";
+import { displayFont } from "@/app/styles/fonts";
 import { ButtonLink } from "@/app/components/buttons/ButtonLink";
 
 /**

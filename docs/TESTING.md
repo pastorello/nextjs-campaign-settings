@@ -101,15 +101,15 @@ Everything else is supporting cast.
 
 ### Coverage targets
 
-| Area                  | Target  | Rationale                                                                |
-| --------------------- | ------- | ------------------------------------------------------------------------ |
-| `app/lib/data/**`     | 90%     | Query construction and mutations — the risky part                        |
-| `app/lib/utils/**`    | 95%     | Pure functions, trivial to cover                                         |
-| `app/lib/config/**`   | 80%     | Metadata correctness is load-bearing                                     |
-| `app/lib/hooks/**`    | 70%     | State logic                                                              |
-| `app/ui/**`           | 60%     | Behaviour, not markup                                                    |
-| `app/modules/maps/**` | 50%     | Leaflet is hard to test headlessly; cover hooks and utils, not rendering |
-| **Overall gate**      | **70%** | Enforced in CI, ratcheted upward over time                               |
+| Area                                   | Target  | Rationale                                                                |
+| -------------------------------------- | ------- | ------------------------------------------------------------------------ |
+| `app/lib/data/**`                      | 90%     | Query construction and mutations — the risky part                        |
+| `app/lib/utils/**`                     | 95%     | Pure functions, trivial to cover                                         |
+| `app/lib/config/**`                    | 80%     | Metadata correctness is load-bearing                                     |
+| `app/lib/hooks/**`                     | 70%     | State logic                                                              |
+| `app/components/**`, `app/features/**` | 60%     | Behaviour, not markup                                                    |
+| `app/modules/maps/**`                  | 50%     | Leaflet is hard to test headlessly; cover hooks and utils, not rendering |
+| **Overall gate**                       | **70%** | Enforced in CI, ratcheted upward over time                               |
 
 **No row exists for `app/modules/maps/components/**` rendering** (737 lines; both TD-46 tiers now covered — Tier 1 on 2026-08-04, Tier 2 on 2026-08-04). Scoped as TD-46 rather than given a target here, since a target with nothing behind it invites the same drift TD-44 was opened to fix. The sibling gap this row used to cover — page-level Next.js route components (`app/[locale]/dashboard/**`, `app/ui/geography`) — was closed by TD-45. **Not e2e-only, unlike the raw Leaflet canvas itself** (jsdom genuinely can't render that, see "Explicitly out of scope" below): TD-46 found most of this tree — panels, forms, lists — is regular React UI, testable in Vitest with the Leaflet/map hooks and the `leaflet` module itself stubbed, the same pattern `WorldMap.test.tsx` already used.
 
@@ -247,7 +247,7 @@ A server module that exports something other than a function or a literal cannot
 
 **Accessibility.** `a11y.test` is `"error"` for every story, over the whole `body`. A violation in the component itself goes in a debt item, and its stories set `parameters: { a11y: { test: "todo" } }` with a comment naming the item, as TD-155's four contrast failures did until they were fixed. They never set `"off"`. Render a component on the surface it lives on, with a decorator if the app always puts it inside a coloured container. Axe measures the background it finds, and Storybook's canvas is white: TD-155 "fixed" `ItemMeta` against that white canvas, and TD-157 had to undo it on the dark cards where it actually lives. Under test, framer-motion animations are skipped (`.storybook/preview.tsx`), since axe otherwise measures a dialog mid-fade. Sonner's CSS transition is not framer-motion, so the toast region is checked only in `Toaster.stories.tsx`, after its `play` waits for the toast to settle.
 
-**Coverage.** `.storybook/storyCoverage.test.ts` runs in `pnpm test`. It fails on a component under `app/ui/` or `app/modules/` that no story imports, unless the component is a context with no UI of its own, listed in `.storybook/noUiComponents.ts`. Every other component needs a story in the change that adds it.
+**Coverage.** `.storybook/storyCoverage.test.ts` runs in `pnpm test`. It fails on a component under `app/components/`, `app/features/` or `app/modules/` that no story imports, unless the component is a context with no UI of its own, listed in `.storybook/noUiComponents.ts`. Every other component needs a story in the change that adds it.
 
 **Traps found while setting it up:**
 

@@ -13,7 +13,7 @@ vi.mock("@/i18n/navigation", () => ({
   ),
 }));
 
-import LoginForm from "./login-form";
+import LoginForm from "./LoginForm";
 
 describe("LoginForm", () => {
   // SPEC-022 T4: the way to ask for a DM account starts here.

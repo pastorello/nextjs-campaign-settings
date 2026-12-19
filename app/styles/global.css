@@ -5,7 +5,7 @@
 /* `class` strategy, not the plugin's default (`base` + `class`, i.e. every
    native input/select/textarea restyled globally): the plugin was never
    actually loaded before this fix (TD-112), so every input in
-   `app/ui/forms/inputs/**` and `app/modules/maps/components/map/MapPOIPanel.tsx`
+   `app/features/records/forms/inputs/**` and `app/modules/maps/components/map/MapPOIPanel.tsx`
    was hand-styled against Preflight alone. Turning on the global reset now
    would silently change their border, focus-ring and background styling
    underneath those hand-written classes, and — without a running dev server
@@ -68,7 +68,7 @@
   --color-event-campaign: #33407a;
   --color-event-history: #6e4a1f;
 
-  /* SPEC-035 §5.2. The variables are set by `next/font` (app/ui/fonts.ts)
+  /* SPEC-035 §5.2. The variables are set by `next/font` (app/styles/fonts.ts)
      on <body>. */
   --font-display: var(--font-cinzel), "Cinzel", Georgia, serif;
   --font-text: var(--font-eb-garamond), "EB Garamond", Georgia, serif;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { existsSync, readFileSync, readdirSync } from "fs";
+import { readFileSync, readdirSync } from "fs";
 import { join, relative } from "path";
 
 /**
@@ -9,7 +9,7 @@ import { join, relative } from "path";
  * one component dark on an OS set to dark mode while the rest of the app
  * stays light — the exact bug this item fixed. This is a plain source scan,
  * not a render test: it fails the moment a `dark:` token reappears anywhere
- * under the UI roots (`app/ui`, `app/components`, `app/features`), before it
+ * under the UI roots (`app/components`, `app/features`), before it
  * ships.
  *
  * `app/modules/maps/components/**` is out of scope on purpose — it is a
@@ -17,9 +17,9 @@ import { join, relative } from "path";
  * only cleaned the subset of it that is actually live in the app.
  */
 const ROOT = join(__dirname, "../..");
-const UI_ROOTS = ["app/ui", "app/components", "app/features"]
-  .map((dir) => join(ROOT, dir))
-  .filter((dir) => existsSync(dir));
+const UI_ROOTS = ["app/components", "app/features"].map((dir) =>
+  join(ROOT, dir)
+);
 const SELF = __filename; // this file legitimately names the variant it bans
 
 function collectSourceFiles(dir: string): string[] {

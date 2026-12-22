@@ -43,11 +43,7 @@ export async function fetchFilteredDhCommunities(
   try {
     communities = await prisma.dhCommunity.findMany({
       ...theQuery,
-      where: buildDhCommunityWhere(
-        theQuery.where as Record<string, unknown>,
-        scope,
-        factionIds
-      ),
+      where: buildDhCommunityWhere(theQuery.where, scope, factionIds),
       include: dhCommunityLinksInclude,
     });
   } catch (error) {

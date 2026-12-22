@@ -41,7 +41,7 @@ export async function fetchFilteredDhEnvironments(
   try {
     environments = await prisma.dhEnvironment.findMany({
       ...theQuery,
-      where: buildDhEnvironmentWhere(theQuery.where as Record<string, unknown>),
+      where: buildDhEnvironmentWhere(theQuery.where),
       include: dhEnvironmentInclude,
     });
   } catch (error) {

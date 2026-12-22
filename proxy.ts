@@ -59,13 +59,6 @@ export function systemRedirectPath(pathname: string): string | null {
   return `${prefix}${DASHBOARD_ROOT}/${DEFAULT_GAME_SYSTEM}${tail}`;
 }
 
-// SPEC-022 T1: a Server Action's POST. It goes through to its action, which
-// guards itself (`requireDm`). Rewriting it would break the one action a
-// player needs, which is signing out.
-function isServerAction(req: NextRequest) {
-  return req.method === "POST" && req.headers.has("next-action");
-}
-
 function isDashboardPath(rest: string) {
   return rest === DASHBOARD_ROOT || rest.startsWith(`${DASHBOARD_ROOT}/`);
 }
@@ -169,13 +162,17 @@ export default async function proxy(req: NextRequest) {
         return NextResponse.redirect(homeUrl, 307);
       }
     }
-    if (access === "player" && !isServerAction(req) && !isPlayerPath(rest)) {
+    if (access === "player" && !isPlayerPath(rest)) {
       // Rewritten, not redirected, so the address bar keeps the URL that was
       // asked for. The target answers with `forbidden()`: a 403 page that
       // offers the way to sign out. A client navigation is rewritten the same
       // way, and its RSC payload carries that page and nothing else. The
       // proxy cannot tell a navigation from a document load, because Next
-      // strips the RSC headers before it runs.
+      // strips the RSC headers before it runs. A Server Action's POST is
+      // rewritten too (TD-172): an action that sets a cookie re-renders the
+      // URL it was posted to, and a DM-only page reads its data unguarded.
+      // Signing out from the 403 page still works, since it is that page's
+      // own action.
       return NextResponse.rewrite(new URL(`/${locale}/access-denied`, req.url));
     }
   }

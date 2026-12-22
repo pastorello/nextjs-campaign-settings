@@ -160,8 +160,23 @@ describe("proxy", () => {
       );
     });
 
-    // Signing out is a Server Action posted to the current page's URL.
-    it("lets a Server Action through to guard itself", async () => {
+    // TD-172: a Server Action is posted to the current page's URL, and one
+    // that sets a cookie re-renders that page into its response. Let through,
+    // it rendered a DM-only page's data for a player.
+    it("rewrites a Server Action posted to a DM-only page", async () => {
+      const response = await proxy(
+        new NextRequest("http://localhost:3000/dashboard/dnd5e/campaign/1", {
+          method: "POST",
+          headers: { "next-action": "abc123" },
+        })
+      );
+
+      expect(response.headers.get("x-middleware-rewrite")).toBe(
+        "http://localhost:3000/it/access-denied"
+      );
+    });
+
+    it("lets a Server Action posted to a player page through", async () => {
       const response = await proxy(
         new NextRequest("http://localhost:3000/dashboard/dnd5e/npc", {
           method: "POST",

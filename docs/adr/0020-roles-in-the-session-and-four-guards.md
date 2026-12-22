@@ -56,7 +56,12 @@ four boundaries:
      The address bar keeps the URL that was asked for, and a client
      navigation gets the same page's RSC payload.
    - A Server Action's POST goes through to its action, which guards itself,
-     because signing out is one.
+     because signing out is one. _Reversed 2026-12-22 (TD-172): an action
+     that sets a cookie makes Next re-render the URL it was posted to, and a
+     DM-only page reads its data unguarded, so a player who posted
+     `selectCampaign` to a campaign's URL got that campaign. A Server
+     Action's POST is now rewritten like the page itself. Signing out still
+     works, since the 403 page's button posts the 403 page's own action._
 4. **`requireDmPage()`** in the dashboard layout, as the second layer. If the
    proxy's check ever fails open (the database unreachable), the layout still
    renders the 403 page. It is not relied on to keep data out of the body.

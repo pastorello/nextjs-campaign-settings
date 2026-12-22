@@ -36,35 +36,29 @@ describe("readerQuery (SPEC-022 T8b)", () => {
     expect(result.fields).toContain("secrets");
   });
 
-  it("drops a player's filters and sort terms on DM-only fields", () => {
+  it("drops a player's filters on DM-only fields", () => {
     const result = readerQueryInput(
       PageType.Npc,
-      {
-        query: "Mira",
-        secrets: "traitor",
-        motivations: "gold",
-        sortFields: '{"secrets":"asc","title":"desc"}',
-      },
+      { query: "Mira", secrets: "traitor", motivations: "gold" },
       PLAYER
     );
 
-    expect(result.params).toEqual({
-      query: "Mira",
-      sortFields: '{"title":"desc"}',
-    });
+    expect(result.params).toEqual({ query: "Mira" });
     expect(result.fields).not.toContain("secrets");
     expect(result.fields).not.toContain("motivations");
     expect(result.fields).toContain("title");
   });
 
-  it("drops the sort parameter when only DM-only terms were in it", () => {
+  // TD-171: the rows blank a hidden zone or faction, but the order would
+  // still group them. A player has no sort control, so no sort term is kept.
+  it("drops a player's sort terms, on visible fields too", () => {
     const result = readerQueryInput(
       PageType.Npc,
-      { sortFields: '{"motivations":"desc"}' },
+      { query: "Mira", sortFields: '{"location":"asc","faction":"asc"}' },
       PLAYER
     );
 
-    expect(result.params).toEqual({ sortFields: undefined });
+    expect(result.params).toEqual({ query: "Mira" });
   });
 
   it("blanks a player's DM-only values, keeping the rest", () => {

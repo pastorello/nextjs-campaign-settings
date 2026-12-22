@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-22
 **What this file is for:** deciding what to work on next. It carries the summary table and the write-ups of items that are **still open** — nothing else. Every closed item's full write-up lives in [`TECH_DEBT_ARCHIVE.md`](./TECH_DEBT_ARCHIVE.md), which is where to look for whether something was already tried and rejected.
 
-**Twenty-seven items are open: TD-161 – TD-167 and TD-169 – TD-188.** TD-161 – TD-167 were filed 2026-11-05 with Storybook (ADR-0021) by the last batches of TD-156 (archived), which found them as axe findings. TD-168, found on 2026-12-15 by SPEC-038 T1's phone-width check, was fixed the same day and is archived. Every item the earlier batches found, TD-157 to TD-159, and the two found beside them, TD-155 and TD-160 (an E2E time budget), was filed and closed the same day and is archived with the rest. TD-157, found by batch 1, undid half of TD-155. TD-169 was filed on 2026-12-16 by SPEC-038 T2. TD-170 was filed on 2026-12-16 by SPEC-034 T5. **TD-171 – TD-188 come from a whole-repo audit on 2026-12-22**: each finding was confirmed by a second, adversarial reader against `main` at `db9eee09`, and the DM chose to fix all of them. They are numbered in the order they are being worked, one PR each, merged before the next starts; check the cited lines against the current code first, since they may have moved. The audit's twenty smaller findings were deliberately not filed. The next thing found goes in as TD-189.
+**Twenty-seven items are open: TD-161 – TD-167, TD-169, TD-170 and TD-172 – TD-189.** TD-161 – TD-167 were filed 2026-11-05 with Storybook (ADR-0021) by the last batches of TD-156 (archived), which found them as axe findings. TD-168, found on 2026-12-15 by SPEC-038 T1's phone-width check, was fixed the same day and is archived. Every item the earlier batches found, TD-157 to TD-159, and the two found beside them, TD-155 and TD-160 (an E2E time budget), was filed and closed the same day and is archived with the rest. TD-157, found by batch 1, undid half of TD-155. TD-169 was filed on 2026-12-16 by SPEC-038 T2. TD-170 was filed on 2026-12-16 by SPEC-034 T5. **TD-171 – TD-188 come from a whole-repo audit on 2026-12-22**: each finding was confirmed by a second, adversarial reader against `main` at `db9eee09`, and the DM chose to fix all of them. They are numbered in the order they are being worked, one PR each, merged before the next starts; check the cited lines against the current code first, since they may have moved. The audit's twenty smaller findings were deliberately not filed. TD-171 was fixed on 2026-12-22 and is archived; its fix found TD-189. The next thing found goes in as TD-190.
 
 **Scope note.** TD-01 – TD-22 came out of the 2026-07-22 audit; TD-23 onward were found while doing the work, which is why the numbering is chronological rather than thematic. Each item is sized to be completable in one focused session.
 
@@ -30,35 +30,35 @@ Effort: **S** ≈ under 1h · **M** ≈ 1–3h · **L** ≈ half a day or more.
 
 ## Summary
 
-| ID     | Item                                                                                         | Severity    | Effort | Phase |
-| ------ | -------------------------------------------------------------------------------------------- | ----------- | ------ | ----- |
-| TD-161 | The map upload dialog has no accessible name                                                 | 🟢 Low      | S      | 5     |
-| TD-162 | A place's entity list repeats each name as image alt text                                    | 🟢 Low      | S      | 5     |
-| TD-163 | The destructive removal choice fails contrast when selected                                  | 🟢 Low      | S      | 5     |
-| TD-164 | The map error screen's "Riprova" button fails contrast                                       | 🟢 Low      | S      | 5     |
-| TD-165 | The vendored map starter components fail four axe rules                                      | 🟢 Low      | M      | 5     |
-| TD-166 | The map's context menu is a `menu` of buttons, with a faint heading                          | 🟢 Low      | S      | 5     |
-| TD-167 | The landmark panel has unnamed selects and a faint empty state                               | 🟢 Low      | S      | 5     |
-| TD-169 | Two filter and attach selects are still the browser's                                        | 🟢 Low      | M      | 5     |
-| TD-170 | The Lighthouse TTFB budget is Lighthouse's pass line, not the CI baseline                    | 🟢 Low      | S      | 5     |
-| TD-171 | `sortFields` from the URL is trusted: a player sorts by hidden data, bad JSON crashes a list | 🔴 Critical | S      | 5     |
-| TD-172 | A Server Action POST lets a player render any DM-only page                                   | 🔴 Critical | S      | 5     |
-| TD-173 | Place titles become HTML in the map's Leaflet tooltips                                       | 🔴 Critical | S      | 5     |
-| TD-174 | The import's zip-bomb caps run after each entry is fully inflated                            | 🔴 Critical | M      | 5     |
-| TD-175 | Setting import is a Server Action, so any archive over 1 MB fails                            | 🟠 High     | M      | 5     |
-| TD-176 | Importing into an empty install can leave the world unreachable                              | 🟠 High     | S      | 5     |
-| TD-177 | Deleting a place leaves its child areas' footprints behind                                   | 🟠 High     | S      | 5     |
-| TD-178 | Dragging a landmark skips the sibling-area placement check                                   | 🟡 Medium   | S      | 5     |
-| TD-179 | EntityForm has no pending state and no catch                                                 | 🟠 High     | S      | 5     |
-| TD-180 | New inline rows take position `length + 1`, which collides after a delete                    | 🟡 Medium   | M      | 5     |
-| TD-181 | A password reset does not end the account's existing sessions                                | 🟡 Medium   | S      | 5     |
-| TD-182 | Login timing reveals which emails have accounts                                              | 🟡 Medium   | S      | 5     |
-| TD-183 | The cross-search total is capped at 30 but shown as the full count                           | 🟢 Low      | S      | 5     |
-| TD-184 | Column sort arrows show filter state, and SortableHeader duplicates useFilterController      | 🟢 Low      | S      | 5     |
-| TD-185 | NPC and deity `assignLocation` are identical 103-line files                                  | 🟢 Low      | S      | 5     |
-| TD-186 | Dead client-side list helpers in `app/lib/utils`                                             | 🟢 Low      | S      | 5     |
-| TD-187 | Three dependencies nothing imports                                                           | 🟢 Low      | S      | 5     |
-| TD-188 | Map images are served with no Cache-Control                                                  | 🟢 Low      | S      | 5     |
+| ID     | Item                                                                                    | Severity    | Effort | Phase |
+| ------ | --------------------------------------------------------------------------------------- | ----------- | ------ | ----- |
+| TD-161 | The map upload dialog has no accessible name                                            | 🟢 Low      | S      | 5     |
+| TD-162 | A place's entity list repeats each name as image alt text                               | 🟢 Low      | S      | 5     |
+| TD-163 | The destructive removal choice fails contrast when selected                             | 🟢 Low      | S      | 5     |
+| TD-164 | The map error screen's "Riprova" button fails contrast                                  | 🟢 Low      | S      | 5     |
+| TD-165 | The vendored map starter components fail four axe rules                                 | 🟢 Low      | M      | 5     |
+| TD-166 | The map's context menu is a `menu` of buttons, with a faint heading                     | 🟢 Low      | S      | 5     |
+| TD-167 | The landmark panel has unnamed selects and a faint empty state                          | 🟢 Low      | S      | 5     |
+| TD-169 | Two filter and attach selects are still the browser's                                   | 🟢 Low      | M      | 5     |
+| TD-170 | The Lighthouse TTFB budget is Lighthouse's pass line, not the CI baseline               | 🟢 Low      | S      | 5     |
+| TD-172 | A Server Action POST lets a player render any DM-only page                              | 🔴 Critical | S      | 5     |
+| TD-173 | Place titles become HTML in the map's Leaflet tooltips                                  | 🔴 Critical | S      | 5     |
+| TD-174 | The import's zip-bomb caps run after each entry is fully inflated                       | 🔴 Critical | M      | 5     |
+| TD-175 | Setting import is a Server Action, so any archive over 1 MB fails                       | 🟠 High     | M      | 5     |
+| TD-176 | Importing into an empty install can leave the world unreachable                         | 🟠 High     | S      | 5     |
+| TD-177 | Deleting a place leaves its child areas' footprints behind                              | 🟠 High     | S      | 5     |
+| TD-178 | Dragging a landmark skips the sibling-area placement check                              | 🟡 Medium   | S      | 5     |
+| TD-179 | EntityForm has no pending state and no catch                                            | 🟠 High     | S      | 5     |
+| TD-180 | New inline rows take position `length + 1`, which collides after a delete               | 🟡 Medium   | M      | 5     |
+| TD-181 | A password reset does not end the account's existing sessions                           | 🟡 Medium   | S      | 5     |
+| TD-182 | Login timing reveals which emails have accounts                                         | 🟡 Medium   | S      | 5     |
+| TD-183 | The cross-search total is capped at 30 but shown as the full count                      | 🟢 Low      | S      | 5     |
+| TD-184 | Column sort arrows show filter state, and SortableHeader duplicates useFilterController | 🟢 Low      | S      | 5     |
+| TD-185 | NPC and deity `assignLocation` are identical 103-line files                             | 🟢 Low      | S      | 5     |
+| TD-186 | Dead client-side list helpers in `app/lib/utils`                                        | 🟢 Low      | S      | 5     |
+| TD-187 | Three dependencies nothing imports                                                      | 🟢 Low      | S      | 5     |
+| TD-188 | Map images are served with no Cache-Control                                             | 🟢 Low      | S      | 5     |
+| TD-189 | A DM's hand-written `sortFields` naming another domain's field fails the query          | 🟢 Low      | S      | 5     |
 
 **All 134 closed rows moved to the archive on 2026-09-22**, with the write-ups they
 index — see [`TECH_DEBT_ARCHIVE.md`](./TECH_DEBT_ARCHIVE.md)'s _Index of every closed
@@ -70,7 +70,7 @@ item_. That list is the work queue, not a history of the project.
 
 Everything the 2026-07-22 audit found, plus everything found while doing the work through 2026-09-19, is closed: correctness, security, dead code, formatting, CI, accessibility, the metadata-layer types, the identifier rename, the bilingual UI, the migration drift, the E2E harness, the coverage sweep that crossed Phase 2's 70% gate, the whole SPEC-004 map/world-tree run, the clean-checkout `pnpm test` gap, the metadata layer's unguarded field-name collision, description fields rendering as unsanitised HTML, the entity-location read path duplication, the deity/magic-item/faction mutation coverage gap, SPEC-016/017's map work, and the September 2026 quality, accessibility and copy sweep (TD-112 – TD-146). The archive's _Index of every closed item_ carries the summary row for each.
 
-**Each item's full write-up — what was found, why, the fix — is in [`TECH_DEBT_ARCHIVE.md`](./TECH_DEBT_ARCHIVE.md)**, moved there in six passes (TD-01–TD-36 on 2026-08-01, TD-37–TD-75 on 2026-08-08, TD-76 and TD-77 on 2026-08-13, TD-80 on 2026-08-17, TD-81–TD-102 on 2026-08-31, and the remaining fifty-one on 2026-09-22), plus TD-147 to TD-150 on 2026-09-30, the day TD-148 to TD-150 were filed, TD-151 and TD-152 on 2026-10-01, each filed and closed the same day, TD-153 on 2026-10-12 (filed 2026-10-01), TD-154 on 2026-10-15, filed and closed the same day, TD-155 on 2026-11-05, likewise, and TD-168 on 2026-12-15, filed and closed the same day. Nothing was deleted; the archive keeps every "(original)" problem framing exactly as recorded, per the policy in [`docs/README.md`](./README.md#keeping-them-honest).
+**Each item's full write-up — what was found, why, the fix — is in [`TECH_DEBT_ARCHIVE.md`](./TECH_DEBT_ARCHIVE.md)**, moved there in six passes (TD-01–TD-36 on 2026-08-01, TD-37–TD-75 on 2026-08-08, TD-76 and TD-77 on 2026-08-13, TD-80 on 2026-08-17, TD-81–TD-102 on 2026-08-31, and the remaining fifty-one on 2026-09-22), plus TD-147 to TD-150 on 2026-09-30, the day TD-148 to TD-150 were filed, TD-151 and TD-152 on 2026-10-01, each filed and closed the same day, TD-153 on 2026-10-12 (filed 2026-10-01), TD-154 on 2026-10-15, filed and closed the same day, TD-155 on 2026-11-05, likewise, TD-168 on 2026-12-15, filed and closed the same day, and TD-171 on 2026-12-22, closed the day it was filed. Nothing was deleted; the archive keeps every "(original)" problem framing exactly as recorded, per the policy in [`docs/README.md`](./README.md#keeping-them-honest).
 
 ---
 
@@ -134,15 +134,6 @@ Those stories carry `todo`. **Decide** whether each is fixed, or the component i
 **Filed 2026-12-16** by SPEC-038 T2, which moved the calendar's selects onto the styled `Select` and checked the rest of the app's native ones. Two were left native with no design reason to stay, only scope: `LocationFilterControl` (the zone and place filters of the list toolbars) and `AttachEntityButton` (the map popover's "Collega" pair). Neither sits on a calendar, history, world-creation or map-upload page, which is where SPEC-038 §8 checks; both show the browser's arrow. The header's switchers and `SelectButtonery`'s long-group select stay native on purpose, with the reason written beside them.
 
 **Fix:** move both onto `Select` (with `keepOrder` where the order is meaningful), and give their unit tests, stories and the e2e specs that call `selectOption` on them (`map-landmark-popover`, `record-images`, `map-move-between-maps`) a click-the-option step, as SPEC-038 T2 did for `campaign-calendar`.
-
-### TD-171 🔴 `sortFields` from the URL is trusted: a player sorts by hidden data, bad JSON crashes a list
-
-**Filed 2026-12-22** by the whole-repo audit (its findings 2 and 13). Two halves of one untrusted input:
-
-- **Player leak.** `readerQueryInput` (`app/lib/data/visibility/readerQuery.ts:26-44`) strips only the `dmOnly` sort keys, and `getQuery` (`app/lib/data/getQuery.ts:100-105`) copies every key and direction into Prisma's `orderBy`. The rows blank a hidden zone or faction; the order does not. `/dashboard/dnd5e/npc?sortFields={"location":"asc"}` groups the NPCs who share a hidden zone, `{"faction":"asc"}` sorts a hidden faction's "none" apart from a real null, and `{"sceneCreatures":{"_count":"desc"}}` ranks the revealed NPCs by the DM's private encounter rows.
-- **Crash.** `validateParams` (`app/lib/data/validateParams.ts:52-56`, and the array branch near `:28`) runs `JSON.parse` in a Zod `.transform` placed after `.catch(null)`. Zod 4 does not catch a throwing transform, so `?sortFields=x` or `?classes=abc` renders the error page, and `/api/export/spells?sortFields=x` returns 500. `readerQuery.ts:55`'s comment ("a malformed value becomes no sort") is false.
-
-**Fix:** for a player, drop `sortFields` entirely in `readerQueryInput` and delete `withoutSortTerms` — players never get a sort control (`SortableHeader` renders only in the DM's admin table). For everyone: `try { return JSON.parse(val) } catch { return null }` at both parse sites, and in `getQuery` keep only entries whose direction is `"asc"` or `"desc"` and whose key passes `isKeyOfItem(field, pageMetaFields)`. Tests: a player's `{"location":"asc","faction":"asc"}` yields no sort (`readerQuery.test.ts`); malformed `sortFields` and an object direction yield the default order (`getQuery.test.ts`). Fix the comment at `readerQuery.ts:55`.
 
 ### TD-172 🔴 A Server Action POST lets a player render any DM-only page
 
@@ -245,3 +236,9 @@ Those stories carry `todo`. **Decide** whether each is fixed, or the component i
 **Filed 2026-12-22** by the audit (finding 20). `app/api/maps/[id]/image/route.ts:31-33` sends only `Content-Type`. Map ids are fresh UUIDs per upload and never rewritten, yet browsers refetch up to 10 MB on every load.
 
 **Fix:** `Cache-Control: private, max-age=31536000, immutable` (private, because the route is access-checked). Check first that nothing writes new bytes under an existing id. Test the header.
+
+### TD-189 🟢 A DM's hand-written `sortFields` naming another domain's field fails the query
+
+**Filed 2026-12-22** by TD-171's fix. `getQuery` keeps a sort term whose key is in `pageMetaFields`, but that registry is one flat namespace across domains, so `/dashboard/dnd5e/admin/spells?sortFields={"rarity":"asc"}` passes the check and Prisma rejects `orderBy: { rarity }` on `spells`: the error page, or a 500 from `/api/export/spells`. Only a DM reaches it (a player's `sortFields` is dropped since TD-171), and only with a hand-written URL: `SortableHeader` sends its column's own field.
+
+**Fix:** check the key against the page's own fields. `getQuery` does not know the page type today, so either pass the sortable keys in (its callers have `pagesConfig[pageType].fields`) or check against `enabledMeta`, if every sortable column turns out to be among the `queryFields`. Test: another domain's field falls back to the default order.

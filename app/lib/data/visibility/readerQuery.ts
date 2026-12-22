@@ -20,9 +20,11 @@ export function dmOnlyFields(pageType: PageType): MetaConfigKey[] {
 
 /**
  * A list's query as the reader may run it (SPEC-022 T8b). For the DM it is
- * unchanged. For a player the DM-only fields leave the filterable fields,
- * their parameters are dropped, and so are their sort terms: filtering or
- * sorting by a secret is a way to read it.
+ * unchanged. For a player the DM-only fields leave the filterable fields
+ * and their parameters are dropped: filtering by a secret is a way to read
+ * it. `sortFields` is dropped whole (TD-171): sorting by a hidden zone,
+ * faction or relation count reads it too, and a player has no sort control
+ * (`SortableHeader` renders only in the DM's table).
  */
 export function readerQueryInput(
   pageType: PageType,
@@ -35,29 +37,11 @@ export function readerQueryInput(
   const hidden = new Set<string>(dmOnlyFields(pageType));
   const fields = queryFields[pageType].filter((key) => !hidden.has(key));
   const safe = Object.fromEntries(
-    Object.entries(params).filter(([key]) => !hidden.has(key))
+    Object.entries(params).filter(
+      ([key]) => key !== "sortFields" && !hidden.has(key)
+    )
   );
-  if (safe.sortFields !== undefined) {
-    safe.sortFields = withoutSortTerms(safe.sortFields, hidden);
-  }
   return { params: safe, fields };
-}
-
-/** `sortFields` is a JSON object of field → direction; drops `hidden`'s. */
-function withoutSortTerms(
-  sortFields: string,
-  hidden: ReadonlySet<string>
-): string | undefined {
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(sortFields);
-  } catch {
-    // `validateParams` turns a malformed value into no sort at all.
-    return sortFields;
-  }
-  if (typeof parsed !== "object" || parsed === null) return sortFields;
-  const kept = Object.entries(parsed).filter(([key]) => !hidden.has(key));
-  return kept.length > 0 ? JSON.stringify(Object.fromEntries(kept)) : undefined;
 }
 
 /**

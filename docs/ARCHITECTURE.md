@@ -83,14 +83,14 @@ app/lib/config/pagesConfig.ts           Record<PageType, MetaConfigKey[]>
 
 ### Consumers
 
-| Consumer               | File                                                                      | What it uses                                                     |
-| ---------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Form rendering         | `app/features/records/forms/EntityForm.tsx` → `inputs/InputComponent.tsx` | `controlType`, `label`, `placeholder`, `defaultValue`, `options` |
-| Value display          | `app/components/data-display/ItemMeta/`, `XxxCard.tsx`                    | `getDatum`                                                       |
-| List columns & sorting | `app/features/records/list/EntityList.tsx`, `SortableHeader.tsx`          | `label`, `metaField`, `options`/`optionTable`, via `listConfig`  |
-| Filtering              | `app/lib/hooks/useFilterController.ts`                                    | `fieldType`, `options`                                           |
-| Query building         | `app/lib/data/getQuery.ts`                                                | `fieldType` → `hasSome` for arrays, equality otherwise           |
-| Reader scope           | `app/lib/data/visibility/readerQuery.ts`                                  | `dmOnly`: blanked, unfilterable and unsortable for a player      |
+| Consumer               | File                                                                      | What it uses                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Form rendering         | `app/features/records/forms/EntityForm.tsx` → `inputs/InputComponent.tsx` | `controlType`, `label`, `placeholder`, `defaultValue`, `options`                                       |
+| Value display          | `app/components/data-display/ItemMeta/`, `XxxCard.tsx`                    | `getDatum`                                                                                             |
+| List columns & sorting | `app/features/records/list/EntityList.tsx`, `SortableHeader.tsx`          | `label`, `metaField`, `options`/`optionTable`, via `listConfig`                                        |
+| Filtering              | `app/lib/hooks/useFilterController.ts`                                    | `fieldType`, `options`                                                                                 |
+| Query building         | `app/lib/data/getQuery.ts`                                                | `fieldType` → `hasSome` for arrays, equality otherwise                                                 |
+| Reader scope           | `app/lib/data/visibility/readerQuery.ts`                                  | `dmOnly`: blanked and unfilterable for a player; a player's list takes no `sortFields` at all (TD-171) |
 
 ### The boundary: what the layer does not cover (ADR-0011)
 

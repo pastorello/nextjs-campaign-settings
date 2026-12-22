@@ -3297,6 +3297,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-159 | ✅ The NPC link in a scene's creature row has an accessible name without its visible text                      | ~~🟢 Low~~ done      | S      | 5     |
 | TD-160 | ✅ `daggerheart-classes.spec.ts` runs past the default 30 s E2E budget                                         | ~~🟡 Medium~~ done   | S      | 5     |
 | TD-168 | ✅ A scene's rows overflow a phone-width screen                                                                | ~~🟢 Low~~ done      | S      | 5     |
+| TD-171 | ✅ `sortFields` from the URL is trusted: a player sorts by hidden data, bad JSON crashes a list                | ~~🔴 Critical~~ done | S      | 5     |
 
 ---
 
@@ -5912,3 +5913,21 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **The actions stay buttons.** Moving them into `RowActionsMenu` would have hidden the reorder arrows, which are used while building an adventure, behind a click.
 - **The regression test is a story.** `SceneList`'s `PhoneWidth` story sets a 390px viewport, which the Vitest addon applies to the browser too, and its play function fails if the page is wider than the screen. Before the fix it measured 437px.
 - **Desktop is unchanged.** At 1280px the actions sit on the right of each row as before, checked by screenshot.
+
+### TD-171 ✅ `sortFields` from the URL is trusted: a player sorts by hidden data, bad JSON crashes a list — **DONE (2026-12-22)**
+
+**(original)**
+**Filed 2026-12-22** by the whole-repo audit (its findings 2 and 13). Two halves of one untrusted input:
+
+- **Player leak.** `readerQueryInput` (`app/lib/data/visibility/readerQuery.ts:26-44`) strips only the `dmOnly` sort keys, and `getQuery` (`app/lib/data/getQuery.ts:100-105`) copies every key and direction into Prisma's `orderBy`. The rows blank a hidden zone or faction; the order does not. `/dashboard/dnd5e/npc?sortFields={"location":"asc"}` groups the NPCs who share a hidden zone, `{"faction":"asc"}` sorts a hidden faction's "none" apart from a real null, and `{"sceneCreatures":{"_count":"desc"}}` ranks the revealed NPCs by the DM's private encounter rows.
+- **Crash.** `validateParams` (`app/lib/data/validateParams.ts:52-56`, and the array branch near `:28`) runs `JSON.parse` in a Zod `.transform` placed after `.catch(null)`. Zod 4 does not catch a throwing transform, so `?sortFields=x` or `?classes=abc` renders the error page, and `/api/export/spells?sortFields=x` returns 500. `readerQuery.ts:55`'s comment ("a malformed value becomes no sort") is false.
+
+**Fix:** for a player, drop `sortFields` entirely in `readerQueryInput` and delete `withoutSortTerms` — players never get a sort control (`SortableHeader` renders only in the DM's admin table). For everyone: `try { return JSON.parse(val) } catch { return null }` at both parse sites, and in `getQuery` keep only entries whose direction is `"asc"` or `"desc"` and whose key passes `isKeyOfItem(field, pageMetaFields)`. Tests: a player's `{"location":"asc","faction":"asc"}` yields no sort (`readerQuery.test.ts`); malformed `sortFields` and an object direction yield the default order (`getQuery.test.ts`). Fix the comment at `readerQuery.ts:55`.
+
+**Outcome:**
+
+- **A player's list query carries no sort.** `readerQueryInput` drops `sortFields` whole for every scope but the DM's, and `withoutSortTerms` is deleted, with the false comment that said a malformed value becomes no sort. A player has no sort control: `SortableHeader` renders only in `EntityListTable`, which only the `admin/` pages use.
+- **Malformed JSON no longer crashes a list or an export.** Both parse sites in `validateParams` share `parseJson`, which returns null when `JSON.parse` throws.
+- **`getQuery` keeps only valid sort terms, for everyone.** A term reaches Prisma's `orderBy` only if its direction is `"asc"` or `"desc"` and its key is an own key of `pageMetaFields`. That is `Object.hasOwn`, not `isKeyOfItem` as the fix text said: `isKeyOfItem` is `key in obj`, which lets `constructor` through. `SearchParams.sortFields` is now typed `unknown`, which is what it is until `getQuery` checks it.
+- **Tests, all red before the fix:** `readerQuery.test.ts` (a player's `{"location":"asc","faction":"asc"}` yields no sort) and `getQuery.test.ts` (malformed JSON, an object direction, an unknown direction, an undeclared field, `constructor`, a JSON string and a JSON array all fall back to the default order; a valid term survives beside an invalid one; a malformed array filter is dropped).
+- **Not done:** a DM can still name another domain's field, since `pageMetaFields` is one flat namespace, and Prisma refuses it. Filed as TD-189.

@@ -15,17 +15,25 @@ export type RawSearchParams = Record<string, string | undefined>;
  */
 export type SearchParamsInput = RawSearchParams | Promise<RawSearchParams>;
 
+/** JSON from the URL, or null when it is absent or malformed (TD-171). */
+const parseJson = (val: string | null): unknown => {
+  if (!val) return null;
+  try {
+    return JSON.parse(val) as unknown;
+  } catch {
+    return null;
+  }
+};
+
 const zodConfig: Record<FieldType, ZodTypeAny> = {
   [FieldType.integer]: z.coerce
     .number()
     .transform((val) => (val >= 0 ? val : null))
     .nullable()
     .catch(null),
-  [FieldType.array]: z
-    .string()
-    .nullable()
-    .catch(null)
-    .transform((val) => (val ? (JSON.parse(val) as unknown) : null)),
+  // Zod 4's `.catch` does not cover a later `.transform` that throws, so
+  // the parse has to catch its own failure.
+  [FieldType.array]: z.string().nullable().catch(null).transform(parseJson),
   [FieldType.string]: z.string().nullable().catch(null),
   [FieldType.boolean]: z.preprocess(
     (val) =>
@@ -42,18 +50,15 @@ export type SearchParams = {
   query?: string | null;
   sort?: string | null;
   page?: number | null;
-  sortFields?: Record<string, "asc" | "desc"> | null;
+  /** Parsed but unchecked JSON from the URL; `getQuery` keeps the valid terms. */
+  sortFields?: unknown;
 } & {
   [K in MetaConfigKey]: boolean | number | string | null;
 };
 
 const getParamsSchema = (aQuery: RawSearchParams): ZodRawShape => {
   const paramsSchema: Record<string, ZodTypeAny> = {
-    sortFields: z
-      .string()
-      .nullable()
-      .catch(null)
-      .transform((val) => (val ? (JSON.parse(val) as unknown) : null)),
+    sortFields: z.string().nullable().catch(null).transform(parseJson),
     sort: z.string().nullable().catch(null),
     query: z.string().nullable().catch(null),
     page: z.coerce

@@ -97,11 +97,18 @@ export default function getQuery<TWhere = WhereClause>(
   const actualPage = validatedParams.page || 1;
   const orderBy: OrderByClause[] = [];
 
-  if (validatedParams.sortFields) {
-    for (const [field, direction] of Object.entries(
-      validatedParams.sortFields
-    )) {
-      orderBy.push({ [field]: direction });
+  const { sortFields } = validatedParams;
+  if (typeof sortFields === "object" && sortFields !== null) {
+    const terms: [string, unknown][] = Object.entries(sortFields);
+    for (const [field, direction] of terms) {
+      // The URL's terms reach Prisma's `orderBy` (TD-171): only a declared
+      // field (own key, not `constructor`) and a plain direction pass.
+      if (
+        (direction === "asc" || direction === "desc") &&
+        Object.hasOwn(pageMetaFields, field)
+      ) {
+        orderBy.push({ [field]: direction });
+      }
     }
   }
 

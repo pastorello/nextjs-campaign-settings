@@ -2,7 +2,12 @@ import { test, expect } from "@playwright/test";
 
 import messages from "@/messages/it.json";
 
-import { signIn, signedOutPage } from "./helpers/accounts";
+import {
+  createPlayerAccount,
+  deleteAccountIfPresent,
+  signIn,
+  signedOutPage,
+} from "./helpers/accounts";
 import { chooseRowAction } from "./helpers/rowActions";
 
 const t = messages.accounts;
@@ -94,6 +99,56 @@ test.describe("accounts", () => {
           .click();
         await expect(leftover).toHaveCount(0);
       }
+    }
+  });
+
+  // TD-172: a Server Action posted to a DM-only URL is rewritten to the 403
+  // page like the page itself, so signing out there runs that page's own
+  // action. On a player's page it goes through as before.
+  test("a player signs out from a DM-only URL's 403 page and from their own page", async ({
+    page,
+    browser,
+  }) => {
+    const stamp = Date.now();
+    const name = `E2E Sign-out Player ${stamp}`;
+    const email = `e2e-sign-out-${stamp}@example.test`;
+    const password = "sign out secret";
+    await createPlayerAccount(page, { name, email, password });
+
+    try {
+      const player = await signedOutPage(browser);
+      const signOut = player.getByRole("button", {
+        name: messages.common.nav.signOut,
+        exact: true,
+      });
+      // Next resolves the action's redirect on the server, so the login form
+      // renders under the redirect's own URL, not `/login`.
+      const loginForm = player.getByRole("heading", {
+        name: messages.common.auth.loginPrompt,
+      });
+
+      await signIn(player, email, password);
+      await expect(player).toHaveURL(/\/dashboard\/dnd5e$/);
+      const denied = await player.goto("/dashboard/dnd5e/campaign");
+      expect(denied?.status()).toBe(403);
+      await signOut.click();
+      await expect(loginForm).toBeVisible();
+      await player.goto("/dashboard/dnd5e/spells");
+      await expect(player).toHaveURL(/\/login/);
+
+      await signIn(player, email, password);
+      await expect(player).toHaveURL(/\/dashboard\/dnd5e$/);
+      await player.goto("/dashboard/dnd5e/spells");
+      await player
+        .getByRole("button", { name: messages.common.nav.accountMenu })
+        .click();
+      await signOut.click();
+      await expect(loginForm).toBeVisible();
+      await player.goto("/dashboard/dnd5e/spells");
+      await expect(player).toHaveURL(/\/login/);
+      await player.context().close();
+    } finally {
+      await deleteAccountIfPresent(page, name);
     }
   });
 

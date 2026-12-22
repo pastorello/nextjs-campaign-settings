@@ -3298,6 +3298,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-160 | ✅ `daggerheart-classes.spec.ts` runs past the default 30 s E2E budget                                         | ~~🟡 Medium~~ done   | S      | 5     |
 | TD-168 | ✅ A scene's rows overflow a phone-width screen                                                                | ~~🟢 Low~~ done      | S      | 5     |
 | TD-171 | ✅ `sortFields` from the URL is trusted: a player sorts by hidden data, bad JSON crashes a list                | ~~🔴 Critical~~ done | S      | 5     |
+| TD-172 | ✅ A Server Action POST lets a player render any DM-only page                                                  | ~~🔴 Critical~~ done | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -5932,6 +5933,22 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **`getQuery` keeps only valid sort terms, for everyone.** A term reaches Prisma's `orderBy` only if its direction is `"asc"` or `"desc"` and its key is an own key of `pageMetaFields`. That is `Object.hasOwn`, not `isKeyOfItem` as the fix text said: `isKeyOfItem` is `key in obj`, which lets `constructor` through. `SearchParams.sortFields` is now typed `unknown`, which is what it is until `getQuery` checks it.
 - **Tests, all red before the fix:** `readerQuery.test.ts` (a player's `{"location":"asc","faction":"asc"}` yields no sort) and `getQuery.test.ts` (malformed JSON, an object direction, an unknown direction, an undeclared field, `constructor`, a JSON string and a JSON array all fall back to the default order; a valid term survives beside an invalid one; a malformed array filter is dropped).
 - **Not done:** a DM can still name another domain's field, since `pageMetaFields` is one flat namespace, and Prisma refuses it. Filed as TD-189.
+
+### TD-172 ✅ A Server Action POST lets a player render any DM-only page — **DONE (2026-12-22)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 1). `proxy.ts:172` skips the player rewrite for any request carrying a `next-action` header (`isServerAction`, `:62-67`), so that a player can sign out from the 403 page. But when an action sets a cookie, Next re-renders the POSTed URL into the response, and the DM-only pages read their data unguarded (`campaign/[campaignId]/page.tsx` → `fetchCampaignById`), relying on the rewrite: ADR-0020 and `requireDmPage.ts:13-15` both say a layout guard does not stop page data. `selectCampaign` is callable by any player, sets a cookie, and is in every dashboard page's bundle. A player who POSTs it to `/dashboard/dnd5e/campaign/1` gets campaign 1's notes and ladder, even another table's. The same should hold for `world/`, `treasures/`, `adventure/`, `adversaries/`, `environments/` and `loot/` (not verified one by one). `proxy.test.ts:164` pins the hole.
+
+**Fix:** drop `!isServerAction(req) &&` at `proxy.ts:172` and delete `isServerAction`. The rewritten POST lands on `/[locale]/access-denied`, whose `forbidden.tsx` carries `SignOutButton`, so sign-out keeps working. Change `proxy.test.ts:164` to expect the rewrite on a DM-only path and pass-through on a `PLAYER_PAGES` path, and add an e2e in which a player signs out from a DM-only URL. Fallback if sign-out breaks: `await requireDmPage()` as the first line of each DM-only `page.tsx`.
+
+**Outcome:**
+
+- **The audit's assumption holds for every DM-only section.** Checked against `main` at `b4efd388`: of the 68 pages under `[system]/`, only `admin/accounts`, `account` and `import` call `requireDmPage()` themselves. `admin/`, `campaign/`, `world/`, `treasures/`, `adventure/`, `adversaries/`, `environments/` and `loot/` guard only in their layouts, which do not keep a page's data out (ADR-0020). `selectCampaign` reaches all of them: `CampaignSelector` is in `DashboardHeader`, which the `[system]` layout renders.
+- **A Server Action's POST is rewritten like the page itself.** `proxy.ts` drops `!isServerAction(req) &&` and deletes `isServerAction`. A player's action posted to a DM-only URL now runs against `access-denied`, so whatever it re-renders is the 403 page. On a `PLAYER_PAGES` path it goes through as before.
+- **Sign-out still works, so the fallback was not needed.** The 403 page's button posts that page's own action, which runs after the rewrite. Checked by running the new E2E locally, against a dev server on :3101 since :3000 was taken. Next resolves the action's redirect on the server, so the login form renders under `/`, not `/login`: the test checks for the form, then that the session is gone.
+- **Tests:** `proxy.test.ts`'s pass-through case is now two. A Server Action posted to `campaign/1` is rewritten (red before the fix); one posted to `npc` goes through. `accounts.spec.ts` gains a player who signs out from `campaign`'s 403 page and from the header's menu on `spells`. No E2E covered signing out before. `accounts`, `player-diary`, `player-journey` and `player-records` passed locally. `player-map` failed locally the same way with `main`'s proxy, filed as TD-191.
+- **Docs:** ADR-0020 rule 3 carries a dated reversal of its pass-through bullet; `ARCHITECTURE.md` §5 says the POST is rewritten.
+- **Not checked:** the leak itself end to end. No request carrying `selectCampaign`'s action id was replayed against a real campaign page, before or after the fix. The unit test pins the proxy's answer, which is where the hole was.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

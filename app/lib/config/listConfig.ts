@@ -525,5 +525,19 @@ const listConfig: Record<PageType, ListConfig> = {
   },
 };
 
+/**
+ * What a list's URL may sort by (TD-189): exactly what its `SortableHeader`s
+ * send — `name`, then each column not declared `sortable: false`, as
+ * `EntityListTable` renders them. `getQuery` keeps no other `sortFields` key.
+ */
+export function sortableKeys(pageType: PageType): string[] {
+  return [
+    "name",
+    ...listConfig[pageType].columns
+      .filter((column) => column.sortable !== false)
+      .map((column) => column.fieldKey),
+  ];
+}
+
 export default listConfig;
 export type { ListConfig };

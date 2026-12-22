@@ -2,6 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
+import { sortableKeys } from "@/app/lib/config/listConfig";
 import queryFields from "@/app/lib/config/queryFields";
 import PageType from "@/app/lib/definitions/types/PageType";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
@@ -24,6 +25,7 @@ export async function fetchFilteredDhDomains(
     queryFields[PageType.DhDomain],
     {
       searchAliases: hasSearchAliases(PageType.DhDomain),
+      sortKeys: sortableKeys(PageType.DhDomain),
     }
   );
 

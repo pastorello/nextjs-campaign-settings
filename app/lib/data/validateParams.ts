@@ -2,6 +2,7 @@ import { z, ZodRawShape, ZodTypeAny } from "zod";
 import MetaConfigKey from "../definitions/types/MetaConfigKey";
 import FieldType from "../definitions/types/FieldType";
 import isKeyOfItem from "../utils/validators/isKeyOfItem";
+import isListInteger from "../utils/validators/isListInteger";
 import pageMetaFields, { fieldMeta } from "../config/pageMetaFields";
 
 /** The raw, untrusted query record before validation — every value a string. */
@@ -28,7 +29,7 @@ const parseJson = (val: string | null): unknown => {
 const zodConfig: Record<FieldType, ZodTypeAny> = {
   [FieldType.integer]: z.coerce
     .number()
-    .transform((val) => (val >= 0 ? val : null))
+    .transform((val) => (isListInteger(val) ? val : null))
     .nullable()
     .catch(null),
   // Zod 4's `.catch` does not cover a later `.transform` that throws, so
@@ -61,9 +62,10 @@ const getParamsSchema = (aQuery: RawSearchParams): ZodRawShape => {
     sortFields: z.string().nullable().catch(null).transform(parseJson),
     sort: z.string().nullable().catch(null),
     query: z.string().nullable().catch(null),
+    // Within int4 (TD-189): `?page=1e20` made a `skip` past 64 bits.
     page: z.coerce
       .number()
-      .transform((val) => (val >= 1 ? val : 1))
+      .transform((val) => (isListInteger(val) && val >= 1 ? val : 1))
       .catch(1),
   };
 

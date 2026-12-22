@@ -49,6 +49,22 @@ describe("buildLocationWhere", () => {
     expect(zoneFindMany).not.toHaveBeenCalled();
   });
 
+  // TD-189: `Number.isInteger(1e20)` is true, so these reached Prisma
+  // (a 64-bit overflow) or Postgres (P2020 on an `int4`) and failed the list.
+  it.each(["2147483648", "1e20"])(
+    "ignores a zoneId or poiId of %s",
+    async (id) => {
+      const result = await buildLocationWhere(
+        { name: "foo" },
+        { zoneId: id, poiId: id },
+        ALL
+      );
+
+      expect(result).toEqual({ name: "foo" });
+      expect(zoneFindMany).not.toHaveBeenCalled();
+    }
+  );
+
   it("layers a poiId filter on top of the zone filter", async () => {
     zoneFindMany.mockResolvedValue([{ id: 1, parentId: null }]);
 

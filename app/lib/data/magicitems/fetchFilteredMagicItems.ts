@@ -2,6 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
+import { sortableKeys } from "@/app/lib/config/listConfig";
 import PageType from "@/app/lib/definitions/types/PageType";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 import recordImageKeysInclude from "@/app/lib/data/recordImages/recordImageKeysInclude";
@@ -35,6 +36,7 @@ export async function fetchFilteredMagicItems(
   );
   const theQuery = getQuery<Prisma.magicitemsWhereInput>(params, fields, {
     searchAliases: hasSearchAliases(PageType.MagicItem),
+    sortKeys: sortableKeys(PageType.MagicItem),
   });
 
   let magicItems;

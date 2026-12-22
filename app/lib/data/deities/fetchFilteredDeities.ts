@@ -2,6 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
+import { sortableKeys } from "@/app/lib/config/listConfig";
 import PageType from "@/app/lib/definitions/types/PageType";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 import recordImageKeysInclude from "@/app/lib/data/recordImages/recordImageKeysInclude";
@@ -37,6 +38,7 @@ export async function fetchFilteredDeities(
   );
   const theQuery = getQuery<Prisma.deitiesWhereInput>(params, fields, {
     searchAliases: hasSearchAliases(PageType.Deity),
+    sortKeys: sortableKeys(PageType.Deity),
   });
 
   let result;

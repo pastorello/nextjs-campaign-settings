@@ -30,6 +30,11 @@ export interface QueryOptions {
    * text matches the name or an alias, not the name alone (SPEC-041 §5.3).
    */
   searchAliases?: boolean;
+  /**
+   * The keys a URL `sortFields` term may order by: the list's sortable
+   * columns (`sortableKeys`). None when absent, so the URL sorts nothing.
+   */
+  sortKeys?: readonly string[];
 }
 
 /** A single order-by term, e.g. `{ name: "asc" }`. */

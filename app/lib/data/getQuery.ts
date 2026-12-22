@@ -3,6 +3,7 @@ import MetaConfigKey from "../definitions/types/MetaConfigKey";
 import pageMetaFields from "../config/pageMetaFields";
 import FieldType from "../definitions/types/FieldType";
 import isValidString from "../utils/validators/isValidString";
+import isListInteger from "../utils/validators/isListInteger";
 import { DEFAULT_ITEMS_PER_PAGE } from "../config/constants";
 import logServerIssue from "../notifications/logServerIssue";
 import type {
@@ -14,8 +15,9 @@ import type {
 } from "../definitions/types/QueryClauses";
 
 const paramValidator: Record<FieldType, (aValue: unknown) => boolean> = {
-  [FieldType.integer]: (aValue) => Number(aValue) >= 0,
-  [FieldType.array]: (aValue) => Number(aValue) >= 0,
+  [FieldType.integer]: isListInteger,
+  // The URL's parsed JSON (TD-189): only one id, as a JSON number, filters.
+  [FieldType.array]: isListInteger,
   [FieldType.string]: (aValue) => isValidString(aValue),
   [FieldType.boolean]: (aValue) =>
     aValue === "true" || aValue === true || aValue === 1 || aValue === "1",
@@ -36,6 +38,7 @@ export default function getQuery<TWhere = WhereClause>(
   {
     itemsPerPage = DEFAULT_ITEMS_PER_PAGE,
     searchAliases = false,
+    sortKeys = [],
   }: QueryOptions = {}
 ): Query<TWhere> {
   const validatedParams = validateParams(searchParams);
@@ -64,7 +67,7 @@ export default function getQuery<TWhere = WhereClause>(
   // of a single record): every domain's table has an `id`, so it filters on
   // any page without being one of its `queryFields`.
   const { id } = validatedParams;
-  if (typeof id === "number" && Number.isInteger(id)) {
+  if (isListInteger(id)) {
     whereClause.id = id;
   }
 
@@ -101,11 +104,13 @@ export default function getQuery<TWhere = WhereClause>(
   if (typeof sortFields === "object" && sortFields !== null) {
     const terms: [string, unknown][] = Object.entries(sortFields);
     for (const [field, direction] of terms) {
-      // The URL's terms reach Prisma's `orderBy` (TD-171): only a declared
-      // field (own key, not `constructor`) and a plain direction pass.
+      // The URL's terms reach Prisma's `orderBy` (TD-171): only one of this
+      // page's sortable columns and a plain direction pass. Not any declared
+      // field (TD-189): `pageMetaFields` is flat across domains, so another
+      // domain's field or a relation list passed and Prisma rejected it.
       if (
         (direction === "asc" || direction === "desc") &&
-        Object.hasOwn(pageMetaFields, field)
+        sortKeys.includes(field)
       ) {
         orderBy.push({ [field]: direction });
       }

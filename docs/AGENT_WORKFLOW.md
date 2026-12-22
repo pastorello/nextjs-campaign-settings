@@ -86,10 +86,12 @@ the same rules apply there.
   `.github/PULL_REQUEST_TEMPLATE.md`), follow its CI, and fix and push until it
   is green. Only then hand over. Stop earlier only for a failure that needs
   the DM's decision rather than a fix, and say exactly what it is.
-- **Never poll CI** (`gh pr checks` loops, `gh run watch`, sleep-and-retry).
-  In the desktop app, turn on the PR's Auto-fix monitor after opening it and
-  act on its events. In a cloud session, subscribe to the PR's activity and
-  act on its events. Elsewhere, stop after pushing and say CI is pending.
+- **Following CI:** in the desktop app, turn on the PR's Auto-fix monitor
+  after opening it and act on its events. In a cloud session, subscribe to the
+  PR's activity and act on its events. Waiting on a PR's checks or merge
+  (`gh pr checks --watch`) is allowed anywhere. _Until 2026-12-22 this said
+  "never poll CI": the rule was written for a cloud environment that hung
+  while polling, and the maintainer removed it once that stopped happening._
 - **Diagnosing a CI-only E2E failure:** the failing shard's `playwright-report-<n>` artifact (one per E2E shard since ADR-0025)
   (ask before downloading it — name, source, size). `data/` holds one
   `error-context` `.md` per attempt (cheap to read) and the trace `.zip`, kept

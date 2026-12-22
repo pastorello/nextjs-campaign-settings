@@ -3298,6 +3298,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-160 | ✅ `daggerheart-classes.spec.ts` runs past the default 30 s E2E budget                                         | ~~🟡 Medium~~ done   | S      | 5     |
 | TD-168 | ✅ A scene's rows overflow a phone-width screen                                                                | ~~🟢 Low~~ done      | S      | 5     |
 | TD-171 | ✅ `sortFields` from the URL is trusted: a player sorts by hidden data, bad JSON crashes a list                | ~~🔴 Critical~~ done | S      | 5     |
+| TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
 
@@ -5926,8 +5927,31 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 
 **Outcome:**
 
-- **A player's list query carries no sort.** `readerQueryInput` drops `sortFields` whole for every scope but the DM's, and `withoutSortTerms` is deleted, with the false comment that said a malformed value becomes no sort. A player has no sort control: `SortableHeader` renders only in `EntityListTable`, which only the `admin/` pages use.
-- **Malformed JSON no longer crashes a list or an export.** Both parse sites in `validateParams` share `parseJson`, which returns null when `JSON.parse` throws.
+- **A player's list query carries no sort.** `readerQueryInput` drops `sortFields` whole for every scope but the DM's, and `withoutSortTerms` is deleted, with the false comment that said a malformed value becomes no sort. A player has no sort control: `SortableHeader` renders only in `EntityListTable`, which only the `admin/` pages use. _Corrected 2026-12-22 (TD-189): only on the npc, deity, magic-item and faction lists, the four `readerQueryInput` callers._ _The catalogue lists (spells, classes, subclasses, domains, domain cards, ancestries, communities, weapons, armor) keep `getQuery`'s checked sort for a player too, which leaks nothing, since a catalogue has no `dmOnly` field._
+- **Malformed JSON no longer crashes a list or an export.** Both parse sites in `validateParams` share `parseJson`, which returns null when `JSON.parse` throws. _Corrected 2026-12-22 (TD-189): true of the server only. The client's `parseSerializedArray` still threw on `?classes=abc` during render, so this item's own repro still showed the error page, on `/dashboard/dnd5e/spells` and on `/admin/spells`, until TD-189._
 - **`getQuery` keeps only valid sort terms, for everyone.** A term reaches Prisma's `orderBy` only if its direction is `"asc"` or `"desc"` and its key is an own key of `pageMetaFields`. That is `Object.hasOwn`, not `isKeyOfItem` as the fix text said: `isKeyOfItem` is `key in obj`, which lets `constructor` through. `SearchParams.sortFields` is now typed `unknown`, which is what it is until `getQuery` checks it.
 - **Tests, all red before the fix:** `readerQuery.test.ts` (a player's `{"location":"asc","faction":"asc"}` yields no sort) and `getQuery.test.ts` (malformed JSON, an object direction, an unknown direction, an undeclared field, `constructor`, a JSON string and a JSON array all fall back to the default order; a valid term survives beside an invalid one; a malformed array filter is dropped).
 - **Not done:** a DM can still name another domain's field, since `pageMetaFields` is one flat namespace, and Prisma refuses it. Filed as TD-189.
+
+### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
+
+**(original)**
+**Filed 2026-12-22** by TD-171's fix, as "A DM's hand-written `sortFields` naming another domain's field fails the query". **Widened the same day**: an adversarial review of #582 confirmed its player leak closed, but found, against `main` at `d29e6d63`, that a crafted list URL still renders the error page (or a 500 from `/api/export/*`) in five more ways, players included. The first fix text was wrong too: `pagesConfig[pageType].fields` lets `revealedTo` through and drops `location`, and `enabledMeta` has no `location`.
+
+1. **The client's parse is unguarded.** `parseSerializedArray.ts:21` calls `JSON.parse` with no `try`, so `?classes=abc` throws during render, through `SpellLibrary` → `SelectButtonery` → `useFilterController` → `getSearchParam` on `/dashboard/dnd5e/spells`, and through `SortableHeader` on `/admin/spells`. TD-171's own repro.
+2. **Array filters trust any JSON.** `getQuery.ts:18` validates with `Number(value) >= 0`, so `"3"`, `[5]`, `true`, `""`, `[]` and `[[1]]` pass and build a `hasSome` Prisma rejects.
+3. **Sort keys outside the page's columns pass.** `Object.hasOwn(pageMetaFields, field)` checks a registry that is flat across domains: a player crashes `/dashboard/dnd5e/spells?sortFields={"rarity":"asc"}` (the catalogue lists skip `readerQueryInput`), and the DM crashes `/admin/npc?sortFields={"revealedTo":"asc"}`, a relation list that is in `pagesConfig.npc.fields`.
+4. **Integers above `int4`.** `zodConfig.integer` and `getQuery`'s `id` accept any number from 0: `?level=3000000000` and `?id=3000000000` are a Postgres P2020, `?id=1e20` a Prisma validation error. `id` works on every list page, a player's too.
+5. **A weak test.** `getQuery.test.ts`'s object-direction row named an undeclared key, so the key check rejected it and the direction check had no test.
+6. **Docs.** `ARCHITECTURE.md` and TD-171's outcome said a player's list takes no sort, and TD-171's outcome that malformed JSON no longer crashes a list.
+
+**Fix:** guard the client parse; accept only a whole number within `int4` for integer and array filters and for `id`, and cap `parseIdParam`/`positiveIdParam` there; give `getQuery` the page's sortable keys, exactly what `SortableHeader` can send (`name` plus each `listConfig` column not `sortable: false`, `location` included); add the missing test row; correct the docs.
+
+**Outcome:**
+
+- **The client reads malformed JSON as no ids.** `parseSerializedArray` returns `[]` when `JSON.parse` throws. No other client `JSON.parse` reads a URL value. `SortableHeader.test.tsx` renders with `?classes=abc`.
+- **`getQuery` sorts only by the page's own columns.** `QueryOptions.sortKeys` is the allow-list, from the new `sortableKeys(pageType)` in `listConfig.ts`, and all 17 list fetchers pass it; the export route reads through them, so it is covered. Absent, the URL sorts nothing. `listConfig.test.ts` pins `location` in and `revealedTo` out.
+- **Every integer list param is a whole number within `int4`.** One predicate, `isListInteger` (`app/lib/utils/validators/`), with `MAX_INT4` in `config/constants.ts`, now backs `validateParams`' integers, `getQuery`'s integer and array filters and its `id`. An array filter must be one JSON number. Three more params had the same gap and are capped with it: `page` (`?page=1e20` made a `skip` past 64 bits, which Prisma refuses), and the npc and deity lists' `zoneId` and `poiId` in `buildLocationWhere` (`Number.isInteger(1e20)` is true). `parseIdParam` (every `[id]` route and the export's `id`) now answers above `int4` with a 400, `positiveIdParam` with null. The form validators are untouched: their cap is TD-179.
+- **Tests, all red before the fix:** `parseSerializedArray.test.ts`, `validateParams.test.ts`, `parseIdParam.test.ts`, `positiveIdParam.test.ts` and `listConfig.test.ts` (new); new rows in `getQuery.test.ts` (each wrong-shaped array value, out-of-range integers, ids and pages, another domain's field, a relation list, no `sortKeys`) and `buildLocationWhere.test.ts`. The object-direction row with a sortable key passed before the fix, as it should: it pins the direction check, which no row tested alone.
+- **Not checked live:** no local database in this session, so no E2E run and no request against a real list; Prisma's own rejections of `skip: 1e20`, `id: 1e20`, `hasSome: ["3"]` and `orderBy: { rarity }` were confirmed with a client that never connects.
+- **Found beside it:** a NUL byte in a string param, filed as TD-190.

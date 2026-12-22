@@ -2,6 +2,7 @@ import fetchZoneDescendantIds from "./fetchZoneDescendantIds";
 import type { RawSearchParams } from "../validateParams";
 import type VisibilityScope from "../visibility/VisibilityScope";
 import { UNKNOWN_ZONE_PARAM } from "./unknownZoneParam";
+import isListInteger from "../../utils/validators/isListInteger";
 
 /**
  * Layers SPEC-008's Zone/POI filter on top of a `where` clause `getQuery`
@@ -39,7 +40,7 @@ export default async function buildLocationWhere<
           };
   } else if (zoneIdParam !== undefined) {
     const zoneId = Number(zoneIdParam);
-    if (Number.isInteger(zoneId) && zoneId > 0) {
+    if (isListInteger(zoneId) && zoneId > 0) {
       const descendantIds = await fetchZoneDescendantIds(zoneId);
       const visibleIds =
         scope.kind === "all"
@@ -52,7 +53,7 @@ export default async function buildLocationWhere<
   const poiIdParam = rawSearchParams.poiId;
   if (poiIdParam !== undefined) {
     const poiId = Number(poiIdParam);
-    if (Number.isInteger(poiId) && poiId > 0) {
+    if (isListInteger(poiId) && poiId > 0) {
       next =
         scope.kind === "all" || scope.pois.has(poiId)
           ? { ...next, poiId }

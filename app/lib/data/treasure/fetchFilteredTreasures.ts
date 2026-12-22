@@ -2,6 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 import queryFields from "@/app/lib/config/queryFields";
+import { sortableKeys } from "@/app/lib/config/listConfig";
 import PageType from "@/app/lib/definitions/types/PageType";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 import recordImageKeysInclude from "@/app/lib/data/recordImages/recordImageKeysInclude";
@@ -19,7 +20,8 @@ export async function fetchFilteredTreasures(
   const theParams = await searchParams;
   const theQuery = getQuery<Prisma.treasureWhereInput>(
     theParams,
-    queryFields[PageType.Treasure]
+    queryFields[PageType.Treasure],
+    { sortKeys: sortableKeys(PageType.Treasure) }
   );
 
   let treasures;

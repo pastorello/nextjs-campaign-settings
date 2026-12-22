@@ -2,6 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
+import { sortableKeys } from "@/app/lib/config/listConfig";
 
 import queryFields from "@/app/lib/config/queryFields";
 import PageType from "@/app/lib/definitions/types/PageType";
@@ -29,6 +30,7 @@ export async function fetchFilteredDhClasses(
     queryFields[PageType.DhClass],
     {
       searchAliases: hasSearchAliases(PageType.DhClass),
+      sortKeys: sortableKeys(PageType.DhClass),
     }
   );
 

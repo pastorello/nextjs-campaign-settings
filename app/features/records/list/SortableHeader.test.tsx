@@ -60,6 +60,19 @@ describe("SortableHeader", () => {
     ).toBeInTheDocument();
   });
 
+  // TD-189: a hand-written `?classes=abc` threw during render, and the
+  // admin list showed its error boundary instead of the table.
+  it("renders when an array field's URL value is not JSON", () => {
+    searchParams = new URLSearchParams("classes=abc");
+    render(
+      <SortableHeader label="Classes" fieldKey={SpellMetaField.classes} />
+    );
+
+    expect(
+      screen.getByRole("combobox", { name: "Classes" })
+    ).toBeInTheDocument();
+  });
+
   it("hides the sort button when isSortable is false", () => {
     searchParams = new URLSearchParams();
     render(

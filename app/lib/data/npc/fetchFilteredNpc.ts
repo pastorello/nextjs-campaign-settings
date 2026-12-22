@@ -2,6 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 import { hasSearchAliases } from "@/app/lib/config/pagesConfig";
+import { sortableKeys } from "@/app/lib/config/listConfig";
 import PageType from "@/app/lib/definitions/types/PageType";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 import recordImageKeysInclude from "@/app/lib/data/recordImages/recordImageKeysInclude";
@@ -39,6 +40,7 @@ export async function fetchFilteredNpc(
   );
   const theQuery = getQuery<Prisma.npcWhereInput>(params, fields, {
     searchAliases: hasSearchAliases(PageType.Npc),
+    sortKeys: sortableKeys(PageType.Npc),
   });
   const factionIds = await fetchRevealedIds("faction", scope);
 

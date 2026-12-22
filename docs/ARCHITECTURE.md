@@ -83,14 +83,14 @@ app/lib/config/pagesConfig.ts           Record<PageType, MetaConfigKey[]>
 
 ### Consumers
 
-| Consumer               | File                                                                      | What it uses                                                                                           |
-| ---------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Form rendering         | `app/features/records/forms/EntityForm.tsx` → `inputs/InputComponent.tsx` | `controlType`, `label`, `placeholder`, `defaultValue`, `options`                                       |
-| Value display          | `app/components/data-display/ItemMeta/`, `XxxCard.tsx`                    | `getDatum`                                                                                             |
-| List columns & sorting | `app/features/records/list/EntityList.tsx`, `SortableHeader.tsx`          | `label`, `metaField`, `options`/`optionTable`, via `listConfig`                                        |
-| Filtering              | `app/lib/hooks/useFilterController.ts`                                    | `fieldType`, `options`                                                                                 |
-| Query building         | `app/lib/data/getQuery.ts`                                                | `fieldType` → `hasSome` for arrays, equality otherwise                                                 |
-| Reader scope           | `app/lib/data/visibility/readerQuery.ts`                                  | `dmOnly`: blanked and unfilterable for a player; a player's list takes no `sortFields` at all (TD-171) |
+| Consumer               | File                                                                      | What it uses                                                                                                                                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Form rendering         | `app/features/records/forms/EntityForm.tsx` → `inputs/InputComponent.tsx` | `controlType`, `label`, `placeholder`, `defaultValue`, `options`                                                                                                                                                           |
+| Value display          | `app/components/data-display/ItemMeta/`, `XxxCard.tsx`                    | `getDatum`                                                                                                                                                                                                                 |
+| List columns & sorting | `app/features/records/list/EntityList.tsx`, `SortableHeader.tsx`          | `label`, `metaField`, `options`/`optionTable`, via `listConfig`                                                                                                                                                            |
+| Filtering              | `app/lib/hooks/useFilterController.ts`                                    | `fieldType`, `options`                                                                                                                                                                                                     |
+| Query building         | `app/lib/data/getQuery.ts`                                                | `fieldType` → `hasSome` for arrays, equality otherwise; a URL sort key only if `listConfig`'s `sortableKeys` lists it (TD-189)                                                                                             |
+| Reader scope           | `app/lib/data/visibility/readerQuery.ts`                                  | `dmOnly`: blanked and unfilterable for a player; a player's npc, deity, magic-item or faction list takes no `sortFields` (TD-171). The catalogue lists keep `getQuery`'s checked sort: they have no `dmOnly` field to leak |
 
 ### The boundary: what the layer does not cover (ADR-0011)
 

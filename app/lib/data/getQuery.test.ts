@@ -52,6 +52,38 @@ describe("getQuery", () => {
       expect(where).toEqual({});
     });
 
+    // TD-189: valid JSON of the wrong shape passed `Number(value) >= 0` and
+    // built a `hasSome` Prisma rejects (`["3"]`, `[[5]]`, `[true]`), or an
+    // id beyond the `int4` column.
+    it.each([
+      ["a JSON string", '"3"'],
+      ["an array", "[5]"],
+      ["a nested array", "[[1]]"],
+      ["an empty array", "[]"],
+      ["a boolean", "true"],
+      ["an empty JSON string", '""'],
+      ["a fraction", "1.5"],
+      ["a number above int4", "2147483648"],
+      ["a huge number", "1e20"],
+    ])("drops an array field whose value is %s", (_, circle) => {
+      expect(getQuery({ circle }, [SpellMetaField.circle]).where).toEqual({});
+    });
+
+    it("keeps an array field's value at the top of int4", () => {
+      expect(
+        getQuery({ circle: "2147483647" }, [SpellMetaField.circle]).where
+      ).toEqual({ circle: { hasSome: [2147483647] } });
+    });
+
+    // TD-189: `?level=3000000000` reached Postgres (P2020) and `?level=1.5`
+    // an `int4` column.
+    it.each(["1.5", "2147483648", "1e20"])(
+      "drops an integer field whose value is %s",
+      (level) => {
+        expect(getQuery({ level }, [SpellMetaField.level]).where).toEqual({});
+      }
+    );
+
     it("ignores a field that is not in enabledMeta", () => {
       const { where } = getQuery({ level: "3" }, []);
 
@@ -163,6 +195,13 @@ describe("getQuery", () => {
       expect(getQuery({ id: "-1" }, []).where).toEqual({});
       expect(getQuery({ id: "7.5" }, []).where).toEqual({});
     });
+
+    // TD-189: every list page takes `id`, players' included, and these
+    // reached Postgres (P2020) or failed Prisma's own validation.
+    it("drops an id beyond int4", () => {
+      expect(getQuery({ id: "2147483648" }, []).where).toEqual({});
+      expect(getQuery({ id: "1e20" }, []).where).toEqual({});
+    });
   });
 
   describe("pagination", () => {
@@ -192,6 +231,14 @@ describe("getQuery", () => {
     it("treats an unparseable page as page 1", () => {
       expect(getQuery({ page: "banana" }, []).skip).toBe(0);
     });
+
+    // TD-189: `?page=1e20` made a `skip` Prisma cannot fit in 64 bits.
+    it.each(["1.5", "2147483648", "1e20"])(
+      "treats page %s as page 1",
+      (page) => {
+        expect(getQuery({ page }, []).skip).toBe(0);
+      }
+    );
   });
 
   describe("ordering", () => {
@@ -216,10 +263,14 @@ describe("getQuery", () => {
       ]);
     });
 
+    // The page's sortable columns, as `sortableKeys` gives them.
+    const sortKeys = ["name", "level", "classes"];
+
     it("puts explicit sortFields before the name fallback", () => {
       const { orderBy } = getQuery(
         { sortFields: JSON.stringify({ level: "desc" }) },
-        []
+        [],
+        { sortKeys }
       );
 
       expect(orderBy).toEqual([
@@ -238,8 +289,37 @@ describe("getQuery", () => {
       ["an inherited key", '{"constructor":"asc"}'],
       ["a JSON string", '"level"'],
       ["a JSON array", '["level"]'],
+      // TD-189: the key check alone used to reject the row above, so the
+      // direction check had no test of its own.
+      [
+        "a sortable key with an object direction",
+        '{"level":{"_count":"desc"}}',
+      ],
+      // TD-189: `pageMetaFields` is flat across domains, so these passed a
+      // registry check and Prisma rejected them: another domain's field,
+      // and a relation list that is declared on the page but not sortable.
+      ["another domain's field", '{"rarity":"asc"}'],
+      ["a relation list", '{"revealedTo":"asc"}'],
     ])("falls back to the default order on %s", (_, sortFields) => {
-      expect(getQuery({ sortFields }, []).orderBy).toEqual([
+      expect(getQuery({ sortFields }, [], { sortKeys }).orderBy).toEqual([
+        { name: "asc" },
+        { id: "asc" },
+      ]);
+    });
+
+    // `location` is no column: `applyLocationSort` translates it for the
+    // npc and deity lists, which is why the allow-list is the list's
+    // columns and not the page's form fields.
+    it("keeps location when the page sorts by it", () => {
+      const { orderBy } = getQuery({ sortFields: '{"location":"desc"}' }, [], {
+        sortKeys: ["name", "location"],
+      });
+
+      expect(orderBy[0]).toEqual({ location: "desc" });
+    });
+
+    it("keeps no URL sort term when the caller names no sortable keys", () => {
+      expect(getQuery({ sortFields: '{"level":"desc"}' }, []).orderBy).toEqual([
         { name: "asc" },
         { id: "asc" },
       ]);
@@ -248,7 +328,8 @@ describe("getQuery", () => {
     it("keeps the valid terms beside an invalid one", () => {
       const { orderBy } = getQuery(
         { sortFields: '{"level":"desc","bogus":"asc"}' },
-        []
+        [],
+        { sortKeys }
       );
 
       expect(orderBy).toEqual([

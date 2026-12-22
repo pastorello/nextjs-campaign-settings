@@ -18,7 +18,14 @@ const parseSerializedArray = (serializedArray: string): number[] => {
   // `isValidDataArray` narrows to `unknown[]` now rather than `any[]`, so each
   // entry has to be converted rather than assumed to be a number already —
   // which is the whole point of dropping the `any`.
-  const parsed: unknown = JSON.parse(serializedArray);
+  // The value is the URL's (TD-189): malformed JSON reads as no ids, rather
+  // than throwing out of the client component that renders the filter.
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(serializedArray);
+  } catch {
+    return [];
+  }
 
   if (!isValidDataArray(parsed)) return [];
 

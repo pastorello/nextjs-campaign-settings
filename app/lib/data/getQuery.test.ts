@@ -44,6 +44,14 @@ describe("getQuery", () => {
       expect(where).toEqual({ circle: { hasSome: [2] } });
     });
 
+    // TD-171: `?classes=abc` used to throw out of the Zod transform and
+    // render the error page.
+    it("drops an array field whose value is not JSON", () => {
+      const { where } = getQuery({ circle: "abc" }, [SpellMetaField.circle]);
+
+      expect(where).toEqual({});
+    });
+
     it("ignores a field that is not in enabledMeta", () => {
       const { where } = getQuery({ level: "3" }, []);
 
@@ -211,6 +219,35 @@ describe("getQuery", () => {
     it("puts explicit sortFields before the name fallback", () => {
       const { orderBy } = getQuery(
         { sortFields: JSON.stringify({ level: "desc" }) },
+        []
+      );
+
+      expect(orderBy).toEqual([
+        { level: "desc" },
+        { name: "asc" },
+        { id: "asc" },
+      ]);
+    });
+
+    // TD-171: `sortFields` comes from the URL, so it is untrusted input.
+    it.each([
+      ["malformed JSON", "x"],
+      ["an object direction", '{"sceneCreatures":{"_count":"desc"}}'],
+      ["an unknown direction", '{"level":"sideways"}'],
+      ["an undeclared field", '{"secretColumn":"asc"}'],
+      ["an inherited key", '{"constructor":"asc"}'],
+      ["a JSON string", '"level"'],
+      ["a JSON array", '["level"]'],
+    ])("falls back to the default order on %s", (_, sortFields) => {
+      expect(getQuery({ sortFields }, []).orderBy).toEqual([
+        { name: "asc" },
+        { id: "asc" },
+      ]);
+    });
+
+    it("keeps the valid terms beside an invalid one", () => {
+      const { orderBy } = getQuery(
+        { sortFields: '{"level":"desc","bogus":"asc"}' },
         []
       );
 

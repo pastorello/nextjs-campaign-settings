@@ -2896,11 +2896,11 @@
       "emailHint": "Per cambiarla, chiedi a un altro DM dalla pagina degli account.",
       "currentPassword": "Password attuale",
       "newPassword": "Nuova password",
-      "passwordHint": "Almeno 8 caratteri.",
+      "passwordHint": "Almeno 8 caratteri. Se la cambi, dovrai accedere di nuovo ovunque, anche qui.",
       "saveName": "Salva il nome",
       "changePassword": "Cambia la password",
       "nameSaved": "Nome salvato.",
-      "passwordChanged": "Password cambiata."
+      "passwordChanged": "Password cambiata. Accedi di nuovo con quella nuova."
     },
     "page": {
       "title": "Account",
@@ -2930,7 +2930,7 @@
       "cancel": "Annulla",
       "confirmDelete": "Elimina l'account",
       "saved": "Account aggiornato.",
-      "passwordSet": "Password impostata. Comunicala a {name}.",
+      "passwordSet": "Password impostata e sessioni aperte chiuse. Comunicala a {name}.",
       "disabled": "Account disattivato.",
       "activated": "Account attivato.",
       "deleted": "Account eliminato.",

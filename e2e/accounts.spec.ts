@@ -74,7 +74,9 @@ test.describe("accounts", () => {
         .getByRole("button", { name: t.page.save })
         .click();
       await expect(page.getByRole("dialog")).toBeHidden();
-      await player.context().clearCookies();
+      // The reset ends the session opened with the old password (TD-181).
+      await player.goto("/dashboard/dnd5e");
+      await expect(player).toHaveURL(/\/login/);
       await signIn(player, email, secondPassword);
       await expect(player).toHaveURL(/\/dashboard\/dnd5e$/);
 

@@ -10,14 +10,18 @@ declare module "next-auth" {
     user: { id: string; role: UserRole } & DefaultSession["user"];
   }
 
-  // What `authorize` returns: the `users` row, role included.
+  // What `authorize` returns: the `users` row, role and hash included. The
+  // jwt callback alone sees it; the session never carries the hash.
   interface User {
     role?: string;
+    password?: string;
   }
 }
 
 declare module "next-auth/jwt" {
   interface JWT {
     role?: UserRole;
+    /** The password the session was opened with (`passwordFingerprint`). */
+    passwordFingerprint?: string;
   }
 }

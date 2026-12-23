@@ -43,7 +43,9 @@ four boundaries:
    `requireSession` renamed, since every mutation was already the DM's. The
    role it sees is fresh: `auth()` runs the jwt callback
    (`app/lib/auth/sessionCallbacks.ts`), which re-reads the row and ends the
-   session of a disabled, deleted or role-less account.
+   session of a disabled, deleted or role-less account. Since
+   2026-12-23 (TD-181) it also ends a session opened with an earlier
+   password.
 2. **`requireApiDm()`** in every route handler. It returns 401 or 403 (it was
    `requireApiSession`). Read routes open to players one at a time in T7/T8,
    each with its own viewer-aware check.

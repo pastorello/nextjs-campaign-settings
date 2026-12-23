@@ -3303,6 +3303,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-174 | ✅ The import's zip-bomb caps run after each entry is fully inflated                                           | ~~🔴 Critical~~ done | M      | 5     |
 | TD-177 | ✅ Deleting a place leaves its child areas' footprints behind                                                  | ~~🟠 High~~ done     | S      | 5     |
 | TD-179 | ✅ EntityForm has no pending state and no catch                                                                | ~~🟠 High~~ done     | S      | 5     |
+| TD-175 | ✅ Setting import is a Server Action, so any archive over 1 MB fails                                           | ~~🟠 High~~ done     | M      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -6007,6 +6008,20 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **The button stays pending until the list is back.** `useMutationSubmit` clears its flag when the save ends, before the navigation does; `saveFinished` runs in a transition that covers that gap, or a second click there would still have created a second row.
 - **Every typed integer is capped to its `int4` column,** in the `z.coerce` validators of the metas and in `nullableAmountValidator`, which the fix text did not name and eleven fields use. Those with no minimum get one too. `integerLimits.test.ts` checks every field whose validator turns text into a number, so a new one cannot miss the cap.
 - **Tests:** two clicks make one create and the button is busy; a rejected mutation keeps the text and shows the toast (both red before the fix).
+
+### TD-175 ✅ Setting import is a Server Action, so any archive over 1 MB fails — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 4). `previewSettingImport` and `importSetting` are `'use server'` actions that receive the zip as FormData. Next's default Server Action body limit is 1 MB and `next.config.ts` does not raise it, so a setting with one map gets HTTP 413 and the generic "failed" step; the 200 MB `maxArchiveBytes` is unreachable. Raising `bodySizeLimit` alone would not do: the import posts to a dashboard URL, which `proxy.ts` matches and buffers to at most 10 MB. The e2e uploads a few-KB zip, so CI cannot see it. ADR-0017 already gives the 1 MB cap as the reason uploads are route handlers.
+
+**Fix:** one route handler, `POST app/api/import/route.ts` (`?dryRun=1` for the preview), calling `requireApiDm()` before `request.formData()` as `app/api/maps/upload` does, then the existing logic with `'use server'` removed. The duplicated file and size guard (`previewSettingImport.ts:35-51`, `importSetting.ts:72-87`) then exists once. `ImportSettingForm` keeps its props, defaulting to fetch wrappers. Test with an archive over 1 MB. After TD-174.
+
+**Outcome:**
+
+- **The dry run and the import are one route handler,** `POST /api/import` (`?dryRun=1` for the preview). It checks `requireApiDm()` before it reads the body, and the file and size guard exists once. `previewSettingImport` and `importSetting` are plain server functions that take the zip's bytes; `ImportSettingForm` calls the route by default (`postSettingArchive.ts`). A refused archive answers 422 with its problems.
+- **`importSetting` no longer calls `revalidateDashboard`.** That call only matters inside a Server Action, whose response carries the re-rendered page (ADR-0014). The form calls `router.refresh()` after an import instead, as `DeleteRecordDialog` does after its `DELETE`.
+- **Tests:** the E2E import now sends an 11 MB archive, past both the action's 1 MB and the proxy's 10 MB; `route.test.ts` covers the guard, the dry run, the refusals and the cap.
+- **Still true:** the upload is held in memory while it is read, as the two image uploads do. The 200 MB cap is checked once the body has been received, so only the DM can make the server hold more.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

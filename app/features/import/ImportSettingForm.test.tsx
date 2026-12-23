@@ -2,6 +2,10 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { ExportDomain } from "@/app/lib/utils/export/exportManifest";
+
+const { refresh } = vi.hoisted(() => ({ refresh: vi.fn() }));
+vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ refresh }) }));
+
 import ImportSettingForm from "./ImportSettingForm";
 
 // vitest.setup.ts's next-intl mock returns each key as its own text.
@@ -65,6 +69,7 @@ describe("ImportSettingForm (SPEC-033 T6)", { timeout: 15_000 }, () => {
         await screen.findByText("summaryTitle", undefined, { timeout: 5000 })
       ).toBeInTheDocument();
       expect(run).not.toHaveBeenCalled();
+      expect(refresh).not.toHaveBeenCalled();
       const sent = (preview.mock.calls[0]![0] as FormData).get("archive");
       expect(sent).toBeInstanceOf(File);
       expect(screen.getByText("Fazioni")).toBeInTheDocument();
@@ -75,6 +80,8 @@ describe("ImportSettingForm (SPEC-033 T6)", { timeout: 15_000 }, () => {
         await screen.findByText("done", undefined, { timeout: 5000 })
       ).toBeInTheDocument();
       expect((run.mock.calls[0]![0] as FormData).get("archive")).toBe(sent);
+      // Pages already visited must show the new records (TD-175).
+      expect(refresh).toHaveBeenCalledOnce();
     }
   );
 

@@ -4,8 +4,6 @@ import { getTranslations } from "next-intl/server";
 import requireDmPage from "@/app/lib/auth/requireDmPage";
 import listConfig from "@/app/lib/config/listConfig";
 import PageType from "@/app/lib/definitions/types/PageType";
-import importSetting from "@/app/lib/data/import/importSetting";
-import previewSettingImport from "@/app/lib/data/import/previewSettingImport";
 import {
   EXPORT_DOMAINS,
   type ExportDomain,
@@ -39,11 +37,7 @@ export default async function ImportPage() {
   return (
     <div className="w-full">
       <PageHeader className="mb-6">{t("common.import.title")}</PageHeader>
-      <ImportSettingForm
-        preview={previewSettingImport}
-        run={importSetting}
-        domainLabels={domainLabels}
-      />
+      <ImportSettingForm domainLabels={domainLabels} />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 
+import { useRouter } from "@/i18n/navigation";
 import type ArchiveProblem from "@/app/lib/import/ArchiveProblem";
 import type { ImportSummary } from "@/app/lib/import/summarizeArchive";
 
@@ -29,6 +30,7 @@ const archiveForm = (file: File) => {
  * import reads the file again, so the summary is never trusted for the write.
  */
 export function useImportSteps(preview: ImportAction, run: ImportAction) {
+  const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [step, setStep] = useState<ImportStep>({ kind: "choose" });
   const [isPending, startTransition] = useTransition();
@@ -62,7 +64,11 @@ export function useImportSteps(preview: ImportAction, run: ImportAction) {
     },
     confirm: () => {
       if (file !== null) {
-        perform(run, file, (summary) => ({ kind: "done", summary }));
+        perform(run, file, (summary) => {
+          // Pages already visited must show the new records.
+          router.refresh();
+          return { kind: "done", summary };
+        });
       }
     },
     reset: () => {

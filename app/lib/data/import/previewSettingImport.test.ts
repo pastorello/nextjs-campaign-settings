@@ -2,12 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { strToU8, zipSync } from "fflate";
 import sharp from "sharp";
 
-import { auth } from "@/auth";
-import { UnauthorizedError } from "@/app/lib/auth/requireDm";
 import buildSettingArchive from "@/app/lib/export/buildSettingArchive";
 import PageType from "@/app/lib/definitions/types/PageType";
-
-vi.mock("@/auth", () => ({ auth: vi.fn() }));
 
 // Every table answers reads only: a write would be a call nobody mocked.
 const { factionFind, zoneFind } = vi.hoisted(() => ({
@@ -93,36 +89,15 @@ const archive = (withImages = false) =>
     readMapImage: () => Promise.resolve(null),
   });
 
-const form = (bytes: Uint8Array | null) => {
-  const data = new FormData();
-  if (bytes) data.set("archive", new Blob([bytes as BlobPart]), "setting.zip");
-  return data;
-};
-
 describe("previewSettingImport (SPEC-033 T4)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(auth).mockResolvedValue({
-      user: { name: "dm", role: "dm" },
-    } as never);
     factionFind.mockResolvedValue([{ name: "Gilda" }]);
     zoneFind.mockResolvedValue([]);
   });
 
-  it("refuses an unauthenticated request and a player, reading nothing", async () => {
-    vi.mocked(auth).mockResolvedValue(null as never);
-    await expect(
-      previewSettingImport(form(await archive()))
-    ).rejects.toBeInstanceOf(UnauthorizedError);
-    vi.mocked(auth).mockResolvedValue({
-      user: { name: "p", role: "player" },
-    } as never);
-    await expect(previewSettingImport(form(await archive()))).rejects.toThrow();
-    expect(factionFind).not.toHaveBeenCalled();
-  });
-
   it("summarises what the import would create, and the names already there", async () => {
-    const result = await previewSettingImport(form(await archive()));
+    const result = await previewSettingImport(await archive());
 
     expect(result).toEqual({
       ok: true,
@@ -144,7 +119,7 @@ describe("previewSettingImport (SPEC-033 T4)", () => {
   });
 
   it("names the image the import would refuse, before anything is written", async () => {
-    const result = await previewSettingImport(form(await archive(true)));
+    const result = await previewSettingImport(await archive(true));
 
     expect(result.ok && result.summary.missingImages).toEqual([
       "images/records/bad.webp",
@@ -153,25 +128,18 @@ describe("previewSettingImport (SPEC-033 T4)", () => {
   });
 
   it("writes nothing: no image is stored", async () => {
-    await previewSettingImport(form(await archive()));
+    await previewSettingImport(await archive());
     expect(put).not.toHaveBeenCalled();
   });
 
   it("answers the archive's problems instead of a summary", async () => {
     const result = await previewSettingImport(
-      form(zipSync({ "x.txt": strToU8("x") }))
+      zipSync({ "x.txt": strToU8("x") })
     );
     expect(result).toEqual({
       ok: false,
       problems: [{ entry: "manifest.json", code: "missingManifest" }],
     });
     expect(factionFind).not.toHaveBeenCalled();
-  });
-
-  it("refuses a form with no file", async () => {
-    expect(await previewSettingImport(form(null))).toEqual({
-      ok: false,
-      problems: [{ entry: "(archive)", code: "notAZip" }],
-    });
   });
 });

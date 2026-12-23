@@ -7,15 +7,19 @@ import FileDropZone from "@/app/components/forms/FileDropZone";
 import { Button } from "@/app/components/buttons/Button";
 import ImportProblems from "./ImportProblems";
 import ImportSummaryCard from "./ImportSummaryCard";
+import {
+  importSettingArchive,
+  previewSettingArchive,
+} from "./postSettingArchive";
 import { type ImportAction, useImportSteps } from "./useImportSteps";
 
 export type { ImportActionResult } from "./useImportSteps";
 
 interface ImportSettingFormProps {
-  /** The dry run: reads the archive, writes nothing (`previewSettingImport`). */
-  preview: ImportAction;
-  /** The import itself, in one transaction (`importSetting`). */
-  run: ImportAction;
+  /** The dry run: reads the archive, writes nothing. */
+  preview?: ImportAction;
+  /** The import itself, in one transaction. */
+  run?: ImportAction;
   /** Each domain's name, in the page's language, in the order to list them. */
   domainLabels: Record<ExportDomain, string>;
 }
@@ -27,8 +31,8 @@ interface ImportSettingFormProps {
  * confirms. Nothing is written before the confirm.
  */
 export default function ImportSettingForm({
-  preview,
-  run,
+  preview = previewSettingArchive,
+  run = importSettingArchive,
   domainLabels,
 }: ImportSettingFormProps) {
   const t = useTranslations("common.import");

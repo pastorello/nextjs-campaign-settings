@@ -1,13 +1,7 @@
-"use server";
+import "server-only";
 
 import prisma from "@/app/lib/connections/prisma";
-import requireDm from "@/app/lib/auth/requireDm";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
-import {
-  revalidateDashboard,
-  type DashboardDomain,
-} from "@/app/lib/utils/revalidateDashboard";
-import archiveLimits from "@/app/lib/import/archiveLimits";
 import type ArchiveProblem from "@/app/lib/import/ArchiveProblem";
 import readSettingArchive from "@/app/lib/import/readSettingArchive";
 import summarizeArchive, {
@@ -31,62 +25,21 @@ export type ImportSettingResult =
  */
 const TRANSACTION_TIMEOUT_MS = 120_000;
 
-/** The pages an import changes, to re-render after it. */
-const PAGES: DashboardDomain[] = [
-  "geography",
-  "world",
-  "npc",
-  "deities",
-  "factions",
-  "spells",
-  "magicitems",
-  "treasures",
-  "domains",
-  "domain-cards",
-  "admin/classes",
-  "admin/subclasses",
-  "ancestries",
-  "communities",
-  "adversaries",
-  "environments",
-  "weapons",
-  "armor",
-  "loot",
-];
-
 /**
- * Imports a setting archive (SPEC-033 T5, §5 Import step 2), DM only, once
- * the DM has confirmed the dry run (`previewSettingImport`). The archive is
- * read and validated again — nothing the dry run returned is trusted — and
+ * Imports a setting archive (SPEC-033 T5, §5 Import step 2), once the DM has
+ * confirmed the dry run (`previewSettingImport`). The archive is read and
+ * validated again — nothing the dry run returned is trusted — and
  * written in **one transaction**: any failure leaves the database exactly as
- * it was. Records are always created, never matched (§9, answer 8).
+ * it was. Records are always created, never matched (§9, answer 8). Its one
+ * caller, `POST /api/import`, checks that it is the DM's (TD-175).
  *
  * If the install already has a world, the archive's root is created under
  * it, unpositioned, so the app keeps its one root.
  */
 export default async function importSetting(
-  formData: FormData
+  zip: Uint8Array
 ): Promise<ImportSettingResult> {
-  await requireDm();
-
-  const file = formData.get("archive");
-  if (!(file instanceof Blob) || file.size === 0) {
-    return { ok: false, problems: [{ entry: "(archive)", code: "notAZip" }] };
-  }
-  if (file.size > archiveLimits.maxArchiveBytes) {
-    return {
-      ok: false,
-      problems: [
-        {
-          entry: "(archive)",
-          code: "archiveTooLarge",
-          detail: String(archiveLimits.maxArchiveBytes),
-        },
-      ],
-    };
-  }
-
-  const read = readSettingArchive(new Uint8Array(await file.arrayBuffer()));
+  const read = readSettingArchive(zip);
   if (!read.ok) return read;
   const { archive } = read;
 
@@ -113,7 +66,6 @@ export default async function importSetting(
     throw toDatabaseError("importing a setting", error);
   }
 
-  for (const page of PAGES) revalidateDashboard(page);
   const summary = summarizeArchive(archive, {});
   return {
     ok: true,

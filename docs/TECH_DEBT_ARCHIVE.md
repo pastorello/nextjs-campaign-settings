@@ -3310,6 +3310,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-181 | ✅ A password reset does not end the account's existing sessions                                               | ~~🟡 Medium~~ done   | S      | 5     |
 | TD-182 | ✅ Login timing reveals which emails have accounts                                                             | ~~🟡 Medium~~ done   | S      | 5     |
 | TD-183 | ✅ The cross-search total is capped at 30 but shown as the full count                                          | ~~🟢 Low~~ done      | S      | 5     |
+| TD-184 | ✅ Column sort arrows show filter state, and SortableHeader duplicates useFilterController                     | ~~🟢 Low~~ done      | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -6113,6 +6114,21 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **Places are exempt:** `searchPlacesByTitle` reads every match, so their count is always exact.
 - The link reads "See all results in Spells (30+)", since "all 30+ results" reads badly.
 - **Tests:** a case in `searchAllDomains.test.ts` and the `MoreThanAPage` story.
+
+### TD-184 ✅ Column sort arrows show filter state, and SortableHeader duplicates useFilterController — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 16). `app/features/records/list/SortableHeader.tsx:73` passes the column's filter state (`queryValue !== null`) as `SortButton`'s `isActive`, and the direction comes from the global `sort` param. A sorted column shows no arrow, a filtered one shows a false arrow, and the next sort on another column starts from the leftover direction. Lines 66-82 repeat `useFilterController.ts:21-54`.
+
+**Fix:** derive this column's direction from its own `sortFields` entry, take the filter state from `useFilterController(fieldKey)`, and keep only `onSort` (about 25 lines fewer). Test the icon.
+
+**Outcome:**
+
+- **`useColumnSort` reads the column's own `sortFields` entry,** and `SortableHeader` takes its filter from `useFilterController`. `SortButton` takes one `direction`, null when the list is not sorted by it.
+- **The first click on a column now sorts ascending.** It used to turn round whatever the last sort had been, so a first click could give either order.
+- **The name column shows its arrow on a list nobody has sorted,** since that list is in name order; its first click is then descending.
+- `useFilterController` no longer returns `sortValue`, which nothing else read.
+- **Tests:** the arrow cases in `SortableHeader.test.tsx`.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

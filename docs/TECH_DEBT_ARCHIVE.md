@@ -3306,6 +3306,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-175 | ✅ Setting import is a Server Action, so any archive over 1 MB fails                                           | ~~🟠 High~~ done     | M      | 5     |
 | TD-176 | ✅ Importing into an empty install can leave the world unreachable                                             | ~~🟠 High~~ done     | S      | 5     |
 | TD-178 | ✅ Dragging a landmark skips the sibling-area placement check                                                  | ~~🟡 Medium~~ done   | S      | 5     |
+| TD-180 | ✅ New inline rows take position `length + 1`, which collides after a delete                                   | ~~🟡 Medium~~ done   | M      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -6052,6 +6053,21 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **Coordinates resent unchanged are not checked,** so a landmark that an older version let into an area can still be renamed.
 - **Not repaired:** a landmark already inside an area stays there, and still blocks edits of that area's outline until it is dragged out.
 - **Tests:** four new cases in `updatePoi.test.ts` fail against the old code, the refusal among them.
+
+### TD-180 ✅ New inline rows take position `length + 1`, which collides after a delete — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 14). Scenes, creatures, loot and adventures (`SceneList.tsx:79`, `SceneCreatureList.tsx:82`, `LootList.tsx:67`, `AdventureLadder.tsx:74`) and the five Daggerheart inline lists (`createDhClassFeature.ts:34-42` and its siblings; a subclass feature's tier move uses `tierSize(tier) + 1`) send `items.length + 1` from the client. Deletes leave gaps and the reads order by position alone, so A(1), C(3) plus a new D gives two rows at 3, whose order can flip between loads. `pinRecord.ts:70-75` and `copyAdventure.ts` already compute `_max + 1` on the server.
+
+**Fix:** compute `(_max.position ?? 0) + 1` per parent (and tier) on the server in every inline-collection create and in `updateDhSubclassFeature` on a tier change, drop `position` from the client calls, and add `{ id: "asc" }` as the second `orderBy` key in the reads. Test: delete, create, and the new row is last.
+
+**Outcome:**
+
+- **The server places a new row.** Scenes, creatures, loot and the five Daggerheart lists take one past the highest position of their parent (and tier), through `nextPosition`. `buildOrderedRowCreateSchema` drops `position` from what a client may send. The campaign forms no longer send it on an edit either, so an edit cannot undo a reorder made elsewhere.
+- **A subclass feature that changes tier** goes to the end of the new tier, worked out in `updateDhSubclassFeature`.
+- **Adventures are different on purpose.** SPEC-013 §5.2 lets the DM type an adventure's position, so the server keeps what was typed. The form now suggests one past the last adventure instead of the count plus one.
+- **Reads break ties by `id`,** so rows that already share a position keep one order. They are not renumbered; moving either row up or down does that.
+- **Tests:** `rowPositions.test.ts` runs the eight creates against a parent whose highest position is 3.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

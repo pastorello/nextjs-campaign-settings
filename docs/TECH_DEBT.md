@@ -1,9 +1,9 @@
 # Technical Debt Register
 
-**Last updated:** 2026-12-22
+**Last updated:** 2026-12-23
 **What this file is for:** deciding what to work on next. It carries the summary table and the write-ups of items that are **still open** — nothing else. Every closed item's full write-up lives in [`TECH_DEBT_ARCHIVE.md`](./TECH_DEBT_ARCHIVE.md), which is where to look for whether something was already tried and rejected.
 
-**Twenty-seven items are open: TD-161 – TD-167, TD-169, TD-170, TD-173 – TD-188, TD-190 and TD-191.** TD-161 – TD-167 were filed 2026-11-05 with Storybook (ADR-0021) by the last batches of TD-156 (archived), which found them as axe findings. TD-168, found on 2026-12-15 by SPEC-038 T1's phone-width check, was fixed the same day and is archived. Every item the earlier batches found, TD-157 to TD-159, and the two found beside them, TD-155 and TD-160 (an E2E time budget), was filed and closed the same day and is archived with the rest. TD-157, found by batch 1, undid half of TD-155. TD-169 was filed on 2026-12-16 by SPEC-038 T2. TD-170 was filed on 2026-12-16 by SPEC-034 T5. **TD-171 – TD-188 come from a whole-repo audit on 2026-12-22**: each finding was confirmed by a second, adversarial reader against `main` at `db9eee09`, and the DM chose to fix all of them. They are numbered in the order they are being worked, one PR each, merged before the next starts; check the cited lines against the current code first, since they may have moved. The audit's twenty smaller findings were deliberately not filed. TD-171 was fixed on 2026-12-22 and is archived; its fix found TD-189, widened by a review of that fix and fixed and archived the same day. TD-189's fix found TD-190. TD-172 was fixed and archived the same day; its local E2E run found TD-191. The next thing found goes in as TD-192.
+**Twenty-six items are open: TD-161 – TD-167, TD-169, TD-170, TD-174 – TD-188, TD-190 and TD-191.** TD-161 – TD-167 were filed 2026-11-05 with Storybook (ADR-0021) by the last batches of TD-156 (archived), which found them as axe findings. TD-168, found on 2026-12-15 by SPEC-038 T1's phone-width check, was fixed the same day and is archived. Every item the earlier batches found, TD-157 to TD-159, and the two found beside them, TD-155 and TD-160 (an E2E time budget), was filed and closed the same day and is archived with the rest. TD-157, found by batch 1, undid half of TD-155. TD-169 was filed on 2026-12-16 by SPEC-038 T2. TD-170 was filed on 2026-12-16 by SPEC-034 T5. **TD-171 – TD-188 come from a whole-repo audit on 2026-12-22**: each finding was confirmed by a second, adversarial reader against `main` at `db9eee09`, and the DM chose to fix all of them. They are numbered in the order they are being worked, one PR each, merged before the next starts; check the cited lines against the current code first, since they may have moved. The audit's twenty smaller findings were deliberately not filed. TD-171 was fixed on 2026-12-22 and is archived; its fix found TD-189, widened by a review of that fix and fixed and archived the same day. TD-189's fix found TD-190. TD-172 was fixed and archived the same day; its local E2E run found TD-191. TD-173 was fixed and archived on 2026-12-23. The next thing found goes in as TD-192.
 
 **Scope note.** TD-01 – TD-22 came out of the 2026-07-22 audit; TD-23 onward were found while doing the work, which is why the numbering is chronological rather than thematic. Each item is sized to be completable in one focused session.
 
@@ -41,7 +41,6 @@ Effort: **S** ≈ under 1h · **M** ≈ 1–3h · **L** ≈ half a day or more.
 | TD-167 | The landmark panel has unnamed selects and a faint empty state                          | 🟢 Low      | S      | 5     |
 | TD-169 | Two filter and attach selects are still the browser's                                   | 🟢 Low      | M      | 5     |
 | TD-170 | The Lighthouse TTFB budget is Lighthouse's pass line, not the CI baseline               | 🟢 Low      | S      | 5     |
-| TD-173 | Place titles become HTML in the map's Leaflet tooltips                                  | 🔴 Critical | S      | 5     |
 | TD-174 | The import's zip-bomb caps run after each entry is fully inflated                       | 🔴 Critical | M      | 5     |
 | TD-175 | Setting import is a Server Action, so any archive over 1 MB fails                       | 🟠 High     | M      | 5     |
 | TD-176 | Importing into an empty install can leave the world unreachable                         | 🟠 High     | S      | 5     |
@@ -134,12 +133,6 @@ Those stories carry `todo`. **Decide** whether each is fixed, or the component i
 **Filed 2026-12-16** by SPEC-038 T2, which moved the calendar's selects onto the styled `Select` and checked the rest of the app's native ones. Two were left native with no design reason to stay, only scope: `LocationFilterControl` (the zone and place filters of the list toolbars) and `AttachEntityButton` (the map popover's "Collega" pair). Neither sits on a calendar, history, world-creation or map-upload page, which is where SPEC-038 §8 checks; both show the browser's arrow. The header's switchers and `SelectButtonery`'s long-group select stay native on purpose, with the reason written beside them.
 
 **Fix:** move both onto `Select` (with `keepOrder` where the order is meaningful), and give their unit tests, stories and the e2e specs that call `selectOption` on them (`map-landmark-popover`, `record-images`, `map-move-between-maps`) a click-the-option step, as SPEC-038 T2 did for `campaign-calendar`.
-
-### TD-173 🔴 Place titles become HTML in the map's Leaflet tooltips
-
-**Filed 2026-12-22** by the audit (finding 3). `app/modules/maps/hooks/useNavigableChildren.ts` passes the raw `child.title` to `bindTooltip` for areas (permanent tooltip, near `:253`) and pins (near `:300`). Leaflet 1.9 sets string content with `innerHTML`. Titles are only `z.string().min(1)`, from the form and from the SPEC-033 import, and there is no CSP. A title such as `<img src=x onerror=…>` runs in every viewer's browser: players on their read-only map, and the DM with DM rights.
-
-**Fix:** bind an element, one per layer: `const label = document.createElement("span"); label.textContent = child.title;`. Test: a title containing `<b>` reaches the tooltip as text.
 
 ### TD-174 🔴 The import's zip-bomb caps run after each entry is fully inflated
 

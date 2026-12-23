@@ -3299,6 +3299,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-168 | ✅ A scene's rows overflow a phone-width screen                                                                | ~~🟢 Low~~ done      | S      | 5     |
 | TD-171 | ✅ `sortFields` from the URL is trusted: a player sorts by hidden data, bad JSON crashes a list                | ~~🔴 Critical~~ done | S      | 5     |
 | TD-172 | ✅ A Server Action POST lets a player render any DM-only page                                                  | ~~🔴 Critical~~ done | S      | 5     |
+| TD-173 | ✅ Place titles become HTML in the map's Leaflet tooltips                                                      | ~~🔴 Critical~~ done | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -5949,6 +5950,19 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **Tests:** `proxy.test.ts`'s pass-through case is now two. A Server Action posted to `campaign/1` is rewritten (red before the fix); one posted to `npc` goes through. `accounts.spec.ts` gains a player who signs out from `campaign`'s 403 page and from the header's menu on `spells`. No E2E covered signing out before. `accounts`, `player-diary`, `player-journey` and `player-records` passed locally. `player-map` failed locally the same way with `main`'s proxy, filed as TD-191.
 - **Docs:** ADR-0020 rule 3 carries a dated reversal of its pass-through bullet; `ARCHITECTURE.md` §5 says the POST is rewritten.
 - **Not checked:** the leak itself end to end. No request carrying `selectCampaign`'s action id was replayed against a real campaign page, before or after the fix. The unit test pins the proxy's answer, which is where the hole was.
+
+### TD-173 ✅ Place titles become HTML in the map's Leaflet tooltips — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 3). `app/modules/maps/hooks/useNavigableChildren.ts` passes the raw `child.title` to `bindTooltip` for areas (permanent tooltip, near `:253`) and pins (near `:300`). Leaflet 1.9 sets string content with `innerHTML`. Titles are only `z.string().min(1)`, from the form and from the SPEC-033 import, and there is no CSP. A title such as `<img src=x onerror=…>` runs in every viewer's browser: players on their read-only map, and the DM with DM rights.
+
+**Fix:** bind an element, one per layer: `const label = document.createElement("span"); label.textContent = child.title;`. Test: a title containing `<b>` reaches the tooltip as text.
+
+**Outcome:**
+
+- **A title reaches Leaflet as an element holding text.** `textLabel` (`app/modules/maps/lib/utils/`) builds a `<span>` with `textContent`, and `useNavigableChildren` passes one to each `bindTooltip`, for areas and pins.
+- **Tests:** `useNavigableChildren.test.ts` binds a title holding an `<img onerror>` to an area and a pin and checks that it arrives as text (red before the fix); `textLabel.test.ts` checks the same in a real Leaflet tooltip.
+- **No other title reaches Leaflet as a string.** Checked every `bindTooltip`, `bindPopup` and `divIcon` under `app/`: landmarks bind neither, the measure tool's tooltip is a formatted number, and the vendored `useMapMarkers` and `LeafletMarker` get no user text. There is still no CSP.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

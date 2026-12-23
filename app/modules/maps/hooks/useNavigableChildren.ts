@@ -21,6 +21,7 @@ import {
   makeKeyboardActivatable,
   type FocusReturnTarget,
 } from "@/app/modules/maps/lib/utils/keyboardActivation";
+import textLabel from "@/app/modules/maps/lib/utils/textLabel";
 import type PlaceChild from "@/app/lib/definitions/interfaces/maps/PlaceChild";
 
 export interface NavigableChild {
@@ -250,7 +251,7 @@ export function useNavigableChildren(
             fillOpacity: 0.15,
           }).addTo(map);
           tagMapLayer(area, placeMapKey(child.id));
-          area.bindTooltip(child.title, {
+          area.bindTooltip(textLabel(child.title), {
             permanent: true,
             direction: "center",
             className: "place-area-label",
@@ -297,7 +298,7 @@ export function useNavigableChildren(
           }),
         }).addTo(map);
         tagMapLayer(marker, placeMapKey(child.id));
-        marker.bindTooltip(child.title);
+        marker.bindTooltip(textLabel(child.title));
 
         // A drop shouldn't also open the popover for the place just dragged
         // — Leaflet's own click suppression after a drag isn't a documented

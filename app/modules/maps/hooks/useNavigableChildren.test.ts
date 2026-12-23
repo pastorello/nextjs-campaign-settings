@@ -351,9 +351,31 @@ describe("useNavigableChildren — areas (SPEC-009 T2)", () => {
 
     await waitFor(() => expect(polygonBindTooltip).toHaveBeenCalled());
     expect(polygonBindTooltip).toHaveBeenCalledWith(
-      "Kingdom of Kang",
+      expect.any(HTMLElement),
       expect.objectContaining({ permanent: true, direction: "center" })
     );
+    const [label] = polygonBindTooltip.mock.calls[0] as [HTMLElement];
+    expect(label.textContent).toBe("Kingdom of Kang");
+  });
+
+  // TD-173: Leaflet writes a string with `innerHTML`, so a title must reach
+  // it as an element holding text.
+  it("binds a title that holds markup as plain text, on an area and a pin", async () => {
+    const title = '<img src="x" onerror="steal()"><b>Kang</b>';
+    fetchPlaceChildren.mockResolvedValue([
+      row({ id: 3, title, footprint: rectangleFootprint([0, 0], [10, 20]) }),
+      row({ id: 4, title }),
+    ]);
+
+    renderHook(() => useNavigableChildren(1, vi.fn()));
+
+    await waitFor(() => expect(markerBindTooltip).toHaveBeenCalled());
+    for (const bind of [polygonBindTooltip, markerBindTooltip]) {
+      const [label] = bind.mock.calls[0] as [HTMLElement];
+      expect(label).toBeInstanceOf(HTMLElement);
+      expect(label.textContent).toBe(title);
+      expect(label.children).toHaveLength(0);
+    }
   });
 
   // SPEC-024 §5: a concave region's centroid can fall outside it, so the

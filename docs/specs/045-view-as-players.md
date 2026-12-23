@@ -1,6 +1,6 @@
 # SPEC-045: View as the players — the DM sees what a campaign sees
 
-- **Status:** Draft — awaiting the DM's answers to §9's two questions
+- **Status:** Agreed 2026-12-23
 - **Date:** 2026-12-23
 - **Phase:** 5
 - **Related:** [SPEC-022](./022-accounts-roles-and-party-visibility.md) (roles, reveals and the player's reads; this preview is its recorded non-goal, "cheap to add later") · [ADR-0020](../adr/0020-roles-in-the-session-and-four-guards.md) (the four guards) · [SPEC-032](./032-several-campaigns-in-one-system.md) (several campaigns, archiving) · [SPEC-037](./037-navigation-and-page-structure.md) (the header) · [SPEC-039](./039-session-and-campaign-notes.md) §5.4 (the player's diary) · TD-172 (a Server Action's POST and the 403 page)
@@ -51,7 +51,7 @@ From a campaign's page, the DM opens the app exactly as that campaign's players 
 | Situation                                                                     | Expected behaviour                                                                                                       |
 | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | Nothing is revealed to the campaign                                           | The player's own empty states: no records, and the map's "nothing revealed yet" message.                                 |
-| The DM opens a DM-only page during the preview (bookmark, typed URL, old tab) | The players' 403 page, with "Esci dall'anteprima" on it (§9, question 2). After leaving, that same page opens.           |
+| The DM opens a DM-only page during the preview (bookmark, typed URL, old tab) | The players' 403 page, with "Esci dall'anteprima" on it (§9). After leaving, that same page opens.                       |
 | The DM opens a hidden record's or place's link                                | What a player gets: a 404 for a place, no result in a list.                                                              |
 | The DM opens a page of the other game system                                  | What a player of this campaign gets: the overview redirects to the campaign's system, any other page is a 404.           |
 | The campaign is archived or deleted during the preview                        | The preview ends: the next page is the DM's own view, without the bar.                                                   |
@@ -127,10 +127,10 @@ None. No field is added. The copy (the action, the bar, the exit button) goes in
 - **Kept pages.** Next keeps visited pages in the browser. Setting a cookie in a Server Action is expected to drop them; an E2E test checks it in both directions, since the leak would be a page of the DM's inside the preview, or the reverse.
 - **Record images are cached by the browser for a year.** A hidden portrait the DM has already seen would still load from its address. No page of the preview gives that address, so nothing shows; the 404 criterion is checked on the server's answer.
 
-**Open questions for the DM**
+**Questions for the DM, settled 2026-12-23**
 
-1. **Is the campaign's page enough as the entry point?** _Recommended: yes._ The preview is always of one campaign, and that page is where the DM already manages its players. The alternative adds an entry to the header's account menu, which would have to ask which campaign first.
-2. **What happens on a DM-only page during the preview?** _Recommended: the players' "access denied" page, with the button to leave._ It shows exactly what a player who typed that address would get. The alternative leaves the preview by itself and opens the page: quicker, but the DM could leave it without noticing.
+1. **Is the campaign's page enough as the entry point?** **Yes**, as recommended: the DM approved the spec with this default and did not ask for another entry. The preview is always of one campaign, and that page is where the DM already manages its players. The alternative was an entry in the header's account menu, which would have to ask which campaign first.
+2. **What happens on a DM-only page during the preview?** **The players' "access denied" page, with the button to leave** (the DM's choice). It shows exactly what a player who typed that address would get. The rejected alternative left the preview by itself and opened the page: quicker, but the DM could leave it without noticing.
 
 ## 10. Task breakdown
 

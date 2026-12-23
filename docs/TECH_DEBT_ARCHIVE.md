@@ -3305,6 +3305,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-179 | ✅ EntityForm has no pending state and no catch                                                                | ~~🟠 High~~ done     | S      | 5     |
 | TD-175 | ✅ Setting import is a Server Action, so any archive over 1 MB fails                                           | ~~🟠 High~~ done     | M      | 5     |
 | TD-176 | ✅ Importing into an empty install can leave the world unreachable                                             | ~~🟠 High~~ done     | S      | 5     |
+| TD-178 | ✅ Dragging a landmark skips the sibling-area placement check                                                  | ~~🟡 Medium~~ done   | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -6037,6 +6038,20 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **On an install with no world, the root's map must be there and be an image.** `checkRootMap` raises `rootMapMissing` in the preview and in the import, before any image is stored. With a world already there, the root becomes a place under it and may arrive without its map, as before.
 - **Tests:** each refusal, and that the import stores nothing and opens no transaction after one. Not run against an empty database end to end.
 - **Not repaired:** an install already stuck by this bug stays stuck. It needs its root row fixed by hand.
+
+### TD-178 ✅ Dragging a landmark skips the sibling-area placement check — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 9). `app/lib/data/maps/updatePoi.ts:42-55` writes `lat` and `lng` with no check, while `createPoi`, `placeLandmark` and `updateZonePosition` all run `checkPointPlacement` (SPEC-009 §7: the server check is the rule). A landmark dragged into an area is accepted, and from then on `checkAreaPlacement`'s `findSwallowedPins` refuses every edit of that area's outline.
+
+**Fix:** when both `lat` and `lng` are given, read the row's `zoneId` and run `checkPointPlacement({ parentId: zoneId, point: [lat, lng] })`, returning its errors; the client already reverts on `!result.ok`. Test in `updatePoi.test.ts`.
+
+**Outcome:**
+
+- **A move is checked like a placement.** `updatePoi` reads the landmark's own `zoneId` and position, and runs `checkPointPlacement` when a coordinate really changes. The client already put the marker back on a refusal, with its "not saved" notice.
+- **Coordinates resent unchanged are not checked,** so a landmark that an older version let into an area can still be renamed.
+- **Not repaired:** a landmark already inside an area stays there, and still blocks edits of that area's outline until it is dragged out.
+- **Tests:** four new cases in `updatePoi.test.ts` fail against the old code, the refusal among them.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

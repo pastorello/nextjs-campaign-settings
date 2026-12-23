@@ -3315,6 +3315,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-186 | ✅ Dead client-side list helpers in `app/lib/utils`                                                            | ~~🟢 Low~~ done      | S      | 5     |
 | TD-187 | ✅ Three dependencies nothing imports                                                                          | ~~🟢 Low~~ done      | S      | 5     |
 | TD-188 | ✅ Map images are served with no Cache-Control                                                                 | ~~🟢 Low~~ done      | S      | 5     |
+| TD-190 | ✅ A NUL byte in a list's search or string filter likely fails the query                                       | ~~🟢 Low~~ done      | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -6180,6 +6181,19 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 
 - **The map route sends `Cache-Control: private, max-age=31536000, immutable`,** as the record-image routes already did. Checked first: `FilesystemImageStore.put` always writes under a new UUID, for an upload and for an import, so no id ever changes its bytes.
 - **Accepted:** a player who has already opened a map keeps their browser's copy after the DM hides the place. They cannot find its address in the app any more, and had already seen it.
+
+### TD-190 ✅ A NUL byte in a list's search or string filter likely fails the query — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by TD-189's fix, and **not reproduced**: that session had no local database. `validateParams` passes any string, so `?query=%00` reaches Prisma's `contains` as a parameter holding `\u0000`, which Postgres refuses in a `text` value (SQLSTATE 22021, "invalid byte sequence"). If so, it is the error page on every list, players' included, and a 500 from `/api/export/*`. The same holds for a `string`-typed field filter.
+
+**Fix:** reproduce it first, with `?query=%00` on a list. Then drop a string param that holds `\u0000` in `validateParams`' string branch and its `query`, as TD-189 dropped out-of-range integers. Test it there.
+
+**Outcome:**
+
+- **Reproduced against a local database:** `?query=%00` returned 500 with SQLSTATE 22021 on `/spells`, on `/npc`, on `/search` and from `/api/export/spells`.
+- **`validateParams` drops a `string` filter or `query` holding `\u0000`,** through one `textParam` schema. The list then shows unfiltered, as it does for an out-of-range integer.
+- **Cross-entity search needed its own check:** with the term dropped, each domain would have answered with its first page. `searchAllDomains` now returns no results for such a term, as for an empty one.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

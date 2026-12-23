@@ -9,12 +9,12 @@ import { recordImageUrl } from "@/app/lib/utils/images/recordImageUrls";
  * alternative. Nothing at all when the record has none — the detail view
  * has no row to keep aligned, so a placeholder would only be noise.
  *
- * `unoptimized` for the same reason as `RecordThumbnail`: the route is
+ * `unoptimized` for the same reason as `Thumbnail`: the route is
  * authenticated, which Next's optimizer cannot pass. The stored width and
  * height give the `<img>` its aspect ratio up front, so the panel does not
  * jump when the bytes land; CSS then scales it down to fit.
  */
-export default function RecordDisplayImage(props: {
+export default function DisplayImage(props: {
   image: RecordImageKeys | null | undefined;
   name: string;
 }) {

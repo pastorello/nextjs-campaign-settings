@@ -23,7 +23,7 @@ import PageMeta from "@/app/lib/definitions/interfaces/meta/PageMeta";
  * `getDatum` stays the bare id. Showing the image (SPEC-020 T4) needs more
  * than this field's value — the storage keys, read through the row's `image`
  * relation, and the record's name for the alt text — so cards and list rows
- * render `RecordDisplayImage` / `RecordThumbnail` from the row instead.
+ * render `DisplayImage` / `Thumbnail` from the row instead.
  */
 const imageMeta = {
   metaField: "imageId",

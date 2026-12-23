@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import PageType from "@/app/lib/definitions/types/PageType";
 import Spell from "@/app/lib/definitions/interfaces/spells/Spell";
 import LibraryRow from "@/app/features/records/list/LibraryRow";
-import ItemMeta from "@/app/components/data-display/ItemMeta";
+import DescriptionItem from "@/app/components/data-display/DescriptionItem";
 import SpellMetaField from "@/app/lib/definitions/enums/spells/SpellMetaField";
 import isValidString from "@/app/lib/utils/validators/isValidString";
 import pageMetaFields from "@/app/lib/config/pageMetaFields";
@@ -62,7 +62,11 @@ const SpellCard = ({ cardItem: spell }: { cardItem: Spell }) => {
         {DETAIL_COLUMNS.map((column, index) => (
           <div key={index} className="w-[50%] p-1">
             {column.map(([labelKey, field]) => (
-              <ItemMeta key={field} label={t(labelKey)} value={show(field)} />
+              <DescriptionItem
+                key={field}
+                label={t(labelKey)}
+                value={show(field)}
+              />
             ))}
           </div>
         ))}
@@ -74,7 +78,7 @@ const SpellCard = ({ cardItem: spell }: { cardItem: Spell }) => {
       {isValidString(spell[SpellMetaField.upcast]) && (
         <div className="w-full px-3 pb-2 text-base">
           <hr className="my-2 border-rule" />
-          <ItemMeta
+          <DescriptionItem
             label={t("spells.card.upcast")}
             value={show(SpellMetaField.upcast)}
           />

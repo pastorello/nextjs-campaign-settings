@@ -7,7 +7,7 @@ import DhDomainMetaField from "@/app/lib/definitions/enums/daggerheart/DhDomainM
 import DhDomain from "@/app/lib/definitions/interfaces/daggerheart/DhDomain";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import { displayFont } from "@/app/styles/fonts";
-import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
+import DisplayImage from "@/app/components/images/DisplayImage";
 import AlsoKnownAs from "@/app/features/records/list/AlsoKnownAs";
 import Ornament from "@/app/components/typography/Ornament";
 
@@ -32,7 +32,7 @@ export default function DhDomainHeader({ domain }: { domain: DhDomain }) {
       <div className="flex min-w-0 flex-1 flex-col gap-5 p-6 sm:flex-row sm:items-start">
         {domain.image ? (
           <div className="w-full flex-none sm:w-40">
-            <RecordDisplayImage
+            <DisplayImage
               image={domain.image}
               name={t("dhDomains.emblemAlt", { domain: domain.name })}
             />

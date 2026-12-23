@@ -16,7 +16,7 @@ import featureTextsOf from "@/app/lib/utils/richText/featureTextsOf";
 import { ResetButton } from "@/app/features/records/filters/ResetSearchButton";
 import LocationFilterControl from "@/app/features/geography/LocationFilterControl";
 import ResolvedRecordLinks from "@/app/features/richText/ResolvedRecordLinks";
-import RecordThumbnail from "@/app/components/images/RecordThumbnail";
+import Thumbnail from "@/app/components/images/Thumbnail";
 import { DownloadLink } from "@/app/components/buttons/DownloadLink";
 import EmptyState from "@/app/components/feedback/EmptyState";
 import EmptyEntityList from "./EmptyEntityList";
@@ -34,7 +34,7 @@ function isFiltered(params: object): boolean {
 
 function thumbnailOf(item: ListItem) {
   return (
-    <RecordThumbnail
+    <Thumbnail
       image={item.image as RecordImageKeys | null | undefined}
       name={item.name as string}
     />

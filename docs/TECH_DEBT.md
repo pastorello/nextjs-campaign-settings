@@ -84,9 +84,9 @@ Everything the 2026-07-22 audit found, plus everything found while doing the wor
 
 ### TD-162 🟢 A place's entity list repeats each name as image alt text
 
-**Filed 2026-11-05** by TD-156 batch 4. `PlaceEntityList` renders `RecordThumbnail` (whose `alt` is the record's name) right beside the same name as text: axe `image-redundant-alt`. Only the `Listed` story of `PlaceEntityList` has a portrait, and carries `todo`.
+**Filed 2026-11-05** by TD-156 batch 4. `PlaceEntityList` renders `Thumbnail` (whose `alt` is the record's name) right beside the same name as text: axe `image-redundant-alt`. Only the `Listed` story of `PlaceEntityList` has a portrait, and carries `todo`.
 
-**Fix:** pass an empty `alt` where the name is adjacent (a `RecordThumbnail` prop), keeping the name as alt where the image stands alone. Check the other lists that put a thumbnail beside its name.
+**Fix:** pass an empty `alt` where the name is adjacent (a `Thumbnail` prop), keeping the name as alt where the image stands alone. Check the other lists that put a thumbnail beside its name.
 
 ### TD-163 🟢 The destructive removal choice fails contrast when selected
 

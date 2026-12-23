@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import CampaignSettingsLogo from ".";
+import Logo from ".";
 
 /**
  * An async Server Component: its name comes from `getTranslations`, which
@@ -9,7 +9,7 @@ import CampaignSettingsLogo from ".";
  * the header's rubric band, as `DashboardHeader.tsx` places it (SPEC-037).
  */
 const meta = {
-  component: CampaignSettingsLogo,
+  component: Logo,
   decorators: [
     (Story) => (
       <div className="inline-flex rounded-md bg-accent p-4 text-on-accent">
@@ -20,7 +20,7 @@ const meta = {
   argTypes: {
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
   },
-} satisfies Meta<typeof CampaignSettingsLogo>;
+} satisfies Meta<typeof Logo>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

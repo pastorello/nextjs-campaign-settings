@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 
 import LibraryRow from "@/app/features/records/list/LibraryRow";
 
-import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
+import DisplayImage from "@/app/components/images/DisplayImage";
 import pageMetaFields from "@/app/lib/config/pageMetaFields";
 import TreasureMetaField from "@/app/lib/definitions/enums/treasure/TreasureMetaField";
 import Treasure from "@/app/lib/definitions/interfaces/treasure/Treasure";
@@ -36,7 +36,7 @@ const TreasureCard = (props: { cardItem: Treasure }) => {
     >
       {props.cardItem.image && (
         <div className="flex justify-center p-2">
-          <RecordDisplayImage
+          <DisplayImage
             image={props.cardItem.image}
             name={props.cardItem.name}
           />

@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-import ItemMeta from "@/app/components/data-display/ItemMeta";
+import DescriptionItem from "@/app/components/data-display/DescriptionItem";
 import PlacementControls from "@/app/features/geography/PlacementControls";
 import Deity from "@/app/lib/definitions/interfaces/deities/Deity";
 import DeityMetaField from "@/app/lib/definitions/enums/deities/DeityMetaField";
@@ -29,7 +29,7 @@ export default function DeityCardDetails({
       <div className="w-[50%] p-1">
         {/* Both halves derived from the deity's single pin (SPEC-004 §6):
               the place it sits in, and the nearest `plane` above it. */}
-        <ItemMeta
+        <DescriptionItem
           label={t("deities.card.residence")}
           value={
             <span className="inline-flex items-center gap-2">
@@ -43,25 +43,25 @@ export default function DeityCardDetails({
             </span>
           }
         />
-        <ItemMeta
+        <DescriptionItem
           label={t("deities.card.celestialBody")}
           value={show(DeityMetaField.celestialBody)}
         />
-        <ItemMeta
+        <DescriptionItem
           label={t("deities.card.holidays")}
           value={show(DeityMetaField.holidays)}
         />
       </div>
       <div className="w-[50%] p-1">
-        <ItemMeta
+        <DescriptionItem
           label={t("deities.card.tarotCard")}
           value={text(DeityMetaField.tarotCard)}
         />
-        <ItemMeta
+        <DescriptionItem
           label={t("deities.card.meaning")}
           value={show(DeityMetaField.meaning)}
         />
-        <ItemMeta
+        <DescriptionItem
           label={t("deities.card.element")}
           value={`${text(DeityMetaField.element)} (${text(DeityMetaField.tradition)})`}
         />

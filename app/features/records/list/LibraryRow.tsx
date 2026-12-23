@@ -8,7 +8,7 @@ import { useContext, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
-import RecordThumbnail from "@/app/components/images/RecordThumbnail";
+import Thumbnail from "@/app/components/images/Thumbnail";
 import SessionMentions from "@/app/features/sessionMentions/SessionMentions";
 import type RecordLinkDomain from "@/app/lib/definitions/types/RecordLinkDomain";
 import type PinnableDomain from "@/app/lib/definitions/types/PinnableDomain";
@@ -109,7 +109,7 @@ export default function LibraryRow({
 }: LibraryRowProps) {
   const t = useTranslations();
   const controls = useRowControls(actions, pin);
-  const thumbnail = <RecordThumbnail image={image} name={name} size="row" />;
+  const thumbnail = <Thumbnail image={image} name={name} size="row" />;
   const icon = (
     <ChevronDownIcon className="size-7 transition-transform group-data-open:rotate-180" />
   );

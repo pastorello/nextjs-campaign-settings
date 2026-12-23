@@ -4,7 +4,7 @@ import { Eyebrow } from "@/app/components/typography/Eyebrow";
 import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
 
-import RecordThumbnail from "@/app/components/images/RecordThumbnail";
+import Thumbnail from "@/app/components/images/Thumbnail";
 import {
   entityRowKey,
   usePlaceEntities,
@@ -58,7 +58,7 @@ export default function PlaceEntityList({
               className="flex items-center justify-between gap-2 py-0.5"
             >
               <span className="flex min-w-0 items-center gap-2">
-                <RecordThumbnail image={entity.image} name={entity.name} />
+                <Thumbnail image={entity.image} name={entity.name} />
                 <span className="truncate text-sm text-ink">{entity.name}</span>
               </span>
               {!readOnly && (

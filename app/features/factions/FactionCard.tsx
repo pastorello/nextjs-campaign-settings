@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import pageMetaFields from "@/app/lib/config/pageMetaFields";
-import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
+import DisplayImage from "@/app/components/images/DisplayImage";
 import Faction from "@/app/lib/definitions/interfaces/faction/Faction";
 import { RosterMember } from "@/app/lib/data/faction/fetchFactionRosters";
 import type DhCommunityLink from "@/app/lib/definitions/interfaces/daggerheart/DhCommunityLink";
@@ -32,7 +32,7 @@ const FactionCard = (props: {
     >
       {props.cardItem.image && (
         <div className="flex justify-center p-2">
-          <RecordDisplayImage
+          <DisplayImage
             image={props.cardItem.image}
             name={props.cardItem.name}
           />

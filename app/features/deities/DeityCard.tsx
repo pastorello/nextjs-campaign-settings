@@ -1,5 +1,5 @@
 import LibraryRow from "@/app/features/records/list/LibraryRow";
-import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
+import DisplayImage from "@/app/components/images/DisplayImage";
 import Deity from "@/app/lib/definitions/interfaces/deities/Deity";
 import DeityMetaField from "@/app/lib/definitions/enums/deities/DeityMetaField";
 import DerivedPlacement from "@/app/lib/definitions/interfaces/maps/DerivedPlacement";
@@ -63,7 +63,7 @@ const DeityCard = ({
       </p>
       {deity.image && (
         <div className="flex justify-center p-2">
-          <RecordDisplayImage image={deity.image} name={deity.name} />
+          <DisplayImage image={deity.image} name={deity.name} />
         </div>
       )}
       <DeityCardDetails deity={deity} placement={placement} />

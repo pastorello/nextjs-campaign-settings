@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 
 import LibraryRow from "@/app/features/records/list/LibraryRow";
-import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
+import DisplayImage from "@/app/components/images/DisplayImage";
 import PlacementControls from "@/app/features/geography/PlacementControls";
 import NpcFactionLink from "./NpcFactionLink";
 import pageMetaFields from "@/app/lib/config/pageMetaFields";
@@ -73,7 +73,7 @@ const NpcCard = (props: {
       </div>
       {props.cardItem.image && (
         <div className="flex justify-center p-2">
-          <RecordDisplayImage
+          <DisplayImage
             image={props.cardItem.image}
             name={props.cardItem.name}
           />

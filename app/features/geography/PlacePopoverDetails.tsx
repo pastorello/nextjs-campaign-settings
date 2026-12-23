@@ -74,7 +74,7 @@ export default function PlacePopoverDetails({
     <>
       {/* By id: one request for the one place shown. A fixed box, so the
           popover never jumps when the bytes land; `unoptimized`, see
-          `RecordThumbnail`. */}
+          `Thumbnail`. */}
       {place?.imageId != null && (
         <Image
           src={recordImageByIdUrl(place.imageId, "display")}

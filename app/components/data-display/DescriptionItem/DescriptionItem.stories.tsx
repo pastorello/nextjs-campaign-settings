@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 
-import ItemMeta from ".";
+import DescriptionItem from ".";
 
 /**
  * One label–value pair on a card; the value is a `PageMeta.getDatum` output.
@@ -9,7 +9,7 @@ import ItemMeta from ".";
  * axe gate measures the colours the app actually shows (TD-157).
  */
 const meta = {
-  component: ItemMeta,
+  component: DescriptionItem,
   args: { label: "Livello", value: "2" },
   decorators: [
     (Story) => (
@@ -18,7 +18,7 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof ItemMeta>;
+} satisfies Meta<typeof DescriptionItem>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -9,7 +9,7 @@ import DhDomain from "@/app/lib/definitions/interfaces/daggerheart/DhDomain";
 import useGameSystem from "@/app/lib/hooks/useGameSystem";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link } from "@/i18n/navigation";
-import RecordThumbnail from "@/app/components/images/RecordThumbnail";
+import Thumbnail from "@/app/components/images/Thumbnail";
 
 /**
  * The public domain list (SPEC-021 T2): each domain in its colour, with its
@@ -38,7 +38,7 @@ export default function DhDomainLibrary(props: { items: DhDomain[] }) {
                 colour.bandClass
               )}
             >
-              <RecordThumbnail
+              <Thumbnail
                 image={domain.image}
                 name={t("emblemAlt", { domain: domain.name })}
                 size="md"

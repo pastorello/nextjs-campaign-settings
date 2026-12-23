@@ -2,9 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { displayFont } from "@/app/styles/fonts";
 import clsx from "clsx";
 
-export default async function CampaignSettingsLogo(props: {
-  size?: "sm" | "md" | "lg";
-}) {
+export default async function Logo(props: { size?: "sm" | "md" | "lg" }) {
   const { size = "md" } = props;
   const t = await getTranslations("common.brand");
 

@@ -7,7 +7,7 @@ import type GameSystem from "@/app/lib/definitions/GameSystem";
 import { dashboardPath } from "@/i18n/dashboardPath";
 import { Link } from "@/i18n/navigation";
 
-import CampaignSettingsLogo from "@/app/components/icons/CampaignSettingsLogo";
+import Logo from "@/app/components/icons/Logo";
 import AccountMenu from "./AccountMenu";
 import CampaignSelector from "./CampaignSelector";
 import HeaderSearch from "./HeaderSearch";
@@ -81,7 +81,7 @@ export default async function DashboardHeader({
           href="/"
           className="flex-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-accent md:flex-none"
         >
-          <CampaignSettingsLogo size="sm" />
+          <Logo size="sm" />
         </Link>
         <div className="hidden md:block md:flex-1">
           <HeaderSections isPlayer={player} />

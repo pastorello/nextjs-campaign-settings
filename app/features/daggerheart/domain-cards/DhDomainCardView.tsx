@@ -9,7 +9,7 @@ import DhDomainCard from "@/app/lib/definitions/interfaces/daggerheart/DhDomainC
 import DhDomainCardDomain from "@/app/lib/definitions/interfaces/daggerheart/DhDomainCardDomain";
 import resolveFieldValue from "@/app/lib/utils/data/resolveFieldValue";
 import AlsoKnownAs from "@/app/features/records/list/AlsoKnownAs";
-import RecordThumbnail from "@/app/components/images/RecordThumbnail";
+import Thumbnail from "@/app/components/images/Thumbnail";
 
 interface DhDomainCardViewProps {
   card: DhDomainCard;
@@ -54,7 +54,7 @@ export default function DhDomainCardView({
       <div
         className={clsx("flex items-center gap-3 px-3 py-2", colour.bandClass)}
       >
-        <RecordThumbnail
+        <Thumbnail
           image={domain.image}
           name={t("dhDomainCards.card.emblemAlt", { domain: domain.name })}
         />

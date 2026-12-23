@@ -27,7 +27,7 @@ const SIZES = {
  * alternative"). Callers keep it outside any button or link, so it never
  * joins a control's accessible name.
  */
-export default function RecordThumbnail(props: {
+export default function Thumbnail(props: {
   image: RecordImageKeys | null | undefined;
   name: string;
   size?: keyof typeof SIZES;

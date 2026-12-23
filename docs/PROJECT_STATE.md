@@ -62,7 +62,7 @@ stripped of metadata and resized server-side with `sharp` (a 1600 px display
 version and a 256 px thumbnail; the original is not kept), stored under
 `UPLOAD_DIR/records` and served only to a logged-in session
 ([ADR-0017](./adr/0017-record-images.md)). Cards show the display version,
-list rows and card headers a thumbnail (`RecordThumbnail`, a placeholder when
+list rows and card headers a thumbnail (`Thumbnail`, a placeholder when
 there is none), and a place's popover shows each attached NPC's or deity's
 portrait beside its name — the DM's revision of the original "map pins", which
 SPEC-008 had already removed. Known gap: abandoned uploads leave orphaned

@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import RecordThumbnail from ".";
-import RecordDisplayImage from "@/app/components/images/RecordDisplayImage";
+import Thumbnail from ".";
+import DisplayImage from "@/app/components/images/DisplayImage";
 
 const image = {
   displayKey: "d0c5e7a2-display.webp",
@@ -11,9 +11,9 @@ const image = {
   height: 800,
 };
 
-describe("RecordThumbnail (SPEC-020 T4)", () => {
+describe("Thumbnail (SPEC-020 T4)", () => {
   it("points a lazy, sized <img> at the thumbnail's key route, named after the record", () => {
-    render(<RecordThumbnail image={image} name="Elminster" />);
+    render(<Thumbnail image={image} name="Elminster" />);
 
     const img = screen.getByRole("img", { name: "Elminster" });
     expect(img).toHaveAttribute(
@@ -26,7 +26,7 @@ describe("RecordThumbnail (SPEC-020 T4)", () => {
   });
 
   it("sizes the medium variant to its own box", () => {
-    render(<RecordThumbnail image={image} name="Elminster" size="md" />);
+    render(<Thumbnail image={image} name="Elminster" size="md" />);
 
     const img = screen.getByRole("img", { name: "Elminster" });
     expect(img).toHaveAttribute("width", "56");
@@ -35,7 +35,7 @@ describe("RecordThumbnail (SPEC-020 T4)", () => {
 
   it("encodes the key, so a key can never reach another path", () => {
     render(
-      <RecordThumbnail
+      <Thumbnail
         image={{ ...image, thumbKey: "../x y.webp" }}
         name="Elminster"
       />
@@ -50,7 +50,7 @@ describe("RecordThumbnail (SPEC-020 T4)", () => {
   it.each([null, undefined])(
     "renders a hidden neutral placeholder, not an image, for %s",
     (none) => {
-      render(<RecordThumbnail image={none} name="Elminster" />);
+      render(<Thumbnail image={none} name="Elminster" />);
 
       expect(screen.queryByRole("img")).not.toBeInTheDocument();
       expect(
@@ -60,9 +60,9 @@ describe("RecordThumbnail (SPEC-020 T4)", () => {
   );
 });
 
-describe("RecordDisplayImage (SPEC-020 T4)", () => {
+describe("DisplayImage (SPEC-020 T4)", () => {
   it("shows the display version at its stored size, named after the record", () => {
-    render(<RecordDisplayImage image={image} name="Elminster" />);
+    render(<DisplayImage image={image} name="Elminster" />);
 
     const img = screen.getByRole("img", { name: "Elminster" });
     expect(img).toHaveAttribute(
@@ -75,7 +75,7 @@ describe("RecordDisplayImage (SPEC-020 T4)", () => {
 
   it("renders nothing without an image", () => {
     const { container } = render(
-      <RecordDisplayImage image={null} name="Elminster" />
+      <DisplayImage image={null} name="Elminster" />
     );
 
     expect(container).toBeEmptyDOMElement();

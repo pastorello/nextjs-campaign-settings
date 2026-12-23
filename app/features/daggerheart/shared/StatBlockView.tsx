@@ -3,7 +3,7 @@ import { useId, type ReactNode } from "react";
 import { Eyebrow } from "@/app/components/typography/Eyebrow";
 import type RecordImageKeys from "@/app/lib/definitions/interfaces/images/RecordImageKeys";
 import AlsoKnownAs from "@/app/features/records/list/AlsoKnownAs";
-import RecordThumbnail from "@/app/components/images/RecordThumbnail";
+import Thumbnail from "@/app/components/images/Thumbnail";
 
 /**
  * A GM-side stat block's frame (SPEC-028 §5.3): the image, the name and
@@ -43,7 +43,7 @@ export default function StatBlockView({
       className="flex w-full flex-col overflow-hidden rounded-lg border-2 border-ink bg-surface-raised text-ink"
     >
       <div className="flex items-center gap-3 bg-ink px-3 py-2 text-surface-raised">
-        <RecordThumbnail image={image} name={imageAlt} />
+        <Thumbnail image={image} name={imageAlt} />
         <div className="min-w-0 flex-1">
           <Heading id={headingId} className="font-display text-lg font-bold">
             {name}

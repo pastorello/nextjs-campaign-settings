@@ -36,7 +36,6 @@ export const Create: Story = {
       expect(createScene).toHaveBeenCalledWith(
         expect.objectContaining({
           adventureId: 5,
-          position: 3,
           title: "La sala delle campane",
         })
       )

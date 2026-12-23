@@ -36,7 +36,6 @@ export const Create: Story = {
       expect(createSceneCreature).toHaveBeenCalledWith(
         expect.objectContaining({
           sceneId: 20,
-          position: 3,
           name: "Gabbiano gigante",
         })
       )

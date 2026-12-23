@@ -9,7 +9,7 @@ import type DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSyste
 import type { ResolvedOption } from "@/app/lib/definitions/types/SelectOption";
 import usePendingDelete from "@/app/lib/hooks/usePendingDelete";
 import EmptyState from "@/app/components/feedback/EmptyState";
-import Pagination from "@/app/components/navigation/Pagination";
+import ListPagination from "@/app/features/records/list/ListPagination";
 import SectionTitle from "@/app/components/typography/SectionTitle";
 import { Button } from "@/app/components/buttons/Button";
 import ConfirmDeleteDialog from "@/app/features/records/dialogs/ConfirmDeleteDialog";
@@ -118,7 +118,7 @@ export default function SessionNoteList({
         </ul>
       )}
 
-      <Pagination totalPages={pageCount} />
+      <ListPagination totalPages={pageCount} />
 
       {pendingDelete && (
         <ConfirmDeleteDialog

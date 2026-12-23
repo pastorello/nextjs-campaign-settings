@@ -20,7 +20,7 @@ vi.mock("@/app/features/records/filters/search", () => ({
 vi.mock("@/app/features/records/filters/ResetSearchButton", () => ({
   ResetButton: () => <button type="button">reset</button>,
 }));
-vi.mock("@/app/components/navigation/Pagination", () => ({
+vi.mock("@/app/features/records/list/ListPagination", () => ({
   default: () => <div data-testid="pagination" />,
 }));
 

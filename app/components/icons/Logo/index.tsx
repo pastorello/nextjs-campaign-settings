@@ -1,10 +1,12 @@
-import { getTranslations } from "next-intl/server";
 import { displayFont } from "@/app/styles/fonts";
 import clsx from "clsx";
 
-export default async function Logo(props: { size?: "sm" | "md" | "lg" }) {
-  const { size = "md" } = props;
-  const t = await getTranslations("common.brand");
+export default function Logo(props: {
+  /** The app's name beside the mark. */
+  name: string;
+  size?: "sm" | "md" | "lg";
+}) {
+  const { name, size = "md" } = props;
 
   return (
     <div
@@ -41,7 +43,7 @@ export default async function Logo(props: { size?: "sm" | "md" | "lg" }) {
             "text-[28px] md:text-[36px]": size === "lg",
           })}
         >
-          {t("name")}
+          {name}
         </p>
       </div>
     </div>

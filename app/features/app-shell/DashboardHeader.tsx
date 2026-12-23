@@ -39,6 +39,7 @@ export default async function DashboardHeader({
   quickReference?: ReactNode;
 }) {
   const t = await getTranslations("common.nav");
+  const tBrand = await getTranslations("common.brand");
   // SPEC-022 T7: a player gets the pages open to them, and in place of the
   // system switch, the campaign they are viewing, which decides the system.
   const player = viewer.kind === "player";
@@ -81,7 +82,7 @@ export default async function DashboardHeader({
           href="/"
           className="flex-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-accent md:flex-none"
         >
-          <Logo size="sm" />
+          <Logo name={tBrand("name")} size="sm" />
         </Link>
         <div className="hidden md:block md:flex-1">
           <HeaderSections isPlayer={player} />

@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { TableSkeleton } from "@/app/features/records/list/skeletons";
-import Pagination from "@/app/components/navigation/Pagination";
+import ListPagination from "@/app/features/records/list/ListPagination";
 import AdminListHeader from "@/app/features/records/list/AdminListHeader";
 
 import EntityList from "@/app/features/records/list/EntityList";
@@ -61,7 +61,7 @@ export default async function Page(props: {
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">
-        <Pagination totalPages={itemCount.filteredPages} />
+        <ListPagination totalPages={itemCount.filteredPages} />
       </div>
     </div>
   );

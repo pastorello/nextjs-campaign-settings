@@ -3,11 +3,23 @@
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import clsx from "clsx";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
 import generatePagination from "@/app/lib/utils/data/generatePagination";
 import { usePathname, useSearchParams } from "next/navigation";
 
-export default function Pagination({ totalPages }: { totalPages: number }) {
+/** The pager's accessible names, already translated. */
+export interface PaginationLabels {
+  previous: string;
+  next: string;
+  page: (number: number | string) => string;
+}
+
+export default function Pagination({
+  totalPages,
+  labels,
+}: {
+  totalPages: number;
+  labels: PaginationLabels;
+}) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const currentPage = Number(searchParams.get("page")) || 1;
@@ -28,6 +40,7 @@ export default function Pagination({ totalPages }: { totalPages: number }) {
       <div className="inline-flex">
         <PaginationArrow
           direction="left"
+          label={labels.previous}
           href={createPageURL(currentPage - 1)}
           isDisabled={currentPage <= 1}
         />
@@ -46,6 +59,7 @@ export default function Pagination({ totalPages }: { totalPages: number }) {
                 key={`${page}-${index}`}
                 href={createPageURL(page)}
                 page={page}
+                label={labels.page(page)}
                 position={position}
                 isActive={currentPage === page}
               />
@@ -55,6 +69,7 @@ export default function Pagination({ totalPages }: { totalPages: number }) {
 
         <PaginationArrow
           direction="right"
+          label={labels.next}
           href={createPageURL(currentPage + 1)}
           isDisabled={currentPage >= totalPages}
         />
@@ -65,16 +80,17 @@ export default function Pagination({ totalPages }: { totalPages: number }) {
 
 function PaginationNumber({
   page,
+  label,
   href,
   isActive,
   position,
 }: {
   page: number | string;
+  label: string;
   href: string;
   position?: "first" | "last" | "middle" | "single" | undefined;
   isActive: boolean;
 }) {
-  const t = useTranslations("common.pagination");
   const className = clsx(
     "flex size-10 items-center justify-center border border-rule-strong",
     {
@@ -92,11 +108,7 @@ function PaginationNumber({
       {page}
     </div>
   ) : (
-    <Link
-      href={href}
-      className={className}
-      aria-label={t("page", { number: page })}
-    >
+    <Link href={href} className={className} aria-label={label}>
       {page}
     </Link>
   );
@@ -105,13 +117,15 @@ function PaginationNumber({
 function PaginationArrow({
   href,
   direction,
+  label,
   isDisabled,
 }: {
   href: string;
+  /** Icon-only, so the link needs a name of its own (TD-15). */
+  label: string;
   direction: "left" | "right";
   isDisabled?: boolean;
 }) {
-  const t = useTranslations("common.pagination");
   const className = clsx(
     "flex size-10 items-center justify-center rounded-md border border-rule-strong bg-surface-raised",
     {
@@ -128,9 +142,6 @@ function PaginationArrow({
     ) : (
       <ArrowRightIcon className="w-4" aria-hidden="true" />
     );
-
-  // Icon-only, so the link needs a name of its own (TD-15).
-  const label = direction === "left" ? t("previous") : t("next");
 
   return isDisabled ? (
     <div className={className} aria-hidden="true">

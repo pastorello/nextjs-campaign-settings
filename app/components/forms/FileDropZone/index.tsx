@@ -1,7 +1,6 @@
 "use client";
 
 import { type ReactNode, useId, useRef } from "react";
-import { useTranslations } from "next-intl";
 
 import { ALLOWED_IMAGE_CONTENT_TYPES } from "@/app/lib/storage/imageUploadRules";
 import isValidString from "@/app/lib/utils/validators/isValidString";
@@ -16,16 +15,16 @@ interface FileDropZoneProps {
   id?: string | undefined;
   /** A file is on its way somewhere: the button spins, drops are ignored. */
   isBusy?: boolean | undefined;
-  /** The pick button's text; "Scegli un'immagine" when absent. */
-  buttonLabel?: string | undefined;
+  /** The pick button's text, already translated. */
+  buttonLabel: string;
   /** Buttons drawn after the pick button — an image field's "Rimuovi". */
   actions?: ReactNode;
   /** Drawn before the buttons — an image field's thumbnail. */
   preview?: ReactNode;
   /** The chosen file's name, for a form that keeps it until its own submit. */
   fileName?: string | null | undefined;
-  /** Replaces the catalogue's "oppure trascinala qui…" hint. */
-  hint?: string | undefined;
+  /** The line under the button, already translated: what can be dropped. */
+  hint: string;
   /** An already-translated refusal, shown under the hint. */
   error?: string | null | undefined;
   testId?: string | undefined;
@@ -58,7 +57,6 @@ export default function FileDropZone({
   testId = "file-drop-zone",
   accept = ALLOWED_IMAGE_CONTENT_TYPES.join(","),
 }: FileDropZoneProps) {
-  const t = useTranslations("common.fields.image");
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const hintId = `${inputId}-hint`;
@@ -108,14 +106,14 @@ export default function FileDropZone({
               variant="secondary"
               isPending={isBusy}
             >
-              {buttonLabel ?? t("upload")}
+              {buttonLabel}
             </Button>
             {actions}
           </div>
           <FileDropZoneNotes
             fileName={fileName}
             fileNameTestId={`${testId}-file-name`}
-            hint={hint ?? t("dropHint")}
+            hint={hint}
             hintId={hintId}
             error={hasError ? error : null}
             errorId={errorId}

@@ -7,8 +7,8 @@ import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
 import createRootPlace from "@/app/lib/data/maps/createRootPlace";
 import TextInput from "@/app/features/records/forms/inputs/TextInput";
-import FileDropZone from "@/app/components/forms/FileDropZone";
 import { Button } from "@/app/components/buttons/Button";
+import MapFileDropZone from "./MapFileDropZone";
 
 /**
  * "Name your world and upload its map" — the one action an empty
@@ -84,10 +84,10 @@ export default function CreateWorldForm() {
       </div>
 
       <div className="mb-4">
-        <FileDropZone
+        <MapFileDropZone
           label={t("form.mapLabel")}
           onFile={setFile}
-          fileName={file?.name}
+          file={file}
         />
         {fieldError === "map" && (
           <p className="mt-1 text-sm text-danger">{t("errors.mapRequired")}</p>

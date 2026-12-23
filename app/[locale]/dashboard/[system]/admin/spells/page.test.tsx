@@ -21,7 +21,7 @@ vi.mock("@/app/lib/data/spells/getSpellsCount", () => ({
   getSpellsCount: (...args: unknown[]) => getSpellsCount(...args),
 }));
 
-vi.mock("@/app/components/navigation/Pagination", () => ({
+vi.mock("@/app/features/records/list/ListPagination", () => ({
   default: ({ totalPages }: { totalPages: number }) => (
     <div data-testid="pagination">{totalPages}</div>
   ),

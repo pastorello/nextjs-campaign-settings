@@ -3,35 +3,39 @@ import { describe, expect, it, vi } from "vitest";
 
 import FileDropZone from ".";
 
-// vitest.setup.ts's next-intl mock returns each key as its own text.
+const copy = { buttonLabel: "Scegli", hint: "oppure trascinala qui" };
 
 const png = () => new File(["png-bytes"], "mappa.png", { type: "image/png" });
 
 describe("FileDropZone (SPEC-038 T2)", () => {
   it("names its hidden file input by its label and draws its own button", () => {
-    render(<FileDropZone label="Mappa" onFile={vi.fn()} />);
+    render(<FileDropZone {...copy} label="Mappa" onFile={vi.fn()} />);
 
     const input = screen.getByLabelText("Mappa");
     expect(input).toHaveAttribute("type", "file");
     expect(input).toHaveClass("sr-only");
-    expect(screen.getByRole("button", { name: "upload" })).toBeVisible();
-    expect(screen.getByText("dropHint")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Scegli" })).toBeVisible();
+    expect(screen.getByText("oppure trascinala qui")).toBeInTheDocument();
   });
 
   it("accepts images unless told which files to take", () => {
-    const { unmount } = render(<FileDropZone label="Mappa" onFile={vi.fn()} />);
+    const { unmount } = render(
+      <FileDropZone {...copy} label="Mappa" onFile={vi.fn()} />
+    );
     expect(screen.getByLabelText("Mappa")).toHaveAttribute(
       "accept",
       "image/png,image/jpeg,image/webp"
     );
     unmount();
-    render(<FileDropZone label="Archivio" accept=".zip" onFile={vi.fn()} />);
+    render(
+      <FileDropZone {...copy} label="Archivio" accept=".zip" onFile={vi.fn()} />
+    );
     expect(screen.getByLabelText("Archivio")).toHaveAttribute("accept", ".zip");
   });
 
   it("hands over a chosen file", () => {
     const onFile = vi.fn();
-    render(<FileDropZone label="Mappa" onFile={onFile} />);
+    render(<FileDropZone {...copy} label="Mappa" onFile={onFile} />);
 
     fireEvent.change(screen.getByLabelText("Mappa"), {
       target: { files: [png()] },
@@ -44,13 +48,13 @@ describe("FileDropZone (SPEC-038 T2)", () => {
 
   it("hands over a dropped file, and ignores one while busy", () => {
     const onFile = vi.fn();
-    const { rerender } = render(<FileDropZone onFile={onFile} />);
+    const { rerender } = render(<FileDropZone {...copy} onFile={onFile} />);
     const zone = screen.getByTestId("file-drop-zone");
 
     fireEvent.drop(zone, { dataTransfer: { files: [png()] } });
     expect(onFile).toHaveBeenCalledOnce();
 
-    rerender(<FileDropZone onFile={onFile} isBusy />);
+    rerender(<FileDropZone {...copy} onFile={onFile} isBusy />);
     fireEvent.drop(zone, { dataTransfer: { files: [png()] } });
     expect(onFile).toHaveBeenCalledOnce();
   });
@@ -58,6 +62,7 @@ describe("FileDropZone (SPEC-038 T2)", () => {
   it("shows the chosen file's name and a refusal", () => {
     render(
       <FileDropZone
+        {...copy}
         onFile={vi.fn()}
         fileName="mappa.png"
         error="Formato non supportato"

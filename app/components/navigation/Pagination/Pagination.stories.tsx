@@ -7,7 +7,14 @@ import { dashboardPath } from "@/i18n/dashboardPath";
 /** A list page's pager; the current page comes from the `page` query param. */
 const meta = {
   component: Pagination,
-  args: { totalPages: 12 },
+  args: {
+    totalPages: 12,
+    labels: {
+      previous: "Pagina precedente",
+      next: "Pagina successiva",
+      page: (number) => `Pagina ${number}`,
+    },
+  },
   parameters: {
     nextjs: {
       navigation: {

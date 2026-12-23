@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import SearchParams from "@/app/lib/definitions/interfaces/pages/SearchParams";
 import { ResetButton } from "@/app/features/records/filters/ResetSearchButton";
-import Pagination from "@/app/components/navigation/Pagination";
+import ListPagination from "@/app/features/records/list/ListPagination";
 import Search from "@/app/features/records/filters/search";
 import { ItemCount } from "@/app/lib/data/getItemsCount";
 import PageHeader from "@/app/components/typography/PageHeader";
@@ -87,7 +87,7 @@ export const ListPage = async ({
         </div>
       )}
       <div className="mt-5 flex w-full justify-center">
-        <Pagination totalPages={itemCount.filteredPages} />
+        <ListPagination totalPages={itemCount.filteredPages} />
       </div>
     </div>
   );

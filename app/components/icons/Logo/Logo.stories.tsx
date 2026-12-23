@@ -4,12 +4,12 @@ import { expect } from "storybook/test";
 import Logo from ".";
 
 /**
- * An async Server Component: its name comes from `getTranslations`, which
- * Storybook serves from the same catalogues (`.storybook/mocks`). Parchment on
- * the header's rubric band, as `DashboardHeader.tsx` places it (SPEC-037).
+ * The mark with the app's name, which the caller passes. Parchment on the
+ * header's rubric band, as `DashboardHeader.tsx` places it (SPEC-037).
  */
 const meta = {
   component: Logo,
+  args: { name: "Campaign Settings" },
   decorators: [
     (Story) => (
       <div className="inline-flex rounded-md bg-accent p-4 text-on-accent">

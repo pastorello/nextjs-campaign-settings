@@ -13,12 +13,7 @@ import SortButton from "./SortButton";
 describe("SortButton", () => {
   it("names itself after the column it sorts, for screen readers", () => {
     render(
-      <SortButton
-        sortOrder={SortOrder.asc}
-        onClick={vi.fn()}
-        isActive={false}
-        label="Level"
-      />
+      <SortButton direction={SortOrder.asc} onClick={vi.fn()} label="Level" />
     );
 
     expect(
@@ -29,12 +24,7 @@ describe("SortButton", () => {
   it("calls onClick when pressed", () => {
     const onClick = vi.fn();
     render(
-      <SortButton
-        sortOrder={SortOrder.asc}
-        onClick={onClick}
-        isActive={false}
-        label="Level"
-      />
+      <SortButton direction={SortOrder.asc} onClick={onClick} label="Level" />
     );
 
     fireEvent.click(screen.getByRole("button"));

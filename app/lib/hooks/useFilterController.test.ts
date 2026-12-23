@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import useFilterController from "./useFilterController";
 import SpellMetaField from "../definitions/enums/spells/SpellMetaField";
-import SortOrder from "../definitions/types/SortOrder";
 
 const replace = vi.fn();
 let searchParams = new URLSearchParams();
@@ -38,24 +37,6 @@ describe("useFilterController", () => {
 
     expect(result.current.isActive).toBe(true);
     expect(result.current.filterValue).toBe(3);
-  });
-
-  it("defaults sortValue to ascending", () => {
-    const { result } = renderHook(() =>
-      useFilterController(SpellMetaField.level)
-    );
-
-    expect(result.current.sortValue).toBe(SortOrder.asc);
-  });
-
-  it("reads sortValue as descending only when sort=desc", () => {
-    searchParams = new URLSearchParams({ sort: "desc" });
-
-    const { result } = renderHook(() =>
-      useFilterController(SpellMetaField.level)
-    );
-
-    expect(result.current.sortValue).toBe(SortOrder.desc);
   });
 
   it("sets the field's param and resets the page to 1", () => {

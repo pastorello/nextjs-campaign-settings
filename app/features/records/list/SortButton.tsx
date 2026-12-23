@@ -8,25 +8,21 @@ import {
 import SortOrder from "@/app/lib/definitions/types/SortOrder";
 
 interface SortButtonProps {
-  sortOrder: SortOrder;
+  /** How the list is sorted by this column; null when it is not. */
+  direction: SortOrder | null;
   onClick: () => void;
-  isActive: boolean;
   /** The column this sorts, so the control can name itself. */
   label: string;
 }
 
-const SortButton = ({
-  sortOrder,
-  onClick,
-  isActive,
-  label,
-}: SortButtonProps) => {
+const SortButton = ({ direction, onClick, label }: SortButtonProps) => {
   const t = useTranslations("common.sort");
-  const SortIcon = !isActive
-    ? ChevronsUpDownIcon
-    : sortOrder === SortOrder.asc
-      ? ChevronUpIcon
-      : ChevronDownIcon;
+  const SortIcon =
+    direction === null
+      ? ChevronsUpDownIcon
+      : direction === SortOrder.asc
+        ? ChevronUpIcon
+        : ChevronDownIcon;
 
   return (
     // Icon-only: without a name a screen reader hears "button" once per

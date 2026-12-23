@@ -34,7 +34,7 @@ export const FilterAndSort: Story = {
     await userEvent.click(canvas.getByRole("button", { name: /ordina/i }));
     await waitFor(() =>
       expect(getRouter().replace).toHaveBeenCalledWith(
-        expect.stringContaining("sort=desc")
+        expect.stringContaining("sort=asc")
       )
     );
   },

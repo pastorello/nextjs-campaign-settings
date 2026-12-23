@@ -15,6 +15,15 @@ vi.mock("@/app/lib/connections/prisma", () => ({
 vi.mock("next/headers", () => ({
   cookies: () => Promise.resolve({ set, delete: remove }),
 }));
+vi.mock("next-intl/server", () => ({
+  getLocale: () => Promise.resolve("en"),
+}));
+const { redirect } = vi.hoisted(() => ({
+  redirect: vi.fn(() => {
+    throw new Error("NEXT_REDIRECT");
+  }),
+}));
+vi.mock("@/i18n/navigation", () => ({ redirect }));
 
 import endCampaignPreview from "./endCampaignPreview";
 import startCampaignPreview from "./startCampaignPreview";
@@ -48,10 +57,13 @@ describe("startCampaignPreview (SPEC-045)", () => {
     expect(set).not.toHaveBeenCalled();
   });
 
-  it("sets a session cookie and names the campaign's system", async () => {
-    await expect(startCampaignPreview({ campaignId: 2 })).resolves.toEqual({
-      ok: true,
-      system: "daggerheart",
+  it("sets a session cookie, then opens the overview of the campaign's system", async () => {
+    await expect(startCampaignPreview({ campaignId: 2 })).rejects.toThrow(
+      "NEXT_REDIRECT"
+    );
+    expect(redirect).toHaveBeenCalledWith({
+      href: "/dashboard/daggerheart",
+      locale: "en",
     });
     // Exact: a `maxAge` would outlive the browser session.
     expect(set).toHaveBeenCalledWith("campaign-preview", "2", {

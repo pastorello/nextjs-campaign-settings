@@ -135,7 +135,7 @@ None. No field is added. The copy (the action, the bar, the exit button) goes in
 ## 10. Task breakdown
 
 - [x] **T1** _(2026-12-23)_ — The preview viewer: the cookie, the lookup, `getViewer()`, the two actions, the proxy, and the note on ADR-0020. Nothing in the interface starts it yet. _(test: `getViewer` for a DM with a valid, archived, missing and malformed campaign, and for a player with the cookie set; both actions' refusals; the proxy sends a previewing DM's GET of a DM-only page to the 403 and lets a POST through)_
-- [ ] **T2** — The interface: the action on the campaign page, the bar, the exit on the 403 page, sign-out clearing the cookie, both catalogues, stories. _(test: components and stories; E2E: start, bar on every page, exit, back)_
+- [x] **T2** _(2026-12-23)_ — The interface: the action on the campaign page, the bar, the exit on the 403 page, sign-out clearing the cookie, both catalogues, stories. _(test: components and stories; E2E: start, bar on every page, exit, back)_ _Found on the way: an action that sets a cookie and returns re-renders the page it was posted from, so "back" from the preview showed the DM's campaign page. `startCampaignPreview` now redirects to the overview itself (§9, "Kept pages")._
 - [ ] **T3** — The proof: an E2E that reads the same campaign as a real player and as a DM in the preview, and expects the same records on the lists, counts, search, map, popover and diary. Then close the spec and its docs. _(test: the E2E itself)_
 
 ## 11. Outcome

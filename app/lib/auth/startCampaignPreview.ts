@@ -1,9 +1,11 @@
 "use server";
 
+import { getLocale } from "next-intl/server";
 import { cookies } from "next/headers";
 import z from "zod";
 
-import type GameSystem from "@/app/lib/definitions/GameSystem";
+import { dashboardPath } from "@/i18n/dashboardPath";
+import { redirect } from "@/i18n/navigation";
 
 import previewCampaign from "./previewCampaign";
 import { PREVIEW_COOKIE } from "./previewCookie";
@@ -16,13 +18,17 @@ const startCampaignPreviewSchema = z.object({
 /**
  * The DM starts viewing the app as a campaign's players do (SPEC-045). It
  * writes only a cookie of this browser, without `maxAge`, so the preview
- * ends with the browser session. Returns the campaign's system, for the
- * caller to navigate to, or `ok: false` for a campaign that cannot be
+ * ends with the browser session. It then redirects to the overview of the
+ * campaign's system, or returns `ok: false` for a campaign that cannot be
  * previewed.
+ *
+ * The redirect is the server's on purpose. An action that sets a cookie and
+ * returns re-renders the page it was posted from, and "back" from the
+ * preview would then show that copy of the DM's campaign page.
  */
 export default async function startCampaignPreview(
   input: z.input<typeof startCampaignPreviewSchema>
-): Promise<{ ok: true; system: GameSystem } | { ok: false }> {
+): Promise<{ ok: false }> {
   await requireDm();
 
   const parsed = startCampaignPreviewSchema.safeParse(input);
@@ -37,5 +43,8 @@ export default async function startCampaignPreview(
     sameSite: "lax",
     path: "/",
   });
-  return { ok: true, system: campaign.system };
+  return redirect({
+    href: dashboardPath(campaign.system),
+    locale: await getLocale(),
+  });
 }

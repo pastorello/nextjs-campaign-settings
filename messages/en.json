@@ -118,6 +118,14 @@
       "description": "Could not find the requested page.",
       "goBack": "Go Back"
     },
+    "preview": {
+      "start": "View as the players",
+      "barLabel": "Players' preview",
+      "viewing": "You are seeing the app as the players of “{campaign}” do",
+      "exit": "Exit the preview",
+      "startFailed": "The preview could not be opened.",
+      "exitFailed": "The preview could not be closed."
+    },
     "forbidden": {
       "title": "403 Forbidden",
       "description": "This account cannot see this page. Sign out to use another one."

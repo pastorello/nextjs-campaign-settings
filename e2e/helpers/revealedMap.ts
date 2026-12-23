@@ -34,11 +34,21 @@ export async function addLandmark(
   ).toBeVisible();
 }
 
-/** Opens a landmark's popover; a click before the map settles is retried. */
+/**
+ * Opens a landmark's popover; a click before the map settles is retried.
+ *
+ * The click is dispatched on the marker itself, not at its place on screen
+ * (TD-191): every run puts its landmarks at the same points, so on a local
+ * database a marker an interrupted run left there can cover this one, and a
+ * pointer click never reaches it. `map-landmark-popover.spec.ts` clicks
+ * markers with the pointer.
+ */
 export async function openPopover(page: Page, title: string) {
   const popover = page.getByRole("dialog", { name: title, exact: true });
   await expect(async () => {
-    await page.getByRole("button", { name: title, exact: true }).click();
+    await page
+      .getByRole("button", { name: title, exact: true })
+      .dispatchEvent("click");
     await expect(popover).toBeVisible({ timeout: 500 });
   }).toPass({ timeout: 10_000 });
   return popover;

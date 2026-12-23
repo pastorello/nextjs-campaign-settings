@@ -3311,6 +3311,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-182 | ✅ Login timing reveals which emails have accounts                                                             | ~~🟡 Medium~~ done   | S      | 5     |
 | TD-183 | ✅ The cross-search total is capped at 30 but shown as the full count                                          | ~~🟢 Low~~ done      | S      | 5     |
 | TD-184 | ✅ Column sort arrows show filter state, and SortableHeader duplicates useFilterController                     | ~~🟢 Low~~ done      | S      | 5     |
+| TD-185 | ✅ NPC and deity `assignLocation` are identical 103-line files                                                 | ~~🟢 Low~~ done      | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -6129,6 +6130,17 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **The name column shows its arrow on a list nobody has sorted,** since that list is in name order; its first click is then descending.
 - `useFilterController` no longer returns `sortValue`, which nothing else read.
 - **Tests:** the arrow cases in `SortableHeader.test.tsx`.
+
+### TD-185 ✅ NPC and deity `assignLocation` are identical 103-line files — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 18). `app/lib/data/npc/assignLocation.ts` and `app/lib/data/deities/assignLocation.ts` differ only in their comments, and each says "change both or neither".
+
+**Fix:** one shared function, in its own file, taking what differs (the Prisma delegate and the revalidation target); the two files become thin calls, and their existing tests keep passing.
+
+**Outcome:**
+
+- **`app/lib/data/maps/assignEntityLocation.ts` holds the rules once.** `assignNpcLocation` and `assignDeityLocation` keep their own `requireDm()` and pass their table, page and "not found" message. Both existing suites pass unchanged.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

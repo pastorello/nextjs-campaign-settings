@@ -444,7 +444,10 @@
         "missingReference": "Un record rimanda a un record che non è nell'archivio.",
         "placeCycle": "I luoghi formano un ciclo: un luogo si trova dentro se stesso.",
         "locationMismatch": "Il luogo di interesse non si trova nel luogo indicato.",
-        "sharedImage": "Due record usano la stessa immagine."
+        "sharedImage": "Due record usano la stessa immagine.",
+        "severalRoots": "L'archivio ha più di un luogo senza luogo superiore: può essercene uno solo.",
+        "rootNotRegion": "Il luogo principale dell'archivio deve essere una regione.",
+        "rootMapMissing": "Manca la mappa del luogo principale, o non è un'immagine valida: senza, il mondo importato non si potrebbe aprire."
       }
     }
   },

@@ -6,7 +6,8 @@ import buildSettingArchive from "@/app/lib/export/buildSettingArchive";
 import PageType from "@/app/lib/definitions/types/PageType";
 
 // Every table answers reads only: a write would be a call nobody mocked.
-const { factionFind, zoneFind } = vi.hoisted(() => ({
+const { factionFind, zoneFind, worldFind } = vi.hoisted(() => ({
+  worldFind: vi.fn(),
   factionFind: vi.fn(),
   zoneFind: vi.fn(),
 }));
@@ -14,7 +15,10 @@ vi.mock("@/app/lib/connections/prisma", () => {
   const readOnly = (findMany = vi.fn().mockResolvedValue([])) => ({ findMany });
   return {
     default: new Proxy(
-      { faction: readOnly(factionFind), zone: readOnly(zoneFind) },
+      {
+        faction: readOnly(factionFind),
+        zone: { findMany: zoneFind, findFirst: worldFind },
+      },
       { get: (target, key: string) => target[key as "zone"] ?? readOnly() }
     ),
   };
@@ -94,6 +98,7 @@ describe("previewSettingImport (SPEC-033 T4)", () => {
     vi.clearAllMocks();
     factionFind.mockResolvedValue([{ name: "Gilda" }]);
     zoneFind.mockResolvedValue([]);
+    worldFind.mockResolvedValue({ id: 12 });
   });
 
   it("summarises what the import would create, and the names already there", async () => {
@@ -125,6 +130,14 @@ describe("previewSettingImport (SPEC-033 T4)", () => {
       "images/records/bad.webp",
     ]);
     expect(put).not.toHaveBeenCalled();
+  });
+
+  it("refuses a world with no map on an empty install (TD-176)", async () => {
+    worldFind.mockResolvedValue(null);
+    expect(await previewSettingImport(await archive())).toMatchObject({
+      ok: false,
+      problems: [{ code: "rootMapMissing" }],
+    });
   });
 
   it("writes nothing: no image is stored", async () => {

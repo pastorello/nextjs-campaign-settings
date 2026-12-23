@@ -42,7 +42,7 @@ async function mapContentType(bytes: Buffer): Promise<string | null> {
 }
 
 /** A map's content type if the map upload would take it, else `null`. */
-async function acceptedMapType(bytes: Buffer): Promise<string | null> {
+export async function acceptedMapType(bytes: Buffer): Promise<string | null> {
   return bytes.byteLength > MAX_IMAGE_BYTES ? null : mapContentType(bytes);
 }
 

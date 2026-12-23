@@ -444,7 +444,10 @@
         "missingReference": "A record points at a record that is not in the archive.",
         "placeCycle": "The places form a cycle: a place lies inside itself.",
         "locationMismatch": "The landmark is not in the place given.",
-        "sharedImage": "Two records use the same image."
+        "sharedImage": "Two records use the same image.",
+        "severalRoots": "The archive has more than one place with no parent: there can be only one.",
+        "rootNotRegion": "The archive's root place must be a region.",
+        "rootMapMissing": "The root place's map is missing, or is not a valid image: without it, the imported world could not be opened."
       }
     }
   },

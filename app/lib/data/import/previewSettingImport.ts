@@ -6,6 +6,7 @@ import summarizeArchive, {
   namesByDomain,
   type ImportSummary,
 } from "@/app/lib/import/summarizeArchive";
+import checkRootMap from "./checkRootMap";
 import fetchExistingNames from "./fetchExistingNames";
 import { checkArchiveImages } from "./storeArchiveImages";
 
@@ -31,6 +32,8 @@ export default async function previewSettingImport(
 ): Promise<PreviewImportResult> {
   const read = readSettingArchive(zip);
   if (!read.ok) return read;
+  const rootProblems = await checkRootMap(read.archive);
+  if (rootProblems.length > 0) return { ok: false, problems: rootProblems };
 
   const collisions = await fetchExistingNames(namesByDomain(read.archive));
   const summary = summarizeArchive(read.archive, collisions);

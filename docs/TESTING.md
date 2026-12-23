@@ -62,9 +62,7 @@ Reach for these before rediscovering them. All are in use in the suites named.
 | `__test__/data/mutationGuards.test.ts`                     | TD-01 — each mutation throws and never writes without a session            |
 | `__test__/auth/session-guards.test.ts`                     | TD-01 — the `requireDm` / `requireApiDm` helpers directly                  |
 | `__test__/utils/generatePwdHash.test.ts`                   | Rewritten; the old version could never pass                                |
-| `app/lib/utils/data/sortByField/index.test.ts`             | Carried over                                                               |
 | `__test__/utils/parseSerializedArray.test.ts`              | Carried over                                                               |
-| `__test__/utils/createEmptyArray.test.ts`                  | Carried over — was never collected before, the filename was malformed      |
 | `app/features/records/forms/inputs/Select/Select.test.tsx` | Carried over                                                               |
 
 The E2E specs are listed in §3.
@@ -127,9 +125,8 @@ Fast, no I/O, no database.
 
 **Pure functions** (`app/lib/utils/`) — the easiest wins, and they already have a partial suite worth keeping:
 
-- `validators/*` — `isValidString`, `isNumberArray`, `isObjectArray`, `isValidDataArray`, `isKeyOfItem`, … Table-driven tests with `it.each`.
+- `validators/*` — `isValidString`, `isValidDataArray`, `isKeyOfItem`, … Table-driven tests with `it.each`.
 - `data/parseSerializedArray` — malformed JSON, empty string, nested arrays.
-- `data/sortByField` — already tested; extend with nulls, mixed types, stable-sort behaviour.
 - `data/getDataLabel` — missing value, `shortLabel` fallback.
 - `data/getSearchParam`. (The old `setSearchParams` helper was deleted in TD-05 — it was dead and broke `rules-of-hooks`.)
 
@@ -290,7 +287,7 @@ The one deviation still worth knowing while writing tests: **tests import `descr
 
 ## 5. Conventions
 
-**Location.** Unit tests sit beside their subject (`sortByField/index.test.ts` — the pattern already in use). Integration tests in `__test__/integration/`. E2E in `e2e/`.
+**Location.** Unit tests sit beside their subject (`getQuery.ts` and `getQuery.test.ts`). Integration tests in `__test__/integration/`. E2E in `e2e/`.
 
 **Naming.** Describe behaviour, not implementation:
 

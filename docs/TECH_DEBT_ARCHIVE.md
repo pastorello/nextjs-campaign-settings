@@ -3312,6 +3312,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-183 | ✅ The cross-search total is capped at 30 but shown as the full count                                          | ~~🟢 Low~~ done      | S      | 5     |
 | TD-184 | ✅ Column sort arrows show filter state, and SortableHeader duplicates useFilterController                     | ~~🟢 Low~~ done      | S      | 5     |
 | TD-185 | ✅ NPC and deity `assignLocation` are identical 103-line files                                                 | ~~🟢 Low~~ done      | S      | 5     |
+| TD-186 | ✅ Dead client-side list helpers in `app/lib/utils`                                                            | ~~🟢 Low~~ done      | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -6141,6 +6142,18 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 **Outcome:**
 
 - **`app/lib/data/maps/assignEntityLocation.ts` holds the rules once.** `assignNpcLocation` and `assignDeityLocation` keep their own `requireDm()` and pass their table, page and "not found" message. Both existing suites pass unchanged.
+
+### TD-186 ✅ Dead client-side list helpers in `app/lib/utils` — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 17). `sortByField`, `filterByMeta`, `createEmptyArray` (returns `[]` on every branch, with Italian comments), `isObjectArray`, `isNumberArray`, `isStringArray`, `isValidFunction` and the `Indexable` type predate Prisma-side filtering. Only their own tests and each other reference them; knip's `project` covers only `app/components` and `app/features`, so it cannot see them. Dead rather than unwired, and the DM approved deleting them on 2026-12-22.
+
+**Fix:** delete them with their tests (about 338 lines, including `__test__/utils/createEmptyArray.test.ts`) and their rows in `docs/TESTING.md`.
+
+**Outcome:**
+
+- **Deleted with their tests:** `sortByField`, `filterByMeta`, `createEmptyArray`, `isObjectArray`, `isNumberArray`, `isStringArray`, `isValidFunction` and `Indexable`. `docs/TESTING.md` no longer lists them.
+- `isValidDataArray`, which `getSearchParam` uses, stays.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

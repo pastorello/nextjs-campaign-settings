@@ -3299,7 +3299,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-168 | ✅ A scene's rows overflow a phone-width screen                                                                | ~~🟢 Low~~ done      | S      | 5     |
 | TD-171 | ✅ `sortFields` from the URL is trusted: a player sorts by hidden data, bad JSON crashes a list                | ~~🔴 Critical~~ done | S      | 5     |
 | TD-172 | ✅ A Server Action POST lets a player render any DM-only page                                                  | ~~🔴 Critical~~ done | S      | 5     |
-| TD-173 | ✅ Place titles become HTML in the map's Leaflet tooltips | ~~🔴 Critical~~ done | S      | 5     |
+| TD-173 | ✅ Place titles become HTML in the map's Leaflet tooltips                                                      | ~~🔴 Critical~~ done | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---

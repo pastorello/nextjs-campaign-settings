@@ -3301,6 +3301,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-172 | ✅ A Server Action POST lets a player render any DM-only page                                                  | ~~🔴 Critical~~ done | S      | 5     |
 | TD-173 | ✅ Place titles become HTML in the map's Leaflet tooltips                                                      | ~~🔴 Critical~~ done | S      | 5     |
 | TD-174 | ✅ The import's zip-bomb caps run after each entry is fully inflated                                           | ~~🔴 Critical~~ done | M      | 5     |
+| TD-177 | ✅ Deleting a place leaves its child areas' footprints behind                                                  | ~~🟠 High~~ done     | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -5978,6 +5979,18 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **A cut-off entry is no longer inflated.** `UnzipInflate` has no `terminate`, so `StoppableInflate` adds one that drops the rest of the entry's bytes. The fix text's `stopped` flag alone was not enough: an oversized _image_ does not refuse the archive, so 200 MB of zeros under `images/` would still have been inflated, slice by slice, on the server's only thread. The flag is there too, for stored (uncompressed) entries, which have no decoder to stop.
 - **One problem per cause.** An oversized entry was named once per chunk, and an unknown compression method twice.
 - **Tests:** 64 MB of zeros with a falsified size, and with none (a data descriptor), are refused, or left out when not fatal, after one slice reaches the decoder (all four red before the fix); 64 MB rather than the 300 MB suggested, since what is measured is the bytes pushed. A 301-entry archive, with and without data descriptors, is read back byte for byte, since headers now fall across slices.
+
+### TD-177 ✅ Deleting a place leaves its child areas' footprints behind — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 7). `app/lib/data/maps/deletePlace.ts:69` moves the children to the grandparent with `lat` and `lng` null but keeps `footprint`; `unplacePlace.ts:63` clears all three. The placement checks treat any sibling with a footprint as an area, so the invisible outline refuses valid placements on the grandparent's map, and placing the child again draws its old polygon from the deleted map.
+
+**Fix:** add `footprint: Prisma.JsonNull` to the child-zone `updateMany`, and to `deletePlace.test.ts:88`'s expected data.
+
+**Outcome:**
+
+- **`deletePlace` clears the child areas' `footprint`** with their `lat` and `lng`, as `unplacePlace` does. `deletePlace.test.ts` expects it (red before the fix).
+- **Not repaired:** outlines left behind by earlier deletions stay in the database. Placing such an area and then moving it back to the unplaced places clears its outline.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

@@ -3,6 +3,7 @@ import MetaConfigKey from "../definitions/types/MetaConfigKey";
 import FieldType from "../definitions/types/FieldType";
 import isKeyOfItem from "../utils/validators/isKeyOfItem";
 import isListInteger from "../utils/validators/isListInteger";
+import hasNulCharacter from "../utils/validators/hasNulCharacter";
 import pageMetaFields, { fieldMeta } from "../config/pageMetaFields";
 
 /** The raw, untrusted query record before validation — every value a string. */
@@ -26,6 +27,13 @@ const parseJson = (val: string | null): unknown => {
   }
 };
 
+/** Text a query can compare with, or null: the filter is then dropped. */
+const textParam = z
+  .string()
+  .refine((val) => !hasNulCharacter(val))
+  .nullable()
+  .catch(null);
+
 const zodConfig: Record<FieldType, ZodTypeAny> = {
   [FieldType.integer]: z.coerce
     .number()
@@ -35,7 +43,7 @@ const zodConfig: Record<FieldType, ZodTypeAny> = {
   // Zod 4's `.catch` does not cover a later `.transform` that throws, so
   // the parse has to catch its own failure.
   [FieldType.array]: z.string().nullable().catch(null).transform(parseJson),
-  [FieldType.string]: z.string().nullable().catch(null),
+  [FieldType.string]: textParam,
   [FieldType.boolean]: z.preprocess(
     (val) =>
       val === "true" || val === true || val === 1
@@ -61,7 +69,7 @@ const getParamsSchema = (aQuery: RawSearchParams): ZodRawShape => {
   const paramsSchema: Record<string, ZodTypeAny> = {
     sortFields: z.string().nullable().catch(null).transform(parseJson),
     sort: z.string().nullable().catch(null),
-    query: z.string().nullable().catch(null),
+    query: textParam,
     // Within int4 (TD-189): `?page=1e20` made a `skip` past 64 bits.
     page: z.coerce
       .number()

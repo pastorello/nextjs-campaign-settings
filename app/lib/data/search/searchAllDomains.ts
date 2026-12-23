@@ -18,6 +18,7 @@ import { fetchFilteredDhLoot } from "@/app/lib/data/dhLoot/fetchFilteredDhLoot";
 import getVisibilityScope from "@/app/lib/data/visibility/getVisibilityScope";
 import { PLAYER_PAGES } from "@/app/lib/auth/playerPages";
 import isValidString from "@/app/lib/utils/validators/isValidString";
+import hasNulCharacter from "@/app/lib/utils/validators/hasNulCharacter";
 import searchExcerpt from "@/app/lib/utils/search/searchExcerpt";
 import matchedAlias from "@/app/lib/utils/search/matchedAlias";
 import { DEFAULT_ITEMS_PER_PAGE } from "@/app/lib/config/constants";
@@ -260,7 +261,8 @@ const capGroup = (
  * An empty/blank term short-circuits before issuing any query — `getQuery.ts`
  * treats an empty string as "no filter" and would otherwise return the first
  * page of every domain, which is not "no matches", it is a different,
- * unrequested query (§5's empty-query edge case).
+ * unrequested query (§5's empty-query edge case). So does a term holding NUL,
+ * which `validateParams` drops (TD-190) and no stored text can match.
  *
  * Each `fetchFiltered*` call runs with the full default `itemsPerPage`
  * (`DEFAULT_ITEMS_PER_PAGE`), not a 5-row query — the cap is applied by
@@ -272,7 +274,7 @@ export default async function searchAllDomains(
   system: string
 ): Promise<SearchAllDomainsResult> {
   const result = emptyResult();
-  if (!isValidString(term)) return result;
+  if (!isValidString(term) || hasNulCharacter(term)) return result;
 
   // A player is not searched the DM's prep (SPEC-028 §9 decision 3).
   const isPlayer = (await getVisibilityScope()).kind === "campaign";

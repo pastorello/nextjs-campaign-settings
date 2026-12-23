@@ -29,4 +29,18 @@ describe("validateParams", () => {
   ])("reads page %s as %s", (page, expected) => {
     expect(validateParams({ page }).page).toBe(expected);
   });
+
+  // TD-190: Postgres refuses the whole query, not just the filter.
+  it.each(["\u0000", "fire\u0000ball"])(
+    "drops text holding NUL: %j",
+    (text) => {
+      expect(validateParams({ query: text }).query).toBeNull();
+      expect(validateParams({ name: text }).name).toBeNull();
+    }
+  );
+
+  it("keeps any other text", () => {
+    expect(validateParams({ query: "Palla è 🔥" }).query).toBe("Palla è 🔥");
+    expect(validateParams({ name: "" }).name).toBe("");
+  });
 });

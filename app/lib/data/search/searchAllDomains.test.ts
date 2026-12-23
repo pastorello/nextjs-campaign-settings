@@ -151,8 +151,11 @@ describe("searchAllDomains (SPEC-011 T1)", () => {
     searchPlacesByTitle.mockResolvedValue([]);
   });
 
-  it("returns all-empty groups without issuing any query for an empty term", async () => {
-    const result = await searchAllDomains("", "dnd5e");
+  it.each([
+    ["an empty term", ""],
+    ["a term holding NUL (TD-190)", "fire\u0000"],
+  ])("issues no query for %s", async (_label, term) => {
+    const result = await searchAllDomains(term, "dnd5e");
 
     expect(result.spells).toEqual({ total: 0, items: [] });
     expect(result.places).toEqual({ total: 0, items: [] });

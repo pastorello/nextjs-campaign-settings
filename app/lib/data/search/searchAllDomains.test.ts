@@ -209,6 +209,27 @@ describe("searchAllDomains (SPEC-011 T1)", () => {
     );
   });
 
+  // TD-183: a reader returns one page at most, so a full one is not a count.
+  it("says there may be more when a domain fills its page", async () => {
+    const rows = Array.from({ length: 30 }, (_, i) => ({
+      id: i + 1,
+      name: `Spell ${i + 1}`,
+    }));
+    fetchFilteredSpells.mockResolvedValue(rows);
+    fetchFilteredNpc.mockResolvedValue(rows.slice(1));
+    // Places are read whole, so 30 of them are exactly 30.
+    searchPlacesByTitle.mockResolvedValue(
+      rows.map(({ id, name }) => ({ id, title: name }))
+    );
+
+    const result = await searchAllDomains("Spell", "dnd5e");
+
+    expect(result.spells).toMatchObject({ total: 30, hasMore: true });
+    expect(result.npc.hasMore).toBeUndefined();
+    expect(result.places.total).toBe(30);
+    expect(result.places.hasMore).toBeUndefined();
+  });
+
   it("returns a matching place in the Places group", async () => {
     searchPlacesByTitle.mockResolvedValue([{ id: 3, title: "Aerivel" }]);
 

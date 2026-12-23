@@ -3309,6 +3309,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-180 | ✅ New inline rows take position `length + 1`, which collides after a delete                                   | ~~🟡 Medium~~ done   | M      | 5     |
 | TD-181 | ✅ A password reset does not end the account's existing sessions                                               | ~~🟡 Medium~~ done   | S      | 5     |
 | TD-182 | ✅ Login timing reveals which emails have accounts                                                             | ~~🟡 Medium~~ done   | S      | 5     |
+| TD-183 | ✅ The cross-search total is capped at 30 but shown as the full count                                          | ~~🟢 Low~~ done      | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -6098,6 +6099,20 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **The refusal is logged for an unknown email as well,** which the early return used to skip.
 - **Still open:** there is no rate limit (SPEC-012 F5).
 - **Measured** with the real bcrypt here: 61 ms for a known email with a wrong password, 62 ms for an unknown one. **Test:** `authorizeCredentials.test.ts` checks that an unknown email is compared.
+
+### TD-183 ✅ The cross-search total is capped at 30 but shown as the full count — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 15). Each searcher is a `fetchFiltered*` call returning at most `DEFAULT_ITEMS_PER_PAGE` (30) rows, and `capGroup` (`app/lib/data/search/searchAllDomains.ts:236-239`) sets `total: items.length`. `SearchResultGroup` shows it as the full count, so 45 matching spells read "(30)" and "see all 30".
+
+**Fix:** when `items.length === DEFAULT_ITEMS_PER_PAGE`, mark the group capped and render "30+", with no count queries; fix `SearchDomainGroup`'s doc comment.
+
+**Outcome:**
+
+- **A full page now reads "30+".** `SearchDomainGroup.hasMore` is set when a list reader returned `DEFAULT_ITEMS_PER_PAGE` rows, with no count query. Exactly 30 matches also read "30+", which is accepted.
+- **Places are exempt:** `searchPlacesByTitle` reads every match, so their count is always exact.
+- The link reads "See all results in Spells (30+)", since "all 30+ results" reads badly.
+- **Tests:** a case in `searchAllDomains.test.ts` and the `MoreThanAPage` story.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

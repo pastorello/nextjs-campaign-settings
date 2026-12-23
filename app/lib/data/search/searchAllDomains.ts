@@ -20,6 +20,7 @@ import { PLAYER_PAGES } from "@/app/lib/auth/playerPages";
 import isValidString from "@/app/lib/utils/validators/isValidString";
 import searchExcerpt from "@/app/lib/utils/search/searchExcerpt";
 import matchedAlias from "@/app/lib/utils/search/matchedAlias";
+import { DEFAULT_ITEMS_PER_PAGE } from "@/app/lib/config/constants";
 import isPageInSystem from "@/app/lib/config/isPageInSystem";
 import PageType from "@/app/lib/definitions/types/PageType";
 
@@ -68,12 +69,15 @@ export interface SearchResultItem {
 }
 
 /**
- * One domain's slice of results: `total` is the full match count (before the
- * cap), `items` is capped at `SEARCH_RESULT_CAP` — the difference is what
- * drives the "see all N results" link (§5.4).
+ * One domain's slice of results: `total` is how many matches its reader
+ * returned, `items` the first `SEARCH_RESULT_CAP` of them — the difference is
+ * what drives the "see all N results" link (§5.4). A list reader stops at one
+ * page of `DEFAULT_ITEMS_PER_PAGE`, so a full page means there may be more:
+ * `hasMore` is then set and the count reads "30+" (TD-183).
  */
 export interface SearchDomainGroup {
   total: number;
+  hasMore?: true;
   items: SearchResultItem[];
 }
 
@@ -233,8 +237,14 @@ const SEARCHERS: Record<
     (await fetchFilteredDhLoot({ query: term })).map(pickIdName(term)),
 };
 
-const capGroup = (items: SearchResultItem[]): SearchDomainGroup => ({
+/** Places come from an unpaged read, so their count is always the full one. */
+const capGroup = (
+  domain: SearchDomain,
+  items: SearchResultItem[]
+): SearchDomainGroup => ({
   total: items.length,
+  ...(domain !== "places" &&
+    items.length >= DEFAULT_ITEMS_PER_PAGE && { hasMore: true }),
   items: items.slice(0, SEARCH_RESULT_CAP),
 });
 
@@ -273,7 +283,7 @@ export default async function searchAllDomains(
         (!isPlayer || isPlayerSearchDomain(domain))
     ).map(
       async (domain) =>
-        [domain, capGroup(await SEARCHERS[domain](term))] as const
+        [domain, capGroup(domain, await SEARCHERS[domain](term))] as const
     )
   );
   for (const [domain, group] of groups) result[domain] = group;

@@ -34,6 +34,7 @@ export default function SearchResultGroup({
 }: SearchResultGroupProps) {
   const t = useTranslations("search.page");
   const system = useGameSystem();
+  const count = group.hasMore ? `${group.total}+` : String(group.total);
   const listPath = RECORD_LIST_PATH[domain];
 
   if (group.total === 0) return null;
@@ -41,7 +42,7 @@ export default function SearchResultGroup({
   return (
     <section className="mb-6">
       <h2 className="mb-2 font-display text-lg font-semibold">
-        {heading} (<span role="status">{group.total}</span>)
+        {heading} (<span role="status">{count}</span>)
       </h2>
       <ul
         data-testid={`search-group-${domain}`}
@@ -65,7 +66,7 @@ export default function SearchResultGroup({
           )}
           className="mt-1 inline-block text-sm text-accent hover:underline"
         >
-          {t("seeAll", { count: group.total, domain: heading })}
+          {t("seeAll", { count, domain: heading })}
         </Link>
       )}
     </section>

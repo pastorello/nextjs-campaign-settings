@@ -54,7 +54,11 @@ async function readCollection(
 ): Promise<Map<number, TableRow[]>> {
   const args = (parentKey: string) => ({
     select: { ...select(fields), [parentKey]: true },
-    orderBy: [{ [parentKey]: "asc" as const }, { position: "asc" as const }],
+    orderBy: [
+      { [parentKey]: "asc" as const },
+      { position: "asc" as const },
+      { id: "asc" as const },
+    ],
   });
   const read = async (
     parentKey: string,

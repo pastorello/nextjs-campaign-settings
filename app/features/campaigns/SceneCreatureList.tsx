@@ -79,7 +79,6 @@ export default function SceneCreatureList({
       renderForm={(creature, onDone) => (
         <SceneCreatureForm
           sceneId={sceneId}
-          nextPosition={creature?.position ?? creatures.length + 1}
           npcOptions={npcOptions}
           rulesSystem={rulesSystem}
           adversaryOptions={adversaryOptions}

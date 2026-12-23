@@ -8,6 +8,7 @@ vi.mock("@/auth", () => ({ auth: vi.fn() }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 
 const model = () => ({
+  aggregate: vi.fn(() => Promise.resolve({ _max: { position: null } })),
   create: vi.fn(),
   update: vi.fn(),
   findUnique: vi.fn(),

@@ -62,7 +62,6 @@ describe("SceneCreatureForm (SPEC-013 T8)", () => {
     render(
       <SceneCreatureForm
         sceneId={3}
-        nextPosition={1}
         npcOptions={[]}
         onCancel={onCancel}
         onSaved={onSaved}
@@ -96,7 +95,6 @@ describe("SceneCreatureForm (SPEC-013 T8)", () => {
     render(
       <SceneCreatureForm
         sceneId={3}
-        nextPosition={1}
         npcOptions={[]}
         onCancel={onCancel}
         onSaved={onSaved}
@@ -121,7 +119,6 @@ describe("SceneCreatureForm (SPEC-013 T8)", () => {
         rulesSystem="daggerheart"
         adversaryOptions={[{ value: 7, label: "Marsh Lurker" }]}
         sceneId={3}
-        nextPosition={1}
         npcOptions={[]}
         onCancel={onCancel}
         onSaved={onSaved}
@@ -155,7 +152,6 @@ describe("SceneCreatureForm (SPEC-013 T8)", () => {
         rulesSystem="daggerheart"
         adversaryOptions={[{ value: 7, label: "Marsh Lurker" }]}
         sceneId={3}
-        nextPosition={1}
         npcOptions={[]}
         onCancel={onCancel}
         onSaved={onSaved}
@@ -186,7 +182,6 @@ describe("SceneCreatureForm (SPEC-013 T8)", () => {
         <SceneCreatureForm
           rulesSystem={rulesSystem}
           sceneId={3}
-          nextPosition={1}
           npcOptions={[]}
           onCancel={onCancel}
           onSaved={onSaved}

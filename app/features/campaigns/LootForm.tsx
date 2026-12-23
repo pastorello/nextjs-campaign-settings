@@ -29,7 +29,6 @@ interface LootFormProps {
   rulesSystem?: GameSystem;
   equipmentOptions?: DhEquipmentOptions;
   sceneId: number;
-  nextPosition: number;
   currencyUnit: CurrencyUnit;
   magicItemOptions: ResolvedOption<number>[];
   treasureOptions: ResolvedOption<number>[];
@@ -54,7 +53,6 @@ export default function LootForm({
   rulesSystem = "dnd5e",
   equipmentOptions = NO_EQUIPMENT,
   sceneId,
-  nextPosition,
   currencyUnit,
   magicItemOptions,
   treasureOptions,
@@ -72,7 +70,6 @@ export default function LootForm({
     event.preventDefault();
     const payload = {
       ...(loot ? { id: loot.id } : { sceneId }),
-      position: loot?.position ?? nextPosition,
       ...lootFields(draft, isDaggerheart, currencyUnit),
     } as Loot;
 

@@ -122,7 +122,7 @@ describe("fetchSettingData (SPEC-033 T3)", () => {
     });
     expect(prisma.dhAdversaryFeature.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        orderBy: [{ adversaryId: "asc" }, { position: "asc" }],
+        orderBy: [{ adversaryId: "asc" }, { position: "asc" }, { id: "asc" }],
       })
     );
   });

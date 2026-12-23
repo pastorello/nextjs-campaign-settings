@@ -38,7 +38,7 @@ export async function fetchFilteredDhClasses(
   try {
     classes = await prisma.dhClass.findMany({
       ...theQuery,
-      include: { features: { orderBy: { position: "asc" } } },
+      include: { features: { orderBy: [{ position: "asc" }, { id: "asc" }] } },
     });
   } catch (error) {
     throw toDatabaseError("fetching classes", error);

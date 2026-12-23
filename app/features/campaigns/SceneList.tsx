@@ -76,7 +76,6 @@ export default function SceneList({
         <SceneForm
           rulesSystem={rulesSystem}
           adventureId={adventureId}
-          nextPosition={scene?.position ?? scenes.length + 1}
           zoneOptions={zoneOptions}
           scene={scene}
           onCancel={onDone}

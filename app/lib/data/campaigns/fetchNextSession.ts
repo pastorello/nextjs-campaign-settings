@@ -52,7 +52,7 @@ export default async function fetchNextSession(
         currentHour: true,
         partySize: true,
         adventures: {
-          orderBy: { position: "asc" },
+          orderBy: [{ position: "asc" }, { id: "asc" }],
           select: {
             id: true,
             title: true,

@@ -62,7 +62,7 @@ describe("fetchFilteredDhClasses and fetchFilteredDhSubclasses (SPEC-021 T4, T5)
     const [dhClass] = await fetchFilteredDhClasses({ query: "lamp" });
 
     expect(classFindMany.mock.calls[0]?.[0]).toMatchObject({
-      include: { features: { orderBy: { position: "asc" } } },
+      include: { features: { orderBy: [{ position: "asc" }, { id: "asc" }] } },
     });
     expect(dhClass?.features?.map((f) => f.name)).toEqual(["Wick"]);
   });

@@ -53,7 +53,6 @@ export default function DhAdversaryExperienceList({
                 })
               : createDhAdversaryExperience({
                   adversaryId,
-                  position: experiences.length + 1,
                   name,
                   bonus: Number(bonus),
                 })

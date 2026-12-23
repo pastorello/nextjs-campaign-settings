@@ -6,7 +6,8 @@ import requireDm from "@/app/lib/auth/requireDm";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import Scene from "@/app/lib/definitions/interfaces/campaign/Scene";
 import sceneMeta from "@/app/lib/config/campaigns/sceneMeta";
-import { buildBespokeCreateSchema } from "../validation/buildBespokeEntitySchema";
+import { buildOrderedRowCreateSchema } from "../validation/buildBespokeEntitySchema";
+import nextPosition from "../validation/nextPosition";
 import { revalidateDashboard } from "@/app/lib/utils/revalidateDashboard";
 import { z } from "zod";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
@@ -20,11 +21,11 @@ import fetchRulesSystem from "./fetchRulesSystem";
  * uses for `campaignId`.
  */
 export default async function createScene(
-  formData: Scene
+  formData: Omit<Scene, "position">
 ): Promise<MutationResult> {
   await requireDm();
 
-  const schema = buildBespokeCreateSchema(sceneMeta).extend({
+  const schema = buildOrderedRowCreateSchema(sceneMeta).extend({
     adventureId: z.coerce.number().int().positive(),
   });
   const parsed = schema.safeParse(formData);
@@ -44,7 +45,6 @@ export default async function createScene(
   // its output type is widened; this assertion narrows it back.
   const {
     adventureId,
-    position,
     kind,
     title,
     description,
@@ -53,9 +53,15 @@ export default async function createScene(
     zoneId,
     milestone,
     battleAdjustments,
-  } = parsed.data as Omit<Scene, "id">;
+  } = parsed.data as Omit<Scene, "id" | "position">;
 
   try {
+    const position = nextPosition(
+      await prisma.scene.aggregate({
+        where: { adventureId },
+        _max: { position: true },
+      })
+    );
     await prisma.scene.create({
       data: {
         adventureId,

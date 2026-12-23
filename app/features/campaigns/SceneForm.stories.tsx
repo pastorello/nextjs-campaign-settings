@@ -11,7 +11,6 @@ const meta = {
   component: SceneForm,
   args: {
     adventureId: 5,
-    nextPosition: 3,
     zoneOptions,
     onCancel: fn(),
     onSaved: fn(),
@@ -37,7 +36,6 @@ export const Create: Story = {
       expect(createScene).toHaveBeenCalledWith(
         expect.objectContaining({
           adventureId: 5,
-          position: 3,
           title: "La sala delle campane",
         })
       )

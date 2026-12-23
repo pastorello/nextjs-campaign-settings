@@ -6,7 +6,8 @@ import requireDm from "@/app/lib/auth/requireDm";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import Loot from "@/app/lib/definitions/interfaces/campaign/Loot";
 import lootMeta from "@/app/lib/config/campaigns/lootMeta";
-import { buildBespokeCreateSchema } from "../validation/buildBespokeEntitySchema";
+import { buildOrderedRowCreateSchema } from "../validation/buildBespokeEntitySchema";
+import nextPosition from "../validation/nextPosition";
 import { revalidateDashboard } from "@/app/lib/utils/revalidateDashboard";
 import { z } from "zod";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
@@ -25,11 +26,11 @@ import fetchRulesSystem from "./fetchRulesSystem";
  * validator, so it is a `.refine()` on the schema built here.
  */
 export default async function createLoot(
-  formData: Loot
+  formData: Omit<Loot, "position">
 ): Promise<MutationResult> {
   await requireDm();
 
-  const schema = buildBespokeCreateSchema(lootMeta)
+  const schema = buildOrderedRowCreateSchema(lootMeta)
     .extend({ sceneId: z.coerce.number().int().positive() })
     .superRefine(refineOneLootLink);
   const parsed = schema.safeParse(formData);
@@ -49,7 +50,6 @@ export default async function createLoot(
   // its output type is widened; this assertion narrows it back.
   const {
     sceneId,
-    position,
     description,
     quantity,
     value,
@@ -59,9 +59,15 @@ export default async function createLoot(
     dhWeaponId,
     dhArmorId,
     dhLootId,
-  } = parsed.data as Omit<Loot, "id">;
+  } = parsed.data as Omit<Loot, "id" | "position">;
 
   try {
+    const position = nextPosition(
+      await prisma.loot.aggregate({
+        where: { sceneId },
+        _max: { position: true },
+      })
+    );
     await prisma.loot.create({
       data: {
         sceneId,

@@ -42,8 +42,8 @@ export async function fetchFilteredDhAdversaries(
       ...theQuery,
       include: {
         ...recordImageKeysInclude,
-        experiences: { orderBy: { position: "asc" } },
-        features: { orderBy: { position: "asc" } },
+        experiences: { orderBy: [{ position: "asc" }, { id: "asc" }] },
+        features: { orderBy: [{ position: "asc" }, { id: "asc" }] },
       },
     });
   } catch (error) {

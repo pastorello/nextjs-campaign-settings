@@ -149,7 +149,6 @@ describe("DhSubclassFeatureList (SPEC-021 T5)", () => {
       expect(createDhSubclassFeature).toHaveBeenCalledWith({
         subclassId: 6,
         tier: "foundation",
-        position: 3,
         name: "New",
         text: "<p>N</p>",
       })

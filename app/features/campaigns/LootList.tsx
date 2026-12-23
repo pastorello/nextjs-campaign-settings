@@ -64,7 +64,6 @@ export default function LootList({
       renderForm={(row, onDone) => (
         <LootForm
           sceneId={sceneId}
-          nextPosition={row?.position ?? loot.length + 1}
           rulesSystem={rulesSystem}
           {...options}
           loot={row}

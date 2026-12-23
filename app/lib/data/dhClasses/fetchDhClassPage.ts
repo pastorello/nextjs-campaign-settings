@@ -17,7 +17,9 @@ import dhDomainCardDomainSchema, {
   dhDomainCardDomainSelect,
 } from "../validation/dhDomainCardDomainSchema";
 
-const byPosition = { orderBy: { position: "asc" } } as const;
+const byPosition = {
+  orderBy: [{ position: "asc" as const }, { id: "asc" as const }],
+};
 
 /**
  * One class and everything its page shows (SPEC-021 §5.4, T6), or `null`

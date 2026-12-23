@@ -13,7 +13,12 @@ vi.mock("./fetchRulesSystem", () => ({
 
 const { create } = vi.hoisted(() => ({ create: vi.fn() }));
 vi.mock("@/app/lib/connections/prisma", () => ({
-  default: { loot: { create } },
+  default: {
+    loot: {
+      create,
+      aggregate: () => Promise.resolve({ _max: { position: null } }),
+    },
+  },
 }));
 
 import createLoot from "./createLoot";

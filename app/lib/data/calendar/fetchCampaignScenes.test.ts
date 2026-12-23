@@ -17,7 +17,11 @@ describe("fetchCampaignScenes (SPEC-014 T6)", () => {
     expect(await fetchCampaignScenes(1)).toEqual(scenes);
     expect(findMany).toHaveBeenCalledWith({
       where: { adventure: { campaignId: 1 } },
-      orderBy: [{ adventure: { position: "asc" } }, { position: "asc" }],
+      orderBy: [
+        { adventure: { position: "asc" } },
+        { position: "asc" },
+        { id: "asc" },
+      ],
       select: { id: true, title: true, adventureId: true },
     });
   });

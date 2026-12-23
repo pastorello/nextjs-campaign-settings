@@ -53,7 +53,6 @@ export default function DhAdversaryFeatureList({
                 })
               : createDhAdversaryFeature({
                   adversaryId,
-                  position: features.length + 1,
                   kind,
                   fear,
                   name,

@@ -82,7 +82,7 @@ export default async function fetchAdventureWithScenes(
         goldTarget: true,
         campaign: { select: { system: true, partySize: true } },
         scenes: {
-          orderBy: { position: "asc" },
+          orderBy: [{ position: "asc" }, { id: "asc" }],
           select: {
             id: true,
             adventureId: true,
@@ -99,7 +99,7 @@ export default async function fetchAdventureWithScenes(
             createdAt: true,
             updatedAt: true,
             creatures: {
-              orderBy: { position: "asc" },
+              orderBy: [{ position: "asc" }, { id: "asc" }],
               select: {
                 id: true,
                 sceneId: true,
@@ -120,7 +120,7 @@ export default async function fetchAdventureWithScenes(
               },
             },
             loot: {
-              orderBy: { position: "asc" },
+              orderBy: [{ position: "asc" }, { id: "asc" }],
               select: {
                 id: true,
                 sceneId: true,

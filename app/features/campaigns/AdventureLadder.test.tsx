@@ -63,8 +63,19 @@ vi.mock("@/app/lib/notifications/notify", () => ({
 }));
 
 vi.mock("./AdventureForm", () => ({
-  default: ({ onSaved }: { onSaved: () => void }) => (
-    <button type="button" onClick={onSaved} data-testid="adventure-form">
+  default: ({
+    nextPosition,
+    onSaved,
+  }: {
+    nextPosition: number;
+    onSaved: () => void;
+  }) => (
+    <button
+      type="button"
+      onClick={onSaved}
+      data-testid="adventure-form"
+      data-next-position={nextPosition}
+    >
       save-stub
     </button>
   ),
@@ -98,6 +109,24 @@ const adventureB = {
 describe("AdventureLadder (SPEC-013 T7)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  it("offers the place after the last adventure, past a delete's gap (TD-180)", () => {
+    render(
+      <AdventureLadder
+        campaignId={1}
+        adventures={[adventureA, { ...adventureB, position: 3 }]}
+        progress={{}}
+        copyDestinations={[]}
+      />
+    );
+
+    fireEvent.click(screen.getByText("adventure.ladder.addButton"));
+
+    expect(screen.getByTestId("adventure-form")).toHaveAttribute(
+      "data-next-position",
+      "4"
+    );
   });
 
   it("renders adventures in the given (position) order", () => {

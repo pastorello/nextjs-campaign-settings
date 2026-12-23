@@ -81,7 +81,6 @@ describe("an environment's inline features (SPEC-028 T3)", () => {
     await waitFor(() =>
       expect(actions.create).toHaveBeenCalledWith({
         environmentId: 5,
-        position: 2,
         kind: "passive",
         name: "Fog",
         text: "<p>Thick.</p>",

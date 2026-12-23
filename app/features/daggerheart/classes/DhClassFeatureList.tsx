@@ -46,7 +46,6 @@ export default function DhClassFeatureList({
               ? updateDhClassFeature({ id: feature.id, name, text })
               : createDhClassFeature({
                   classId,
-                  position: features.length + 1,
                   name,
                   text,
                 })

@@ -15,7 +15,6 @@ const meta = {
   component: LootForm,
   args: {
     sceneId: 20,
-    nextPosition: 3,
     currencyUnit: "silver",
     magicItemOptions,
     treasureOptions,
@@ -43,7 +42,6 @@ export const Create: Story = {
       expect(createLoot).toHaveBeenCalledWith(
         expect.objectContaining({
           sceneId: 20,
-          position: 3,
           description: "Un diario bagnato",
         })
       )

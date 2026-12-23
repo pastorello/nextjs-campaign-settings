@@ -28,7 +28,6 @@ interface SceneFormProps {
   /** SPEC-030: Daggerheart marks milestones instead of XP and hero points. */
   rulesSystem?: GameSystem;
   adventureId: number;
-  nextPosition: number;
   zoneOptions: ResolvedOption<number>[];
   scene?: Scene | undefined;
   onCancel: () => void;
@@ -46,7 +45,6 @@ interface SceneFormProps {
 export default function SceneForm({
   rulesSystem = "dnd5e",
   adventureId,
-  nextPosition,
   zoneOptions,
   scene,
   onCancel,
@@ -63,7 +61,6 @@ export default function SceneForm({
     event.preventDefault();
     const payload = {
       ...(scene ? { id: scene.id } : { adventureId }),
-      position: scene?.position ?? nextPosition,
       ...sceneFields(draft, isDaggerheart),
     } as Scene;
 

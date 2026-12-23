@@ -39,7 +39,7 @@ export async function fetchFilteredDhSubclasses(
   try {
     subclasses = await prisma.dhSubclass.findMany({
       ...theQuery,
-      include: { features: { orderBy: { position: "asc" } } },
+      include: { features: { orderBy: [{ position: "asc" }, { id: "asc" }] } },
     });
   } catch (error) {
     throw toDatabaseError("fetching subclasses", error);

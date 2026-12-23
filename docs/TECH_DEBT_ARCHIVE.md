@@ -3300,6 +3300,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-171 | ✅ `sortFields` from the URL is trusted: a player sorts by hidden data, bad JSON crashes a list                | ~~🔴 Critical~~ done | S      | 5     |
 | TD-172 | ✅ A Server Action POST lets a player render any DM-only page                                                  | ~~🔴 Critical~~ done | S      | 5     |
 | TD-173 | ✅ Place titles become HTML in the map's Leaflet tooltips                                                      | ~~🔴 Critical~~ done | S      | 5     |
+| TD-174 | ✅ The import's zip-bomb caps run after each entry is fully inflated                                           | ~~🔴 Critical~~ done | M      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -5963,6 +5964,20 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **A title reaches Leaflet as an element holding text.** `textLabel` (`app/modules/maps/lib/utils/`) builds a `<span>` with `textContent`, and `useNavigableChildren` passes one to each `bindTooltip`, for areas and pins.
 - **Tests:** `useNavigableChildren.test.ts` binds a title holding an `<img onerror>` to an area and a pin and checks that it arrives as text (red before the fix); `textLabel.test.ts` checks the same in a real Leaflet tooltip.
 - **No other title reaches Leaflet as a string.** Checked every `bindTooltip`, `bindPopup` and `divIcon` under `app/`: landmarks bind neither, the measure tool's tooltip is a formatted number, and the vendored `useMapMarkers` and `LeafletMarker` get no user text. There is still no CSP.
+
+### TD-174 ✅ The import's zip-bomb caps run after each entry is fully inflated — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 5). `app/lib/import/unzipEntries.ts` pushes the whole zip to fflate's `Unzip` in one call (near `:144`), so each entry's whole compressed payload reaches `UnzipInflate.push` at once and is inflated into a growing buffer before `ondata` checks the cap (`:122-135`). `UnzipInflate` has no `terminate`, so `file.terminate()` does nothing, and a data descriptor or a false declared size skips the pre-check. About 1 MB of deflated zeros becomes about 1 GB, enough to get the Node process killed. The existing "bomb" test passes only because its 5 MB fits in memory. SPEC-033 §5 and ADR-0024 promise the opposite.
+
+**Fix:** push in 16 KB slices, stop at the first problem, and replace `terminate()` with a per-file `stopped` flag that `ondata` checks, so later chunks add no duplicate problems. Test: a 300 MB zero entry with a falsified size and a 1 MB cap is refused without being inflated. Lands before TD-175, which raises the reachable archive size.
+
+**Outcome:**
+
+- **The zip is pushed in 16 KB slices, and the first problem stops the reading.** DEFLATE inflates at most about 1032 to 1, so at most some 16 MB are inflated between two checks of the caps, whatever the entry declares.
+- **A cut-off entry is no longer inflated.** `UnzipInflate` has no `terminate`, so `StoppableInflate` adds one that drops the rest of the entry's bytes. The fix text's `stopped` flag alone was not enough: an oversized _image_ does not refuse the archive, so 200 MB of zeros under `images/` would still have been inflated, slice by slice, on the server's only thread. The flag is there too, for stored (uncompressed) entries, which have no decoder to stop.
+- **One problem per cause.** An oversized entry was named once per chunk, and an unknown compression method twice.
+- **Tests:** 64 MB of zeros with a falsified size, and with none (a data descriptor), are refused, or left out when not fatal, after one slice reaches the decoder (all four red before the fix); 64 MB rather than the 300 MB suggested, since what is measured is the bytes pushed. A 301-entry archive, with and without data descriptors, is read back byte for byte, since headers now fall across slices.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

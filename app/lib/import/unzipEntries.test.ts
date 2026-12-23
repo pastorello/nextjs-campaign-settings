@@ -104,19 +104,20 @@ describe("unzipEntries (SPEC-033 T4)", () => {
   });
 
   // TD-174: the caps only help if they are checked before the whole entry is
-  // inflated. 64 MB of zeros compress to about 64 KB, four slices.
+  // inflated, so what is measured is how much of it reaches the decoder: one
+  // slice, of about seven. Not a real bomb, which takes seconds to build.
   describe.each([
-    ["a size that is a lie", () => declareTenBytes(zeros(64))],
-    ["no size at all", () => zerosWithoutSize(64)],
+    ["a size that is a lie", () => declareTenBytes(zipSync(oversized()))],
+    ["no size at all", () => zipWithoutSizes(oversized())],
   ])("a bomb that declares %s", (_, bomb) => {
     afterEach(() => vi.restoreAllMocks());
 
     it("is refused, once, after inflating a slice of it", () => {
       const inflated = vi.spyOn(UnzipInflate.prototype, "push");
       const zip = bomb();
-      const result = unzipEntries(zip, limits(), () => 1_000_000, fatal);
+      const result = unzipEntries(zip, limits(), () => 10_000, fatal);
       expect(result.problems).toEqual([
-        { entry: "data/npc.json", code: "entryTooLarge", detail: "1000000" },
+        { entry: "data/npc.json", code: "entryTooLarge", detail: "10000" },
       ]);
       expect(result.entries.size).toBe(0);
       expect(bytesPushed(inflated.mock.calls)).toBeLessThanOrEqual(16 * 1024);
@@ -128,7 +129,7 @@ describe("unzipEntries (SPEC-033 T4)", () => {
       const result = unzipEntries(
         zip,
         limits(),
-        () => 1_000_000,
+        () => 10_000,
         () => false
       );
       expect(result.problems).toEqual([]);
@@ -236,11 +237,10 @@ function concatZips(zip: Uint8Array): Uint8Array {
 
 type Files = Record<string, Uint8Array>;
 
-const zeros = (megabytes: number) =>
-  zipSync(
-    { "data/npc.json": new Uint8Array(megabytes * 1024 * 1024) },
-    { level: 9 }
-  );
+/** 200 KB that compress to about half: four random bits in each byte. */
+const oversized = (): Files => ({
+  "data/npc.json": noise(200_000, 1).map((byte) => byte & 0x0f),
+});
 
 /** Zips as a streaming writer does: sizes only after each entry's data. */
 function zipStream(write: (zip: Zip) => void): Uint8Array {
@@ -253,14 +253,6 @@ function zipStream(write: (zip: Zip) => void): Uint8Array {
   zip.end();
   return new Uint8Array(Buffer.concat(chunks));
 }
-
-const zerosWithoutSize = (megabytes: number) =>
-  zipStream((zip) => {
-    const entry = new ZipDeflate("data/npc.json", { level: 9 });
-    zip.add(entry);
-    const megabyte = new Uint8Array(1024 * 1024);
-    for (let i = 1; i <= megabytes; i++) entry.push(megabyte, i === megabytes);
-  });
 
 const zipWithoutSizes = (files: Files) =>
   zipStream((zip) => {

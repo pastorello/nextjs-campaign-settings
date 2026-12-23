@@ -78,14 +78,19 @@ describe("deletePlace (SPEC-010 T2)", () => {
     expect(transaction).not.toHaveBeenCalled();
   });
 
-  it("reparents direct child zones to the grandparent and clears their coordinates", async () => {
+  it("reparents direct child zones to the grandparent and clears their coordinates and outline (TD-177)", async () => {
     findUnique.mockResolvedValue({ id: 5, parentId: 2 });
 
     await deletePlace(5);
 
     expect(zoneUpdateMany).toHaveBeenCalledWith({
       where: { parentId: 5 },
-      data: { parentId: 2, lat: null, lng: null },
+      data: {
+        parentId: 2,
+        lat: null,
+        lng: null,
+        footprint: Prisma.JsonNull,
+      },
     });
   });
 

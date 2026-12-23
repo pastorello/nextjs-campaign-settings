@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { test, expect, type Locator, type Page } from "@playwright/test";
 import { strFromU8, strToU8, unzipSync, zipSync, type Zippable } from "fflate";
@@ -233,6 +234,10 @@ test.describe("Setting import (SPEC-033 T6)", () => {
     );
     manifest.missingImages = [];
     files["manifest.json"] = strToU8(JSON.stringify(manifest));
+
+    // A real setting's size, past the 1 MB a Server Action takes and the
+    // 10 MB the proxy buffers (TD-175). The import never reads the Markdown.
+    files["markdown/padding.md"] = new Uint8Array(randomBytes(11_000_000));
 
     // --- Import: the summary first, then the write --------------------------
     await page

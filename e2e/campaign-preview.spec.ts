@@ -4,16 +4,17 @@ import { test, expect, type Page } from "@playwright/test";
 import messages from "@/messages/it.json";
 
 import { fillTemplate } from "./helpers/accounts";
+import {
+  previewBar,
+  startPreview,
+  startPreviewButton,
+} from "./helpers/campaignPreview";
 import { createCampaignInDialog } from "./helpers/ensureCampaign";
 
 const t = messages.common.preview;
 const LIST = "/dashboard/dnd5e/campaign";
-const OVERVIEW = /\/dashboard\/dnd5e$/;
 
-const bar = (page: Page) =>
-  page.getByRole("complementary", { name: t.barLabel });
 const exitButton = (page: Page) => page.getByRole("button", { name: t.exit });
-const startButton = (page: Page) => page.getByRole("button", { name: t.start });
 
 /** Creates a campaign and leaves its page open. Returns the page's path. */
 async function createCampaign(page: Page, title: string): Promise<string> {
@@ -26,16 +27,10 @@ async function createCampaign(page: Page, title: string): Promise<string> {
   return new URL(page.url()).pathname;
 }
 
-async function startPreview(page: Page) {
-  await startButton(page).click();
-  await page.waitForURL(OVERVIEW);
-  await expect(bar(page)).toBeVisible();
-}
-
 /**
  * SPEC-045 T2: the DM starts the preview from a campaign's page, sees the bar
- * on every page, and leaves it. What each page shows is T3's to compare with
- * a real player's.
+ * on every page, and leaves it. What each page shows is
+ * `campaign-preview-parity.spec.ts`'s to compare with a real player's.
  */
 test("the DM sees the app as a campaign's players do, and comes back", async ({
   page,
@@ -45,7 +40,7 @@ test("the DM sees the app as a campaign's players do, and comes back", async ({
   const campaignPath = await createCampaign(page, title);
 
   await startPreview(page);
-  await expect(bar(page)).toContainText(
+  await expect(previewBar(page)).toContainText(
     fillTemplate(t.viewing, { campaign: title })
   );
   // The player's header: no management section, no quick-reference panel.
@@ -66,7 +61,7 @@ test("the DM sees the app as a campaign's players do, and comes back", async ({
     await page.setViewportSize({ width, height: 800 });
     for (const path of ["", "/npc", "/spells", "/geography", "/search"]) {
       await page.goto(`/dashboard/dnd5e${path}`);
-      await expect(bar(page)).toBeVisible();
+      await expect(previewBar(page)).toBeVisible();
       await expect(exitButton(page)).toBeInViewport();
     }
     const results = await new AxeBuilder({ page })
@@ -85,8 +80,8 @@ test("the DM sees the app as a campaign's players do, and comes back", async ({
 
   await page.waitForURL(`**${campaignPath}`);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
-  await expect(startButton(page)).toBeVisible();
-  await expect(bar(page)).toHaveCount(0);
+  await expect(startPreviewButton(page)).toBeVisible();
+  await expect(previewBar(page)).toHaveCount(0);
 
   // "Back" is the DM's own view of that page.
   await page.goBack();
@@ -94,7 +89,7 @@ test("the DM sees the app as a campaign's players do, and comes back", async ({
   await expect(
     page.getByRole("link", { name: messages.common.nav.sections.manage })
   ).toBeVisible();
-  await expect(bar(page)).toHaveCount(0);
+  await expect(previewBar(page)).toHaveCount(0);
 });
 
 test("a DM-only page is the players' 403 in the preview, and opens after leaving it", async ({
@@ -141,9 +136,9 @@ test("a page opened before the preview still saves, and archiving ends the previ
 
   await page.goto(campaignPath);
   await expect(page.getByTestId("archived-banner")).toBeVisible();
-  await expect(bar(page)).toHaveCount(0);
+  await expect(previewBar(page)).toHaveCount(0);
   // Its players cannot read it, so there is nothing to preview.
-  await expect(startButton(page)).toHaveCount(0);
+  await expect(startPreviewButton(page)).toHaveCount(0);
 });
 
 test("signing out ends the preview", async ({ page, context }) => {

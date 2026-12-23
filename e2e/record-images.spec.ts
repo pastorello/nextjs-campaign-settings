@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import messages from "@/messages/it.json";
 
 import { chooseFromContextMenu } from "./helpers/mapContextMenu";
+import { attachNpc } from "./helpers/npcs";
 import { portraitPng as portrait } from "./helpers/portraitPng";
 import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
 
@@ -215,22 +216,7 @@ test.describe("Record images", () => {
 
       // Attach the NPC from the popover: type, then the NPC itself, then the
       // location modal, pre-filled with this landmark.
-      await popover
-        .getByRole("button", { name: messages.geography.popover.attach })
-        .click();
-      const attachDialog = page.getByRole("dialog", {
-        name: messages.geography.attachEntity.trigger,
-      });
-      const selects = attachDialog.locator("select");
-      await selects.first().selectOption("npc");
-      await expect(
-        selects.nth(1).locator("option", { hasText: name })
-      ).toHaveCount(1);
-      await selects.nth(1).selectOption({ label: name });
-      await page
-        .getByRole("dialog")
-        .getByRole("button", { name: messages.common.form.save })
-        .click();
+      await attachNpc(page, popover, name);
 
       // The list refetches after the attach; the row carries the portrait.
       const row = popover.getByRole("listitem").filter({ hasText: name });

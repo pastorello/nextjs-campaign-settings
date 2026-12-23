@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 
 import messages from "@/messages/it.json";
 
@@ -10,39 +10,7 @@ import {
   signedOutPage,
 } from "./helpers/accounts";
 import { ensureCampaign } from "./helpers/ensureCampaign";
-import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
-
-const revealedTo = messages.common.fields.revealedTo.label;
-
-/** Creates an NPC from the admin form, revealed to `campaign` or to none. */
-async function createNpc(page: Page, name: string, campaign: string | null) {
-  await page.goto("/dashboard/dnd5e/admin/npc/new");
-  await page.getByLabel(messages.common.fields.name.label).fill(name);
-  if (campaign !== null) {
-    await page.getByRole("button", { name: revealedTo }).click();
-    await page.getByRole("option", { name: campaign }).click();
-    await page.keyboard.press("Escape");
-  }
-  await page
-    .getByRole("button", { name: messages.npc.form.createButton })
-    .click();
-  await page.waitForURL("**/dashboard/dnd5e/admin/npc");
-}
-
-async function deleteNpcIfPresent(page: Page, name: string) {
-  await page.goto(
-    `/dashboard/dnd5e/admin/npc?query=${encodeURIComponent(name)}`
-  );
-  await page.waitForLoadState("networkidle");
-  const row = page.getByRole("row").filter({ hasText: name });
-  if (!(await row.count())) return;
-  await chooseRowAction(page, row, ROW_ACTION.delete);
-  await page
-    .getByRole("dialog")
-    .getByRole("button", { name: messages.common.form.delete })
-    .click();
-  await expect(row).toHaveCount(0);
-}
+import { createNpc, deleteNpcIfPresent } from "./helpers/npcs";
 
 /**
  * SPEC-022 T8b (R2): a player's NPC list holds the NPCs revealed to their

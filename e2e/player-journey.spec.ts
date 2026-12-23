@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 import messages from "@/messages/it.json";
@@ -11,92 +11,15 @@ import {
   signedOutPage,
 } from "./helpers/accounts";
 import { ensureCampaign } from "./helpers/ensureCampaign";
-import { chooseFromContextMenu } from "./helpers/mapContextMenu";
-import { chooseRowAction, ROW_ACTION } from "./helpers/rowActions";
+import { createNpc, deleteNpcIfPresent } from "./helpers/npcs";
+import {
+  addLandmark,
+  deleteLandmark,
+  revealLandmark,
+  revealRoot,
+} from "./helpers/revealedMap";
 
 const t = messages.geography;
-const revealedTo = messages.common.fields.revealedTo.label;
-
-async function openMap(page: Page, system: "dnd5e" | "daggerheart") {
-  await page.goto(`/dashboard/${system}/geography`);
-  await expect(page.locator(".leaflet-container")).toBeVisible();
-  await page.waitForLoadState("networkidle");
-  await page.waitForTimeout(300);
-}
-
-/** Ticks or unticks one campaign in the reveal dialog that is open. */
-async function setRevealed(page: Page, campaign: string, revealed: boolean) {
-  const box = page.getByRole("checkbox", { name: campaign, exact: true });
-  await box.setChecked(revealed);
-  await expect(box).toBeChecked({ checked: revealed });
-  await page
-    .getByRole("dialog")
-    .filter({ has: box })
-    .getByRole("button", { name: t.revealDialog.close, exact: true })
-    .click();
-}
-
-async function revealRoot(page: Page, campaign: string, revealed: boolean) {
-  await openMap(page, "dnd5e");
-  await page.getByRole("button", { name: t.mapOptions.trigger }).click();
-  await page.getByRole("button", { name: t.popover.reveal }).click();
-  await setRevealed(page, campaign, revealed);
-}
-
-async function openPopover(page: Page, title: string) {
-  const popover = page.getByRole("dialog", { name: title, exact: true });
-  await expect(async () => {
-    await page.getByRole("button", { name: title, exact: true }).click();
-    await expect(popover).toBeVisible({ timeout: 500 });
-  }).toPass({ timeout: 10_000 });
-  return popover;
-}
-
-async function addLandmark(page: Page, title: string) {
-  await chooseFromContextMenu(
-    page,
-    { x: 440, y: 280 },
-    t.contextMenu.addPlace.trigger
-  );
-  await page.getByPlaceholder(t.poiPanel.placeholders.placeName).fill(title);
-  await page.getByRole("button", { name: t.poiPanel.save.save }).click();
-  await page
-    .getByRole("button", { name: t.poiPanel.close, exact: true })
-    .click();
-  await expect(
-    page.getByRole("button", { name: title, exact: true })
-  ).toBeVisible();
-}
-
-async function deleteLandmark(page: Page, title: string) {
-  await openMap(page, "dnd5e");
-  const marker = page.getByRole("button", { name: title, exact: true });
-  if (!(await marker.count())) return;
-  const popover = await openPopover(page, title);
-  await popover
-    .getByRole("button", { name: t.popover.remove, exact: true })
-    .click();
-  await page
-    .getByRole("radio", { name: t.removeLandmark.outcomes.deleteLabel })
-    .click();
-  await page.getByRole("button", { name: t.removeLandmark.confirm }).click();
-  await expect(marker).toHaveCount(0);
-}
-
-async function deleteNpcIfPresent(page: Page, name: string) {
-  await page.goto(
-    `/dashboard/dnd5e/admin/npc?query=${encodeURIComponent(name)}`
-  );
-  await page.waitForLoadState("networkidle");
-  const row = page.getByRole("row").filter({ hasText: name });
-  if (!(await row.count())) return;
-  await chooseRowAction(page, row, ROW_ACTION.delete);
-  await page
-    .getByRole("dialog")
-    .getByRole("button", { name: messages.common.form.delete })
-    .click();
-  await expect(row).toHaveCount(0);
-}
 
 /**
  * SPEC-022 T9: the DM reveals a place to one of two campaigns and an NPC to
@@ -123,22 +46,11 @@ test("a player in two campaigns switches between them and sees each one's share"
 
   // The place goes to the 5e campaign: the root, then a landmark on it.
   await revealRoot(page, fiveE, true);
-  await addLandmark(page, landmark);
-  const popover = await openPopover(page, landmark);
-  await popover.getByRole("button", { name: t.popover.reveal }).click();
-  await setRevealed(page, fiveE, true);
-  await page.keyboard.press("Escape");
+  await addLandmark(page, landmark, { x: 440, y: 280 });
+  await revealLandmark(page, landmark, fiveE);
 
   // The NPC goes to the Daggerheart campaign.
-  await page.goto("/dashboard/dnd5e/admin/npc/new");
-  await page.getByLabel(messages.common.fields.name.label).fill(npc);
-  await page.getByRole("button", { name: revealedTo }).click();
-  await page.getByRole("option", { name: daggerheart }).click();
-  await page.keyboard.press("Escape");
-  await page
-    .getByRole("button", { name: messages.npc.form.createButton })
-    .click();
-  await page.waitForURL("**/dashboard/dnd5e/admin/npc");
+  await createNpc(page, npc, daggerheart);
 
   const player = await signedOutPage(browser);
   try {

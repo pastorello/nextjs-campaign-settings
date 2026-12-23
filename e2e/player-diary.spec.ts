@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 
 import messages from "@/messages/it.json";
 
@@ -9,58 +9,10 @@ import {
   signIn,
   signedOutPage,
 } from "./helpers/accounts";
+import { addDiaryEntry, deleteDiaryEntryIfPresent } from "./helpers/diary";
 import { ensureCampaignPath } from "./helpers/ensureCampaign";
 
 const t = messages.sessionNote;
-
-/** Adds a diary entry on the campaign's "Note" tab, shared or not. */
-async function addEntry(
-  page: Page,
-  campaign: string,
-  { title, body, shared }: { title: string; body: string; shared: boolean }
-) {
-  await page.goto(`${campaign}?tab=notes`);
-  // The form is client-side; a click before hydration is lost.
-  await page.waitForLoadState("networkidle");
-  const diary = page.getByTestId("session-notes");
-  await diary.getByRole("button", { name: t.list.addButton }).first().click();
-  const form = diary.getByTestId("session-note-form");
-  await form.getByRole("textbox", { name: t.fields.title.label }).fill(title);
-  await form.getByRole("textbox", { name: t.fields.body.label }).click();
-  await page.keyboard.type(body);
-  if (!shared) {
-    await form
-      .getByRole("checkbox", { name: t.fields.visibleToPlayers.label })
-      .click();
-  }
-  await form.getByRole("button", { name: t.form.createButton }).click();
-  await expect(form).toHaveCount(0);
-  await expect(
-    diary.getByRole("heading", { name: title, exact: true })
-  ).toBeVisible();
-}
-
-/** Deletes the DM's entry titled `title`, if it is on the first page. */
-async function deleteEntryIfPresent(
-  page: Page,
-  campaign: string,
-  title: string
-) {
-  await page.goto(`${campaign}?tab=notes`);
-  await page.waitForLoadState("networkidle");
-  const entry = page
-    .getByTestId("session-note")
-    .filter({ has: page.getByRole("heading", { name: title, exact: true }) });
-  if (!(await entry.count())) return;
-  await entry
-    .getByRole("button", { name: messages.common.form.delete })
-    .click();
-  await page
-    .getByRole("dialog")
-    .getByRole("button", { name: messages.common.form.delete })
-    .click();
-  await expect(entry).toHaveCount(0);
-}
 
 /**
  * SPEC-039 T3b (§5.4): a player reads their campaign's diary from
@@ -83,12 +35,12 @@ test("a player reads the shared entries of their campaign's diary", async ({
   const campaign = await ensureCampaignPath(page);
   await createPlayerAccount(page, { name, email, password });
   await addPlayerToCampaign(page, name);
-  await addEntry(page, campaign, {
+  await addDiaryEntry(page, campaign, {
     title: shared,
     body: "La compagnia accetta il patto al molo.",
     shared: true,
   });
-  await addEntry(page, campaign, {
+  await addDiaryEntry(page, campaign, {
     title: hidden,
     body: "Il faro era spento di proposito.",
     shared: false,
@@ -134,8 +86,8 @@ test("a player reads the shared entries of their campaign's diary", async ({
     expect(notes?.status()).toBe(403);
   } finally {
     await player.context().close();
-    await deleteEntryIfPresent(page, campaign, shared);
-    await deleteEntryIfPresent(page, campaign, hidden);
+    await deleteDiaryEntryIfPresent(page, campaign, shared);
+    await deleteDiaryEntryIfPresent(page, campaign, hidden);
     await deleteAccountIfPresent(page, name);
   }
 });

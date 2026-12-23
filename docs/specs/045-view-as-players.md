@@ -1,6 +1,6 @@
 # SPEC-045: View as the players — the DM sees what a campaign sees
 
-- **Status:** Agreed 2026-12-23
+- **Status:** Shipped 2026-12-23 — agreed the same day (#588); T1 and T2 in #589 and #590, T3 in the PR that closes this spec
 - **Date:** 2026-12-23
 - **Phase:** 5
 - **Related:** [SPEC-022](./022-accounts-roles-and-party-visibility.md) (roles, reveals and the player's reads; this preview is its recorded non-goal, "cheap to add later") · [ADR-0020](../adr/0020-roles-in-the-session-and-four-guards.md) (the four guards) · [SPEC-032](./032-several-campaigns-in-one-system.md) (several campaigns, archiving) · [SPEC-037](./037-navigation-and-page-structure.md) (the header) · [SPEC-039](./039-session-and-campaign-notes.md) §5.4 (the player's diary) · TD-172 (a Server Action's POST and the 403 page)
@@ -71,22 +71,22 @@ None. No field is added. The copy (the action, the bar, the exit button) goes in
 
 ## 8. Acceptance criteria
 
-- [ ] From an active campaign's page, "Vedi come i giocatori" opens the overview under that campaign's system, with the bar naming the campaign.
-- [ ] In the preview, each of SPEC-022's read paths R1–R13 gives the DM what it gives a player of that campaign. In particular a hidden NPC is absent from the list, the counts, the search and its place's popover, and a revealed one is present.
-- [ ] `npc.motivations` and `npc.secrets` are absent from the response in the preview.
-- [ ] The diary shows only the entries shared with the players.
-- [ ] A map image and a record image of something hidden answer 404 in the preview.
-- [ ] No editing control, pin or quick-reference panel is drawn in the preview.
-- [ ] Every page the DM's own account may open, and a player may not, answers with the 403 page in the preview, with no data of the page in the response. That page offers the exit.
-- [ ] The bar is on every dashboard page of the preview, on a phone too, is reachable by keyboard and passes axe.
-- [ ] Leaving the preview returns to the campaign's page and restores every DM control. "Back" does not bring the preview's content back.
-- [ ] A preview cookie on a **player's** request changes nothing, whichever campaign it names: tested for a campaign they are in and one they are not in.
-- [ ] A preview of an archived, deleted or malformed campaign id is ignored.
-- [ ] Signing out ends the preview.
-- [ ] A Server Action posted by the DM from a page opened before the preview still runs.
-- [ ] Every new mutation rejects an unauthenticated request, and starting the preview rejects a player.
-- [ ] Every new mutation rejects invalid input.
-- [ ] Coverage has not dropped.
+- [x] From an active campaign's page, "Vedi come i giocatori" opens the overview under that campaign's system, with the bar naming the campaign — `e2e/campaign-preview.spec.ts`
+- [x] In the preview, each of SPEC-022's read paths R1–R13 gives the DM what it gives a player of that campaign. In particular a hidden NPC is absent from the list, the counts, the search and its place's popover, and a revealed one is present — the reads: SPEC-022's own tests for R1–R13, run on the player viewer that `getViewer.test.ts` pins for a preview; the match with a real player: `e2e/campaign-preview-parity.spec.ts` (§11 says which paths it feeds with records)
+- [x] `npc.motivations` and `npc.secrets` are absent from the response in the preview — `campaign-preview-parity.spec.ts`
+- [x] The diary shows only the entries shared with the players — `campaign-preview-parity.spec.ts`
+- [x] A map image and a record image of something hidden answer 404 in the preview — `campaign-preview-parity.spec.ts`
+- [x] No editing control, pin or quick-reference panel is drawn in the preview — `campaign-preview-parity.spec.ts`: without the bar, each page has the same controls as the player's
+- [x] Every page the DM's own account may open, and a player may not, answers with the 403 page in the preview, with no data of the page in the response. That page offers the exit — `proxy.test.ts`: whatever `PLAYER_PAGES` does not list; `campaign-preview.spec.ts`
+- [x] The bar is on every dashboard page of the preview, on a phone too, is reachable by keyboard and passes axe — `campaign-preview.spec.ts`
+- [x] Leaving the preview returns to the campaign's page and restores every DM control. "Back" does not bring the preview's content back — `campaign-preview.spec.ts`
+- [x] A preview cookie on a **player's** request changes nothing, whichever campaign it names: tested for a campaign they are in and one they are not in — `getViewer.test.ts`, `proxy.test.ts`
+- [x] A preview of an archived, deleted or malformed campaign id is ignored — `getViewer.test.ts`, `previewCampaign.test.ts`
+- [x] Signing out ends the preview — `campaign-preview.spec.ts`
+- [x] A Server Action posted by the DM from a page opened before the preview still runs — `proxy.test.ts`, `campaign-preview.spec.ts`
+- [x] Every new mutation rejects an unauthenticated request, and starting the preview rejects a player — `campaignPreviewActions.test.ts`
+- [x] Every new mutation rejects invalid input — `campaignPreviewActions.test.ts`
+- [x] Coverage has not dropped — CI's `test-report` thresholds
 
 ## 9. Implementation plan
 
@@ -116,7 +116,7 @@ None. No field is added. The copy (the action, the bar, the exit button) goes in
 | 6   | `app/[locale]/forbidden.tsx`, `SignOutButton.tsx`                          | The exit on the 403 page; signing out clears the cookie                |
 | 7   | `app/features/campaigns/CampaignActions.tsx`                               | The entry point                                                        |
 | 8   | `messages/{it,en}.json`                                                    | The copy                                                               |
-| 9   | `e2e/`                                                                     | The DM's preview against the records `player-records.spec.ts` sets up  |
+| 9   | `e2e/`                                                                     | The DM's preview against a real player's view of the same campaign     |
 | 10  | `docs/`                                                                    | ROADMAP, ARCHITECTURE (the viewer rule), PROJECT_STATE, the spec's §11 |
 
 **Risks**
@@ -136,8 +136,18 @@ None. No field is added. The copy (the action, the bar, the exit button) goes in
 
 - [x] **T1** _(2026-12-23)_ — The preview viewer: the cookie, the lookup, `getViewer()`, the two actions, the proxy, and the note on ADR-0020. Nothing in the interface starts it yet. _(test: `getViewer` for a DM with a valid, archived, missing and malformed campaign, and for a player with the cookie set; both actions' refusals; the proxy sends a previewing DM's GET of a DM-only page to the 403 and lets a POST through)_
 - [x] **T2** _(2026-12-23)_ — The interface: the action on the campaign page, the bar, the exit on the 403 page, sign-out clearing the cookie, both catalogues, stories. _(test: components and stories; E2E: start, bar on every page, exit, back)_ _Found on the way: an action that sets a cookie and returns re-renders the page it was posted from, so "back" from the preview showed the DM's campaign page. `startCampaignPreview` now redirects to the overview itself (§9, "Kept pages")._
-- [ ] **T3** — The proof: an E2E that reads the same campaign as a real player and as a DM in the preview, and expects the same records on the lists, counts, search, map, popover and diary. Then close the spec and its docs. _(test: the E2E itself)_
+- [x] **T3** _(2026-12-23)_ — The proof: an E2E that reads the same campaign as a real player and as a DM in the preview, and expects the same records on the lists, counts, search, map, popover and diary. Then close the spec and its docs. _(test: the E2E itself)_ _Done as `e2e/campaign-preview-parity.spec.ts`. The set-up it shares with the player specs moved to `e2e/helpers/` (`npcs`, `revealedMap`, `diary`, `campaignPreview`)._
 
 ## 11. Outcome
 
-_Fill in at close._
+Shipped on 2026-12-23, the day it was agreed, in three PRs after the spec (#588):
+
+- **T1 (#589) — the viewer.** The cookie, `previewCampaign`, the player-shaped viewer from `getViewer()`, the two actions, the proxy, and the note on ADR-0020.
+- **T2 (#590) — the interface.** "Vedi come i giocatori" on the campaign's page, the bar, the exit on the 403 page, and sign-out clearing the cookie.
+- **T3 — the proof.** `e2e/campaign-preview-parity.spec.ts` signs in a real player of a campaign and opens the DM's preview of it beside them. It opens every page of `PLAYER_PAGES` in both, takes the bar away, and expects the same status and the same accessible content: names, links, counts, controls. It does the same for the NPC list and the search narrowed to its own records, the map before and after the root is revealed, a place's popover, the map image and a hidden NPC's portrait. No hidden name, `motivations` or `secrets` may be in what the server sends to either. It found no difference.
+
+Deviations and things left out:
+
+- `startCampaignPreview` redirects to the overview itself instead of returning (T2, §10).
+- The E2E fills the campaign with NPCs, landmarks and diary entries. Deities, magic items and factions are compared on whatever the database holds, and a link to a hidden record inside a text (R13) is not in it. Those paths rest on SPEC-022's unit tests, which run on the same viewer.
+- An address with no page at all, such as `/dashboard/dnd5e/subclasses`, is Next's plain 404, without the header or the bar, for a player and in the preview alike.

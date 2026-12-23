@@ -3313,6 +3313,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-184 | ✅ Column sort arrows show filter state, and SortableHeader duplicates useFilterController                     | ~~🟢 Low~~ done      | S      | 5     |
 | TD-185 | ✅ NPC and deity `assignLocation` are identical 103-line files                                                 | ~~🟢 Low~~ done      | S      | 5     |
 | TD-186 | ✅ Dead client-side list helpers in `app/lib/utils`                                                            | ~~🟢 Low~~ done      | S      | 5     |
+| TD-187 | ✅ Three dependencies nothing imports                                                                          | ~~🟢 Low~~ done      | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -6154,6 +6155,18 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 
 - **Deleted with their tests:** `sortByField`, `filterByMeta`, `createEmptyArray`, `isObjectArray`, `isNumberArray`, `isStringArray`, `isValidFunction` and `Indexable`. `docs/TESTING.md` no longer lists them.
 - `isValidDataArray`, which `getSearchParam` uses, stays.
+
+### TD-187 ✅ Three dependencies nothing imports — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 19). `@radix-ui/react-dialog` (only in `.storybook/main.ts:13`'s optimiser list; `vaul` brings its own copy), `autoprefixer` (Tailwind v4's `@tailwindcss/postcss` prefixes on its own) and `ts-node` (the scripts run through `tsx`). knip's `ignoreDependencies: [".*"]` hides them.
+
+**Fix:** remove the three from `package.json`, and `"@radix-ui/react-dialog"` from `.storybook/main.ts`.
+
+**Outcome:**
+
+- **Removed** `@radix-ui/react-dialog`, `autoprefixer` and `ts-node` from `package.json`, and the first from Storybook's optimiser list. The lockfile only loses entries.
+- `vaul` still brings its own `@radix-ui/react-dialog`. knip's `ignoreDependencies: [".*"]` is unchanged, so the next unused dependency will not be reported either.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

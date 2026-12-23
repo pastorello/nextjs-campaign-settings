@@ -9,6 +9,7 @@ import summarizeArchive, {
 } from "@/app/lib/import/summarizeArchive";
 import defaultRecordImageStore from "@/app/lib/storage/defaultRecordImageStore";
 import defaultMapImageStore from "@/app/lib/storage/defaultMapImageStore";
+import checkRootMap from "./checkRootMap";
 import writeSetting from "./writeSetting";
 import storeArchiveImages, { discardArchiveImages } from "./storeArchiveImages";
 
@@ -42,6 +43,8 @@ export default async function importSetting(
   const read = readSettingArchive(zip);
   if (!read.ok) return read;
   const { archive } = read;
+  const rootProblems = await checkRootMap(archive);
+  if (rootProblems.length > 0) return { ok: false, problems: rootProblems };
 
   // Files are not transactional: stored first, deleted again if the
   // transaction rolls back, so a failed import leaves no orphan.

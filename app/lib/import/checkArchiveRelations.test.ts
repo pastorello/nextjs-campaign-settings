@@ -135,4 +135,32 @@ describe("checkArchiveRelations (SPEC-033 T5)", () => {
       },
     ]);
   });
+
+  it("refuses a second place with no parent (TD-176)", () => {
+    expect(
+      checkArchiveRelations(rows((r) => r.places.push(place(5, null))))
+    ).toEqual([
+      {
+        entry: "data/places.json › id 5 › parentId",
+        code: "severalRoots",
+        detail: "Place 5",
+      },
+    ]);
+  });
+
+  it("refuses a root that is not a region (TD-176)", () => {
+    expect(
+      checkArchiveRelations(
+        rows((r) => {
+          r.places[0]!.kind = "city";
+        })
+      )
+    ).toEqual([
+      {
+        entry: "data/places.json › id 1 › kind",
+        code: "rootNotRegion",
+        detail: "city",
+      },
+    ]);
+  });
 });

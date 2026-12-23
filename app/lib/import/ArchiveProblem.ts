@@ -25,7 +25,10 @@ export type ArchiveProblemCode =
   | "missingReference"
   | "placeCycle"
   | "locationMismatch"
-  | "sharedImage";
+  | "sharedImage"
+  | "severalRoots"
+  | "rootNotRegion"
+  | "rootMapMissing";
 
 interface ArchiveProblem {
   entry: string;

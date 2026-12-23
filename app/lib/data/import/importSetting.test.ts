@@ -5,18 +5,26 @@ import DatabaseError from "@/app/lib/errors/DatabaseError";
 import buildSettingArchive from "@/app/lib/export/buildSettingArchive";
 import PageType from "@/app/lib/definitions/types/PageType";
 
-const { transaction, findFirst, writeSetting, storeImages, discardImages } =
-  vi.hoisted(() => ({
-    transaction: vi.fn(),
-    findFirst: vi.fn(),
-    writeSetting: vi.fn(),
-    storeImages: vi.fn(),
-    discardImages: vi.fn(),
-  }));
+const {
+  transaction,
+  findFirst,
+  writeSetting,
+  storeImages,
+  discardImages,
+  checkRootMap,
+} = vi.hoisted(() => ({
+  transaction: vi.fn(),
+  findFirst: vi.fn(),
+  writeSetting: vi.fn(),
+  storeImages: vi.fn(),
+  discardImages: vi.fn(),
+  checkRootMap: vi.fn(),
+}));
 vi.mock("@/app/lib/connections/prisma", () => ({
   default: { $transaction: transaction },
 }));
 vi.mock("./writeSetting", () => ({ default: writeSetting }));
+vi.mock("./checkRootMap", () => ({ default: checkRootMap }));
 vi.mock("./storeArchiveImages", () => ({
   default: storeImages,
   discardArchiveImages: discardImages,
@@ -65,6 +73,7 @@ describe("importSetting (SPEC-033 T5, T6)", () => {
     findFirst.mockResolvedValue(null);
     writeSetting.mockResolvedValue(new Map());
     storeImages.mockResolvedValue(stored);
+    checkRootMap.mockResolvedValue([]);
     discardImages.mockResolvedValue(undefined);
   });
 
@@ -123,6 +132,17 @@ describe("importSetting (SPEC-033 T5, T6)", () => {
     expect(result.ok && result.summary.missingImages).toEqual([
       "images/records/bad.webp",
     ]);
+  });
+
+  it("refuses a world the app could not open, before storing anything (TD-176)", async () => {
+    const problems = [{ entry: "data/places.json", code: "rootMapMissing" }];
+    checkRootMap.mockResolvedValue(problems);
+    expect(await importSetting(await archive())).toEqual({
+      ok: false,
+      problems,
+    });
+    expect(storeImages).not.toHaveBeenCalled();
+    expect(transaction).not.toHaveBeenCalled();
   });
 
   it("answers the archive's problems and opens no transaction", async () => {

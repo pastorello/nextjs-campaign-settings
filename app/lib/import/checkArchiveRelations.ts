@@ -26,7 +26,8 @@ const at = (domain: string, id: number, field: string) =>
  * nothing, or at someone else's row. Also refused: a place tree with a cycle
  * (no order could create it), and a record whose landmark is not in its
  * place (ADR-0010's `zoneId := poi.zoneId`), or one image named by two rows
- * (T6). Pure; the dry run reports what this finds, and the write checks
+ * (T6), or places whose root is not one region, which on an empty install
+ * would be a world the app cannot open (TD-176). Pure; the dry run reports what this finds, and the write checks
  * again before writing.
  */
 export default function checkArchiveRelations(
@@ -90,6 +91,25 @@ export default function checkArchiveRelations(
     if (place.parentId !== null && !has("places", place.parentId)) {
       missing(at("places", place.id, "parentId"), "places", place.parentId);
     }
+  }
+  // No root at all is a cycle or a missing parent, each reported on its own;
+  // an archive with no places has no world to open.
+  const [root, ...otherRoots] = rows.places.filter(
+    ({ parentId }) => parentId === null
+  );
+  if (root !== undefined && root.kind !== "region") {
+    problems.push({
+      entry: at("places", root.id, "kind"),
+      code: "rootNotRegion",
+      detail: root.kind,
+    });
+  }
+  for (const other of otherRoots) {
+    problems.push({
+      entry: at("places", other.id, "parentId"),
+      code: "severalRoots",
+      detail: other.title,
+    });
   }
   for (const landmark of rows.landmarks) {
     if (!has("places", landmark.zoneId)) {

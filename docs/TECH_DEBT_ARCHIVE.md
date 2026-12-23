@@ -3304,6 +3304,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-177 | ✅ Deleting a place leaves its child areas' footprints behind                                                  | ~~🟠 High~~ done     | S      | 5     |
 | TD-179 | ✅ EntityForm has no pending state and no catch                                                                | ~~🟠 High~~ done     | S      | 5     |
 | TD-175 | ✅ Setting import is a Server Action, so any archive over 1 MB fails                                           | ~~🟠 High~~ done     | M      | 5     |
+| TD-176 | ✅ Importing into an empty install can leave the world unreachable                                             | ~~🟠 High~~ done     | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -6022,6 +6023,20 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **`importSetting` no longer calls `revalidateDashboard`.** That call only matters inside a Server Action, whose response carries the re-rendered page (ADR-0014). The form calls `router.refresh()` after an import instead, as `DeleteRecordDialog` does after its `DELETE`.
 - **Tests:** the E2E import now sends an 11 MB archive, past both the action's 1 MB and the proxy's 10 MB; `route.test.ts` covers the guard, the dry run, the refusals and the cap.
 - **Still true:** the upload is held in memory while it is read, as the two image uploads do. The 200 MB cap is checked once the body has been received, so only the DM can make the server hold more.
+
+### TD-176 ✅ Importing into an empty install can leave the world unreachable — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 6). On an empty install, `app/lib/data/import/writeSetting.ts:305-342` writes the archive's parentless places as roots without checking that the result is a world the app can show. `fetchRootPlace` wants a `region` root with a map: a root map listed in `missingImages` or refused by the byte sniff is written with `mapImage` null, a city, plane or dungeon root is not a region, and two parentless places make two roots. The geography page then says "no world yet", and `createRootPlace` answers `worldAlreadyExists`. No UI path is left.
+
+**Fix:** in `checkArchiveRelations`, refuse an archive without exactly one parentless place of kind `region`. Add a `rootMapMissing` problem, raised in both preview and import when the install has no root and the archive root's map is absent or refused, before `storeArchiveImages` runs. Test the empty install with a missing root map.
+
+**Outcome:**
+
+- **An archive's places must have one root, a region.** `checkArchiveRelations` refuses a second parentless place (`severalRoots`) and a root of another kind (`rootNotRegion`), whether or not the install has a world. **Departs from the fix text:** an archive with no places is accepted, because an install with records and no world exports exactly that.
+- **On an install with no world, the root's map must be there and be an image.** `checkRootMap` raises `rootMapMissing` in the preview and in the import, before any image is stored. With a world already there, the root becomes a place under it and may arrive without its map, as before.
+- **Tests:** each refusal, and that the import stores nothing and opens no transaction after one. Not run against an empty database end to end.
+- **Not repaired:** an install already stuck by this bug stays stuck. It needs its root row fixed by hand.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

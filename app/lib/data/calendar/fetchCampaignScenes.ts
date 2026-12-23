@@ -15,7 +15,11 @@ export default async function fetchCampaignScenes(
   try {
     return await prisma.scene.findMany({
       where: { adventure: { campaignId } },
-      orderBy: [{ adventure: { position: "asc" } }, { position: "asc" }],
+      orderBy: [
+        { adventure: { position: "asc" } },
+        { position: "asc" },
+        { id: "asc" },
+      ],
       select: { id: true, title: true, adventureId: true },
     });
   } catch (error) {

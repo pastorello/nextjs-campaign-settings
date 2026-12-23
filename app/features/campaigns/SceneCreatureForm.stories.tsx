@@ -11,7 +11,6 @@ const meta = {
   component: SceneCreatureForm,
   args: {
     sceneId: 20,
-    nextPosition: 3,
     npcOptions,
     onCancel: fn(),
     onSaved: fn(),

@@ -48,7 +48,6 @@ describe("LootForm (SPEC-013 T8)", () => {
     render(
       <LootForm
         sceneId={9}
-        nextPosition={1}
         currencyUnit="gold"
         magicItemOptions={[]}
         treasureOptions={[]}
@@ -81,7 +80,6 @@ describe("LootForm (SPEC-013 T8)", () => {
     render(
       <LootForm
         sceneId={9}
-        nextPosition={1}
         currencyUnit="silver"
         magicItemOptions={magicItemOptions}
         treasureOptions={treasureOptions}
@@ -109,7 +107,6 @@ describe("LootForm (SPEC-013 T8)", () => {
     render(
       <LootForm
         sceneId={9}
-        nextPosition={1}
         currencyUnit="silver"
         magicItemOptions={[]}
         treasureOptions={[]}
@@ -140,7 +137,6 @@ describe("LootForm (SPEC-013 T8)", () => {
           loot: [],
         }}
         sceneId={9}
-        nextPosition={1}
         currencyUnit="silver"
         magicItemOptions={magicItemOptions}
         treasureOptions={treasureOptions}

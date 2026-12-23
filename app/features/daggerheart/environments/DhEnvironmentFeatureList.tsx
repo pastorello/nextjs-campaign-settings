@@ -58,7 +58,6 @@ export default function DhEnvironmentFeatureList({
                 })
               : createDhEnvironmentFeature({
                   environmentId,
-                  position: features.length + 1,
                   kind,
                   name,
                   text,

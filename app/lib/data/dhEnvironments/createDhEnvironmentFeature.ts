@@ -8,7 +8,8 @@ import requireDm from "@/app/lib/auth/requireDm";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import DhEnvironmentFeature from "@/app/lib/definitions/interfaces/daggerheart/DhEnvironmentFeature";
 import { dhEnvironmentFeatureMeta } from "@/app/lib/config/daggerheart/dhStatBlockRowMetas";
-import { buildBespokeCreateSchema } from "../validation/buildBespokeEntitySchema";
+import { buildOrderedRowCreateSchema } from "../validation/buildBespokeEntitySchema";
+import nextPosition from "../validation/nextPosition";
 import { revalidateDashboard } from "@/app/lib/utils/revalidateDashboard";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 
@@ -18,11 +19,11 @@ import toDatabaseError from "@/app/lib/errors/toDatabaseError";
  * environment it is open on.
  */
 export default async function createDhEnvironmentFeature(
-  formData: Omit<DhEnvironmentFeature, "id">
+  formData: Omit<DhEnvironmentFeature, "id" | "position">
 ): Promise<MutationResult> {
   await requireDm();
 
-  const parsed = buildBespokeCreateSchema(dhEnvironmentFeatureMeta)
+  const parsed = buildOrderedRowCreateSchema(dhEnvironmentFeatureMeta)
     .extend({ environmentId: z.coerce.number().int().positive() })
     .safeParse(formData);
   if (!parsed.success) {
@@ -31,10 +32,18 @@ export default async function createDhEnvironmentFeature(
 
   // Read from `parsed.data` (TD-122); the built schema's output type is
   // widened, and this assertion narrows it back.
-  const { environmentId, position, kind, name, text, questions } =
-    parsed.data as Omit<DhEnvironmentFeature, "id">;
+  const { environmentId, kind, name, text, questions } = parsed.data as Omit<
+    DhEnvironmentFeature,
+    "id" | "position"
+  >;
 
   try {
+    const position = nextPosition(
+      await prisma.dhEnvironmentFeature.aggregate({
+        where: { environmentId },
+        _max: { position: true },
+      })
+    );
     await prisma.dhEnvironmentFeature.create({
       data: { environmentId, position, kind, name, text, questions },
     });

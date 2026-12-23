@@ -18,8 +18,15 @@ const db = vi.hoisted(() => ({
 }));
 vi.mock("@/app/lib/connections/prisma", () => ({
   default: {
-    scene: { create: db.sceneCreate, findUnique: db.sceneFind },
-    loot: { create: db.lootCreate },
+    scene: {
+      aggregate: () => Promise.resolve({ _max: { position: null } }),
+      create: db.sceneCreate,
+      findUnique: db.sceneFind,
+    },
+    loot: {
+      aggregate: () => Promise.resolve({ _max: { position: null } }),
+      create: db.lootCreate,
+    },
     adventure: { update: db.adventureUpdate, findUnique: db.adventureFind },
     campaign: { findUnique: db.campaignFind },
   },

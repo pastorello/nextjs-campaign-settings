@@ -102,7 +102,6 @@ describe("an adversary's inline lists (SPEC-028 T2)", () => {
     await waitFor(() =>
       expect(actions.createExperience).toHaveBeenCalledWith({
         adversaryId: 4,
-        position: 3,
         name: "Bell towers",
         bonus: 1,
       })
@@ -130,7 +129,6 @@ describe("an adversary's inline lists (SPEC-028 T2)", () => {
     await waitFor(() =>
       expect(actions.createFeature).toHaveBeenCalledWith({
         adversaryId: 4,
-        position: 1,
         kind: "action",
         fear: true,
         name: "Snuff",

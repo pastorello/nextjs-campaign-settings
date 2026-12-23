@@ -42,7 +42,6 @@ describe("SceneForm (SPEC-013 T8)", () => {
     render(
       <SceneForm
         adventureId={1}
-        nextPosition={1}
         zoneOptions={zoneOptions}
         onCancel={onCancel}
         onSaved={onSaved}
@@ -58,7 +57,6 @@ describe("SceneForm (SPEC-013 T8)", () => {
     expect(createScene).toHaveBeenCalledWith(
       expect.objectContaining({
         adventureId: 1,
-        position: 1,
         title: "The bridge ambush",
         kind: SceneKind.Fight,
         zoneId: null,
@@ -71,7 +69,6 @@ describe("SceneForm (SPEC-013 T8)", () => {
     render(
       <SceneForm
         adventureId={1}
-        nextPosition={2}
         zoneOptions={zoneOptions}
         scene={{
           id: 7,
@@ -106,7 +103,6 @@ describe("SceneForm (SPEC-013 T8)", () => {
     render(
       <SceneForm
         adventureId={1}
-        nextPosition={1}
         zoneOptions={zoneOptions}
         onCancel={onCancel}
         onSaved={onSaved}
@@ -131,7 +127,6 @@ describe("SceneForm (SPEC-013 T8)", () => {
     render(
       <SceneForm
         adventureId={1}
-        nextPosition={1}
         zoneOptions={zoneOptions}
         onCancel={onCancel}
         onSaved={onSaved}
@@ -156,7 +151,6 @@ describe("SceneForm (SPEC-013 T8)", () => {
       <SceneForm
         rulesSystem="daggerheart"
         adventureId={1}
-        nextPosition={1}
         zoneOptions={zoneOptions}
         onCancel={onCancel}
         onSaved={onSaved}
@@ -186,7 +180,6 @@ describe("SceneForm (SPEC-013 T8)", () => {
       <SceneForm
         rulesSystem="daggerheart"
         adventureId={1}
-        nextPosition={1}
         zoneOptions={zoneOptions}
         onCancel={onCancel}
         onSaved={onSaved}
@@ -216,7 +209,6 @@ describe("SceneForm (SPEC-013 T8)", () => {
       <SceneForm
         rulesSystem="daggerheart"
         adventureId={1}
-        nextPosition={1}
         zoneOptions={zoneOptions}
         scene={{
           id: 9,

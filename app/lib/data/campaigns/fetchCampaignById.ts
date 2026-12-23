@@ -66,7 +66,7 @@ export default async function fetchCampaignById(
         notes: true,
         system: true,
         adventures: {
-          orderBy: { position: "asc" },
+          orderBy: [{ position: "asc" }, { id: "asc" }],
           select: {
             id: true,
             campaignId: true,

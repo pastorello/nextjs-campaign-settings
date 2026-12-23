@@ -7,19 +7,26 @@ import DhSubclassFeatureTier from "@/app/lib/definitions/enums/daggerheart/DhSub
 vi.mock("@/auth", () => ({ auth: vi.fn() }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 
-const { create, update, findMany, findUnique, del, transaction } = vi.hoisted(
-  () => ({
+const { create, update, findMany, findUnique, aggregate, del, transaction } =
+  vi.hoisted(() => ({
     create: vi.fn(),
     update: vi.fn(),
     findMany: vi.fn(),
     findUnique: vi.fn(),
+    aggregate: vi.fn(),
     del: vi.fn(),
     transaction: vi.fn(),
-  })
-);
+  }));
 vi.mock("@/app/lib/connections/prisma", () => ({
   default: {
-    dhSubclassFeature: { create, update, findMany, findUnique, delete: del },
+    dhSubclassFeature: {
+      create,
+      update,
+      findMany,
+      findUnique,
+      aggregate,
+      delete: del,
+    },
     $transaction: transaction,
   },
 }));
@@ -47,6 +54,7 @@ describe("subclass feature actions (SPEC-021 T5)", () => {
     create.mockResolvedValue({});
     update.mockResolvedValue({});
     del.mockResolvedValue({});
+    aggregate.mockResolvedValue({ _max: { position: null } });
     transaction.mockImplementation(async (ops: Promise<unknown>[]) =>
       Promise.all(ops)
     );
@@ -92,16 +100,36 @@ describe("subclass feature actions (SPEC-021 T5)", () => {
     expect(create).not.toHaveBeenCalled();
   });
 
-  it("moves a feature to another tier with its new place there", async () => {
+  it("moves a feature to the end of another tier (TD-180)", async () => {
+    findUnique.mockResolvedValue({ subclassId: 6, tier: "foundation" });
+    aggregate.mockResolvedValue({ _max: { position: 3 } });
+
     await updateDhSubclassFeature({
       id: 3,
       tier: DhSubclassFeatureTier.Mastery,
-      position: 2,
+    });
+
+    expect(aggregate).toHaveBeenCalledWith({
+      where: { subclassId: 6, tier: "mastery" },
+      _max: { position: true },
+    });
+    expect(update).toHaveBeenCalledWith({
+      where: { id: 3 },
+      data: { tier: "mastery", position: 4 },
+    });
+  });
+
+  it("leaves a feature saved in its own tier where it is", async () => {
+    findUnique.mockResolvedValue({ subclassId: 6, tier: "mastery" });
+
+    await updateDhSubclassFeature({
+      id: 3,
+      tier: DhSubclassFeatureTier.Mastery,
     });
 
     expect(update).toHaveBeenCalledWith({
       where: { id: 3 },
-      data: { tier: "mastery", position: 2 },
+      data: { tier: "mastery" },
     });
   });
 

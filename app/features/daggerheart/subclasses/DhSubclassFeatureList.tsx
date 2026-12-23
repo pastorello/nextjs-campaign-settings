@@ -7,7 +7,6 @@ import updateDhSubclassFeature from "@/app/lib/data/dhSubclasses/updateDhSubclas
 import deleteDhSubclassFeatureById from "@/app/lib/data/dhSubclasses/deleteDhSubclassFeatureById";
 import reorderDhSubclassFeatures from "@/app/lib/data/dhSubclasses/reorderDhSubclassFeatures";
 import DhSubclassFeature from "@/app/lib/definitions/interfaces/daggerheart/DhSubclassFeature";
-import DhSubclassFeatureTier from "@/app/lib/definitions/enums/daggerheart/DhSubclassFeatureTier";
 import groupFeaturesByTier from "@/app/lib/utils/daggerheart/groupFeaturesByTier";
 import DhFeatureForm from "@/app/features/daggerheart/classes/DhFeatureForm";
 import DhFeatureSummary from "@/app/features/daggerheart/classes/DhFeatureSummary";
@@ -33,8 +32,6 @@ export default function DhSubclassFeatureList({
 }) {
   const t = useTranslations();
   const groups = groupFeaturesByTier(features);
-  const tierSize = (tier: DhSubclassFeatureTier) =>
-    groups.find(([groupTier]) => groupTier === tier)?.[1].length ?? 0;
 
   return (
     <section aria-labelledby="dh-subclass-features-title" className="p-4">
@@ -72,16 +69,11 @@ export default function DhSubclassFeatureList({
                       id: feature.id,
                       name: values.name,
                       text: values.text,
-                      // A new tier takes the feature to its end.
-                      ...(values.tier !== feature.tier && {
-                        tier: values.tier,
-                        position: tierSize(values.tier) + 1,
-                      }),
+                      tier: values.tier,
                     })
                   : createDhSubclassFeature({
                       subclassId,
                       tier: values.tier,
-                      position: tierSize(values.tier) + 1,
                       name: values.name,
                       text: values.text,
                     })

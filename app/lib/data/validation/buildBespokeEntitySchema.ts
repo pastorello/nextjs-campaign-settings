@@ -21,6 +21,15 @@ export function buildBespokeCreateSchema(meta: Record<string, PageMeta>) {
   return z.object(fieldValidators(meta));
 }
 
+/**
+ * The create schema of an ordered collection's row. `position` is left out:
+ * the server gives a new row the place after the last one (`nextPosition`),
+ * so a client cannot send one that is already taken (TD-180).
+ */
+export function buildOrderedRowCreateSchema(meta: Record<string, PageMeta>) {
+  return buildBespokeCreateSchema(meta).omit({ position: true });
+}
+
 export function buildBespokeUpdateSchema(meta: Record<string, PageMeta>) {
   return z
     .object(fieldValidators(meta))

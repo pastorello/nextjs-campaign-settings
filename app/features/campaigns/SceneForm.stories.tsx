@@ -11,7 +11,6 @@ const meta = {
   component: SceneForm,
   args: {
     adventureId: 5,
-    nextPosition: 3,
     zoneOptions,
     onCancel: fn(),
     onSaved: fn(),

@@ -11,7 +11,13 @@ const { create, update } = vi.hoisted(() => ({
   update: vi.fn(),
 }));
 vi.mock("@/app/lib/connections/prisma", () => ({
-  default: { dhClassFeature: { create, update } },
+  default: {
+    dhClassFeature: {
+      create,
+      update,
+      aggregate: () => Promise.resolve({ _max: { position: 1 } }),
+    },
+  },
 }));
 
 import createDhClassFeature from "./createDhClassFeature";
@@ -48,7 +54,7 @@ describe("class feature inline editing (SPEC-021 T4)", () => {
     expect(update).not.toHaveBeenCalled();
   });
 
-  it("adds a feature to its class at the given position", async () => {
+  it("adds a feature after its class's last one", async () => {
     const result = await createDhClassFeature(feature);
 
     expect(result).toEqual({ ok: true });

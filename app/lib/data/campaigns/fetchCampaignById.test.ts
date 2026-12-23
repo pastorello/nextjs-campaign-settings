@@ -5,7 +5,10 @@ import AdventureStatus from "@/app/lib/definitions/enums/campaign/AdventureStatu
 
 interface FindUniqueArgs {
   where: { id: number };
-  select: { notes?: boolean; adventures: { orderBy: { position: string } } };
+  select: {
+    notes?: boolean;
+    adventures: { orderBy: { position?: string; id?: string }[] };
+  };
 }
 const { findUnique } = vi.hoisted(() => ({
   findUnique: vi.fn<(args: FindUniqueArgs) => unknown>(),
@@ -64,9 +67,10 @@ describe("fetchCampaignById (SPEC-032 T2)", () => {
     expect(result?.title).toBe("The Silver Coast");
     expect(result?.adventures).toHaveLength(1);
     expect(result?.adventures[0]?.status).toBe(AdventureStatus.Active);
-    expect(findUnique.mock.calls[0]?.[0].select.adventures.orderBy).toEqual({
-      position: "asc",
-    });
+    expect(findUnique.mock.calls[0]?.[0].select.adventures.orderBy).toEqual([
+      { position: "asc" },
+      { id: "asc" },
+    ]);
   });
 
   it("reads the campaign's notes (SPEC-039 T2)", async () => {

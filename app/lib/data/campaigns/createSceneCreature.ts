@@ -6,7 +6,8 @@ import requireDm from "@/app/lib/auth/requireDm";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
 import SceneCreature from "@/app/lib/definitions/interfaces/campaign/SceneCreature";
 import sceneCreatureMeta from "@/app/lib/config/campaigns/sceneCreatureMeta";
-import { buildBespokeCreateSchema } from "../validation/buildBespokeEntitySchema";
+import { buildOrderedRowCreateSchema } from "../validation/buildBespokeEntitySchema";
+import nextPosition from "../validation/nextPosition";
 import { revalidateDashboard } from "@/app/lib/utils/revalidateDashboard";
 import { z } from "zod";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
@@ -21,11 +22,11 @@ import { blankToNull } from "@/app/lib/data/validation/featurePairErrors";
  * `adventureId`.
  */
 export default async function createSceneCreature(
-  formData: SceneCreature
+  formData: Omit<SceneCreature, "position">
 ): Promise<MutationResult> {
   await requireDm();
 
-  const schema = buildBespokeCreateSchema(sceneCreatureMeta).extend({
+  const schema = buildOrderedRowCreateSchema(sceneCreatureMeta).extend({
     sceneId: z.coerce.number().int().positive(),
   });
   const parsed = schema.safeParse(formData);
@@ -49,7 +50,6 @@ export default async function createSceneCreature(
   // its output type is widened; this assertion narrows it back.
   const {
     sceneId,
-    position,
     name,
     level,
     xpEach,
@@ -59,9 +59,15 @@ export default async function createSceneCreature(
     dhAdversaryId,
     statsUrl,
     challengeRating,
-  } = parsed.data as Omit<SceneCreature, "id">;
+  } = parsed.data as Omit<SceneCreature, "id" | "position">;
 
   try {
+    const position = nextPosition(
+      await prisma.sceneCreature.aggregate({
+        where: { sceneId },
+        _max: { position: true },
+      })
+    );
     await prisma.sceneCreature.create({
       data: {
         sceneId,

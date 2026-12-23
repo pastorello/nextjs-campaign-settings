@@ -36,7 +36,6 @@ interface SceneCreatureFormProps {
   rulesSystem?: GameSystem;
   adversaryOptions?: ResolvedOption<number>[];
   sceneId: number;
-  nextPosition: number;
   npcOptions: ResolvedOption<number>[];
   creature?: SceneCreature | undefined;
   onCancel: () => void;
@@ -60,7 +59,6 @@ export default function SceneCreatureForm({
   rulesSystem = "dnd5e",
   adversaryOptions = [],
   sceneId,
-  nextPosition,
   npcOptions,
   creature,
   onCancel,
@@ -78,7 +76,6 @@ export default function SceneCreatureForm({
     event.preventDefault();
     const payload = {
       ...(creature ? { id: creature.id } : { sceneId }),
-      position: creature?.position ?? nextPosition,
       ...sceneCreatureFields(draft, isDaggerheart),
     } as SceneCreature;
 

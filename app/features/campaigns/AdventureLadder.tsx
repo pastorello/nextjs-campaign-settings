@@ -71,7 +71,7 @@ export default function AdventureLadder({
         <div className="mb-6 rounded-lg border border-rule bg-surface-raised p-4">
           <AdventureForm
             campaignId={campaignId}
-            nextPosition={adventures.length + 1}
+            nextPosition={(adventures.at(-1)?.position ?? 0) + 1}
             onCancel={() => setIsAdding(false)}
             onSaved={() => setIsAdding(false)}
           />

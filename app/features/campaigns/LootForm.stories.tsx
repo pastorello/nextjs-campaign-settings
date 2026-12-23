@@ -15,7 +15,6 @@ const meta = {
   component: LootForm,
   args: {
     sceneId: 20,
-    nextPosition: 3,
     currencyUnit: "silver",
     magicItemOptions,
     treasureOptions,

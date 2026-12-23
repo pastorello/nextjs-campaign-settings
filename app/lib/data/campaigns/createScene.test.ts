@@ -14,7 +14,12 @@ vi.mock("./fetchRulesSystem", () => ({
 
 const { create } = vi.hoisted(() => ({ create: vi.fn() }));
 vi.mock("@/app/lib/connections/prisma", () => ({
-  default: { scene: { create } },
+  default: {
+    scene: {
+      create,
+      aggregate: () => Promise.resolve({ _max: { position: null } }),
+    },
+  },
 }));
 
 import createScene from "./createScene";

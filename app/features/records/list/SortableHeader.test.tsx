@@ -9,13 +9,6 @@ vi.mock("next-intl", () => ({
     values ? `${key}:${values.field as string}` : key,
 }));
 
-// The debounce is an implementation detail of how fast repeated filter
-// clicks reach the URL, not something this suite is testing — mocked to a
-// synchronous passthrough so assertions don't need fake timers.
-vi.mock("use-debounce", () => ({
-  useDebouncedCallback: (fn: (...args: unknown[]) => void) => fn,
-}));
-
 const replace = vi.fn();
 let searchParams = new URLSearchParams();
 vi.mock("next/navigation", () => ({
@@ -94,13 +87,13 @@ describe("SortableHeader", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /ariaLabel/ }));
 
-    expect(replace).toHaveBeenCalledWith(expect.stringContaining("sort=desc"));
+    expect(replace).toHaveBeenCalledWith(expect.stringContaining("sort=asc"));
     expect(replace).toHaveBeenCalledWith(
       expect.stringContaining(
         // Regression test: this used to write `fieldSort`, a param name
         // `getQuery.ts` never read — every per-column named sort was
         // silently a no-op (found while wiring SPEC-008 T6's location sort).
-        `sortFields=${encodeURIComponent(JSON.stringify({ classes: "desc" }))}`
+        `sortFields=${encodeURIComponent(JSON.stringify({ classes: "asc" }))}`
       )
     );
   });
@@ -157,5 +150,68 @@ describe("SortableHeader", () => {
         "option"
       )
     ).toHaveLength(1);
+  });
+
+  // TD-184: the arrow showed whether the column was *filtered*, and the next
+  // click followed whichever column had been sorted last.
+  describe("the sort arrow", () => {
+    const sortButton = () => screen.getByRole("button", { name: /ariaLabel/ });
+    const icon = () => sortButton().querySelector("svg")!.classList.value;
+    const lastSort = () => {
+      const url = replace.mock.lastCall?.[0] as string;
+      return new URLSearchParams(url.split("?")[1]).get("sortFields");
+    };
+
+    it.each([
+      ["asc", "lucide-chevron-up", "desc"],
+      ["desc", "lucide-chevron-down", "asc"],
+    ])("sorted %s shows its arrow and turns round", (order, shown, next) => {
+      searchParams = new URLSearchParams({
+        sort: order,
+        sortFields: JSON.stringify({ level: order }),
+      });
+      render(<SortableHeader label="Level" fieldKey={SpellMetaField.level} />);
+
+      expect(icon()).toMatch(new RegExp(`${shown}(\\s|$)`));
+      fireEvent.click(sortButton());
+      expect(lastSort()).toBe(JSON.stringify({ level: next }));
+    });
+
+    it("shows none on a filtered column that is not sorted", () => {
+      searchParams = new URLSearchParams({ level: "2" });
+      render(<SortableHeader label="Level" fieldKey={SpellMetaField.level} />);
+
+      expect(icon()).toContain("lucide-chevrons-up-down");
+    });
+
+    it("starts ascending when another column was sorted ascending", () => {
+      searchParams = new URLSearchParams({
+        sort: "asc",
+        sortFields: JSON.stringify({ classes: "asc" }),
+      });
+      render(<SortableHeader label="Level" fieldKey={SpellMetaField.level} />);
+
+      expect(icon()).toContain("lucide-chevrons-up-down");
+      fireEvent.click(sortButton());
+      expect(lastSort()).toBe(JSON.stringify({ level: "asc" }));
+    });
+
+    it("shows the name column's order on a list nobody has sorted", () => {
+      searchParams = new URLSearchParams();
+      render(
+        <SortableHeader label="Name" fieldKey="name" isFiltrable={false} />
+      );
+
+      expect(icon()).toMatch(/lucide-chevron-up(\s|$)/);
+      fireEvent.click(sortButton());
+      expect(lastSort()).toBe(JSON.stringify({ name: "desc" }));
+    });
+
+    it("ignores a hand-written sortFields", () => {
+      searchParams = new URLSearchParams("sortFields=abc");
+      render(<SortableHeader label="Level" fieldKey={SpellMetaField.level} />);
+
+      expect(icon()).toContain("lucide-chevrons-up-down");
+    });
   });
 });

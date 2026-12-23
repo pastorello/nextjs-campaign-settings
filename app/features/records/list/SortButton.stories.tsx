@@ -8,13 +8,15 @@ import SortButton from "./SortButton";
 const meta = {
   component: SortButton,
   args: {
-    sortOrder: SortOrder.asc,
-    isActive: false,
+    direction: null,
     label: "Livello",
     onClick: fn(),
   },
   argTypes: {
-    sortOrder: { control: "inline-radio", options: Object.values(SortOrder) },
+    direction: {
+      control: "inline-radio",
+      options: [null, ...Object.values(SortOrder)],
+    },
   },
 } satisfies Meta<typeof SortButton>;
 
@@ -29,8 +31,8 @@ export const Inactive: Story = {
   },
 };
 
-export const Ascending: Story = { args: { isActive: true } };
+export const Ascending: Story = { args: { direction: SortOrder.asc } };
 
 export const Descending: Story = {
-  args: { isActive: true, sortOrder: SortOrder.desc },
+  args: { direction: SortOrder.desc },
 };

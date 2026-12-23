@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { MAX_INT4 } from "@/app/lib/config/constants";
 import ControlType from "@/app/lib/definitions/types/ControlType";
 import FieldType from "@/app/lib/definitions/types/FieldType";
 import PageMeta from "@/app/lib/definitions/interfaces/meta/PageMeta";
@@ -20,7 +21,7 @@ const dhClassFeatureMeta = {
     defaultValue: 1,
     fieldType: FieldType.integer,
     controlType: ControlType.Text,
-    validator: z.coerce.number().int().positive(),
+    validator: z.coerce.number().int().positive().max(MAX_INT4),
   },
   [DhFeatureMetaField.name]: {
     metaField: "name",

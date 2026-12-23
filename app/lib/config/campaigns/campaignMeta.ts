@@ -6,6 +6,8 @@ import nullableToOptional from "@/app/lib/utils/validators/nullableToOptional";
 import richTextValidator from "@/app/lib/utils/validators/richTextValidator";
 import { GAME_SYSTEMS } from "@/app/lib/definitions/GameSystem";
 import z from "zod";
+
+import { MAX_INT4 } from "@/app/lib/config/constants";
 import firstOptionValue from "../firstOptionValue";
 import gameSystems from "./game-systems";
 
@@ -46,7 +48,7 @@ const campaignMeta = {
     defaultValue: 4,
     fieldType: FieldType.integer,
     controlType: ControlType.Text,
-    validator: z.coerce.number().int().positive(),
+    validator: z.coerce.number().int().positive().max(MAX_INT4),
   },
   // SPEC-018 T3 / ADR-0013 rule 9. A raw `String` column checked against
   // the closed vocabulary here, like `adventureMeta.status`. Set once, at

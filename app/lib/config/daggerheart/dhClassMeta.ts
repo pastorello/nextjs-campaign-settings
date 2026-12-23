@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { MAX_INT4 } from "@/app/lib/config/constants";
 import ControlType from "@/app/lib/definitions/types/ControlType";
 import FieldType from "@/app/lib/definitions/types/FieldType";
 import PageMeta from "@/app/lib/definitions/interfaces/meta/PageMeta";
@@ -16,7 +17,8 @@ import richTextValidator from "@/app/lib/utils/validators/richTextValidator";
 const domainValidator = () => z.number().int().positive();
 
 /** Starting Evasion and HP: whole numbers, zero or more (SPEC-021 T4). */
-const nonNegativeIntegerValidator = () => z.coerce.number().int().min(0);
+const nonNegativeIntegerValidator = () =>
+  z.coerce.number().int().min(0).max(MAX_INT4);
 
 /**
  * A Daggerheart class's own fields (SPEC-021 §5.4/§7). `name`,

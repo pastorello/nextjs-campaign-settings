@@ -10,6 +10,8 @@ import challengeRatings, {
 } from "@/app/lib/config/dnd5e/challengeRatings";
 import z from "zod";
 
+import { MAX_INT4 } from "@/app/lib/config/constants";
+
 /**
  * A scene creature row's own scalar fields (SPEC-013 §5/§6) — outside the
  * metadata layer (ADR-0011), declared here so the bespoke scene editor (T8)
@@ -26,7 +28,7 @@ const sceneCreatureMeta = {
     defaultValue: 1,
     fieldType: FieldType.integer,
     controlType: ControlType.Text,
-    validator: z.coerce.number().int(),
+    validator: z.coerce.number().int().min(-MAX_INT4).max(MAX_INT4),
   },
   [SceneCreatureMetaField.name]: {
     metaField: "name",
@@ -62,7 +64,7 @@ const sceneCreatureMeta = {
     defaultValue: 1,
     fieldType: FieldType.integer,
     controlType: ControlType.Text,
-    validator: z.coerce.number().int().positive(),
+    validator: z.coerce.number().int().positive().max(MAX_INT4),
   },
   [SceneCreatureMetaField.note]: {
     metaField: "note",
@@ -81,7 +83,7 @@ const sceneCreatureMeta = {
     fieldType: FieldType.integer,
     optionTable: "npc",
     controlType: ControlType.Select,
-    validator: z.coerce.number().int().positive().nullable(),
+    validator: z.coerce.number().int().positive().max(MAX_INT4).nullable(),
   },
   // SPEC-030, Daggerheart only: the adversary the row prices. Deleting it
   // nulls the link (`SetNull`) and leaves the row unpriced.
@@ -92,7 +94,13 @@ const sceneCreatureMeta = {
     fieldType: FieldType.integer,
     optionTable: "dhAdversary",
     controlType: ControlType.Select,
-    validator: z.coerce.number().int().positive().nullable().optional(),
+    validator: z.coerce
+      .number()
+      .int()
+      .positive()
+      .max(MAX_INT4)
+      .nullable()
+      .optional(),
   },
   // SPEC-031, any system: where the creature's statistics are. `note`
   // carries a textual pointer instead; both may be blank.

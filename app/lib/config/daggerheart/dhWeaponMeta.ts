@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { MAX_INT4 } from "@/app/lib/config/constants";
 import firstOptionValue from "../firstOptionValue";
 import ControlType from "@/app/lib/definitions/types/ControlType";
 import FieldType from "@/app/lib/definitions/types/FieldType";
@@ -70,7 +71,7 @@ const dhWeaponMeta = {
     defaultValue: 0,
     fieldType: FieldType.integer,
     controlType: ControlType.Text,
-    validator: z.coerce.number().int().min(0),
+    validator: z.coerce.number().int().min(0).max(MAX_INT4),
     getDatum: (datum: number) => datum,
   },
   [DhWeaponMetaField.damageType]: {

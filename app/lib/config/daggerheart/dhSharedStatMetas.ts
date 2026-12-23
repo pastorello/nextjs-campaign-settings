@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { MAX_INT4 } from "@/app/lib/config/constants";
 import firstOptionValue from "../firstOptionValue";
 import ControlType from "@/app/lib/definitions/types/ControlType";
 import FieldType from "@/app/lib/definitions/types/FieldType";
@@ -34,6 +35,6 @@ export const dhDifficultyMeta = {
   defaultValue: 1,
   fieldType: FieldType.integer,
   controlType: ControlType.Text,
-  validator: z.coerce.number().int().min(1),
+  validator: z.coerce.number().int().min(1).max(MAX_INT4),
   getDatum: (datum: number) => datum,
 } satisfies PageMeta;

@@ -3316,6 +3316,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-187 | ✅ Three dependencies nothing imports                                                                          | ~~🟢 Low~~ done      | S      | 5     |
 | TD-188 | ✅ Map images are served with no Cache-Control                                                                 | ~~🟢 Low~~ done      | S      | 5     |
 | TD-190 | ✅ A NUL byte in a list's search or string filter likely fails the query                                       | ~~🟢 Low~~ done      | S      | 5     |
+| TD-191 | ✅ `player-map.spec.ts` fails on a local database holding earlier runs' landmarks                              | ~~🟢 Low~~ done      | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -6194,6 +6195,20 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **Reproduced against a local database:** `?query=%00` returned 500 with SQLSTATE 22021 on `/spells`, on `/npc`, on `/search` and from `/api/export/spells`.
 - **`validateParams` drops a `string` filter or `query` holding `\u0000`,** through one `textParam` schema. The list then shows unfiltered, as it does for an out-of-range integer.
 - **Cross-entity search needed its own check:** with the term dropped, each domain would have answered with its first page. `searchAllDomains` now returns no results for such a term, as for an empty one.
+
+### TD-191 ✅ `player-map.spec.ts` fails on a local database holding earlier runs' landmarks — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by TD-172, whose local E2E run found it. Against a local `.env.test` database that holds the `E2E shown` and `E2E hidden` landmarks of three earlier runs (one older than that session), the spec times out in its `finally`: `deleteLandmark` → `openPopover` (`:73` → `:46`). It fails the same way with `main`'s `proxy.ts`, so TD-172 did not cause it. A run that fails there leaves its own two landmarks behind, so the next run starts from more. CI's database is fresh each run, so CI is not affected. Not diagnosed: the likeliest cause is that every run places its landmarks at the same two points (`{ x: 420, y: 260 }` and `{ x: 520, y: 320 }`), so the markers stack.
+
+**Fix:** find the cause first. If it is the stacking, delete leftover `E2E shown` and `E2E hidden` places when the spec starts, or place each run's landmarks where no earlier marker sits.
+
+**Outcome:**
+
+- **Stacking alone is not the cause.** With three interrupted runs' landmarks left at the same two points, the spec passed: landmarks are read by `createdAt`, so the newest marker is on top.
+- **A leftover a little further south is.** Leaflet draws southern markers above northern ones. With an old marker moved 8 map pixels south, the spec failed in `openPopover`: the pointer click hit the old marker for ten seconds. That can happen when an earlier run placed its landmark on a slightly different view.
+- **`openPopover` now dispatches the click on the marker itself,** so a marker above it no longer matters. The same database then passed `player-map`, `player-journey` and `campaign-preview-parity`, which share the helper. Pointer clicks on markers stay covered by `map-landmark-popover.spec.ts`.
+- **Not proven:** the original database is gone, so its exact failure, in `deleteLandmark`, was not reproduced. SPEC-045 T3 had since changed that helper to reload the map before each deletion, which may have helped too.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

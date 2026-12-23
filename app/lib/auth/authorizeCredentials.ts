@@ -7,6 +7,14 @@ import type { users } from "@/generated/prisma/client";
 import prisma from "@/app/lib/connections/prisma";
 import logServerIssue from "@/app/lib/notifications/logServerIssue";
 
+/**
+ * A well-formed hash that belongs to no account: random bytes, discarded, at
+ * `hashPassword`'s cost. An unknown email is compared against it, so it takes
+ * as long to refuse as a wrong password does (TD-182).
+ */
+const NO_ACCOUNT_HASH =
+  "$2b$10$FtIhLF6w.9RWwp0FDQXrd.XoX7RNdZHu/rrV8UUYNJFifxAwLym9q";
+
 async function getUser(email: string): Promise<users | undefined> {
   try {
     const user = await prisma.users.findUnique({ where: { email } });
@@ -35,12 +43,14 @@ export default async function authorizeCredentials(
   if (parsedCredentials.success) {
     const { email, password } = parsedCredentials.data;
     const user = await getUser(email);
-    if (!user) return null;
-    const passwordsMatch = await bcrypt.compare(password, user.password);
+    const passwordsMatch = await bcrypt.compare(
+      password,
+      user?.password ?? NO_ACCOUNT_HASH
+    );
 
     // SPEC-022: a disabled account, or a DM sign-up not yet activated, reads
     // to the form exactly like a wrong password.
-    if (passwordsMatch && user.active) return user;
+    if (user && passwordsMatch && user.active) return user;
   }
 
   // Runs inside the credentials provider, on the server. The user learns

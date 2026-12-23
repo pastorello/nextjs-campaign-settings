@@ -3308,6 +3308,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-178 | ✅ Dragging a landmark skips the sibling-area placement check                                                  | ~~🟡 Medium~~ done   | S      | 5     |
 | TD-180 | ✅ New inline rows take position `length + 1`, which collides after a delete                                   | ~~🟡 Medium~~ done   | M      | 5     |
 | TD-181 | ✅ A password reset does not end the account's existing sessions                                               | ~~🟡 Medium~~ done   | S      | 5     |
+| TD-182 | ✅ Login timing reveals which emails have accounts                                                             | ~~🟡 Medium~~ done   | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -6083,6 +6084,20 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **Changing your own password signs you out too,** as filed. The account page says so before and after.
 - **A token with no fingerprint is refused,** so everyone signs in once more after this ships. Filling it in was rejected: a Server Component cannot write the refreshed cookie back, so an old stolen token would have stayed valid through every later reset.
 - **Tests:** unit cases in `sessionCallbacks.test.ts` and `dashboardAccess.test.ts`, and `accounts.spec.ts` now checks that the DM's reset ends the player's open session.
+
+### TD-182 ✅ Login timing reveals which emails have accounts — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 12). `app/lib/auth/authorizeCredentials.ts:36-43` returns at once for an unknown email and runs a cost-10 `bcrypt.compare` for a known one, so the response time sorts emails into registered and not. That undoes `requestDmAccount`'s answer-alike design. There is no rate limit yet (SPEC-012 F5).
+
+**Fix:** always compare, against a module-level dummy hash when the user does not exist, then `if (user && passwordsMatch && user.active) return user`. Test that bcrypt runs for an unknown email.
+
+**Outcome:**
+
+- **An unknown email now costs a bcrypt comparison too,** against a fixed hash of discarded random bytes at `hashPassword`'s cost of 10. If that cost ever changes, the fixed hash has to change with it.
+- **The refusal is logged for an unknown email as well,** which the early return used to skip.
+- **Still open:** there is no rate limit (SPEC-012 F5).
+- **Measured** with the real bcrypt here: 61 ms for a known email with a wrong password, 62 ms for an unknown one. **Test:** `authorizeCredentials.test.ts` checks that an unknown email is compared.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

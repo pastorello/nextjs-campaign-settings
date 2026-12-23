@@ -3314,6 +3314,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-185 | ✅ NPC and deity `assignLocation` are identical 103-line files                                                 | ~~🟢 Low~~ done      | S      | 5     |
 | TD-186 | ✅ Dead client-side list helpers in `app/lib/utils`                                                            | ~~🟢 Low~~ done      | S      | 5     |
 | TD-187 | ✅ Three dependencies nothing imports                                                                          | ~~🟢 Low~~ done      | S      | 5     |
+| TD-188 | ✅ Map images are served with no Cache-Control                                                                 | ~~🟢 Low~~ done      | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -6167,6 +6168,18 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 
 - **Removed** `@radix-ui/react-dialog`, `autoprefixer` and `ts-node` from `package.json`, and the first from Storybook's optimiser list. The lockfile only loses entries.
 - `vaul` still brings its own `@radix-ui/react-dialog`. knip's `ignoreDependencies: [".*"]` is unchanged, so the next unused dependency will not be reported either.
+
+### TD-188 ✅ Map images are served with no Cache-Control — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 20). `app/api/maps/[id]/image/route.ts:31-33` sends only `Content-Type`. Map ids are fresh UUIDs per upload and never rewritten, yet browsers refetch up to 10 MB on every load.
+
+**Fix:** `Cache-Control: private, max-age=31536000, immutable` (private, because the route is access-checked). Check first that nothing writes new bytes under an existing id. Test the header.
+
+**Outcome:**
+
+- **The map route sends `Cache-Control: private, max-age=31536000, immutable`,** as the record-image routes already did. Checked first: `FilesystemImageStore.put` always writes under a new UUID, for an upload and for an import, so no id ever changes its bytes.
+- **Accepted:** a player who has already opened a map keeps their browser's copy after the DM hides the place. They cannot find its address in the app any more, and had already seen it.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

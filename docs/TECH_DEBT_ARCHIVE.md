@@ -3302,6 +3302,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-173 | ✅ Place titles become HTML in the map's Leaflet tooltips                                                      | ~~🔴 Critical~~ done | S      | 5     |
 | TD-174 | ✅ The import's zip-bomb caps run after each entry is fully inflated                                           | ~~🔴 Critical~~ done | M      | 5     |
 | TD-177 | ✅ Deleting a place leaves its child areas' footprints behind                                                  | ~~🟠 High~~ done     | S      | 5     |
+| TD-179 | ✅ EntityForm has no pending state and no catch                                                                | ~~🟠 High~~ done     | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -5991,6 +5992,21 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 
 - **`deletePlace` clears the child areas' `footprint`** with their `lat` and `lng`, as `unplacePlace` does. `deletePlace.test.ts` expects it (red before the fix).
 - **Not repaired:** outlines left behind by earlier deletions stay in the database. Placing such an area and then moving it back to the unplaced places clears its outline.
+
+### TD-179 ✅ EntityForm has no pending state and no catch — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 8). `app/features/records/forms/EntityForm.tsx` (the shell of about nineteen record forms) awaits the mutation with no saving flag and no `try`. The submit button stays enabled, so a double-click runs two creates and makes two rows. A mutation that throws (`requireDm`'s `UnauthorizedError`, `toDatabaseError`) goes to `[system]/error.tsx`, which unmounts the form and loses the input. `useMutationSubmit` (TD-126) already handles both for the bespoke forms. Related: coerce-integer validators such as `dhClassMeta.ts:19` have no int4 maximum, so 3000000000 passes Zod and overflows Postgres.
+
+**Fix:** use `useMutationSubmit()` in `EntityForm` and pass `isPending={isSaving}` to `FormActions`; give the coerce-integer validators `.max(2_147_483_647)`, as `campaignCalendarMeta.ts:61` does. Test a rejected mutation.
+
+**Outcome:**
+
+- **`EntityForm` saves through `useMutationSubmit`.** The submit button is pending while the mutation runs, and a mutation that throws ends in a toast with the form and its input still there.
+- **The form submits with `onSubmit`, not a form action.** React holds back the state an action sets until the action ends, so the pending state would never have been seen.
+- **The button stays pending until the list is back.** `useMutationSubmit` clears its flag when the save ends, before the navigation does; `saveFinished` runs in a transition that covers that gap, or a second click there would still have created a second row.
+- **Every typed integer is capped to its `int4` column,** in the `z.coerce` validators of the metas and in `nullableAmountValidator`, which the fix text did not name and eleven fields use. Those with no minimum get one too. `integerLimits.test.ts` checks every field whose validator turns text into a number, so a new one cannot miss the cap.
+- **Tests:** two clicks make one create and the button is busy; a rejected mutation keeps the text and shows the toast (both red before the fix).
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

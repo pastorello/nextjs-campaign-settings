@@ -62,5 +62,9 @@ describe("GET /api/maps/[id]/image", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("Content-Type")).toBe("image/png");
     expect(body.equals(data)).toBe(true);
+    // TD-188: without it, a browser fetched up to 10 MB on every load.
+    expect(response.headers.get("Cache-Control")).toBe(
+      "private, max-age=31536000, immutable"
+    );
   });
 });

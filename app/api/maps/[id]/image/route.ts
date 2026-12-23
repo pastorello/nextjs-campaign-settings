@@ -29,6 +29,12 @@ export async function GET(
   }
 
   return new NextResponse(new Uint8Array(image.data), {
-    headers: { "Content-Type": image.contentType },
+    headers: {
+      "Content-Type": image.contentType,
+      // Every upload gets a fresh id and nothing rewrites one, so the bytes
+      // behind an id never change (TD-188). `private`: a shared cache must
+      // not serve what the check above would refuse.
+      "Cache-Control": "private, max-age=31536000, immutable",
+    },
   });
 }

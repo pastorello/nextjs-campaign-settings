@@ -40,6 +40,21 @@ export const Capped: Story = {
   },
 };
 
+/** A full page of matches: there may be more than were counted (TD-183). */
+export const MoreThanAPage: Story = {
+  args: {
+    group: {
+      total: 30,
+      hasMore: true,
+      items: [{ id: 1, name: "Richiamo del corvo" }],
+    },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("status")).toHaveTextContent("30+");
+    await expect(canvas.getByRole("link", { name: /30\+/ })).toBeVisible();
+  },
+};
+
 /** An empty group renders nothing. */
 export const Empty: Story = {
   args: { group: { total: 0, items: [] } },

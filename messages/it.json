@@ -1396,7 +1396,7 @@
       "searchPlaceholder": "Cerca per nome...",
       "prompt": "Digita un nome per cercare nei cataloghi di questo sistema di gioco, tra PNG, divinità, fazioni e luoghi.",
       "noMatches": "Nessun risultato per \"{term}\".",
-      "seeAll": "Vedi tutti i {count} risultati in {domain}",
+      "seeAll": "Vedi tutti i risultati in {domain} ({count})",
       "groups": {
         "places": "Luoghi"
       }

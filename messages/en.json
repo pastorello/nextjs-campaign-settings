@@ -1396,7 +1396,7 @@
       "searchPlaceholder": "Search by name...",
       "prompt": "Type a name to search this game system's catalogues, NPCs, deities, factions and places.",
       "noMatches": "No matches for \"{term}\".",
-      "seeAll": "See all {count} results in {domain}",
+      "seeAll": "See all results in {domain} ({count})",
       "groups": {
         "places": "Places"
       }

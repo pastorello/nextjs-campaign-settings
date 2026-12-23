@@ -3307,6 +3307,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-176 | ✅ Importing into an empty install can leave the world unreachable                                             | ~~🟠 High~~ done     | S      | 5     |
 | TD-178 | ✅ Dragging a landmark skips the sibling-area placement check                                                  | ~~🟡 Medium~~ done   | S      | 5     |
 | TD-180 | ✅ New inline rows take position `length + 1`, which collides after a delete                                   | ~~🟡 Medium~~ done   | M      | 5     |
+| TD-181 | ✅ A password reset does not end the account's existing sessions                                               | ~~🟡 Medium~~ done   | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
@@ -6068,6 +6069,20 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **Adventures are different on purpose.** SPEC-013 §5.2 lets the DM type an adventure's position, so the server keeps what was typed. The form now suggests one past the last adventure instead of the count plus one.
 - **Reads break ties by `id`,** so rows that already share a position keep one order. They are not renumbered; moving either row up or down does that.
 - **Tests:** `rowPositions.test.ts` runs the eight creates against a parent whose highest position is 3.
+
+### TD-181 ✅ A password reset does not end the account's existing sessions — **DONE (2026-12-23)**
+
+**(original)**
+**Filed 2026-12-22** by the audit (finding 11). The jwt callback (`app/lib/auth/sessionCallbacks.ts:28-45`) re-reads only `role` and `active`, and `setAccountPassword` and `changeOwnPassword` write only the hash. A session stolen before the reset keeps working, since Auth.js rolls the expiry while the session is used. Only disabling the account ends it, and nothing tells the DM so.
+
+**Fix:** at sign-in, put a short fingerprint of `users.password` in the token (sha256, 16 characters; the token is a JWE); in the refresh, select `password` and return null when the fingerprint differs. Side effect: changing one's own password signs that session out. Test in `sessionCallbacks.test.ts`.
+
+**Outcome:**
+
+- **The token carries `passwordFingerprint`,** 16 hex characters of the stored hash's sha256. The jwt callback and the proxy's `dashboardAccess` both compare it with the row and treat a difference as signed out.
+- **Changing your own password signs you out too,** as filed. The account page says so before and after.
+- **A token with no fingerprint is refused,** so everyone signs in once more after this ships. Filling it in was rejected: a Server Component cannot write the refreshed cookie back, so an old stolen token would have stayed valid through every later reset.
+- **Tests:** unit cases in `sessionCallbacks.test.ts` and `dashboardAccess.test.ts`, and `accounts.spec.ts` now checks that the DM's reset ends the player's open session.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

@@ -24,7 +24,7 @@ import MonthGridNavigation from "@/app/features/calendar/MonthGridNavigation";
 import WorldHistoryMonthGrid from "@/app/features/calendar/WorldHistoryMonthGrid";
 import WorldHistoryFilters from "@/app/features/calendar/WorldHistoryFilters";
 import WorldHistoryList from "@/app/features/calendar/WorldHistoryList";
-import Pagination from "@/app/components/navigation/Pagination";
+import ListPagination from "@/app/features/records/list/ListPagination";
 import PageHeader from "@/app/components/typography/PageHeader";
 import ResolvedRecordLinks from "@/app/features/richText/ResolvedRecordLinks";
 
@@ -150,7 +150,7 @@ async function listView(context: ViewContext) {
         />
         {history.pageCount > 1 && (
           <div className="mt-5 flex w-full justify-center">
-            <Pagination totalPages={history.pageCount} />
+            <ListPagination totalPages={history.pageCount} />
           </div>
         )}
       </>

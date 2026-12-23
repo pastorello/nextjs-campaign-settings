@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
 
 // Tailwind classes are static strings resolved at build time, so a
 // runtime pixel value can't become an arbitrary `w-[Npx]` class (the
@@ -20,14 +19,15 @@ const SIZE_CLASSES = {
 type SpinnerSize = keyof typeof SIZE_CLASSES;
 
 const Spinner = ({
+  label,
   size = 100,
   color = "bg-accent",
 }: {
+  /** The text under the bars, already translated. */
+  label: string;
   size?: SpinnerSize;
   color?: string;
 }) => {
-  const t = useTranslations("common");
-
   return (
     <div className="flex items-center justify-center size-full min-h-100">
       <div className={`relative ${SIZE_CLASSES[size]}`}>
@@ -67,7 +67,7 @@ const Spinner = ({
             );
           })}
         </motion.div>
-        <div className="py-25 text-center">{t("loading")}</div>
+        <div className="py-25 text-center">{label}</div>
       </div>
     </div>
   );

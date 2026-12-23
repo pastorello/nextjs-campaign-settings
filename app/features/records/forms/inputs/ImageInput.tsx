@@ -102,7 +102,11 @@ export default function ImageInput({
           </Button>
         )
       }
-      hint={isUploading ? t("common.fields.image.uploading") : undefined}
+      hint={
+        isUploading
+          ? t("common.fields.image.uploading")
+          : t("common.fields.image.dropHint")
+      }
       error={error === null ? fieldError : t(`common.fieldErrors.${error}`)}
     />
   );

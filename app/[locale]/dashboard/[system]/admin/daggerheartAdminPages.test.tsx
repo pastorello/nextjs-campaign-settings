@@ -104,7 +104,7 @@ vi.mock("@/app/features/records/list/EntityList", () => ({
     <div data-testid="entity-list">{pageType}</div>
   ),
 }));
-vi.mock("@/app/components/navigation/Pagination", () => ({
+vi.mock("@/app/features/records/list/ListPagination", () => ({
   default: ({ totalPages }: { totalPages: number }) => (
     <div data-testid="pagination">{totalPages}</div>
   ),

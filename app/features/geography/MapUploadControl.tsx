@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl";
 
 import { notifyError, notifySuccess } from "@/app/lib/notifications/notify";
 import { Dialog } from "@/app/components/overlays/Dialog";
-import FileDropZone from "@/app/components/forms/FileDropZone";
 import { Button } from "@/app/components/buttons/Button";
+import MapFileDropZone from "./MapFileDropZone";
 import { uploadPlaceMap } from "./uploadPlaceMap";
 
 interface MapUploadControlProps {
@@ -120,10 +120,10 @@ export default function MapUploadControl({
           onClose={reset}
         >
           <div className="flex flex-col gap-2">
-            <FileDropZone
+            <MapFileDropZone
               label={hasMap ? t("replaceLabel") : t("uploadLabel")}
               onFile={setFile}
-              fileName={file?.name}
+              file={file}
             />
             <Button
               onClick={handleSubmitClick}

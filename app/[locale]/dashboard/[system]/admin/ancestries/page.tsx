@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import Pagination from "@/app/components/navigation/Pagination";
+import ListPagination from "@/app/features/records/list/ListPagination";
 import { TableSkeleton } from "@/app/features/records/list/skeletons";
 import EntityList from "@/app/features/records/list/EntityList";
 import DhAncestryForm from "@/app/features/daggerheart/ancestries/DhAncestryForm";
@@ -60,7 +60,7 @@ export default async function Page(props: {
         />
       </Suspense>
       <div className="mt-5 flex w-full justify-center">
-        <Pagination totalPages={itemCount.filteredPages} />
+        <ListPagination totalPages={itemCount.filteredPages} />
       </div>
     </div>
   );

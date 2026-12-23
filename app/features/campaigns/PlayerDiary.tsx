@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import type SessionNote from "@/app/lib/definitions/interfaces/campaign/SessionNote";
 import type DateSystem from "@/app/lib/definitions/interfaces/calendar/DateSystem";
 import EmptyState from "@/app/components/feedback/EmptyState";
-import Pagination from "@/app/components/navigation/Pagination";
+import ListPagination from "@/app/features/records/list/ListPagination";
 
 import SessionNoteEntry from "./SessionNoteEntry";
 
@@ -69,7 +69,7 @@ export default function PlayerDiary({
           </li>
         ))}
       </ul>
-      <Pagination totalPages={pageCount} />
+      <ListPagination totalPages={pageCount} />
     </section>
   );
 }

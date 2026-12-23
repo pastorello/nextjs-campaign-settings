@@ -250,6 +250,11 @@ export default tseslint.config(
               message:
                 "app/components may not import server modules or Server Actions (ADR-0030).",
             },
+            {
+              group: ["next-intl", "next-intl/**"],
+              message:
+                "app/components takes its copy through props; the feature that renders it reads the catalogue (ADR-0030).",
+            },
           ],
         },
       ],

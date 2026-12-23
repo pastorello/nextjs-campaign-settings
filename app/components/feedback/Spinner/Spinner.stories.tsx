@@ -5,6 +5,7 @@ import Spinner from ".";
 
 const meta = {
   component: Spinner,
+  args: { label: "Caricamento..." },
   argTypes: {
     size: { control: "select", options: [40, 60, 80, 100, 120, 160, 200] },
   },

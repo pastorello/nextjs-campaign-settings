@@ -11,7 +11,12 @@ import FileDropZone from ".";
  */
 const meta = {
   component: FileDropZone,
-  args: { label: "Mappa", onFile: fn() },
+  args: {
+    label: "Mappa",
+    buttonLabel: "Scegli un'immagine",
+    hint: "oppure trascinala qui. PNG, JPEG o WebP, fino a 10 MB.",
+    onFile: fn(),
+  },
   decorators: [
     (Story) => (
       <div className="w-[480px]">

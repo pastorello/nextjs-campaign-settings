@@ -21,6 +21,12 @@ vi.mock("@/app/features/pins/QuickReferencePanel", () => ({
   ),
 }));
 
+vi.mock("@/app/features/app-shell/PreviewBar", () => ({
+  default: ({ campaign }: { campaign: { title: string } }) => (
+    <aside data-testid="preview-bar">{campaign.title}</aside>
+  ),
+}));
+
 const notFound = vi.fn(() => {
   throw new Error("NEXT_NOT_FOUND");
 });
@@ -109,7 +115,26 @@ describe("dashboard Layout", () => {
 
     expect(screen.getByText("page content")).toBeInTheDocument();
     expect(header).toHaveBeenLastCalledWith(player);
+    expect(screen.queryByTestId("preview-bar")).not.toBeInTheDocument();
     // SPEC-040 §5.5: the quick-reference panel is the DM's alone.
+    expect(screen.queryByTestId("quick-reference")).not.toBeInTheDocument();
+  });
+
+  it("puts the preview's bar above the header for a DM in a preview (SPEC-045)", async () => {
+    const campaign = { id: 1, title: "Marea", system: "dnd5e" };
+    getViewer.mockResolvedValueOnce({
+      kind: "player",
+      userId: "1",
+      campaigns: [campaign],
+      campaign,
+      preview: true,
+    });
+
+    await renderLayout("dnd5e");
+
+    const bar = screen.getByTestId("preview-bar");
+    expect(bar).toHaveTextContent("Marea");
+    expect(bar.nextElementSibling).toBe(screen.getByTestId("dashboard-header"));
     expect(screen.queryByTestId("quick-reference")).not.toBeInTheDocument();
   });
 

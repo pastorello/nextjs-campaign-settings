@@ -118,6 +118,14 @@
       "description": "Impossibile trovare la pagina richiesta.",
       "goBack": "Torna indietro"
     },
+    "preview": {
+      "start": "Vedi come i giocatori",
+      "barLabel": "Anteprima dei giocatori",
+      "viewing": "Stai vedendo l'app come i giocatori di «{campaign}»",
+      "exit": "Esci dall'anteprima",
+      "startFailed": "Non è stato possibile aprire l'anteprima.",
+      "exitFailed": "Non è stato possibile uscire dall'anteprima."
+    },
     "forbidden": {
       "title": "403 - Accesso negato",
       "description": "Questo account non può vedere questa pagina. Per usarne un altro, esci."

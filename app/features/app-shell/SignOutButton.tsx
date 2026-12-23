@@ -1,6 +1,8 @@
 import { PowerIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { cookies } from "next/headers";
 
+import { PREVIEW_COOKIE } from "@/app/lib/auth/previewCookie";
 import { signOut } from "@/auth";
 
 /**
@@ -16,6 +18,9 @@ export default function SignOutButton() {
     <form
       action={async () => {
         "use server";
+        // SPEC-045: a preview ends with the session, so the next account to
+        // sign in on this browser starts in its own view.
+        (await cookies()).delete(PREVIEW_COOKIE);
         await signOut({ redirectTo: "/" });
       }}
     >

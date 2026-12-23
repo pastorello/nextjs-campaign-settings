@@ -38,6 +38,7 @@ vi.mock("@/app/lib/notifications/notify", () => ({
   notifyError,
   notifySuccess,
 }));
+vi.mock("@/app/lib/auth/startCampaignPreview", () => ({ default: vi.fn() }));
 
 import CampaignActions from "./CampaignActions";
 
@@ -56,6 +57,16 @@ describe("CampaignActions (SPEC-032 T4)", () => {
     expect(archiveCampaign).toHaveBeenCalledWith({ campaignId: 3 });
     expect(restoreCampaign).not.toHaveBeenCalled();
     expect(notifySuccess).toHaveBeenCalledWith("archived");
+  });
+
+  it("offers the players' view of an active campaign only (SPEC-045)", () => {
+    const { rerender } = render(
+      <CampaignActions campaignId={3} isArchived={false} system="dnd5e" />
+    );
+    expect(screen.getByRole("button", { name: "start" })).toBeEnabled();
+
+    rerender(<CampaignActions campaignId={3} isArchived system="dnd5e" />);
+    expect(screen.queryByRole("button", { name: "start" })).toBeNull();
   });
 
   it("restores an archived campaign", async () => {

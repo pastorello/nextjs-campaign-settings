@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
 import DashboardHeader from "@/app/features/app-shell/DashboardHeader";
+import PreviewBar from "@/app/features/app-shell/PreviewBar";
 import QuickReferencePanel from "@/app/features/pins/QuickReferencePanel";
 import { ReadOnlyViewProvider } from "@/app/features/app-shell/ReadOnlyView";
 import getViewer from "@/app/lib/auth/getViewer";
@@ -45,6 +46,10 @@ export default async function Layout({
     // reading margins for a thin one, so the map takes the whole pane.
     <div className="flex h-screen flex-col md:overflow-hidden">
       <div className="flex-none">
+        {/* SPEC-045: the DM is previewing a campaign. */}
+        {viewer.kind === "player" && viewer.preview && viewer.campaign && (
+          <PreviewBar campaign={viewer.campaign} />
+        )}
         <DashboardHeader
           viewer={viewer}
           system={system}

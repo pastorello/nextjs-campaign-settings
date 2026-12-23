@@ -7,8 +7,11 @@ import {
   DEFAULT_GAME_SYSTEM,
   isGameSystem,
 } from "./app/lib/definitions/GameSystem";
+import type GameSystem from "./app/lib/definitions/GameSystem";
 import dashboardAccess from "./app/lib/auth/dashboardAccess";
 import { isPlayerPath } from "./app/lib/auth/playerPages";
+import previewCampaign from "./app/lib/auth/previewCampaign";
+import { PREVIEW_COOKIE } from "./app/lib/auth/previewCookie";
 import playerSystems from "./app/lib/auth/playerSystems";
 import { CAMPAIGN_COOKIE } from "./app/lib/auth/campaignCookie";
 import { authConfig } from "./auth.config";
@@ -89,6 +92,30 @@ function signInUrlFor(req: NextRequest, locale: string) {
   return signInUrl;
 }
 
+// The system whose overview a request reads as a player should land on, when
+// it asked for another system's; null when it should stay where it is.
+function otherHome(
+  landedOn: string,
+  home: { systems: ReadonlySet<string>; current: GameSystem } | null
+): GameSystem | null {
+  return home && !home.systems.has(landedOn) ? home.current : null;
+}
+
+// The campaign a DM's page request previews (SPEC-045), or null. A POST is
+// never part of the preview: it is a Server Action of an account that really
+// is the DM's, perhaps saving a form opened before the preview began. When
+// the database cannot be read the request goes through, as in
+// `dashboardAccess`: the page's own `getViewer` fails on the same read.
+async function previewedBy(req: NextRequest) {
+  if (req.method === "POST") return null;
+  try {
+    return await previewCampaign(req.cookies.get(PREVIEW_COOKIE)?.value);
+  } catch (error) {
+    console.error("Reading the previewed campaign failed:", error);
+    return null;
+  }
+}
+
 export default async function proxy(req: NextRequest) {
   const intlResponse = handleI18nRouting(req);
   // Let next-intl's own locale redirect (e.g. a stored locale cookie
@@ -145,24 +172,30 @@ export default async function proxy(req: NextRequest) {
       // Disabled or deleted since it signed in: signed out, in effect.
       return NextResponse.redirect(signInUrlFor(req, locale));
     }
+    // SPEC-045: a DM previewing a campaign gets a player's answers below.
+    const previewed = access === "dm" ? await previewedBy(req) : null;
+    const readsAsPlayer = access === "player" || previewed !== null;
     // A player who lands on the overview of a system none of their
     // campaigns plays, which is where signing in leads by default, is sent
     // to their own system's (SPEC-022 §8). Any other page of that system is
     // the layout's 404.
     const landedOn = overviewSystem(rest);
-    if (access === "player" && token.sub && landedOn !== null) {
+    if (readsAsPlayer && token.sub && landedOn !== null) {
       const preferred = Number(req.cookies.get(CAMPAIGN_COOKIE)?.value);
-      const home = await playerSystems(
-        token.sub,
-        Number.isInteger(preferred) ? preferred : null
-      );
-      if (home && !(home.systems as ReadonlySet<string>).has(landedOn)) {
+      const home = previewed
+        ? { systems: new Set([previewed.system]), current: previewed.system }
+        : await playerSystems(
+            token.sub,
+            Number.isInteger(preferred) ? preferred : null
+          );
+      const target = otherHome(landedOn, home);
+      if (target) {
         const homeUrl = req.nextUrl.clone();
-        homeUrl.pathname = localized(locale, dashboardPath(home.current));
+        homeUrl.pathname = localized(locale, dashboardPath(target));
         return NextResponse.redirect(homeUrl, 307);
       }
     }
-    if (access === "player" && !isPlayerPath(rest)) {
+    if (readsAsPlayer && !isPlayerPath(rest)) {
       // Rewritten, not redirected, so the address bar keeps the URL that was
       // asked for. The target answers with `forbidden()`: a 403 page that
       // offers the way to sign out. A client navigation is rewritten the same

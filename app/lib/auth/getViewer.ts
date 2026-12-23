@@ -10,6 +10,8 @@ import { isGameSystem } from "@/app/lib/definitions/GameSystem";
 import toDatabaseError from "@/app/lib/errors/toDatabaseError";
 
 import { CAMPAIGN_COOKIE } from "./campaignCookie";
+import previewCampaign from "./previewCampaign";
+import { PREVIEW_COOKIE } from "./previewCookie";
 import type Viewer from "./Viewer";
 
 /**
@@ -17,13 +19,29 @@ import type Viewer from "./Viewer";
  * Read paths that a player may reach ask this, never the session's role
  * alone: a player's view is one campaign, picked here. The campaign cookie
  * is only a preference. A campaign the player has left falls back to their
- * first, never to "everything". Cached per request.
+ * first, never to "everything". A DM in a preview (SPEC-045) gets the player
+ * shape of the previewed campaign; the guards still judge the account, so
+ * `requireDm` is unaffected. Cached per request.
  */
 const getViewer = cache(async (): Promise<Viewer | null> => {
   const session = await auth();
   if (!session?.user) return null;
   const userId = session.user.id;
-  if (session.user.role === "dm") return { kind: "dm", userId };
+  if (session.user.role === "dm") {
+    // SPEC-045: read only here, once the account is known to be a DM's, so
+    // the preview can narrow a view and never widen one.
+    const previewed = await previewCampaign(
+      (await cookies()).get(PREVIEW_COOKIE)?.value
+    );
+    if (!previewed) return { kind: "dm", userId };
+    return {
+      kind: "player",
+      userId,
+      campaigns: [previewed],
+      campaign: previewed,
+      preview: true,
+    };
+  }
 
   let rows;
   try {

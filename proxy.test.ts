@@ -21,6 +21,13 @@ let home: { systems: Set<string>; current: string } | null = null;
 vi.mock("./app/lib/auth/playerSystems", () => ({
   default: () => Promise.resolve(home),
 }));
+// The campaign a preview cookie resolves to (SPEC-045); null is no preview.
+let resolvePreview: (
+  value?: string
+) => Promise<{ system: string } | null> = () => Promise.resolve(null);
+vi.mock("./app/lib/auth/previewCampaign", () => ({
+  default: (value?: string) => resolvePreview(value),
+}));
 process.env.AUTH_SECRET ??= "test-secret";
 
 const { config, default: proxy, systemRedirectPath } = await import("./proxy");
@@ -86,6 +93,7 @@ describe("proxy", () => {
     token = { sub: "1" };
     access = "dm";
     home = null;
+    resolvePreview = () => Promise.resolve(null);
   });
 
   function run(url: string) {
@@ -286,6 +294,97 @@ describe("proxy", () => {
 
     expect(response.status).toBe(200);
     expect(response.headers.get("x-middleware-rewrite")).toBeNull();
+  });
+
+  // SPEC-045: the account is the DM's, but its pages are a player's.
+  describe("a DM previewing a campaign", () => {
+    beforeEach(() => {
+      resolvePreview = (value) =>
+        Promise.resolve(value === "7" ? { system: "daggerheart" } : null);
+    });
+
+    function preview(path: string, method = "GET", value = "7") {
+      return proxy(
+        new NextRequest(`http://localhost:3000${path}`, {
+          method,
+          headers: { cookie: `campaign-preview=${value}` },
+        })
+      );
+    }
+
+    it("is rewritten to the 403 page on a DM-only page", async () => {
+      const response = await preview("/en/dashboard/daggerheart/campaign/7");
+
+      expect(response.headers.get("x-middleware-rewrite")).toBe(
+        "http://localhost:3000/en/access-denied"
+      );
+    });
+
+    it("is let through to a player's page", async () => {
+      const response = await preview("/dashboard/daggerheart/npc");
+
+      expect(response.status).toBe(200);
+      expect(response.headers.get("x-middleware-rewrite")).toBeNull();
+    });
+
+    it("is sent from another system's overview to the campaign's", async () => {
+      const response = await preview("/en/dashboard/dnd5e");
+
+      expect(response.status).toBe(307);
+      expect(response.headers.get("location")).toBe(
+        "http://localhost:3000/en/dashboard/daggerheart"
+      );
+    });
+
+    it("stays on its own system's overview", async () => {
+      const response = await preview("/dashboard/daggerheart");
+
+      expect(response.headers.get("location")).toBeNull();
+    });
+
+    // A form left open in another tab still saves.
+    it.each(["/dashboard/dnd5e/campaign/7", "/dashboard/dnd5e"])(
+      "lets a Server Action posted to %s through",
+      async (path) => {
+        const response = await preview(path, "POST");
+
+        expect(response.status).toBe(200);
+        expect(response.headers.get("x-middleware-rewrite")).toBeNull();
+      }
+    );
+
+    it("has the DM's own pages when the cookie names no active campaign", async () => {
+      const response = await preview(
+        "/dashboard/daggerheart/campaign",
+        "GET",
+        "99"
+      );
+
+      expect(response.status).toBe(200);
+      expect(response.headers.get("x-middleware-rewrite")).toBeNull();
+    });
+
+    it("is left to the page's own read when the database cannot be read", async () => {
+      vi.spyOn(console, "error").mockImplementationOnce(() => {});
+      resolvePreview = () => Promise.reject(new Error("down"));
+
+      const response = await preview("/dashboard/daggerheart/campaign");
+
+      expect(response.status).toBe(200);
+    });
+
+    it("changes nothing for a player", async () => {
+      access = "player";
+      home = { systems: new Set(["dnd5e"]), current: "dnd5e" };
+
+      const own = await preview("/dashboard/dnd5e");
+      const other = await preview("/dashboard/daggerheart");
+
+      expect(own.headers.get("location")).toBeNull();
+      expect(other.headers.get("location")).toBe(
+        "http://localhost:3000/dashboard/dnd5e"
+      );
+    });
   });
 
   // A token whose account was disabled or deleted after it signed in.

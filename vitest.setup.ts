@@ -86,6 +86,14 @@ vi.mock("next-auth/react", async (importOriginal) => {
   };
 });
 
+// A request without cookies. `getViewer` reads one for a DM too (SPEC-045), so
+// every read path that asks for the viewer reaches `cookies()`, which throws
+// outside a request. A test about a cookie mocks this module itself.
+vi.mock("next/headers", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/headers")>()),
+  cookies: () => Promise.resolve({ get: () => undefined }),
+}));
+
 vi.mock("next-intl", () => ({
   // Components under test render outside `NextIntlClientProvider`; returning
   // the key lets assertions target stable message keys instead of copy text.

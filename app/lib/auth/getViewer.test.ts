@@ -3,20 +3,23 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { auth } from "@/auth";
 
 vi.mock("@/auth", () => ({ auth: vi.fn() }));
-const { findMany, cookieValue } = vi.hoisted(() => ({
+const { findMany, findFirst, cookieValue, previewValue } = vi.hoisted(() => ({
   findMany: vi.fn(),
+  findFirst: vi.fn(),
+  previewValue: { current: undefined as string | undefined },
   cookieValue: { current: undefined as string | undefined },
 }));
 vi.mock("@/app/lib/connections/prisma", () => ({
-  default: { campaign: { findMany } },
+  default: { campaign: { findMany, findFirst } },
 }));
 vi.mock("next/headers", () => ({
   cookies: () =>
     Promise.resolve({
-      get: () =>
-        cookieValue.current === undefined
-          ? undefined
-          : { value: cookieValue.current },
+      get: (name: string) => {
+        const { current } =
+          name === "campaign-preview" ? previewValue : cookieValue;
+        return current === undefined ? undefined : { value: current };
+      },
     }),
 }));
 
@@ -29,6 +32,7 @@ describe("getViewer (SPEC-022 T7)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     cookieValue.current = undefined;
+    previewValue.current = undefined;
     findMany.mockResolvedValue([ashes, embers]);
   });
 
@@ -45,6 +49,52 @@ describe("getViewer (SPEC-022 T7)", () => {
 
     await expect(getViewer()).resolves.toEqual({ kind: "dm", userId: "dm" });
     expect(findMany).not.toHaveBeenCalled();
+    expect(findFirst).not.toHaveBeenCalled();
+  });
+
+  describe("a DM with a preview cookie (SPEC-045)", () => {
+    beforeEach(() => {
+      vi.mocked(auth).mockResolvedValue({
+        user: { id: "dm", role: "dm" },
+      } as never);
+      previewValue.current = "2";
+      findFirst.mockResolvedValue(embers);
+    });
+
+    it("reads as a player of that campaign alone", async () => {
+      await expect(getViewer()).resolves.toEqual({
+        kind: "player",
+        userId: "dm",
+        campaigns: [embers],
+        campaign: embers,
+        preview: true,
+      });
+      expect(findMany).not.toHaveBeenCalled();
+    });
+
+    // `findFirst` answers null for both: the query asks for an active one.
+    it("is the DM again when the campaign is archived or gone", async () => {
+      findFirst.mockResolvedValue(null);
+
+      await expect(getViewer()).resolves.toEqual({ kind: "dm", userId: "dm" });
+      expect(findFirst).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { id: 2, archivedAt: null } })
+      );
+    });
+
+    it("is the DM when the value is malformed", async () => {
+      previewValue.current = "2; drop";
+
+      await expect(getViewer()).resolves.toEqual({ kind: "dm", userId: "dm" });
+      expect(findFirst).not.toHaveBeenCalled();
+    });
+
+    // Falling back to the DM's view would pass for what the players see.
+    it("fails, rather than widening, when the database cannot be read", async () => {
+      findFirst.mockRejectedValue(new Error("down"));
+
+      await expect(getViewer()).rejects.toThrow();
+    });
   });
 
   describe("a player", () => {
@@ -81,6 +131,23 @@ describe("getViewer (SPEC-022 T7)", () => {
 
       await expect(getViewer()).resolves.toMatchObject({ campaign: ashes });
     });
+
+    // SPEC-045: the preview narrows a DM's view and never touches a player's.
+    it.each(["2", "99"])(
+      "is unaffected by a preview cookie naming campaign %s",
+      async (value) => {
+        previewValue.current = value;
+        findFirst.mockResolvedValue({ ...embers, id: Number(value) });
+
+        await expect(getViewer()).resolves.toEqual({
+          kind: "player",
+          userId: "p",
+          campaigns: [ashes, embers],
+          campaign: ashes,
+        });
+        expect(findFirst).not.toHaveBeenCalled();
+      }
+    );
 
     it("views nothing when they play in no campaign", async () => {
       findMany.mockResolvedValue([]);

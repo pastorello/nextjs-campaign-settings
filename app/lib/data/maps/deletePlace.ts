@@ -14,10 +14,10 @@ import deleteRecordImage from "@/app/lib/data/recordImages/deleteRecordImage";
  * Deletes a place (SPEC-010 T2).
  *
  * Direct children — child zones and landmarks alike — move up to the
- * place's own parent and lose their position (rule 2, §5): they were
- * positioned on a map that no longer exists. Grandchildren are untouched,
- * since only `parentId`/`zoneId` equal to the deleted place's own id is
- * ever written.
+ * place's own parent and lose their position (rule 2, §5), an area's outline
+ * included: they were positioned on a map that no longer exists.
+ * Grandchildren are untouched, since only `parentId`/`zoneId` equal to the
+ * deleted place's own id is ever written.
  *
  * Entities are split by whether they reference the place directly or via
  * one of its landmarks (rule 3, §3). `poiId === null` means the place
@@ -66,7 +66,13 @@ export default async function deletePlace(id: number): Promise<void> {
     await prisma.$transaction([
       prisma.zone.updateMany({
         where: { parentId: place.id },
-        data: { parentId: grandparentId, lat: null, lng: null },
+        data: {
+          parentId: grandparentId,
+          lat: null,
+          lng: null,
+          // The outline was drawn on the deleted place's map (TD-177).
+          footprint: Prisma.JsonNull,
+        },
       }),
       prisma.poi.updateMany({
         where: { zoneId: place.id },

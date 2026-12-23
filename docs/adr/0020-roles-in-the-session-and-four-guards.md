@@ -133,6 +133,15 @@ refused page. The rewrite gives the same status with the page that explains it.
   campaign has been shown. A page that stays the DM's (R15) keeps the proxy's
   refusal, since its data renders in parallel with anything the page itself
   would check late.
+- _SPEC-045 T1 (2026-12-23): a DM's **viewer** may be narrower than the
+  account._ A DM can preview a campaign as its players see it. A cookie names
+  the campaign, and `getViewer()` then answers with the player shape. The
+  cookie is read only once the account is known to be a DM's, so it can narrow
+  a view and never widen one. Guards (1), (2) and (4) keep judging the
+  account: a preview is not a demotion, and a form left open in another tab
+  still saves. In guard (3) a previewing DM's page requests get the player's
+  checks, but a POST does not: TD-172's rewrite keeps a DM-only page from a
+  player, and this account may read it.
 - `ARCHITECTURE.md` §5 records the rule: a new read path is DM-only until it
   takes the viewer.
 

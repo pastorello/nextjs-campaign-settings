@@ -1,6 +1,7 @@
 import type FieldErrorKey from "@/app/lib/definitions/types/FieldErrorKey";
 import z from "zod";
 
+import { MAX_INT4 } from "@/app/lib/config/constants";
 import PageMeta from "@/app/lib/definitions/interfaces/meta/PageMeta";
 import FieldType from "@/app/lib/definitions/types/FieldType";
 import ControlType from "@/app/lib/definitions/types/ControlType";
@@ -131,7 +132,8 @@ const pageMetaFields = {
     placeholderKey: "common.fields.id.placeholder",
     validator: z.coerce
       .number()
-      .gt(-1, { message: "positiveAmount" satisfies FieldErrorKey }),
+      .gt(-1, { message: "positiveAmount" satisfies FieldErrorKey })
+      .max(MAX_INT4),
     getDatum: (datum: number) => datum,
   },
   name: {

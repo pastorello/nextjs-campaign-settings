@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { MAX_INT4 } from "@/app/lib/config/constants";
 import firstOptionValue from "../firstOptionValue";
 import ControlType from "@/app/lib/definitions/types/ControlType";
 import FieldType from "@/app/lib/definitions/types/FieldType";
@@ -47,7 +48,7 @@ const dhLootMeta = {
     controlType: ControlType.Text,
     validator: z.preprocess(
       (raw) => (raw === "" || raw === undefined ? null : raw),
-      z.coerce.number().int().min(1).nullable()
+      z.coerce.number().int().min(1).max(MAX_INT4).nullable()
     ),
     getDatum: (datum: number | null) => (datum === null ? "—" : datum),
   },

@@ -9,6 +9,7 @@ import nullableToOptional from "@/app/lib/utils/validators/nullableToOptional";
 import richTextValidator from "@/app/lib/utils/validators/richTextValidator";
 import z from "zod";
 
+import { MAX_INT4 } from "@/app/lib/config/constants";
 import adventureStatuses from "./adventure-statuses";
 import currencyUnits from "./currency-units";
 
@@ -30,7 +31,7 @@ const adventureMeta = {
     defaultValue: 1,
     fieldType: FieldType.integer,
     controlType: ControlType.Text,
-    validator: z.coerce.number().int(),
+    validator: z.coerce.number().int().min(-MAX_INT4).max(MAX_INT4),
   },
   [AdventureMetaField.targetLevel]: {
     metaField: "targetLevel",

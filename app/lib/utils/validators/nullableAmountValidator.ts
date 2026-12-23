@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { MAX_INT4 } from "@/app/lib/config/constants";
+
 /**
  * Zod schema for an "unset is not zero" nullable amount field (TD-130): a
  * blank input (`""`, `undefined`) is preprocessed to `null` rather than
@@ -15,6 +17,6 @@ import { z } from "zod";
 export default function nullableAmountValidator() {
   return z.preprocess(
     (raw) => (raw === "" || raw === undefined ? null : raw),
-    z.coerce.number().int().gte(0).nullable()
+    z.coerce.number().int().gte(0).max(MAX_INT4).nullable()
   );
 }

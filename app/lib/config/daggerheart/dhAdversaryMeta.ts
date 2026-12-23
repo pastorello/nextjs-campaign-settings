@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { MAX_INT4 } from "@/app/lib/config/constants";
 import firstOptionValue from "../firstOptionValue";
 import ControlType from "@/app/lib/definitions/types/ControlType";
 import FieldType from "@/app/lib/definitions/types/FieldType";
@@ -25,7 +26,7 @@ import dhRanges from "./dhRanges";
 const nullableCountValidator = () =>
   z.preprocess(
     (raw) => (raw === "" || raw === undefined ? null : raw),
-    z.coerce.number().int().min(1).nullable()
+    z.coerce.number().int().min(1).max(MAX_INT4).nullable()
   );
 
 const showNullable = (datum: number | null) => (datum === null ? "—" : datum);
@@ -112,7 +113,7 @@ const dhAdversaryMeta = {
     defaultValue: 0,
     fieldType: FieldType.integer,
     controlType: ControlType.Text,
-    validator: z.coerce.number().int(),
+    validator: z.coerce.number().int().min(-MAX_INT4).max(MAX_INT4),
     getDatum: (datum: number) => (datum >= 0 ? `+${datum}` : `${datum}`),
   },
   [DhAdversaryMetaField.attackName]: {

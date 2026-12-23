@@ -9,6 +9,7 @@ import nullableToOptional from "@/app/lib/utils/validators/nullableToOptional";
 import richTextValidator from "@/app/lib/utils/validators/richTextValidator";
 import z from "zod";
 
+import { MAX_INT4 } from "@/app/lib/config/constants";
 import sceneKinds from "./scene-kinds";
 import DhBattleAdjustment from "@/app/lib/definitions/enums/daggerheart/DhBattleAdjustment";
 import { dhBattleAdjustments } from "../daggerheart/dhBattlePoints";
@@ -30,7 +31,7 @@ const sceneMeta = {
     defaultValue: 1,
     fieldType: FieldType.integer,
     controlType: ControlType.Text,
-    validator: z.coerce.number().int(),
+    validator: z.coerce.number().int().min(-MAX_INT4).max(MAX_INT4),
   },
   [SceneMetaField.kind]: {
     metaField: "kind",
@@ -87,7 +88,7 @@ const sceneMeta = {
     fieldType: FieldType.integer,
     optionTable: "zone",
     controlType: ControlType.Select,
-    validator: z.coerce.number().int().positive().nullable(),
+    validator: z.coerce.number().int().positive().max(MAX_INT4).nullable(),
   },
   // SPEC-030, Daggerheart only (`campaignSystemFields`): a milestone, ticked
   // through `awarded` when played, and a fight's Battle Point adjustments.

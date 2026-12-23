@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { MAX_INT4 } from "@/app/lib/config/constants";
 import firstOptionValue from "../firstOptionValue";
 import ControlType from "@/app/lib/definitions/types/ControlType";
 import FieldType from "@/app/lib/definitions/types/FieldType";
@@ -25,7 +26,7 @@ const position = {
   defaultValue: 1,
   fieldType: FieldType.integer,
   controlType: ControlType.Text,
-  validator: z.coerce.number().int().positive(),
+  validator: z.coerce.number().int().positive().max(MAX_INT4),
 } satisfies PageMeta;
 
 const name = (labelKey: string) =>
@@ -69,7 +70,7 @@ export const dhAdversaryExperienceMeta = {
     defaultValue: 2,
     fieldType: FieldType.integer,
     controlType: ControlType.Text,
-    validator: z.coerce.number().int().min(1),
+    validator: z.coerce.number().int().min(1).max(MAX_INT4),
   },
 } satisfies Record<string, PageMeta>;
 

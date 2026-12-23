@@ -8,6 +8,8 @@ import universalDayValidator from "@/app/lib/utils/validators/universalDayValida
 import isCalendarDate from "@/app/lib/utils/validators/isCalendarDate";
 import z from "zod";
 
+import { MAX_INT4 } from "@/app/lib/config/constants";
+
 /**
  * A session note's own fields (SPEC-039 §5.2, T3) — an entry of the
  * campaign's diary. Outside the metadata layer (ADR-0011): session notes
@@ -53,7 +55,7 @@ const sessionNoteMeta = {
     controlType: ControlType.Select,
     // One of the campaign's adventures, or none; the actions check that it
     // belongs to the note's campaign.
-    validator: z.coerce.number().int().positive().nullable(),
+    validator: z.coerce.number().int().positive().max(MAX_INT4).nullable(),
   },
   [SessionNoteMetaField.body]: {
     metaField: "body",

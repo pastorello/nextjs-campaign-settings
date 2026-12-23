@@ -5,6 +5,8 @@ import LootMetaField from "@/app/lib/definitions/enums/campaign/LootMetaField";
 import nullableAmountValidator from "@/app/lib/utils/validators/nullableAmountValidator";
 import z from "zod";
 
+import { MAX_INT4 } from "@/app/lib/config/constants";
+
 /**
  * A loot row's own scalar fields (SPEC-013 §5/§6) — outside the metadata
  * layer (ADR-0011), declared here so the bespoke scene editor (T8) consumes
@@ -22,7 +24,7 @@ const lootMeta = {
     defaultValue: 1,
     fieldType: FieldType.integer,
     controlType: ControlType.Text,
-    validator: z.coerce.number().int(),
+    validator: z.coerce.number().int().min(-MAX_INT4).max(MAX_INT4),
   },
   [LootMetaField.description]: {
     metaField: "description",
@@ -38,7 +40,7 @@ const lootMeta = {
     defaultValue: 1,
     fieldType: FieldType.integer,
     controlType: ControlType.Text,
-    validator: z.coerce.number().int().positive(),
+    validator: z.coerce.number().int().positive().max(MAX_INT4),
   },
   [LootMetaField.value]: {
     metaField: "value",
@@ -61,7 +63,13 @@ const lootMeta = {
     optionTable: "magicitems",
     controlType: ControlType.Select,
     // Optional too: a Daggerheart row never mentions it (SPEC-030).
-    validator: z.coerce.number().int().positive().nullable().optional(),
+    validator: z.coerce
+      .number()
+      .int()
+      .positive()
+      .max(MAX_INT4)
+      .nullable()
+      .optional(),
   },
   [LootMetaField.treasureId]: {
     metaField: "treasureId",
@@ -71,7 +79,13 @@ const lootMeta = {
     optionTable: "treasure",
     controlType: ControlType.Select,
     // Optional too: a Daggerheart row never mentions it (SPEC-030).
-    validator: z.coerce.number().int().positive().nullable().optional(),
+    validator: z.coerce
+      .number()
+      .int()
+      .positive()
+      .max(MAX_INT4)
+      .nullable()
+      .optional(),
   },
   // SPEC-030, Daggerheart only (`campaignSystemFields`): gold in handfuls,
   // and a link to one of SPEC-029's catalogues. At most one of the five
@@ -92,7 +106,13 @@ const lootMeta = {
     fieldType: FieldType.integer,
     optionTable: "dhWeapon",
     controlType: ControlType.Select,
-    validator: z.coerce.number().int().positive().nullable().optional(),
+    validator: z.coerce
+      .number()
+      .int()
+      .positive()
+      .max(MAX_INT4)
+      .nullable()
+      .optional(),
   },
   [LootMetaField.dhArmorId]: {
     metaField: "dhArmorId",
@@ -101,7 +121,13 @@ const lootMeta = {
     fieldType: FieldType.integer,
     optionTable: "dhArmor",
     controlType: ControlType.Select,
-    validator: z.coerce.number().int().positive().nullable().optional(),
+    validator: z.coerce
+      .number()
+      .int()
+      .positive()
+      .max(MAX_INT4)
+      .nullable()
+      .optional(),
   },
   [LootMetaField.dhLootId]: {
     metaField: "dhLootId",
@@ -110,7 +136,13 @@ const lootMeta = {
     fieldType: FieldType.integer,
     optionTable: "dhLoot",
     controlType: ControlType.Select,
-    validator: z.coerce.number().int().positive().nullable().optional(),
+    validator: z.coerce
+      .number()
+      .int()
+      .positive()
+      .max(MAX_INT4)
+      .nullable()
+      .optional(),
   },
 } satisfies Record<string, PageMeta>;
 

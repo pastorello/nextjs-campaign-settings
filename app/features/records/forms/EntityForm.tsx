@@ -1,8 +1,6 @@
 "use client";
 
-import type FieldErrors from "@/app/lib/definitions/types/FieldErrors";
-import { ReactNode, useState } from "react";
-import Form from "next/form";
+import { type FormEvent, type ReactNode, useTransition } from "react";
 import { useTranslations } from "next-intl";
 
 import { useRecordFormHandlers } from "@/app/features/records/forms/RecordFormHandlers";
@@ -13,6 +11,7 @@ import resolveFieldErrors from "@/app/lib/utils/i18n/resolveFieldErrors";
 import InputComponent from "@/app/features/records/forms/inputs/InputComponent";
 import isValidDataArray from "@/app/lib/utils/validators/isValidDataArray";
 import isValidDataObject from "@/app/lib/utils/validators/isValidDataObject";
+import useMutationSubmit from "@/app/lib/hooks/useMutationSubmit";
 import usePageManager from "@/app/lib/hooks/usePageManager";
 import MetaConfigKey from "@/app/lib/definitions/types/MetaConfigKey";
 import MutationResult from "@/app/lib/definitions/types/MutationResult";
@@ -112,7 +111,10 @@ export default function EntityForm<T extends object>({
     formData
   );
 
-  const [errors, setErrors] = useState<FieldErrors>({});
+  const { errors, isSaving, submit } = useMutationSubmit();
+  // Going back to the list takes a moment after the save: the button stays
+  // pending until then, or a second click would create a second row.
+  const [isLeaving, startLeaving] = useTransition();
   const fieldErrors = resolveFieldErrors(errors, tRoot);
 
   const field: FieldRenderer = (fieldName) => (
@@ -125,29 +127,26 @@ export default function EntityForm<T extends object>({
     />
   );
 
-  const onSubmit = async () => {
+  // `onSubmit` and not a form action: React holds back the state an action
+  // sets until the action ends, so the pending state would never be seen.
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     // An update carries only what changed plus the id; a create carries the
     // whole page. The seed is asserted through `unknown` because `{ id }`
     // alone is not yet a T — the reduce fills the rest from `editedFields`,
     // and the mutation validates the result with the domain's Zod schema
     // before anything reaches Prisma.
-    const result = isEditMode
-      ? await mutations.update(
-          editedFields.reduce<T>(
-            (acc, item) => ({ ...acc, [item]: getField(item) }),
-            { id: (page as { id?: number }).id } as unknown as T
+    const saved = await submit(() =>
+      isEditMode
+        ? mutations.update(
+            editedFields.reduce<T>(
+              (acc, item) => ({ ...acc, [item]: getField(item) }),
+              { id: (page as { id?: number }).id } as unknown as T
+            )
           )
-        )
-      : await mutations.create(page);
-
-    if (!result.ok) {
-      setErrors(result.errors);
-      return;
-    }
-
-    setErrors({});
-
-    saveFinished?.(page);
+        : mutations.create(page)
+    );
+    if (saved) startLeaving(() => saveFinished?.(page));
   };
 
   const hasEdits = isValidDataArray(editedFields);
@@ -163,7 +162,10 @@ export default function EntityForm<T extends object>({
       <PageHeader className="mb-6">
         {isEditMode ? copy.editTitle : copy.createTitle}
       </PageHeader>
-      <Form action={onSubmit} className="flex flex-col gap-5">
+      <form
+        onSubmit={(event) => void handleSubmit(event)}
+        className="flex flex-col gap-5"
+      >
         <FormErrorSummary errors={errors} />
         {children(field)}
         <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rule bg-surface-raised px-5 py-3 shadow-[0_-4px_16px_rgba(43,33,24,0.08)]">
@@ -176,10 +178,11 @@ export default function EntityForm<T extends object>({
             cancelLabel={t("cancel")}
             onCancel={cancel}
             cancelHref={cancelHref}
+            isPending={isSaving || isLeaving}
             isSubmitDisabled={isDisabledUntilEdited && !hasEdits}
           />
         </div>
-      </Form>
+      </form>
     </div>
   );
 }

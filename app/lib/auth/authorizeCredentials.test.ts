@@ -63,7 +63,19 @@ describe("authorizeCredentials", () => {
     findUnique.mockResolvedValue(null);
 
     await expect(authorizeCredentials(credentials)).resolves.toBeNull();
-    expect(compare).not.toHaveBeenCalled();
+  });
+
+  // TD-182: without a comparison, a quick refusal would tell an email with no
+  // account from one with a wrong password.
+  it("spends a comparison of the same cost on an unknown email", async () => {
+    findUnique.mockResolvedValue(null);
+
+    await authorizeCredentials(credentials);
+
+    expect(compare).toHaveBeenCalledWith(
+      credentials.password,
+      expect.stringMatching(/^\$2b\$10\$[./A-Za-z0-9]{53}$/)
+    );
   });
 
   it("refuses malformed credentials without querying", async () => {

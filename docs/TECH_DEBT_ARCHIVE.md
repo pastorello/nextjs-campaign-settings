@@ -3318,6 +3318,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-190 | ✅ A NUL byte in a list's search or string filter likely fails the query                                       | ~~🟢 Low~~ done      | S      | 5     |
 | TD-191 | ✅ `player-map.spec.ts` fails on a local database holding earlier runs' landmarks                              | ~~🟢 Low~~ done      | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
+| TD-170 | ✅ The Lighthouse TTFB budget is Lighthouse's pass line, not the CI baseline                                   | ~~🟢 Low~~ done      | S      | 5     |
 | TD-169 | ✅ Two filter and attach selects are still the browser's                                                       | ~~🟢 Low~~ done      | M      | 5     |
 | TD-167 | ✅ The landmark panel has unnamed selects and a faint empty state                                              | ~~🟢 Low~~ done      | S      | 5     |
 | TD-166 | ✅ The map's context menu is a `menu` of buttons, with a faint heading                                         | ~~🟢 Low~~ done      | S      | 5     |
@@ -6323,6 +6324,19 @@ Those stories carry `todo`. **Decide** whether each is fixed, or the component i
 - **Both use the kit's `Select`** (`app/components/forms/Select`): the list toolbars' zone and place filters, and the "Collega" pair, which has lived in `EntityPickerDialog` since SPEC-044 and now also uses `Field` for its labels. Options keep the order given.
 - **No click-the-option step was needed.** The fix was written for SPEC-038's listbox; since SPEC-044 T12b a single choice in the kit is a native `<select>`, so `selectOption` still works and no e2e spec changed.
 - **Tests:** the two stories check the kit's 44px touch target (red before the change). `map-landmark-popover`, `map-move-between-maps` and `npc-list` pass.
+
+### TD-170 ✅ The Lighthouse TTFB budget is Lighthouse's pass line, not the CI baseline — **DONE (2026-12-24)**
+
+**(original)**
+**Filed 2026-12-16** by SPEC-034 T5. Simulated LCP turned out blind to server render time (a 2 s delay in a Server Component left it at ~265 ms), so `lighthouserc.js` asserts the document's observed `server-response-time` too. Its budget is 600 ms, Lighthouse's own pass line, because no baseline existed when it was added; the other budgets follow SPEC-034 §9 Q4 (baseline + margin). The job summary's "TTFB ms" column now records the baseline on every run.
+
+**Fix:** after a few green runs on `main`, set `server-response-time` per page to the highest CI median + 20% (with a floor if the medians are a few milliseconds, as TBT has), and record the numbers in SPEC-034 §11.
+
+**Outcome:**
+
+- **The TTFB budget is per page:** 104 ms on the spells list, 100 ms on the new-spell form and on the map, down from 600 ms on every page.
+- **Baseline:** 66 green CI runs from 2026-12-17 to 2026-12-24, read from the job summaries' "TTFB ms" column. Medians were 30–86 ms (spells list), 25–58 ms (new-spell form) and 21–48 ms (map). The budget is the highest + 20%, with a 100 ms floor: + 20% alone would give 70 and 58 ms, less than the spread between runs.
+- **Not re-tested with a delay:** SPEC-034 T5's throwaway 2 s delay already showed the assertion fails on a slow render; only its number changed.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

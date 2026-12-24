@@ -65,7 +65,11 @@ module.exports = {
       // CI runs, PRs #485 and #489) with §9 Q4's margins: category scores at the
       // baseline − 0.05, LCP at the baseline + 20%, CLS at the baseline + 0.02.
       // TBT's baseline is 0 ms, where + 20% is still 0, so it has a 50 ms
-      // floor instead (§11). Tighten through a debt item; loosen only in the
+      // floor instead (§11). Simulated LCP is blind to the server: a 2 s delay
+      // in a Server Component left it at ~265 ms while the document's TTFB was
+      // 2 s. The observed TTFB (`server-response-time`) is what catches a slow
+      // server render: the highest median of 66 CI runs + 20%, with a 100 ms
+      // floor (TD-170). Tighten through a debt item; loosen only in the
       // PR that makes a page heavier, saying why.
       assertMatrix: [
         {
@@ -78,12 +82,6 @@ module.exports = {
             "categories:best-practices": ["error", { minScore: 0.95 }],
             "cumulative-layout-shift": ["error", { maxNumericValue: 0.02 }],
             "total-blocking-time": ["error", { maxNumericValue: 50 }],
-            // Simulated LCP is blind to the server: a 2 s delay in a Server
-            // Component left it at ~265 ms while the document's TTFB was
-            // 2 s (SPEC-034 §11). This observed TTFB is what catches a slow
-            // server render. 600 ms is Lighthouse's own pass line; TD-170
-            // ratchets it down to the CI baseline.
-            "server-response-time": ["error", { maxNumericValue: 600 }],
           },
         },
         {
@@ -91,6 +89,7 @@ module.exports = {
           aggregationMethod: "median-run",
           assertions: {
             "largest-contentful-paint": ["error", { maxNumericValue: 337 }],
+            "server-response-time": ["error", { maxNumericValue: 104 }],
           },
         },
         {
@@ -98,6 +97,7 @@ module.exports = {
           aggregationMethod: "median-run",
           assertions: {
             "largest-contentful-paint": ["error", { maxNumericValue: 332 }],
+            "server-response-time": ["error", { maxNumericValue: 100 }],
           },
         },
         {
@@ -105,6 +105,7 @@ module.exports = {
           aggregationMethod: "median-run",
           assertions: {
             "largest-contentful-paint": ["error", { maxNumericValue: 307 }],
+            "server-response-time": ["error", { maxNumericValue: 100 }],
           },
         },
       ],

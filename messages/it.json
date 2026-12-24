@@ -996,6 +996,7 @@
       }
     },
     "mapUpload": {
+      "title": "Mappa del luogo",
       "uploadLabel": "Questo luogo non ha ancora una mappa.",
       "replaceLabel": "Sostituisci la mappa di questo luogo.",
       "uploadSubmit": "Carica la mappa",

@@ -43,12 +43,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/**
- * TD-165: the panel's "Directions" label is white 10px text on a teal
- * 3.66:1 (`color-contrast`). Vendored and unwired, so not edited here.
- */
 export const Open: Story = {
-  parameters: { a11y: { test: "todo" } },
   play: async () => {
     await waitFor(async () =>
       expect(

@@ -3318,6 +3318,13 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-190 | ✅ A NUL byte in a list's search or string filter likely fails the query                                       | ~~🟢 Low~~ done      | S      | 5     |
 | TD-191 | ✅ `player-map.spec.ts` fails on a local database holding earlier runs' landmarks                              | ~~🟢 Low~~ done      | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
+| TD-167 | ✅ The landmark panel has unnamed selects and a faint empty state                                              | ~~🟢 Low~~ done      | S      | 5     |
+| TD-166 | ✅ The map's context menu is a `menu` of buttons, with a faint heading                                         | ~~🟢 Low~~ done      | S      | 5     |
+| TD-165 | ✅ The vendored map starter components fail four axe rules                                                     | ~~🟢 Low~~ done      | M      | 5     |
+| TD-164 | ✅ The map error screen's "Riprova" button fails contrast                                                      | ~~🟢 Low~~ done      | S      | 5     |
+| TD-163 | ✅ The destructive removal choice fails contrast when selected                                                 | ~~🟢 Low~~ done      | S      | 5     |
+| TD-162 | ✅ A place's entity list repeats each name as image alt text                                                   | ~~🟢 Low~~ done      | S      | 5     |
+| TD-161 | ✅ The map upload dialog has no accessible name                                                                | ~~🟢 Low~~ done      | S      | 5     |
 
 ---
 
@@ -6209,6 +6216,99 @@ Every story of `SceneCreatureList` and `SceneList` that shows a creature row lin
 - **A leftover a little further south is.** Leaflet draws southern markers above northern ones. With an old marker moved 8 map pixels south, the spec failed in `openPopover`: the pointer click hit the old marker for ten seconds. That can happen when an earlier run placed its landmark on a slightly different view.
 - **`openPopover` now dispatches the click on the marker itself,** so a marker above it no longer matters. The same database then passed `player-map`, `player-journey` and `campaign-preview-parity`, which share the helper. Pointer clicks on markers stay covered by `map-landmark-popover.spec.ts`.
 - **Not proven:** the original database is gone, so its exact failure, in `deleteLandmark`, was not reproduced. SPEC-045 T3 had since changed that helper to reload the map before each deletion, which may have helped too.
+
+### TD-161 ✅ The map upload dialog has no accessible name — **DONE (2026-12-24)**
+
+**(original)**
+**Filed 2026-11-05** by TD-156 batch 4. `MapUploadControl` opens its dialog with `title=""`, on purpose: the file input already has a label, and a title would duplicate it (the comment in the file says so). But Headless UI names the dialog from its title, so the dialog itself has none: axe `aria-dialog-name`. All three stories of `MapUploadControl` carry `a11y: { test: "todo" }`.
+
+**Fix:** give `Modal` a way to name the dialog without printing a visible title (an `aria-label`), or title it "Carica la mappa". Then drop the `todo`.
+
+**Outcome:**
+
+- **The dialog is titled "Mappa del luogo" / "Place map"** (`geography.mapUpload.title`), for a first map and for a replacement. The title is not the drop zone's label, so the two names stay distinct.
+- **It also printed an empty `<h2>`**, a second axe finding (`empty-heading`) gone with it.
+- **Tests:** the three stories run axe at `error` again and find the dialog by its name.
+
+### TD-162 ✅ A place's entity list repeats each name as image alt text — **DONE (2026-12-24)**
+
+**(original)**
+**Filed 2026-11-05** by TD-156 batch 4. `PlaceEntityList` renders `Thumbnail` (whose `alt` is the record's name) right beside the same name as text: axe `image-redundant-alt`. Only the `Listed` story of `PlaceEntityList` has a portrait, and carries `todo`.
+
+**Fix:** pass an empty `alt` where the name is adjacent (a `Thumbnail` prop), keeping the name as alt where the image stands alone. Check the other lists that put a thumbnail beside its name.
+
+**Outcome:**
+
+- **`Thumbnail` takes `isDecorative`,** which empties the `alt`; `PlaceEntityList` passes it.
+- **The other lists were checked and keep their `alt`.** The admin lists and `LibraryRow` name the thumbnail after the record on purpose (SPEC-020 §8) and axe does not flag them; the Daggerheart cards' text is a description ("Illustration of …"), not the bare name.
+- **Tests:** `Thumbnail.test.tsx`, `PlaceEntityList.test.tsx` and the `Listed` story; `record-images.spec.ts` finds the portrait by element, since a decorative image has no `img` role.
+
+### TD-163 ✅ The destructive removal choice fails contrast when selected — **DONE (2026-12-24)**
+
+**(original)**
+**Filed 2026-11-05** by TD-156 batch 4. In `RemovalOutcomeChoices` the "Elimina definitivamente" label is `text-red-600`, and a selected row is `bg-indigo-50`: under 4.5:1 (`color-contrast`). It shows in the `DestructiveChosen` story, which carries `todo`.
+
+**Fix:** `text-red-700` for the destructive label, as TD-155 did elsewhere. Then drop the `todo`.
+
+**Outcome:**
+
+- **Already fixed by the palette tokens:** the label is `text-danger` on `bg-surface-alt`, and the story passed axe as soon as its `todo` went. Only the `todo` was left to remove.
+
+### TD-164 ✅ The map error screen's "Riprova" button fails contrast — **DONE (2026-12-24)**
+
+**(original)**
+**Filed 2026-11-05** by TD-156 batch 4. `MapErrorBoundary`'s "Riprova" is white on `bg-blue-500`, 3.76:1 against 4.5:1. It is live code, `GeographyExplorer` wraps the map in it. The `Failed` story carries `todo`.
+
+**Fix:** `bg-blue-600` (check its hover), then drop the `todo`.
+
+**Outcome:**
+
+- **Already fixed by the palette tokens:** the button is `text-on-accent` on `bg-accent`, and the story passed axe as soon as its `todo` went. Only the `todo` was left to remove.
+
+### TD-165 ✅ The vendored map starter components fail four axe rules — **DONE (2026-12-24)**
+
+**(original)**
+**Filed 2026-11-05** by TD-156 batch 4. All in the vendored, unwired `app/modules/maps/components/map/`, which is not to be edited without asking (CLAUDE.md, "unused is not dead"), so this item exists to decide, not to fix blindly:
+
+- `MapTileSwitcher`: the main button's `aria-label` ("Tile layer options") does not contain its visible text (`label-content-name-mismatch`).
+- `MapDetailsPanel`: the "Directions" label is white 10px text on teal, 3.66:1 (`color-contrast`).
+- `MapSearchBar`: the results `listbox` holds buttons, not `option`s (`aria-required-children`).
+- `MapMain` mounts `MapTileSwitcher`, so its one story inherits the first.
+
+Those stories carry `todo`. **Decide** whether each is fixed, or the component is deleted if the DM confirms it will never be wired. `MapMain` also asks OpenStreetMap for tiles; its story answers them with Leaflet's `getTileUrl`, since a story may not reach the network.
+
+**Outcome:**
+
+- **Decided: fixed, not deleted.** The DM asked for the remaining items to be done (2026-12-24), and the vendored components stay as inventory (CLAUDE.md, "unused is not dead").
+- `MapTileSwitcher`'s button is named after the layer it shows ("Basic: tile layer options"), which also clears `MapMain`.
+- `MapSearchBar`'s `listbox` now wraps only the options; the loading and empty messages and "Locate Me" sit beside it, and the field's `aria-controls` is set only while the list exists.
+- `MapDetailsPanel`'s contrast was already fixed by the palette tokens.
+
+### TD-166 ✅ The map's context menu is a `menu` of buttons, with a faint heading — **DONE (2026-12-24)**
+
+**(original)**
+**Filed 2026-11-05** by TD-156 batch 4. `MapContextMenu` is `role="menu"`, but its entries are plain `<button>`s and a search input: `aria-required-children`. The picker's group headings ("Su questa mappa") are `text-gray-400` on white, 2.6:1. Every open story of the file carries `todo`.
+
+**Fix:** either `role="menuitem"` on the entries (and arrow-key handling that already exists) or drop `role="menu"` for a labelled group of buttons; `text-gray-600` on the headings.
+
+**Outcome:**
+
+- **The panel is a labelled `group`, not a `menu`.** "Posiziona luogo" opens a filter field, which a `menu` may not own, so `menuitem` roles would have left the finding in place. Arrow keys, Home, End and Escape work as before.
+- The picker's headings were already fixed by the palette tokens.
+- **Tests:** every story of `MapContextMenu` and `WorldMapContextMenu` runs axe at `error`.
+
+### TD-167 ✅ The landmark panel has unnamed selects and a faint empty state — **DONE (2026-12-24)**
+
+**(original)**
+**Filed 2026-11-05** by TD-156 batch 4. In `MapPOIPanel`'s form the kind and category `<select>`s sit under a `<label>` with no `htmlFor` (`select-name`), and the empty state's subtitle is `text-gray-400`, 2.6:1. The `Add`, `Edit` and `Empty` stories carry `todo`.
+
+**Fix:** associate the labels (`htmlFor`/`id`), `text-gray-600` on the subtitle.
+
+**Outcome:**
+
+- **The kind and category selects are associated with their labels,** and so is the title field, which was named only by its placeholder.
+- The empty state's subtitle was already fixed by the palette tokens.
+- **Tests:** the `Add`, `Edit` and `Empty` stories run axe at `error`.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

@@ -93,7 +93,7 @@ export function MapTileSwitcher({
       <div className="flex flex-col items-center gap-1">
         <button
           className="overflow-hidden rounded-lg bg-surface-raised shadow-lg hover:shadow-xl transition-all"
-          aria-label="Tile layer options"
+          aria-label={`${selectedLayer.label}: tile layer options`}
         >
           <div className="relative h-16 w-16 sm:h-18 sm:w-20">
             <Image

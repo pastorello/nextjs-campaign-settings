@@ -25,12 +25,14 @@ const SIZES = {
  *
  * The record's name is the alternative text (§8 "every image has a text
  * alternative"). Callers keep it outside any button or link, so it never
- * joins a control's accessible name.
+ * joins a control's accessible name. `isDecorative` empties it, for a row
+ * whose text already says the name right beside the image (TD-162).
  */
 export default function Thumbnail(props: {
   image: RecordImageKeys | null | undefined;
   name: string;
   size?: keyof typeof SIZES;
+  isDecorative?: boolean;
 }) {
   const size = SIZES[props.size ?? "sm"];
 
@@ -49,7 +51,7 @@ export default function Thumbnail(props: {
   return (
     <Image
       src={recordImageUrl(props.image.thumbKey)}
-      alt={props.name}
+      alt={props.isDecorative ? "" : props.name}
       width={size.px}
       height={size.px}
       loading="lazy"

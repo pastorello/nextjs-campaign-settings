@@ -55,13 +55,8 @@ export const Chosen: Story = {
   },
 };
 
-/**
- * TD-163: the red label on the selected row's indigo background is under
- * 4.5:1, which axe flags (`color-contrast`).
- */
 export const DestructiveChosen: Story = {
   args: { value: RemovalOutcome.delete },
-  parameters: { a11y: { test: "todo" } },
   play: async ({ canvas }) => {
     await expect(
       canvas.getByRole("radio", { name: "Elimina definitivamente" })

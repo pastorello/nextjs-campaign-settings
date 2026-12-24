@@ -19,26 +19,19 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/**
- * TD-165: the main button's `aria-label` ("Tile layer options") does not
- * contain its visible text ("Basic"), `label-content-name-mismatch`. The
- * component is vendored and unwired, so it is not edited here.
- */
 export const Default: Story = {
-  parameters: { a11y: { test: "todo" } },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("button", { name: "Tile layer options" })
+      canvas.getByRole("button", { name: /tile layer options/ })
     ).toBeVisible();
   },
 };
 
 /** Hovering slides out the three layers. */
 export const Open: Story = {
-  parameters: { a11y: { test: "todo" } },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.hover(
-      canvas.getByRole("button", { name: "Tile layer options" })
+      canvas.getByRole("button", { name: /tile layer options/ })
     );
     const dark = await canvas.findByRole("button", { name: /Dark/ });
     // The slide-out is `pointer-events: none` until a real pointer hovers it,

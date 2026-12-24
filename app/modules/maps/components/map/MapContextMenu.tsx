@@ -517,8 +517,8 @@ export const MapContextMenu = memo(function MapContextMenu({
   }, [isRendered]);
 
   /**
-   * Arrow keys, Home and End move between the menu's enabled entries — the
-   * `role="menu"` keyboard contract. Left to the text field when it has
+   * Arrow keys, Home and End move between the menu's enabled entries, as in
+   * a menu, though Tab reaches each of them too. Left to the text field when it has
    * focus, where those keys move the caret.
    */
   const handleMenuKeyDown = useCallback(
@@ -551,7 +551,9 @@ export const MapContextMenu = memo(function MapContextMenu({
         left: displayPosition.x,
         top: displayPosition.y,
       }}
-      role="menu"
+      // A group, not a `menu` (TD-166): "Posiziona luogo" opens a filter
+      // field, and a menu may own nothing but its items.
+      role="group"
       aria-label={ariaLabel}
       onKeyDown={handleMenuKeyDown}
     >

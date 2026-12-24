@@ -33,6 +33,15 @@ describe("Thumbnail (SPEC-020 T4)", () => {
     expect(img).toHaveClass("h-14", "w-14");
   });
 
+  it("empties the alternative text when the name is beside it (TD-162)", () => {
+    const { container } = render(
+      <Thumbnail image={image} name="Elminster" isDecorative />
+    );
+
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    expect(container.querySelector("img")).toHaveAttribute("alt", "");
+  });
+
   it("encodes the key, so a key can never reach another path", () => {
     render(
       <Thumbnail

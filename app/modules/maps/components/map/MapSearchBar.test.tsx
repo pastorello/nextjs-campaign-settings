@@ -41,7 +41,7 @@ beforeEach(() => {
 });
 
 function isCollapsed() {
-  return screen.getByRole("listbox").className.includes("max-h-0");
+  return document.querySelector(".max-h-0") !== null;
 }
 
 describe("MapSearchBar — expand and fetch", () => {

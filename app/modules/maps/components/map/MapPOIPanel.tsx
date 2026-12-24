@@ -785,10 +785,14 @@ export const MapPOIPanel = memo(function MapPOIPanel({
               (see handleEditMode), so changing kind mid-edit has no meaning. */}
           {viewMode === "add" && (
             <div className="mb-6">
-              <label className="block text-sm font-medium text-ink mb-2">
+              <label
+                htmlFor="poi-panel-kind"
+                className="block text-sm font-medium text-ink mb-2"
+              >
                 {t("geography.poiPanel.fields.kind")}
               </label>
               <select
+                id="poi-panel-kind"
                 value={formData.kind}
                 onChange={(e) => {
                   const kind = e.target.value as PlaceKind;
@@ -992,10 +996,14 @@ export const MapPOIPanel = memo(function MapPOIPanel({
           {/* Category Selection — kind: "poi" only */}
           {formData.kind === "poi" && (
             <div className="mb-6">
-              <label className="block text-sm font-medium text-ink mb-2">
+              <label
+                htmlFor="poi-panel-category"
+                className="block text-sm font-medium text-ink mb-2"
+              >
                 {t("geography.poiPanel.fields.category")}
               </label>
               <select
+                id="poi-panel-category"
                 value={formData.category}
                 onChange={(e) =>
                   setFormData((prev) => ({
@@ -1060,10 +1068,14 @@ export const MapPOIPanel = memo(function MapPOIPanel({
 
           {/* Title Input */}
           <div className="mb-6">
-            <label className="block text-sm font-medium text-ink mb-2">
+            <label
+              htmlFor="poi-panel-title"
+              className="block text-sm font-medium text-ink mb-2"
+            >
               {t("geography.poiPanel.fields.title")}
             </label>
             <input
+              id="poi-panel-title"
               type="text"
               value={formData.title}
               onChange={(e) =>

@@ -209,7 +209,7 @@ describe("MapContextMenu", () => {
     expect(screen.getByText("Aggiungi luogo")).toBeInTheDocument();
     expect(screen.getByText("Crea un luogo qui")).toBeInTheDocument();
     expect(
-      screen.getByRole("menu", { name: "Menu contestuale della mappa" })
+      screen.getByRole("group", { name: "Menu contestuale della mappa" })
     ).toBeInTheDocument();
     expect(screen.queryByText("Add Marker")).not.toBeInTheDocument();
     expect(screen.queryByText("Measure")).not.toBeInTheDocument();
@@ -220,7 +220,7 @@ describe("MapContextMenu", () => {
     renderMenu();
 
     expect(
-      screen.getByRole("menu", { name: "Map context menu" })
+      screen.getByRole("group", { name: "Map context menu" })
     ).toBeInTheDocument();
   });
 
@@ -538,7 +538,7 @@ describe("MapContextMenu — keyboard (TD-133)", () => {
 
   it("moves between entries with the arrow keys", () => {
     renderMenu();
-    const menu = screen.getByRole("menu");
+    const menu = screen.getByRole("group");
 
     fireEvent.keyDown(document.activeElement!, { key: "ArrowDown" });
     expect(document.activeElement).toBe(

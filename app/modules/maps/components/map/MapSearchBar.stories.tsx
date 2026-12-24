@@ -47,12 +47,7 @@ export const Collapsed: Story = {
   },
 };
 
-/**
- * TD-165: the results `listbox` holds plain buttons, not `option`s
- * (`aria-required-children`). Vendored and unwired, so not edited here.
- */
 export const Results: Story = {
-  parameters: { a11y: { test: "todo" } },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(
       canvas.getByRole("textbox", { name: "Search countries" })

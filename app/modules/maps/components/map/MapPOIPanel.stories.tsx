@@ -53,14 +53,7 @@ export const List: Story = {
   },
 };
 
-/**
- * TD-167, three findings in this panel: the empty state's subtitle is
- * `gray-400` on white, 2.6:1 (`color-contrast`); and the form's kind and
- * category `<select>`s have a `<label>` with no `htmlFor`, so no accessible
- * name (`select-name`) — which `Add` and `Edit` below hit.
- */
 export const Empty: Story = {
-  parameters: { a11y: { test: "todo" } },
   args: { pois: [] },
   play: async () => {
     await waitFor(async () =>
@@ -70,7 +63,6 @@ export const Empty: Story = {
 };
 
 export const Add: Story = {
-  parameters: { a11y: { test: "todo" } }, // TD-167
   args: { mode: "add" },
   play: async () => {
     await waitFor(async () =>
@@ -83,7 +75,6 @@ export const Add: Story = {
 };
 
 export const Edit: Story = {
-  parameters: { a11y: { test: "todo" } }, // TD-167
   args: { mode: "edit", editTarget: locandaDelCorvo },
   play: async () => {
     await waitFor(async () =>

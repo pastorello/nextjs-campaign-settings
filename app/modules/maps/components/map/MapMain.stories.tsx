@@ -35,9 +35,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** TD-165: `MapTileSwitcher`'s label mismatch, mounted by this page. */
 export const Default: Story = {
-  parameters: { a11y: { test: "todo" } },
   play: async ({ canvasElement, canvas }) => {
     await waitForMap(canvasElement);
     await waitFor(() =>
@@ -49,7 +47,7 @@ export const Default: Story = {
       canvas.getByRole("textbox", { name: "Search countries" })
     ).toBeVisible();
     await expect(
-      canvas.getByRole("button", { name: "Tile layer options" })
+      canvas.getByRole("button", { name: /tile layer options/ })
     ).toBeVisible();
   },
 };

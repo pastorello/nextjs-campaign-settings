@@ -996,6 +996,7 @@
       }
     },
     "mapUpload": {
+      "title": "Place map",
       "uploadLabel": "This place doesn't have a map yet.",
       "replaceLabel": "Replace this place's map.",
       "uploadSubmit": "Upload map",

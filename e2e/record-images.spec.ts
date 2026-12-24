@@ -220,7 +220,8 @@ test.describe("Record images", () => {
 
       // The list refetches after the attach; the row carries the portrait.
       const row = popover.getByRole("listitem").filter({ hasText: name });
-      await expectLoaded(row.getByRole("img", { name }));
+      // Decorative there, as the name is beside it (TD-162): no `img` role.
+      await expectLoaded(row.locator("img"));
 
       // A populated list, portrait included, passes axe — the a11y spec's
       // own popover scan only reaches the empty state.

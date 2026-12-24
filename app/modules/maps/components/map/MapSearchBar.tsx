@@ -260,7 +260,11 @@ export function MapSearchBar({
               onKeyDown={handleKeyDown}
               className="border-none bg-transparent text-base sm:text-sm text-ink font-semibold outline-none placeholder:text-ink-muted transition-all duration-300 w-full"
               aria-label="Search countries"
-              aria-controls="search-results"
+              aria-controls={
+                isExpanded && !loading && countries.length > 0
+                  ? "search-results"
+                  : undefined
+              }
               aria-activedescendant={
                 selectedIndex >= 0 ? `country-${selectedIndex}` : undefined
               }
@@ -297,14 +301,11 @@ export function MapSearchBar({
       {/* Dropdown Panel */}
       <div
         ref={resultsRef}
-        id="search-results"
-        role="listbox"
         className={`overflow-hidden bg-surface-raised shadow-lg transition-all duration-300 ease-out ${
           isExpanded
             ? "max-h-[500px] opacity-100 rounded-b-lg"
             : "max-h-0 opacity-0"
         }`}
-        aria-label="Search results"
       >
         <div className="overflow-y-auto max-h-[450px]">
           {loading && (
@@ -329,7 +330,7 @@ export function MapSearchBar({
 
           {/* Search Results / Countries */}
           {!loading && countries.length > 0 && (
-            <>
+            <div id="search-results" role="listbox" aria-label="Search results">
               {countries.map((country, index) => (
                 <button
                   key={country.id}
@@ -369,7 +370,7 @@ export function MapSearchBar({
                   )}
                 </button>
               ))}
-            </>
+            </div>
           )}
 
           {/* Locate Me Button */}

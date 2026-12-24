@@ -25,10 +25,7 @@ const meta = {
     addPlaceLabel: "Aggiungi luogo",
     addPlaceSublabel: "Crea un luogo qui",
   },
-  // TD-166: the panel is `role="menu"` but holds plain buttons (and the
-  // filter input), `aria-required-children`; the picker's group headings are
-  // `gray-400` on white, 2.6:1 (`color-contrast`).
-  parameters: { layout: "fullscreen", a11y: { test: "todo" } },
+  parameters: { layout: "fullscreen" },
 } satisfies Meta<typeof MapContextMenu>;
 
 export default meta;
@@ -37,7 +34,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ args, canvas, userEvent }) => {
     await expect(
-      canvas.getByRole("menu", { name: "Menu contestuale della mappa" })
+      canvas.getByRole("group", { name: "Menu contestuale della mappa" })
     ).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: /Misura/ }));
     await expect(args.onStartMeasurement).toHaveBeenCalledOnce();
@@ -68,7 +65,7 @@ export const OverAnArea: Story = {
 export const Closed: Story = {
   args: { isOpen: false },
   play: async ({ canvas }) => {
-    await expect(canvas.queryByRole("menu")).toBeNull();
+    await expect(canvas.queryByRole("group")).toBeNull();
   },
 };
 

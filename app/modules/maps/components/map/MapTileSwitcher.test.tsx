@@ -14,7 +14,7 @@ describe("MapTileSwitcher", () => {
 
     expect(
       within(
-        screen.getByRole("button", { name: "Tile layer options" })
+        screen.getByRole("button", { name: /tile layer options/ })
       ).getByText("Satellite")
     ).toBeInTheDocument();
   });
@@ -28,7 +28,7 @@ describe("MapTileSwitcher", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "Tile layer options" })
+      screen.getByRole("button", { name: /tile layer options/ })
     ).toBeInTheDocument();
   });
 

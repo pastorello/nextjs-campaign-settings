@@ -111,14 +111,7 @@ export default function MapUploadControl({
   return (
     <>
       {isOpen && (
-        <Dialog
-          // No `title` here on purpose: the drop zone's label below already
-          // gives the file input its own accessible name, and the same name
-          // on the dialog too makes `getByLabelText`-style lookups ambiguous.
-          title=""
-          size="sm"
-          onClose={reset}
-        >
+        <Dialog title={t("title")} size="sm" onClose={reset}>
           <div className="flex flex-col gap-2">
             <MapFileDropZone
               label={hasMap ? t("replaceLabel") : t("uploadLabel")}

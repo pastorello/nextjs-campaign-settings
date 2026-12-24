@@ -28,9 +28,7 @@ const meta = {
     unpositionedCount: 0,
     blockedUnpositionedCount: 0,
   },
-  // TD-166, as in `MapContextMenu`'s own stories: `role="menu"` holding
-  // plain buttons (`aria-required-children`).
-  parameters: { layout: "fullscreen", a11y: { test: "todo" } },
+  parameters: { layout: "fullscreen" },
 } satisfies Meta<typeof WorldMapContextMenu>;
 
 export default meta;
@@ -39,7 +37,7 @@ type Story = StoryObj<typeof meta>;
 export const Dm: Story = {
   play: async ({ args, canvas, userEvent }) => {
     await expect(
-      canvas.getByRole("menu", { name: "Menu contestuale della mappa" })
+      canvas.getByRole("group", { name: "Menu contestuale della mappa" })
     ).toBeVisible();
     await userEvent.click(
       canvas.getByRole("button", { name: /Aggiungi luogo/ })

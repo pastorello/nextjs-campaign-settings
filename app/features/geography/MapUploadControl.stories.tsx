@@ -10,9 +10,6 @@ import MapUploadControl from "./MapUploadControl";
  */
 const meta = {
   component: MapUploadControl,
-  // TD-161: the upload dialog has no accessible name (`title=""`), so axe
-  // fails every story that opens it.
-  parameters: { a11y: { test: "todo" } },
   args: {
     placeId: 7,
     hasMap: false,
@@ -36,8 +33,11 @@ const file = new File(["x"], "marca.png", { type: "image/png" });
 async function pickFile(userEvent: {
   upload: (el: HTMLElement, f: File) => Promise<void>;
 }) {
-  await screen.findByRole("dialog");
-  await userEvent.upload(screen.getByLabelText(/mappa/i), file);
+  await screen.findByRole("dialog", { name: "Mappa del luogo" });
+  await userEvent.upload(
+    screen.getByLabelText(/mappa/i, { selector: "input" }),
+    file
+  );
 }
 
 export const Upload: Story = {

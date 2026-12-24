@@ -26,12 +26,7 @@ export const Fine: Story = {
   },
 };
 
-/**
- * TD-164: "Riprova" is white on `blue-500`, 3.76:1 against the 4.5:1 floor
- * (`color-contrast`).
- */
 export const Failed: Story = {
-  parameters: { a11y: { test: "todo" } },
   args: { children: <Broken /> },
   play: async ({ canvas }) => {
     await expect(

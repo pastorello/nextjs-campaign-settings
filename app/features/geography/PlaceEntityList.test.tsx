@@ -66,7 +66,9 @@ describe("PlaceEntityList", () => {
     render(<PlaceEntityList target={{ poiId: 12 }} />);
 
     await screen.findByText("Aelar");
-    const image = rowFor("Aelar").getByRole("img", { name: "Aelar" });
+    const image = rowFor("Aelar").getByRole("presentation");
+    // Decorative: the name is beside it (TD-162).
+    expect(image).toHaveAttribute("alt", "");
     expect(image).toHaveAttribute(
       "src",
       expect.stringContaining(encodeURIComponent(portrait.thumbKey))
@@ -90,7 +92,7 @@ describe("PlaceEntityList", () => {
     render(<PlaceEntityList target={{ poiId: 12 }} />);
 
     await screen.findByText("Aelar");
-    const image = rowFor("Aelar").getByRole("img", { name: "Aelar" });
+    const image = rowFor("Aelar").getByRole("presentation");
     expect(image.closest("button")).toBeNull();
   });
 

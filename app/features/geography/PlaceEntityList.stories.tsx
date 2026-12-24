@@ -24,12 +24,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/**
- * With a portrait. TD-162: the thumbnail's alt text repeats the name beside
- * it, which axe flags (`image-redundant-alt`).
- */
+/** With a portrait, which is decorative: the name is beside it. */
 export const Listed: Story = {
-  parameters: { a11y: { test: "todo" } },
   beforeEach: () => {
     mocked(fetchEntitiesAtPlace).mockResolvedValue([
       { id: 11, name: "Mirelda Fosca", type: "npc", image: portrait },

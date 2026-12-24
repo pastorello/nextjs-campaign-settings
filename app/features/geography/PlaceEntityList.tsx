@@ -58,7 +58,11 @@ export default function PlaceEntityList({
               className="flex items-center justify-between gap-2 py-0.5"
             >
               <span className="flex min-w-0 items-center gap-2">
-                <Thumbnail image={entity.image} name={entity.name} />
+                <Thumbnail
+                  image={entity.image}
+                  name={entity.name}
+                  isDecorative
+                />
                 <span className="truncate text-sm text-ink">{entity.name}</span>
               </span>
               {!readOnly && (

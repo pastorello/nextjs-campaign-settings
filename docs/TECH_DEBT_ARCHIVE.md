@@ -3318,6 +3318,7 @@ The summary table's closed rows, moved out of [`TECH_DEBT.md`](./TECH_DEBT.md) o
 | TD-190 | ✅ A NUL byte in a list's search or string filter likely fails the query                                       | ~~🟢 Low~~ done      | S      | 5     |
 | TD-191 | ✅ `player-map.spec.ts` fails on a local database holding earlier runs' landmarks                              | ~~🟢 Low~~ done      | S      | 5     |
 | TD-189 | ✅ A hand-written list URL still crashes a list page or an export, for players too                             | ~~🟢 Low~~ done      | S      | 5     |
+| TD-169 | ✅ Two filter and attach selects are still the browser's                                                       | ~~🟢 Low~~ done      | M      | 5     |
 | TD-167 | ✅ The landmark panel has unnamed selects and a faint empty state                                              | ~~🟢 Low~~ done      | S      | 5     |
 | TD-166 | ✅ The map's context menu is a `menu` of buttons, with a faint heading                                         | ~~🟢 Low~~ done      | S      | 5     |
 | TD-165 | ✅ The vendored map starter components fail four axe rules                                                     | ~~🟢 Low~~ done      | M      | 5     |
@@ -6309,6 +6310,19 @@ Those stories carry `todo`. **Decide** whether each is fixed, or the component i
 - **The kind and category selects are associated with their labels,** and so is the title field, which was named only by its placeholder.
 - The empty state's subtitle was already fixed by the palette tokens.
 - **Tests:** the `Add`, `Edit` and `Empty` stories run axe at `error`.
+
+### TD-169 ✅ Two filter and attach selects are still the browser's — **DONE (2026-12-24)**
+
+**(original)**
+**Filed 2026-12-16** by SPEC-038 T2, which moved the calendar's selects onto the styled `Select` and checked the rest of the app's native ones. Two were left native with no design reason to stay, only scope: `LocationFilterControl` (the zone and place filters of the list toolbars) and `AttachEntityButton` (the map popover's "Collega" pair). Neither sits on a calendar, history, world-creation or map-upload page, which is where SPEC-038 §8 checks; both show the browser's arrow. The header's switchers and `SelectButtonery`'s long-group select stay native on purpose, with the reason written beside them.
+
+**Fix:** move both onto `Select` (with `keepOrder` where the order is meaningful), and give their unit tests, stories and the e2e specs that call `selectOption` on them (`map-landmark-popover`, `record-images`, `map-move-between-maps`) a click-the-option step, as SPEC-038 T2 did for `campaign-calendar`.
+
+**Outcome:**
+
+- **Both use the kit's `Select`** (`app/components/forms/Select`): the list toolbars' zone and place filters, and the "Collega" pair, which has lived in `EntityPickerDialog` since SPEC-044 and now also uses `Field` for its labels. Options keep the order given.
+- **No click-the-option step was needed.** The fix was written for SPEC-038's listbox; since SPEC-044 T12b a single choice in the kit is a native `<select>`, so `selectOption` still works and no e2e spec changed.
+- **Tests:** the two stories check the kit's 44px touch target (red before the change). `map-landmark-popover`, `map-move-between-maps` and `npc-list` pass.
 
 ### TD-189 ✅ A hand-written list URL still crashes a list page or an export, for players too — **DONE (2026-12-22)**
 

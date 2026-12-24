@@ -4,12 +4,16 @@ import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import { Select } from "@/app/components/forms/Select";
 import fetchZones from "@/app/lib/data/maps/fetchZones";
 import fetchZoneLandmarks from "@/app/lib/data/maps/fetchZoneLandmarks";
 import { UNKNOWN_ZONE_PARAM } from "@/app/lib/data/maps/unknownZoneParam";
 import type ZoneOption from "@/app/lib/definitions/interfaces/maps/ZoneOption";
 
 const ALL_OPTION = "";
+
+const toFilterOptions = (places: ZoneOption[]) =>
+  places.map((place) => ({ value: String(place.id), label: place.title }));
 
 /**
  * The admin list's Zone → POI filter (SPEC-008 T6/§5) — bespoke, not
@@ -66,38 +70,32 @@ export default function LocationFilterControl() {
 
   return (
     <div className="mb-4 flex gap-2">
-      <select
-        aria-label={t("common.locationModal.zoneLabel")}
-        value={zoneIdParam}
-        onChange={(e) =>
-          setParams({ zoneId: e.target.value || null, poiId: null })
-        }
-        className="rounded-md border border-rule-strong bg-surface-raised py-2 px-3 text-ink focus:outline-2 focus:outline-offset-1 focus:outline-focus"
-      >
-        <option value={ALL_OPTION}>{t("common.filters.all")}</option>
-        <option value={UNKNOWN_ZONE_PARAM}>
-          {t("common.location.unknown")}
-        </option>
-        {zones.map((zone) => (
-          <option key={zone.id} value={zone.id}>
-            {zone.title}
-          </option>
-        ))}
-      </select>
+      <div className="w-64 min-w-0">
+        <Select
+          aria-label={t("common.locationModal.zoneLabel")}
+          value={zoneIdParam}
+          onChange={(zoneId) => setParams({ zoneId, poiId: null })}
+          placeholder={t("common.filters.all")}
+          options={[
+            { value: ALL_OPTION, label: t("common.filters.all") },
+            { value: UNKNOWN_ZONE_PARAM, label: t("common.location.unknown") },
+            ...toFilterOptions(zones),
+          ]}
+        />
+      </div>
       {isRealZoneSelected && (
-        <select
-          aria-label={t("common.locationModal.poiLabel")}
-          value={poiIdParam}
-          onChange={(e) => setParams({ poiId: e.target.value || null })}
-          className="rounded-md border border-rule-strong bg-surface-raised py-2 px-3 text-ink focus:outline-2 focus:outline-offset-1 focus:outline-focus"
-        >
-          <option value={ALL_OPTION}>{t("common.filters.all")}</option>
-          {landmarks.map((landmark) => (
-            <option key={landmark.id} value={landmark.id}>
-              {landmark.title}
-            </option>
-          ))}
-        </select>
+        <div className="w-64 min-w-0">
+          <Select
+            aria-label={t("common.locationModal.poiLabel")}
+            value={poiIdParam}
+            onChange={(poiId) => setParams({ poiId })}
+            placeholder={t("common.filters.all")}
+            options={[
+              { value: ALL_OPTION, label: t("common.filters.all") },
+              ...toFilterOptions(landmarks),
+            ]}
+          />
+        </div>
       )}
     </div>
   );

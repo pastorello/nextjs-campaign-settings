@@ -164,4 +164,12 @@ None.
   - **T5's test, run twice on PR #489.** With only §8's budgets, the throwaway 2 s delay passed (spells LCP 265 ms). With the TTFB budget it failed: `server-response-time` found 2021 ms against ≤ 600 ms on the spells list only, while the other two pages read 31 and 22 ms. The failed run still uploaded `lighthouse-report` (19 files), which is §8's "on failure" criterion. The delay was reverted before merge.
   - **LCP budgets re-baselined from six runs, not two** (T5). The first budgets used the higher of PR #485's two runs. PR #489's fourth run, after merging `main`, failed on the new-spell form at 277.4 ms against 277: within the spread, not a regression. LCP medians across the six runs were 264–281 ms (spells list), 223–277 ms (new-spell form) and 222–256 ms (map), so two runs had under-sampled a ±25 ms spread. The budgets are now the highest of the six + 20%. If one still flakes on `main`, §5's rule applies: widen it through a named debt item.
   - **Per-page LCP budgets through `assertMatrix`** (T5). LCP differs per page, so one `assertions` block cannot hold the three budgets; `lhci` then wants `aggregationMethod: "median-run"` on every matrix entry, since it allows no top-level option beside the matrix.
-- Follow-up debt created: [TD-170](../TECH_DEBT.md), ratchet the TTFB budget from Lighthouse's 600 ms pass line to the CI baseline. Two more follow-ups are already written into the spec: making the job a required status check after ~10 green runs on `main` (a branch-protection setting the maintainer changes by hand, §9 Q3), and reusing the `build` job's `.next` instead of building twice (§9 Risks).
+- **TTFB re-baselined, 2026-12-24 ([TD-170](../TECH_DEBT_ARCHIVE.md)).** The 600 ms budget became one per page: the highest median of 66 green CI runs (2026-12-17 to 2026-12-24) + 20%, with a 100 ms floor, because + 20% of the two lighter pages is less than the spread between runs.
+
+  | Page                                | Medians, ms | Highest + 20% | Budget |
+  | ----------------------------------- | ----------- | ------------- | ------ |
+  | `/dashboard/dnd5e/spells`           | 30–86       | 104           | 104 ms |
+  | `/dashboard/dnd5e/admin/spells/new` | 25–58       | 70            | 100 ms |
+  | `/dashboard/dnd5e/geography`        | 21–48       | 58            | 100 ms |
+
+- Follow-up debt created: [TD-170](../TECH_DEBT_ARCHIVE.md) (closed 2026-12-24), ratchet the TTFB budget from Lighthouse's 600 ms pass line to the CI baseline. Two more follow-ups are already written into the spec: making the job a required status check after ~10 green runs on `main` (a branch-protection setting the maintainer changes by hand, §9 Q3), and reusing the `build` job's `.next` instead of building twice (§9 Risks).

@@ -21,10 +21,10 @@ type Story = StoryObj<typeof meta>;
 export const Pick: Story = {
   play: async ({ args }) => {
     await screen.findByRole("dialog");
-    await userEvent.selectOptions(
-      screen.getByRole("combobox", { name: "Tipo di personaggio" }),
-      "npc"
-    );
+    const type = screen.getByRole("combobox", { name: "Tipo di personaggio" });
+    // The kit's `Select`, with its 44px touch target (TD-169).
+    await expect(type.offsetHeight).toBeGreaterThanOrEqual(44);
+    await userEvent.selectOptions(type, "npc");
     await screen.findByRole("option", { name: "Mirelda Fosca" });
     await userEvent.selectOptions(
       screen.getByRole("combobox", { name: "Personaggio" }),

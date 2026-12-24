@@ -1,17 +1,16 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
+import { Field } from "@/app/components/forms/Field";
+import { Select } from "@/app/components/forms/Select";
 import { Dialog } from "@/app/components/overlays/Dialog";
 import fetchLinkableEntities, {
   type LinkableEntityOption,
 } from "@/app/lib/data/maps/fetchLinkableEntities";
 import { LINKABLE_ENTITY_TYPES } from "@/app/modules/maps/constants/linkable-entities";
 import type { LinkableEntityType } from "@/app/modules/maps/types/poi";
-
-const SELECT_CLASSES =
-  "w-full px-3 py-2 border border-rule-strong rounded-lg bg-surface-raised text-ink text-sm disabled:opacity-50";
 
 function useLinkableEntities(entityType: LinkableEntityType | null) {
   const [options, setOptions] = useState<LinkableEntityOption[]>([]);
@@ -48,63 +47,47 @@ export default function EntityPickerDialog({
   const t = useTranslations();
   const tAttach = useTranslations("geography.attachEntity");
   const tForm = useTranslations("common.form");
-  const id = useId();
   const [entityType, setEntityType] = useState<LinkableEntityType | null>(null);
   const { options, isLoading } = useLinkableEntities(entityType);
 
   return (
     <Dialog title={tAttach("trigger")} size="sm" onClose={onCancel}>
       <div className="flex flex-col gap-2">
-        <div>
-          <label htmlFor={`${id}-type`} className="text-sm text-ink">
-            {tAttach("typeLabel")}
-          </label>
-          <select
-            id={`${id}-type`}
-            value={entityType ?? ""}
-            onChange={(event) => {
-              const value = event.target.value;
-              setEntityType(
-                value === "" ? null : (value as LinkableEntityType)
-              );
-            }}
-            className={SELECT_CLASSES}
-          >
-            <option value="">{tAttach("typePlaceholder")}</option>
-            {LINKABLE_ENTITY_TYPES.map((type) => (
-              <option key={type.id} value={type.id}>
-                {t(type.labelKey)}
-              </option>
-            ))}
-          </select>
-        </div>
+        <Field label={tAttach("typeLabel")}>
+          {(control) => (
+            <Select
+              {...control}
+              value={entityType}
+              onChange={setEntityType}
+              placeholder={tAttach("typePlaceholder")}
+              options={LINKABLE_ENTITY_TYPES.map((type) => ({
+                value: type.id,
+                label: t(type.labelKey),
+              }))}
+            />
+          )}
+        </Field>
         {entityType !== null && (
-          <div>
-            <label htmlFor={`${id}-entity`} className="text-sm text-ink">
-              {tAttach("entityLabel")}
-            </label>
-            <select
-              id={`${id}-entity`}
-              value=""
-              disabled={isLoading}
-              onChange={(event) => {
-                const option = options.find(
-                  (candidate) => String(candidate.id) === event.target.value
-                );
-                if (option) onPick(entityType, option);
-              }}
-              className={SELECT_CLASSES}
-            >
-              <option value="">
-                {isLoading ? t("common.loading") : tAttach("entityPlaceholder")}
-              </option>
-              {options.map((option) => (
-                <option key={option.id} value={option.id}>
-                  {option.name}
-                </option>
-              ))}
-            </select>
-          </div>
+          <Field label={tAttach("entityLabel")}>
+            {(control) => (
+              <Select
+                {...control}
+                value={null}
+                disabled={isLoading}
+                onChange={(id) => {
+                  const entity = options.find((option) => option.id === id);
+                  if (entity) onPick(entityType, entity);
+                }}
+                placeholder={
+                  isLoading ? t("common.loading") : tAttach("entityPlaceholder")
+                }
+                options={options.map((option) => ({
+                  value: option.id,
+                  label: option.name,
+                }))}
+              />
+            )}
+          </Field>
         )}
         <button
           type="button"

@@ -48,6 +48,11 @@ export const ZoneSelected: Story = {
     await expect(
       await canvas.findByRole("option", { name: "Ponte Spezzato" })
     ).toBeInTheDocument();
-    await expect(canvas.getAllByRole("combobox")).toHaveLength(2);
+    const selects = canvas.getAllByRole("combobox");
+    await expect(selects).toHaveLength(2);
+    // The kit's `Select`, with its 44px touch target (TD-169).
+    for (const select of selects) {
+      await expect(select.offsetHeight).toBeGreaterThanOrEqual(44);
+    }
   },
 };
